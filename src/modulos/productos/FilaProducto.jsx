@@ -32,7 +32,7 @@ export default function FilaProducto({ producto: p, veExistencias, onAbrir }) {
       {veExistencias && (
         <td className={'px-3 py-2 text-right whitespace-nowrap ' + (porAcabarse ? 'font-semibold text-marca' : '')}>
           {p.existencia === null ? (
-            <span className="text-suave">—</span>
+            <span className="text-xs text-suave">{p.tipo === 'SIMPLE' ? 'No controla' : '—'}</span>
           ) : (
             <>
               {porAcabarse && <i className="bi bi-exclamation-circle mr-1" />}

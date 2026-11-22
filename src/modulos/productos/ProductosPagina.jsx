@@ -12,6 +12,7 @@ import FilaProducto from './FilaProducto'
 import ResumenInventario from './ResumenInventario'
 import { FILTROS_TIPO } from './tipos'
 import { useCategorias } from './useCatalogosProducto'
+import { bodegasActivas, useBodegas } from '../inventario/useBodegas'
 
 // Una sola lista de productos: que es, lo que lleva, cuanto hay y a cuanto se vende
 export default function ProductosPagina() {
@@ -22,10 +23,11 @@ export default function ProductosPagina() {
   const [texto, setTexto] = useState('')
   const [tipo, setTipo] = useState('')
   const [categoria, setCategoria] = useState('')
+  const [bodega, setBodega] = useState('')
   const [soloBajoMinimo, setSoloBajoMinimo] = useState(parametros.get('porAcabarse') === '1')
   const [pagina, setPagina] = useState(0)
   const busqueda = useDemora(texto)
-  const filtro = { texto: busqueda, tipo, categoria, soloBajoMinimo, pagina }
+  const filtro = { texto: busqueda, tipo, categoria, bodega, soloBajoMinimo, pagina }
   const productos = useQuery({
     queryKey: ['productos', filtro],
     queryFn: () => productosApi.buscar(filtro),
@@ -33,6 +35,8 @@ export default function ProductosPagina() {
   })
   const puedeGestionar = tienePermiso(sesion, 'productos:item:gestionar')
   const veExistencias = tienePermiso(sesion, 'inventario:existencia:consultar')
+  const bodegas = useBodegas(veExistencias)
+  const opcionesBodega = bodegasActivas(bodegas.data)
   const claseFiltro = 'border border-borde bg-superficie px-3 py-2 text-sm outline-none focus:border-marca'
 
   function filtrar(cambio) {
@@ -71,6 +75,16 @@ export default function ProductosPagina() {
             </option>
           ))}
         </select>
+        {veExistencias && opcionesBodega.length > 1 && (
+          <select value={bodega} onChange={(evento) => filtrar(() => setBodega(evento.target.value))} className={claseFiltro} title="Cuánto hay en cada bodega">
+            <option value="">Todas las bodegas</option>
+            {opcionesBodega.map((b) => (
+              <option key={b.valor} value={b.valor}>
+                {b.texto}
+              </option>
+            ))}
+          </select>
+        )}
         {veExistencias && (
           <label className="flex items-center gap-2 text-sm">
             <input type="checkbox" checked={soloBajoMinimo} onChange={(evento) => filtrar(() => setSoloBajoMinimo(evento.target.checked))} className="accent-marca" />

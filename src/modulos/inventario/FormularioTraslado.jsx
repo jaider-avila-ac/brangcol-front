@@ -32,7 +32,7 @@ function Formulario({ origenInicial }) {
         origen,
         destino,
         observacion,
-        lineas: lineas.map((l) => ({ item: l.item, cantidad: Number(l.cantidad) })),
+        lineas: lineas.map((l) => ({ item: l.item, cantidad: Number(l.cantidad), presentacion: l.presentacion || null })),
       }),
     onSuccess: (datos) => {
       consultas.invalidateQueries({ queryKey: ['existencias'] })

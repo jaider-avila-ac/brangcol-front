@@ -11,13 +11,15 @@ import { pesos } from '../../config/formato'
 import { tienePermiso, useSesion } from '../auth/useSesion'
 import { productosApi } from './api'
 import CodigosBarras from './CodigosBarras'
+import CostosProducto from './CostosProducto'
+import ExistenciaInicial from './ExistenciaInicial'
 import SelectorTipo from './SelectorTipo'
 import { ayudaReceta, componentesAPeticion, tituloReceta } from './receta'
 import TablaReceta from './TablaReceta'
 import { CON_RECETA, FISICOS, RECETA_OBLIGATORIA } from './tipos'
 import UnidadesAlternas from './UnidadesAlternas'
 import { useCategorias, useMarcas, useUnidades } from './useCatalogosProducto'
-import { aPeticion, tarifaDe, valoresIniciales } from './valoresProducto'
+import { aPeticion, controlaInventario, tarifaDe, valoresIniciales } from './valoresProducto'
 
 export default function FormularioProductoCampos({ producto, impuestos, tipoInicial }) {
   const { data: sesion } = useSesion()
@@ -32,7 +34,8 @@ export default function FormularioProductoCampos({ producto, impuestos, tipoInic
   const [componentes, setComponentes] = useState([])
   const [rinde, setRinde] = useState(1)
   const aviso = ubicacion.state && ubicacion.state.aviso
-  const [tipo, unidad, impuesto, precio, incluyeImpuesto] = useWatch({ control, name: ['tipo', 'unidad', 'impuesto', 'precio', 'incluyeImpuesto'] })
+  const [tipo, unidad, impuesto, precio, incluyeImpuesto, manejaInventario] = useWatch({ control, name: ['tipo', 'unidad', 'impuesto', 'precio', 'incluyeImpuesto', 'manejaInventario'] })
+  const controla = controlaInventario({ tipo, manejaInventario })
   const errores = formState.errors
   const unidadElegida = (unidades.data || []).find((u) => u.codigo === unidad)
   const tarifa = tarifaDe(impuestos, impuesto)
@@ -95,6 +98,8 @@ export default function FormularioProductoCampos({ producto, impuestos, tipoInic
         {aviso && <Alerta>{aviso}</Alerta>}
         {guardar.isError && <Alerta>{guardar.error.message}</Alerta>}
 
+        {producto && producto.manejaInventario && <CostosProducto producto={producto} />}
+
         <section className="flex flex-col gap-3 border border-borde bg-superficie p-4">
           <p className="font-semibold">¿Qué es?</p>
           <Controller name="tipo" control={control} render={({ field }) => <SelectorTipo valor={field.value} onCambiar={field.onChange} disabled={!editable} />} />
@@ -103,6 +108,13 @@ export default function FormularioProductoCampos({ producto, impuestos, tipoInic
               <input type="checkbox" checked={tipo === 'SIMPLE'} disabled={!editable} onChange={(e) => setValue('tipo', e.target.checked ? 'SIMPLE' : 'INSUMO')} className="accent-marca" />
               Se vende a los clientes
               <span className="text-xs text-suave">(desmárquelo si es un insumo, como papel o tinta)</span>
+            </label>
+          )}
+          {tipo === 'SIMPLE' && (
+            <label className="flex items-center gap-2 text-sm">
+              <input type="checkbox" disabled={!editable} {...register('manejaInventario')} className="accent-marca" />
+              Controla existencias
+              <span className="text-xs text-suave">(desmárquelo si lo vende por encargo y no necesita contar unidades)</span>
             </label>
           )}
         </section>
@@ -143,6 +155,8 @@ export default function FormularioProductoCampos({ producto, impuestos, tipoInic
           <Controller name="codigosBarras" control={control} render={({ field }) => <CodigosBarras valor={field.value} onCambiar={field.onChange} disabled={!editable} />} />
           <UnidadesAlternas control={control} register={register} unidadBase={unidad} editable={editable} />
         </section>
+
+        {!producto && controla && tienePermiso(sesion, 'inventario:ajuste:gestionar') && <ExistenciaInicial register={register} control={control} setValue={setValue} unidadBase={unidad} catalogoUnidades={unidades.data} />}
 
         {!producto && CON_RECETA.includes(tipo) && (
           <section className="flex flex-col gap-3 border border-borde bg-superficie p-4">

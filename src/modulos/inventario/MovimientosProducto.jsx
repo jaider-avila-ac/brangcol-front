@@ -6,11 +6,12 @@ import Paginacion from '../../components/ui/Paginacion'
 import { cantidad, fechaHora, pesos } from '../../config/formato'
 import { tienePermiso, useSesion } from '../auth/useSesion'
 import { inventarioApi } from './api'
+import ExistenciasPorBodega from './ExistenciasPorBodega'
 import Minimo from './Minimo'
 import { useBodegas } from './useBodegas'
 
 // Historia de un producto: cada entrada y salida con el saldo que quedo
-export default function MovimientosProducto({ item }) {
+export default function MovimientosProducto({ item, unidad }) {
   const { data: sesion } = useSesion()
   const bodegas = useBodegas()
   const [bodega, setBodega] = useState('')
@@ -27,6 +28,7 @@ export default function MovimientosProducto({ item }) {
 
   return (
     <div className="flex flex-col gap-4">
+      <ExistenciasPorBodega item={item} unidad={unidad} />
 
       <div className="flex flex-col gap-3 md:flex-row md:items-end">
         <select value={bodega} onChange={(e) => { setBodega(e.target.value); setPagina(0) }} className={clase}>

@@ -8,6 +8,7 @@ import { useDemora } from '../../components/ui/useDemora'
 import { cantidad } from '../../config/formato'
 import { inventarioApi } from './api'
 import SelectorBodega from './SelectorBodega'
+import UnidadLinea from './UnidadLinea'
 import { useBodegas } from './useBodegas'
 
 export default function TomaFisica() {
@@ -25,6 +26,7 @@ function Conteo({ bodegaInicial }) {
   const [bodega, setBodega] = useState(bodegaInicial)
   const [texto, setTexto] = useState('')
   const [contados, setContados] = useState({})
+  const [unidadesContadas, setUnidadesContadas] = useState({})
   const busqueda = useDemora(texto)
   const filtro = { texto: busqueda, bodega, tamano: 200 }
   const existencias = useQuery({
@@ -35,9 +37,11 @@ function Conteo({ bodegaInicial }) {
   })
   const anotados = Object.keys(contados).filter((item) => contados[item] !== '')
   const aplicar = useMutation({
-    mutationFn: () => inventarioApi.registrarConteo({ bodega, lineas: anotados.map((item) => ({ item, cantidad: Number(contados[item]) })) }),
+    mutationFn: () =>
+      inventarioApi.registrarConteo({ bodega, lineas: anotados.map((item) => ({ item, cantidad: Number(contados[item]), presentacion: unidadesContadas[item] || null })) }),
     onSuccess: () => {
       setContados({})
+      setUnidadesContadas({})
       consultas.invalidateQueries({ queryKey: ['existencias'] })
       consultas.invalidateQueries({ queryKey: ['ajustes'] })
     },
@@ -93,14 +97,21 @@ function Conteo({ bodegaInicial }) {
                       {cantidad(e.cantidad)} {e.unidad}
                     </td>
                     <td className="px-3 py-2">
-                      <input
-                        type="number"
-                        min="0"
-                        step={e.permiteFraccion ? 'any' : '1'}
-                        value={contados[e.item] || ''}
-                        onChange={(ev) => setContados({ ...contados, [e.item]: ev.target.value })}
-                        className="w-28 border border-borde bg-superficie px-2 py-1.5 text-sm outline-none focus:border-marca"
-                      />
+                      <div className="flex items-center gap-1">
+                        <input
+                          type="number"
+                          min="0"
+                          step="any"
+                          value={contados[e.item] || ''}
+                          onChange={(ev) => setContados({ ...contados, [e.item]: ev.target.value })}
+                          className="w-28 border border-borde bg-superficie px-2 py-1.5 text-sm outline-none focus:border-marca"
+                        />
+                        {contados[e.item] ? (
+                          <UnidadLinea item={e.item} unidadBase={e.unidad} valor={unidadesContadas[e.item]} onCambiar={(codigo) => setUnidadesContadas({ ...unidadesContadas, [e.item]: codigo })} />
+                        ) : (
+                          <span className="text-xs text-suave">{e.unidad}</span>
+                        )}
+                      </div>
                     </td>
                   </tr>
                 ))}

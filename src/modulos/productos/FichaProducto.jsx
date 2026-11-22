@@ -4,6 +4,7 @@ import { tienePermiso, useSesion } from '../auth/useSesion'
 import MovimientosProducto from '../inventario/MovimientosProducto'
 import EditorReceta from './EditorReceta'
 import FormularioProductoCampos from './FormularioProductoCampos'
+import ProveedoresProducto from './ProveedoresProducto'
 import { tituloReceta } from './receta'
 import { CON_RECETA, nombreTipo } from './tipos'
 
@@ -14,6 +15,9 @@ export default function FichaProducto({ producto, impuestos }) {
   const pestanas = [{ id: 'datos', texto: 'Datos', icono: 'bi-pencil' }]
   if (CON_RECETA.includes(producto.tipo)) {
     pestanas.push({ id: 'receta', texto: tituloReceta(producto.tipo), icono: 'bi-diagram-3' })
+  }
+  if (producto.tipo !== 'SERVICIO' && producto.tipo !== 'COMPUESTO') {
+    pestanas.push({ id: 'proveedores', texto: 'Proveedores', icono: 'bi-truck' })
   }
   if (producto.manejaInventario && tienePermiso(sesion, 'inventario:existencia:consultar')) {
     pestanas.push({ id: 'movimientos', texto: 'Movimientos', icono: 'bi-arrow-left-right' })
@@ -36,7 +40,8 @@ export default function FichaProducto({ producto, impuestos }) {
       {pestanas.length > 1 && <Pestanas pestanas={pestanas} activa={activa} onCambiar={(id) => setParametros({ ver: id }, { replace: true })} />}
       {activa === 'datos' && <FormularioProductoCampos producto={producto} impuestos={impuestos} />}
       {activa === 'receta' && <EditorReceta producto={producto} editable={tienePermiso(sesion, 'productos:receta:gestionar')} />}
-      {activa === 'movimientos' && <MovimientosProducto item={producto.codigo} />}
+      {activa === 'proveedores' && <ProveedoresProducto producto={producto} editable={tienePermiso(sesion, 'productos:item:gestionar')} />}
+      {activa === 'movimientos' && <MovimientosProducto item={producto.codigo} unidad={producto.unidadSimbolo} />}
     </div>
   )
 }

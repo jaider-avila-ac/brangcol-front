@@ -1,5 +1,6 @@
 import { cantidad } from '../../config/formato'
 import BuscadorExistencia from './BuscadorExistencia'
+import UnidadLinea from './UnidadLinea'
 
 // Editor de los productos de un documento. conSentido: elegir entrada o salida; conCosto: costo de las entradas
 export default function LineasInventario({ lineas, onCambiar, bodega, conSentido, conCosto, sentidoFijo }) {
@@ -13,6 +14,8 @@ export default function LineasInventario({ lineas, onCambiar, bodega, conSentido
         permiteFraccion: existencia.permiteFraccion,
         disponible: existencia.cantidad,
         sentido: sentidoFijo || 'ENTRADA',
+        presentacion: '',
+        costoBase: Number(existencia.costoPromedio) || 0,
         cantidad: '',
         costo: Number(existencia.costoPromedio) > 0 ? String(Number(existencia.costoPromedio)) : '',
       },
@@ -22,6 +25,14 @@ export default function LineasInventario({ lineas, onCambiar, bodega, conSentido
   function cambiar(indice, campo, valor) {
     const copia = [...lineas]
     copia[indice] = { ...copia[indice], [campo]: valor }
+    onCambiar(copia)
+  }
+
+  // El costo sugerido pasa a ser el de la unidad elegida (una resma cuesta 500 hojas)
+  function cambiarUnidad(indice, codigo, factor) {
+    const copia = [...lineas]
+    const l = copia[indice]
+    copia[indice] = { ...l, presentacion: codigo, costo: l.costoBase > 0 ? String(Math.round(l.costoBase * factor * 100) / 100) : l.costo }
     onCambiar(copia)
   }
 
@@ -42,7 +53,7 @@ export default function LineasInventario({ lineas, onCambiar, bodega, conSentido
                 <th className="py-2 pr-3 font-medium">Producto</th>
                 {conSentido && <th className="py-2 pr-3 font-medium">Entra o sale</th>}
                 <th className="py-2 pr-3 font-medium">Cantidad</th>
-                {conCosto && <th className="py-2 pr-3 font-medium">Costo por unidad</th>}
+                {conCosto && <th className="py-2 pr-3 font-medium">Costo por la unidad elegida</th>}
                 <th />
               </tr>
             </thead>
@@ -73,7 +84,7 @@ export default function LineasInventario({ lineas, onCambiar, bodega, conSentido
                         onChange={(e) => cambiar(indice, 'cantidad', e.target.value)}
                         className={clase + ' w-28'}
                       />
-                      <span className="text-xs text-suave">{l.unidad}</span>
+                      <UnidadLinea item={l.item} unidadBase={l.unidad} valor={l.presentacion} onCambiar={(codigo, factor) => cambiarUnidad(indice, codigo, factor)} />
                     </div>
                   </td>
                   {conCosto && (

@@ -1,8 +1,8 @@
 import { useQuery } from '@tanstack/react-query'
 import { inventarioApi } from './api'
 
-export function useBodegas() {
-  return useQuery({ queryKey: ['bodegas'], queryFn: inventarioApi.bodegas, staleTime: 5 * 60 * 1000 })
+export function useBodegas(habilitado = true) {
+  return useQuery({ queryKey: ['bodegas'], queryFn: inventarioApi.bodegas, staleTime: 5 * 60 * 1000, enabled: habilitado })
 }
 
 export function bodegasActivas(bodegas) {

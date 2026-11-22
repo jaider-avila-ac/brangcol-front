@@ -26,6 +26,8 @@ export function valoresIniciales(producto, impuestos, tipoInicial) {
       incluyeImpuesto: true,
       codigosBarras: [],
       unidades: [],
+      manejaInventario: true,
+      inicial: { bodega: '', cantidad: '', presentacion: '', costo: '' },
     }
   }
   const tarifa = Number(producto.tarifaImpuesto || 0)
@@ -42,6 +44,8 @@ export function valoresIniciales(producto, impuestos, tipoInicial) {
     precio: redondear(Number(producto.precioVenta) * (1 + tarifa / 100)),
     incluyeImpuesto: true,
     codigosBarras: producto.codigosBarras,
+    manejaInventario: producto.manejaInventario,
+    inicial: { bodega: '', cantidad: '', presentacion: '', costo: '' },
     unidades: producto.unidades.map((u) => ({
       unidad: u.unidad,
       factor: u.factor,
@@ -52,10 +56,30 @@ export function valoresIniciales(producto, impuestos, tipoInicial) {
   }
 }
 
+// Insumos y fabricados siempre controlan existencias; servicios y combos nunca; el producto, segun la casilla
+export function controlaInventario(valores) {
+  return valores.tipo === 'INSUMO' || valores.tipo === 'FABRICADO' || (valores.tipo === 'SIMPLE' && valores.manejaInventario)
+}
+
+// Sin cantidad no se envia existencia inicial; el costo va por la unidad escrita (por resma si va en resmas)
+function inicialAPeticion(inicial) {
+  if (!inicial || inicial.cantidad === '' || Number(inicial.cantidad) <= 0) {
+    return null
+  }
+  return {
+    bodega: inicial.bodega,
+    cantidad: Number(inicial.cantidad),
+    presentacion: inicial.presentacion || null,
+    costo: inicial.costo === '' ? null : Number(inicial.costo),
+  }
+}
+
 export function aPeticion(valores, impuestos) {
   const tarifa = tarifaDe(impuestos, valores.impuesto)
   const precio = Number(valores.precio || 0)
   return {
+    manejaInventario: valores.manejaInventario,
+    inicial: controlaInventario(valores) ? inicialAPeticion(valores.inicial) : null,
     tipo: valores.tipo,
     nombre: valores.nombre,
     sku: valores.sku,

@@ -16,6 +16,7 @@ export const inventarioApi = {
   actualizarBodega: (codigo, datos) => api.put('/inventario/bodegas/' + codigo, datos),
   existencias: (filtro) => api.get('/inventario/existencias?' + consulta(filtro)),
   resumen: () => api.get('/inventario/existencias/resumen'),
+  porBodega: (item) => api.get('/inventario/existencias/' + item + '/bodegas'),
   definirMinimo: (datos) => api.put('/inventario/existencias/minimo', datos),
   kardex: (item, filtro) => api.get('/inventario/kardex/' + item + '?' + consulta(filtro)),
   ajustes: (pagina) => api.get('/inventario/ajustes?pagina=' + pagina),
