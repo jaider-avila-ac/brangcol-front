@@ -30,6 +30,14 @@ import FormularioCompra from './modulos/compras/FormularioCompra'
 import CajasPagina from './modulos/tesoreria/CajasPagina'
 import DetalleTurno from './modulos/tesoreria/DetalleTurno'
 import TurnoCaja from './modulos/tesoreria/TurnoCaja'
+import ImprimirDocumento from './modulos/impresion/ImprimirDocumento'
+import CotizacionesPagina from './modulos/ventas/CotizacionesPagina'
+import DetalleCotizacion from './modulos/ventas/DetalleCotizacion'
+import DetalleVenta from './modulos/ventas/DetalleVenta'
+import FormularioCotizacion from './modulos/ventas/FormularioCotizacion'
+import FormularioVenta from './modulos/ventas/FormularioVenta'
+import VentaRapida from './modulos/ventas/VentaRapida'
+import VentasPagina from './modulos/ventas/VentasPagina'
 
 const construidas = [
   { path: 'mi-cuenta', element: <MiCuenta /> },
@@ -57,6 +65,14 @@ const construidas = [
   { path: 'turno', element: <TurnoCaja /> },
   { path: 'cajas', element: <CajasPagina /> },
   { path: 'cajas/turnos/:codigo', element: <DetalleTurno /> },
+  { path: 'venta-rapida', element: <VentaRapida /> },
+  { path: 'ventas', element: <VentasPagina /> },
+  { path: 'ventas/nueva', element: <FormularioVenta /> },
+  { path: 'ventas/:codigo', element: <DetalleVenta /> },
+  { path: 'cotizaciones', element: <CotizacionesPagina /> },
+  { path: 'cotizaciones/nueva', element: <FormularioCotizacion /> },
+  { path: 'cotizaciones/:codigo/corregir', element: <FormularioCotizacion /> },
+  { path: 'cotizaciones/:codigo', element: <DetalleCotizacion /> },
 ]
 
 const rutasConstruidas = construidas.map((ruta) => '/' + ruta.path)
@@ -68,6 +84,14 @@ const pendientes = itemsDelMenu()
 export const rutas = createBrowserRouter([
   { path: '/login', element: <Login /> },
   { path: '/aceptar-invitacion', element: <AceptarInvitacion /> },
+  {
+    path: '/imprimir/:tipo/:codigo',
+    element: (
+      <RutaProtegida>
+        <ImprimirDocumento />
+      </RutaProtegida>
+    ),
+  },
   {
     path: '/',
     element: (

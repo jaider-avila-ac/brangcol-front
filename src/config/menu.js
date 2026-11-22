@@ -11,6 +11,7 @@ export const menu = [
     items: [
       { ruta: '/venta-rapida', texto: 'Venta rápida', icono: 'bi-lightning-charge', permiso: 'ventas:pos:vender' },
       { ruta: '/ventas', texto: 'Facturas', icono: 'bi-receipt', permiso: 'ventas:factura:consultar' },
+      { ruta: '/cotizaciones', texto: 'Cotizaciones', icono: 'bi-file-earmark-text', permiso: 'ventas:cotizacion:gestionar' },
       { ruta: '/cartera', texto: 'Cartera', icono: 'bi-wallet2', permiso: 'cartera:estado_cuenta:consultar' },
     ],
   },

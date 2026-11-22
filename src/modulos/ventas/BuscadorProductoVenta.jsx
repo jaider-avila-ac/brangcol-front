@@ -1,0 +1,85 @@
+import { forwardRef, useState } from 'react'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { useDemora } from '../../components/ui/useDemora'
+import { pesos } from '../../config/formato'
+import { productosApi } from '../productos/api'
+
+function filtro(texto) {
+  return { texto, tamano: 8 }
+}
+
+// Busca por nombre, codigo o codigo de barras. Con Enter agrega el primero: asi funciona el lector
+const BuscadorProductoVenta = forwardRef(function BuscadorProductoVenta({ onElegir }, referencia) {
+  const consultas = useQueryClient()
+  const [texto, setTexto] = useState('')
+  const [buscando, setBuscando] = useState(false)
+  const busqueda = useDemora(texto.trim())
+  const resultados = useQuery({
+    queryKey: ['productos', 'venta', busqueda],
+    queryFn: () => productosApi.buscar(filtro(busqueda)),
+    enabled: busqueda.length >= 2,
+  })
+  const lista = resultados.data ? resultados.data.content.filter((p) => p.activo) : []
+
+  function elegir(codigo) {
+    onElegir(codigo)
+    setTexto('')
+  }
+
+  async function alPresionar(evento) {
+    if (evento.key !== 'Enter') {
+      return
+    }
+    evento.preventDefault()
+    const escrito = texto.trim()
+    if (escrito.length === 0) {
+      return
+    }
+    setBuscando(true)
+    try {
+      const datos = await consultas.fetchQuery({ queryKey: ['productos', 'venta', escrito], queryFn: () => productosApi.buscar(filtro(escrito)) })
+      const activos = datos.content.filter((p) => p.activo)
+      const exacto = activos.find((p) => p.sku.toLowerCase() === escrito.toLowerCase())
+      if (exacto || activos.length > 0) {
+        elegir((exacto || activos[0]).codigo)
+      }
+    } finally {
+      setBuscando(false)
+    }
+  }
+
+  return (
+    <div className="relative">
+      <i className={'bi absolute top-1/2 left-3 -translate-y-1/2 text-suave ' + (buscando ? 'bi-arrow-repeat animate-spin' : 'bi-upc-scan')} />
+      <input
+        ref={referencia}
+        value={texto}
+        onChange={(e) => setTexto(e.target.value)}
+        onKeyDown={alPresionar}
+        placeholder="Escriba el nombre o el código, o lea el código de barras (F2)"
+        className="w-full border border-borde bg-superficie py-2.5 pr-3 pl-9 text-sm outline-none focus:border-marca"
+      />
+      {busqueda.length >= 2 && resultados.data && texto.trim().length >= 2 && (
+        <ul className="absolute top-full right-0 left-0 z-20 max-h-72 overflow-y-auto border border-borde bg-superficie shadow-md">
+          {lista.length === 0 && <li className="px-3 py-2 text-sm text-suave">No hay productos con ese nombre</li>}
+          {lista.map((p) => (
+            <li key={p.codigo}>
+              <button type="button" onClick={() => elegir(p.codigo)} className="flex w-full items-center justify-between gap-3 px-3 py-2 text-left text-sm hover:bg-superficie-alt">
+                <span>
+                  {p.nombre}
+                  <span className="ml-2 text-xs text-suave">{p.sku}</span>
+                </span>
+                <span className="text-right">
+                  {pesos(p.precioConImpuesto)}
+                  {p.existencia !== null && <span className="block text-xs text-suave">Hay {Number(p.existencia)}</span>}
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  )
+})
+
+export default BuscadorProductoVenta

@@ -1,4 +1,5 @@
 import { api } from '../../api/cliente'
+import { formularioImagen } from '../../api/imagenes'
 
 export const empresaApi = {
   obtener: () => api.get('/empresa'),
@@ -8,5 +9,9 @@ export const empresaApi = {
   sedes: () => api.get('/empresa/sedes'),
   crearSede: (datos) => api.post('/empresa/sedes', datos),
   actualizarSede: (codigo, datos) => api.put('/empresa/sedes/' + codigo, datos),
+  documentos: () => api.get('/empresa/documentos'),
+  actualizarDocumentos: (datos) => api.put('/empresa/documentos', datos),
+  subirMembrete: (parte, archivo) => api.subir('/empresa/documentos/membrete/' + parte, formularioImagen(archivo)),
+  quitarMembrete: (parte) => api.delete('/empresa/documentos/membrete/' + parte),
   municipios: (buscar) => api.get('/parametros/municipios?buscar=' + encodeURIComponent(buscar)),
 }

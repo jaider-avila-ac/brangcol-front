@@ -1,0 +1,331 @@
+/* Documentos impresos: colores fijos (siempre en claro), medidas en milimetros y sin bordes redondeados */
+.doc {
+  --doc-azul: #1f3d6e;
+  --doc-azul-claro: #e8eef7;
+  --doc-texto: #1e2531;
+  --doc-suave: #5b6576;
+  --doc-linea: #cfd6e1;
+  background: #ffffff;
+  color: var(--doc-texto);
+  font-family: "Segoe UI", system-ui, Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+.doc table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.doc tr {
+  break-inside: avoid;
+}
+
+.doc-hoja {
+  font-size: 9.5pt;
+  padding: 10mm 12mm;
+  display: flex;
+  flex-direction: column;
+  gap: 4mm;
+}
+
+.doc-hoja.media {
+  font-size: 8pt;
+  padding: 7mm 8mm;
+  gap: 3mm;
+}
+
+.doc-membrete {
+  display: block;
+  width: 100%;
+  max-height: 32mm;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.doc-hoja.media .doc-membrete {
+  max-height: 20mm;
+}
+
+.doc-pie-imagen {
+  display: block;
+  width: 100%;
+  max-height: 18mm;
+  object-fit: contain;
+}
+
+.doc-hoja.media .doc-pie-imagen {
+  max-height: 12mm;
+}
+
+.doc-logo {
+  max-height: 20mm;
+  max-width: 45mm;
+  object-fit: contain;
+}
+
+.doc-hoja.media .doc-logo {
+  max-height: 13mm;
+  max-width: 32mm;
+}
+
+.doc-encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 6mm;
+}
+
+.doc-titulo {
+  text-align: right;
+}
+
+.doc-titulo p {
+  margin: 0;
+}
+
+.doc-titulo .nombre {
+  font-size: 1.5em;
+  font-weight: 600;
+  color: var(--doc-azul);
+}
+
+.doc-titulo .numero {
+  font-size: 1.2em;
+  font-weight: 600;
+}
+
+.doc-empresa p,
+.doc-cliente p,
+.doc-pie p {
+  margin: 0;
+}
+
+.doc-empresa .razon {
+  font-weight: 600;
+  font-size: 1.15em;
+}
+
+.doc-suave {
+  color: var(--doc-suave);
+}
+
+.doc-bloques {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 4mm;
+}
+
+.doc-caja {
+  border: 0.3mm solid var(--doc-linea);
+  padding: 2.5mm 3mm;
+}
+
+.doc-caja .etiqueta {
+  font-size: 0.8em;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--doc-suave);
+  margin-bottom: 1mm;
+}
+
+.doc-datos {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 3mm;
+  row-gap: 0.5mm;
+}
+
+.doc-lineas th {
+  text-align: left;
+  font-weight: 600;
+  padding: 1.6mm 2mm;
+  font-size: 0.9em;
+}
+
+.doc-lineas td {
+  padding: 1.4mm 2mm;
+  border-bottom: 0.2mm solid var(--doc-linea);
+  vertical-align: top;
+}
+
+.doc-lineas .der {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.doc-totales {
+  margin-left: auto;
+  width: 45%;
+}
+
+.doc-hoja.media .doc-totales {
+  width: 55%;
+}
+
+.doc-totales td {
+  padding: 0.8mm 2mm;
+}
+
+.doc-totales .total td {
+  font-weight: 600;
+  font-size: 1.2em;
+  border-top: 0.4mm solid var(--doc-azul);
+  padding-top: 1.5mm;
+}
+
+.doc-pie {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2mm;
+}
+
+.doc-mensaje {
+  white-space: pre-line;
+  text-align: center;
+  padding: 2mm;
+}
+
+.doc-anulada {
+  border: 0.5mm solid var(--doc-azul);
+  color: var(--doc-azul);
+  text-align: center;
+  font-weight: 600;
+  padding: 1.5mm;
+  letter-spacing: 0.2em;
+}
+
+/* Clasico: encabezado de tabla azul */
+.doc.clasico .doc-lineas th {
+  background: var(--doc-azul);
+  color: #ffffff;
+}
+
+.doc.clasico .doc-mensaje {
+  background: var(--doc-azul-claro);
+}
+
+/* Franja: banda azul arriba con el titulo */
+.doc.franja .doc-franja {
+  background: var(--doc-azul);
+  color: #ffffff;
+  padding: 2.5mm 4mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.doc.franja .doc-franja .nombre {
+  font-size: 1.4em;
+  font-weight: 600;
+}
+
+.doc.franja .doc-lineas th {
+  background: var(--doc-azul-claro);
+  color: var(--doc-azul);
+}
+
+.doc.franja .doc-mensaje {
+  border-top: 0.4mm solid var(--doc-azul);
+}
+
+/* Linea: minimo, solo lineas finas azules */
+.doc.linea .doc-lineas th {
+  border-bottom: 0.5mm solid var(--doc-azul);
+  color: var(--doc-azul);
+}
+
+.doc.linea .doc-caja {
+  border: none;
+  border-left: 0.6mm solid var(--doc-azul);
+}
+
+.doc.linea .doc-mensaje {
+  color: var(--doc-azul);
+}
+
+/* Tirilla de 80 mm */
+.doc-tirilla {
+  width: 72mm;
+  padding: 2mm 0;
+  font-size: 8.5pt;
+  font-family: "Consolas", "Courier New", monospace;
+  display: flex;
+  flex-direction: column;
+  gap: 2mm;
+}
+
+.doc-tirilla .centro {
+  text-align: center;
+}
+
+.doc-tirilla p {
+  margin: 0;
+}
+
+.doc-tirilla .separador {
+  border-top: 0.3mm dashed var(--doc-texto);
+}
+
+.doc-tirilla td {
+  padding: 0.4mm 0;
+  vertical-align: top;
+}
+
+.doc-tirilla .der {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.doc-tirilla .fuerte {
+  font-weight: 700;
+  font-size: 1.15em;
+}
+
+.doc-tirilla .doc-logo {
+  max-height: 16mm;
+  max-width: 50mm;
+  margin: 0 auto;
+  display: block;
+}
+
+@media screen {
+  .doc-papel {
+    background: #ffffff;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
+    margin: 0 auto;
+  }
+
+  .doc-papel.carta {
+    width: 215.9mm;
+    min-height: 279.4mm;
+  }
+
+  .doc-papel.media {
+    width: 139.7mm;
+    min-height: 215.9mm;
+  }
+
+  .doc-papel.tirilla {
+    width: 80mm;
+    padding: 0 4mm;
+  }
+
+  .doc-papel > .doc {
+    min-height: inherit;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+  }
+
+  .doc-papel > .doc {
+    min-height: auto;
+  }
+
+  .doc-hoja {
+    padding: 0;
+  }
+}
