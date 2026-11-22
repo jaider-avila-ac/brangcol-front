@@ -27,7 +27,7 @@ export function valoresIniciales(producto, impuestos, tipoInicial) {
       codigosBarras: [],
       unidades: [],
       manejaInventario: true,
-      inicial: { bodega: '', cantidad: '', presentacion: '', costo: '' },
+      inicial: { origen: 'TENIA', bodega: '', cantidad: '', presentacion: '', costo: '' },
     }
   }
   const tarifa = Number(producto.tarifaImpuesto || 0)
@@ -45,7 +45,7 @@ export function valoresIniciales(producto, impuestos, tipoInicial) {
     incluyeImpuesto: true,
     codigosBarras: producto.codigosBarras,
     manejaInventario: producto.manejaInventario,
-    inicial: { bodega: '', cantidad: '', presentacion: '', costo: '' },
+    inicial: { origen: 'TENIA', bodega: '', cantidad: '', presentacion: '', costo: '' },
     unidades: producto.unidades.map((u) => ({
       unidad: u.unidad,
       factor: u.factor,
@@ -63,7 +63,7 @@ export function controlaInventario(valores) {
 
 // Sin cantidad no se envia existencia inicial; el costo va por la unidad escrita (por resma si va en resmas)
 function inicialAPeticion(inicial) {
-  if (!inicial || inicial.cantidad === '' || Number(inicial.cantidad) <= 0) {
+  if (!inicial || inicial.origen === 'COMPRA' || inicial.cantidad === '' || Number(inicial.cantidad) <= 0) {
     return null
   }
   return {

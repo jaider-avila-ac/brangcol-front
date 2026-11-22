@@ -1,6 +1,7 @@
 import { Link, useSearchParams } from 'react-router'
 import Pestanas from '../../components/ui/Pestanas'
 import { tienePermiso, useSesion } from '../auth/useSesion'
+import ComprasProducto from '../compras/ComprasProducto'
 import MovimientosProducto from '../inventario/MovimientosProducto'
 import EditorReceta from './EditorReceta'
 import FormularioProductoCampos from './FormularioProductoCampos'
@@ -18,6 +19,9 @@ export default function FichaProducto({ producto, impuestos }) {
   }
   if (producto.tipo !== 'SERVICIO' && producto.tipo !== 'COMPUESTO') {
     pestanas.push({ id: 'proveedores', texto: 'Proveedores', icono: 'bi-truck' })
+  }
+  if (producto.tipo !== 'SERVICIO' && producto.tipo !== 'COMPUESTO' && tienePermiso(sesion, 'compras:compra:consultar')) {
+    pestanas.push({ id: 'compras', texto: 'Compras', icono: 'bi-cart3' })
   }
   if (producto.manejaInventario && tienePermiso(sesion, 'inventario:existencia:consultar')) {
     pestanas.push({ id: 'movimientos', texto: 'Movimientos', icono: 'bi-arrow-left-right' })
@@ -41,6 +45,7 @@ export default function FichaProducto({ producto, impuestos }) {
       {activa === 'datos' && <FormularioProductoCampos producto={producto} impuestos={impuestos} />}
       {activa === 'receta' && <EditorReceta producto={producto} editable={tienePermiso(sesion, 'productos:receta:gestionar')} />}
       {activa === 'proveedores' && <ProveedoresProducto producto={producto} editable={tienePermiso(sesion, 'productos:item:gestionar')} />}
+      {activa === 'compras' && <ComprasProducto producto={producto} />}
       {activa === 'movimientos' && <MovimientosProducto item={producto.codigo} unidad={producto.unidadSimbolo} />}
     </div>
   )

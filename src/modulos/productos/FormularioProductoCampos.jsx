@@ -59,12 +59,16 @@ export default function FormularioProductoCampos({ producto, impuestos, tipoInic
       }
       return { datos }
     },
-    onSuccess: ({ datos, aviso: avisoReceta }) => {
+    onSuccess: ({ datos, aviso: avisoReceta }, valores) => {
       consultas.invalidateQueries({ queryKey: ['productos'] })
       consultas.invalidateQueries({ queryKey: ['recetas'] })
       consultas.setQueryData(['producto', datos.codigo], datos)
       if (avisoReceta) {
         navegar('/productos/' + datos.codigo, { replace: true, state: { aviso: avisoReceta } })
+        return
+      }
+      if (!producto && valores.inicial && valores.inicial.origen === 'COMPRA') {
+        navegar('/compras/nueva?producto=' + datos.codigo)
         return
       }
       navegar('/productos')
@@ -156,7 +160,9 @@ export default function FormularioProductoCampos({ producto, impuestos, tipoInic
           <UnidadesAlternas control={control} register={register} unidadBase={unidad} editable={editable} />
         </section>
 
-        {!producto && controla && tienePermiso(sesion, 'inventario:ajuste:gestionar') && <ExistenciaInicial register={register} control={control} setValue={setValue} unidadBase={unidad} catalogoUnidades={unidades.data} />}
+        {!producto && controla && (tienePermiso(sesion, 'inventario:ajuste:gestionar') || tienePermiso(sesion, 'compras:compra:gestionar')) && (
+          <ExistenciaInicial register={register} control={control} setValue={setValue} unidadBase={unidad} catalogoUnidades={unidades.data} puedeCargar={tienePermiso(sesion, 'inventario:ajuste:gestionar')} puedeComprar={tienePermiso(sesion, 'compras:compra:gestionar')} />
+        )}
 
         {!producto && CON_RECETA.includes(tipo) && (
           <section className="flex flex-col gap-3 border border-borde bg-superficie p-4">

@@ -23,6 +23,10 @@ import FormularioTraslado from './modulos/inventario/FormularioTraslado'
 import InventarioPagina from './modulos/inventario/InventarioPagina'
 import DetalleProduccion from './modulos/inventario/DetalleProduccion'
 import FormularioProduccion from './modulos/inventario/FormularioProduccion'
+import ComprasPagina from './modulos/compras/ComprasPagina'
+import CuentaProveedor from './modulos/compras/CuentaProveedor'
+import DetalleCompra from './modulos/compras/DetalleCompra'
+import FormularioCompra from './modulos/compras/FormularioCompra'
 import CajasPagina from './modulos/tesoreria/CajasPagina'
 import DetalleTurno from './modulos/tesoreria/DetalleTurno'
 import TurnoCaja from './modulos/tesoreria/TurnoCaja'
@@ -46,6 +50,10 @@ const construidas = [
   { path: 'inventario/traslados/:codigo', element: <DetalleTraslado /> },
   { path: 'inventario/produccion/nueva', element: <FormularioProduccion /> },
   { path: 'inventario/produccion/:codigo', element: <DetalleProduccion /> },
+  { path: 'compras', element: <ComprasPagina /> },
+  { path: 'compras/nueva', element: <FormularioCompra /> },
+  { path: 'compras/proveedores/:codigo', element: <CuentaProveedor /> },
+  { path: 'compras/:codigo', element: <DetalleCompra /> },
   { path: 'turno', element: <TurnoCaja /> },
   { path: 'cajas', element: <CajasPagina /> },
   { path: 'cajas/turnos/:codigo', element: <DetalleTurno /> },
