@@ -23,6 +23,9 @@ import FormularioTraslado from './modulos/inventario/FormularioTraslado'
 import InventarioPagina from './modulos/inventario/InventarioPagina'
 import DetalleProduccion from './modulos/inventario/DetalleProduccion'
 import FormularioProduccion from './modulos/inventario/FormularioProduccion'
+import CajasPagina from './modulos/tesoreria/CajasPagina'
+import DetalleTurno from './modulos/tesoreria/DetalleTurno'
+import TurnoCaja from './modulos/tesoreria/TurnoCaja'
 
 const construidas = [
   { path: 'mi-cuenta', element: <MiCuenta /> },
@@ -43,6 +46,9 @@ const construidas = [
   { path: 'inventario/traslados/:codigo', element: <DetalleTraslado /> },
   { path: 'inventario/produccion/nueva', element: <FormularioProduccion /> },
   { path: 'inventario/produccion/:codigo', element: <DetalleProduccion /> },
+  { path: 'turno', element: <TurnoCaja /> },
+  { path: 'cajas', element: <CajasPagina /> },
+  { path: 'cajas/turnos/:codigo', element: <DetalleTurno /> },
 ]
 
 const rutasConstruidas = construidas.map((ruta) => '/' + ruta.path)

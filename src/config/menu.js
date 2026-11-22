@@ -39,7 +39,8 @@ export const menu = [
     grupo: 'Dinero',
     icono: 'bi-cash-stack',
     items: [
-      { ruta: '/cajas', texto: 'Cajas', icono: 'bi-cash-stack', permiso: 'ventas:turno:gestionar' },
+      { ruta: '/turno', texto: 'Turno de caja', icono: 'bi-cash-coin', permiso: 'ventas:turno:gestionar' },
+      { ruta: '/cajas', texto: 'Cajas y bancos', icono: 'bi-safe', permiso: 'tesoreria:movimiento:consultar' },
       { ruta: '/movimientos', texto: 'Ingresos y gastos', icono: 'bi-arrow-left-right', permiso: 'tesoreria:movimiento:consultar' },
     ],
   },
