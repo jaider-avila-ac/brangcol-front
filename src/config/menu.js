@@ -26,6 +26,7 @@ export const menu = [
     items: [
       { ruta: '/productos', texto: 'Productos y servicios', icono: 'bi-box-seam', permiso: 'productos:item:consultar' },
       { ruta: '/productos/categorias', texto: 'Categorías y marcas', icono: 'bi-tags', permiso: 'productos:item:consultar' },
+      { ruta: '/productos/acabados', texto: 'Acabados y multiplicadores', icono: 'bi-layers', permiso: 'productos:item:consultar' },
     ],
   },
   {

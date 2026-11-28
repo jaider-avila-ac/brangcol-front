@@ -19,11 +19,35 @@ export function lineasAPeticion(lineas) {
       if (l.presentacion) {
         linea.presentacion = l.presentacion
       }
-      linea.descripcion = l.nombre
+      linea.descripcion = l.medida ? descripcionMedida(l) : l.nombre
+      if (l.medida) {
+        linea.ancho = l.medida.ancho === '' ? null : numero(l.medida.ancho)
+        linea.alto = l.medida.alto === '' ? null : numero(l.medida.alto)
+        linea.acabado = l.medida.acabado || null
+      }
+    }
+    if (!l.cotizacionLinea && l.materiales && l.materiales.length > 0) {
+      linea.materiales = l.materiales.map((m) => ({ item: m.item, cantidad: numero(m.cantidad), en: m.en || null }))
     }
     resultado.push(linea)
   }
   return resultado
+}
+
+// Lo que ve el cliente: el producto con su medida y su acabado
+export function descripcionMedida(l) {
+  const m = l.medida
+  const ancho = m.ancho !== '' ? m.ancho : m.anchoRollo
+  const partes = [l.nombre]
+  if (ancho && m.alto !== '') {
+    partes.push(Number(ancho) + ' x ' + Number(m.alto) + ' cm')
+  } else if (m.alto !== '') {
+    partes.push('largo ' + Number(m.alto) + ' cm')
+  }
+  if (m.acabadoNombre) {
+    partes.push(m.acabadoNombre.toLowerCase())
+  }
+  return partes.join(' ')
 }
 
 export function pagosAPeticion(pagos) {

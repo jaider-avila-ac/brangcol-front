@@ -12,7 +12,7 @@ const LineasVenta = forwardRef(function LineasVenta({ lineas, impuestos, onCambi
 
   async function agregar(codigo) {
     setError(null)
-    const existente = lineas.find((l) => l.item === codigo && !l.presentacion && !l.cotizacionLinea)
+    const existente = lineas.find((l) => l.item === codigo && !l.presentacion && !l.cotizacionLinea && !l.medida)
     if (existente) {
       cambiar({ ...existente, cantidad: String(Number(existente.cantidad || 0) + 1) })
       return

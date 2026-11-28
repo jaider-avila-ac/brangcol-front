@@ -1,6 +1,6 @@
 import { cantidad, pesos } from '../../config/formato'
 
-// Lineas de una venta o cotizacion ya registrada
+// Lineas de una venta o cotizacion ya registrada; el material gastado se ve aqui pero no sale impreso
 export default function TablaLineas({ lineas, conFacturada }) {
   return (
     <section className="overflow-x-auto border border-borde bg-superficie">
@@ -19,9 +19,16 @@ export default function TablaLineas({ lineas, conFacturada }) {
         <tbody className="divide-y divide-borde">
           {lineas.map((l) => (
             <tr key={l.orden}>
-              <td className="px-3 py-2">{l.descripcion}</td>
+              <td className="px-3 py-2">
+                {l.descripcion}
+                {l.medida && l.medida.materiales.length > 0 && (
+                  <p className="text-xs text-suave">
+                    Gasta {l.medida.materiales.map((m) => cantidad(m.cantidad) + ' ' + m.unidad.toLowerCase() + ' de ' + m.nombre).join(', ')}
+                  </p>
+                )}
+              </td>
               <td className="px-3 py-2 text-right whitespace-nowrap">
-                {cantidad(l.cantidad)} <span className="text-xs text-suave">{l.unidad.toLowerCase()}</span>
+                {cantidad(l.cantidad)} <span className="text-xs text-suave">{l.medida && l.medida.alto ? 'pieza' : l.unidad.toLowerCase()}</span>
               </td>
               <td className="hidden px-3 py-2 text-right sm:table-cell">{pesos(l.precio)}</td>
               <td className="hidden px-3 py-2 text-right md:table-cell">{Number(l.descuentoPorcentaje) > 0 ? Number(l.descuentoPorcentaje) + ' %' : '—'}</td>

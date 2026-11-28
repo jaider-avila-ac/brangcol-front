@@ -2,6 +2,11 @@ import { fecha } from '../../config/formato'
 
 const FORMA = { CONTADO: 'De contado', CREDITO: 'A crédito' }
 
+// Un trabajo por medida se cuenta en piezas, no en la unidad del material
+function conPiezas(lineas) {
+  return lineas.map((l) => (l.medida && l.medida.alto ? { ...l, unidad: 'pieza' } : l))
+}
+
 // Una venta o una cotizacion quedan con la misma forma para imprimirlas
 export function deVenta(v) {
   const datos = [
@@ -34,7 +39,7 @@ export function deVenta(v) {
       correo: v.clienteCorreo,
       consumidorFinal: v.consumidorFinal,
     },
-    lineas: v.lineas,
+    lineas: conPiezas(v.lineas),
     mostrarTotal: true,
     totales: { subtotal: v.subtotal, descuento: v.descuento, impuesto: v.impuesto, total: v.total },
     pagos,
@@ -65,7 +70,7 @@ export function deCotizacion(c) {
       correo: c.clienteCorreo,
       consumidorFinal: false,
     },
-    lineas: c.lineas,
+    lineas: conPiezas(c.lineas),
     mostrarTotal: c.mostrarTotal,
     totales: { subtotal: c.subtotal, descuento: c.descuento, impuesto: c.impuesto, total: c.total },
     pagos: [],

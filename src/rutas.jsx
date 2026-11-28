@@ -4,6 +4,7 @@ import { itemsDelMenu } from './config/menu'
 import Login from './modulos/auth/Login'
 import MiCuenta from './modulos/auth/MiCuenta'
 import RutaProtegida from './modulos/auth/RutaProtegida'
+import AcabadosPagina from './modulos/productos/AcabadosPagina'
 import EmpresaPagina from './modulos/empresa/EmpresaPagina'
 import Inicio from './modulos/inicio/Inicio'
 import EnConstruccion from './modulos/inicio/EnConstruccion'
@@ -59,6 +60,7 @@ const construidas = [
   { path: 'productos', element: <ProductosPagina /> },
   { path: 'productos/nuevo', element: <FormularioProducto /> },
   { path: 'productos/categorias', element: <CategoriasMarcas /> },
+  { path: 'productos/acabados', element: <AcabadosPagina /> },
   { path: 'productos/:codigo', element: <FormularioProducto /> },
   { path: 'inventario', element: <InventarioPagina /> },
   { path: 'inventario/ajustes/nuevo', element: <FormularioAjuste /> },

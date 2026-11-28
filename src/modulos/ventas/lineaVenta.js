@@ -25,6 +25,27 @@ export async function lineaDeProducto(consultas, codigo) {
       presentaciones.push({ ...u, precio: precioPresentacion(producto, u) })
     }
   }
+  let medida = null
+  if (producto.formaCobro && producto.formaCobro !== 'UNIDAD') {
+    const cobro = await consultas.fetchQuery({
+      queryKey: ['medida', codigo],
+      queryFn: () => productosApi.medida(codigo),
+      staleTime: 60 * 1000,
+    })
+    medida = {
+      forma: cobro.formaCobro,
+      anchoRollo: cobro.anchoRollo === null ? null : Number(cobro.anchoRollo),
+      valorProducto: cobro.valorCm2 === null ? null : Number(cobro.valorCm2),
+      usaMultiplicadores: cobro.usaMultiplicadores,
+      fijas: cobro.medidasFijas,
+      ancho: '',
+      alto: '',
+      acabado: '',
+      acabadoNombre: '',
+      valorCm2: '',
+      multiplicador: null,
+    }
+  }
   return {
     clave: siguienteClave++,
     item: producto.codigo,
@@ -34,15 +55,17 @@ export async function lineaDeProducto(consultas, codigo) {
     presentaciones,
     presentacion: '',
     cantidad: '1',
-    precio: String(Number(producto.precioVenta || 0)),
+    precio: medida ? '' : String(Number(producto.precioVenta || 0)),
     descuento: '',
     tarifa: Number(producto.tarifaImpuesto || 0),
+    medida,
+    materiales: [],
   }
 }
 
 // Servicio o producto que no esta en el catalogo
 export function lineaLibre() {
-  return { clave: siguienteClave++, libre: true, nombre: '', cantidad: '1', precio: '', descuento: '', tarifa: 0, impuesto: '' }
+  return { clave: siguienteClave++, libre: true, nombre: '', cantidad: '1', precio: '', descuento: '', tarifa: 0, impuesto: '', materiales: [] }
 }
 
 // Linea pendiente de una cotizacion que se va a facturar
@@ -75,7 +98,35 @@ export function lineaParaCorregir(l, producto) {
     descuento: Number(l.descuentoPorcentaje) > 0 ? String(Number(l.descuentoPorcentaje)) : '',
     tarifa: Number(l.impuestoPorcentaje || 0),
     impuesto: l.impuesto || '',
+    medida: base.medida && l.medida ? medidaGuardada(base.medida, l.medida) : base.medida || null,
+    materiales: l.medida ? materialesGuardados(l.medida.materiales) : [],
   }
+}
+
+function medidaGuardada(medida, guardada) {
+  return {
+    ...medida,
+    ancho: guardada.ancho === null ? '' : String(Number(guardada.ancho)),
+    alto: guardada.alto === null ? '' : String(Number(guardada.alto)),
+    acabado: guardada.acabado || '',
+    acabadoNombre: guardada.acabadoNombre || '',
+    precioFijo: true,
+  }
+}
+
+// El material usado vuelve en la unidad del producto
+function materialesGuardados(materiales) {
+  const lista = []
+  for (const m of materiales) {
+    if (m.origen === 'MATERIAL') {
+      lista.push({ clave: siguienteClave++, item: m.item, nombre: m.nombre, unidad: '', unidadNombre: m.unidad, en: '', cantidad: String(Number(m.cantidad)) })
+    }
+  }
+  return lista
+}
+
+export function nuevaClave() {
+  return siguienteClave++
 }
 
 export function cambiarPresentacion(linea, codigo) {
