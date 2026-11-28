@@ -19,7 +19,7 @@ export default function Numeraciones({ puedeEditar }) {
   return (
     <div className="flex max-w-5xl flex-col gap-3">
       <p className="text-sm text-suave">
-        Cada documento toma su número de aquí. El número siguiente solo avanza; para volver a empezar cambie también el prefijo. Los dígitos rellenan con ceros a la izquierda (6 dígitos: FV-000006). Déjelo vacío para no rellenar.
+        Cada documento toma su número de aquí. El número siguiente solo avanza; para volver a empezar cambie también el prefijo. Los dígitos rellenan con ceros a la izquierda: mínimo 4 (FV0001), con 6 queda FV000006.
       </p>
       <div className="overflow-x-auto border border-borde bg-superficie">
         <table className="w-full text-sm">
@@ -52,7 +52,7 @@ function Fila({ numeracion: n, puedeEditar }) {
       empresaApi.actualizarNumeracion(n.codigo, {
         prefijo: datos.prefijo.trim().toUpperCase() || null,
         siguiente: Number(datos.siguiente),
-        digitos: datos.digitos === '' ? null : Number(datos.digitos),
+        digitos: Number(datos.digitos),
       }),
     onSuccess: (lista) => consultas.setQueryData(['numeraciones'], lista),
   })
@@ -72,12 +72,12 @@ function Fila({ numeracion: n, puedeEditar }) {
         <input type="number" min={1} value={datos.siguiente} onChange={(e) => setDatos({ ...datos, siguiente: e.target.value })} disabled={!puedeEditar} className={CAMPO + ' w-28'} />
       </td>
       <td className="px-3 py-2">
-        <input type="number" min={1} max={12} value={datos.digitos} onChange={(e) => setDatos({ ...datos, digitos: e.target.value })} disabled={!puedeEditar} className={CAMPO + ' w-20'} />
+        <input type="number" min={4} max={12} value={datos.digitos} onChange={(e) => setDatos({ ...datos, digitos: e.target.value })} disabled={!puedeEditar} className={CAMPO + ' w-20'} />
       </td>
       <td className="px-3 py-2 font-medium">{ejemplo(datos)}</td>
       {puedeEditar && (
         <td className="px-3 py-2 text-right">
-          <Boton variante="secundario" onClick={() => guardar.mutate()} cargando={guardar.isPending} disabled={!cambiado || datos.siguiente === ''}>
+          <Boton variante="secundario" onClick={() => guardar.mutate()} cargando={guardar.isPending} disabled={!cambiado || datos.siguiente === '' || Number(datos.digitos) < 4}>
             Guardar
           </Boton>
         </td>
