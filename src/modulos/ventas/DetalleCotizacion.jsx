@@ -49,7 +49,7 @@ export default function DetalleCotizacion() {
         <Dato etiqueta="Válida hasta" valor={fecha(c.venceEn)} />
         <Dato etiqueta="Vendedor" valor={c.vendedor || '—'} />
         <Dato etiqueta="Estado" valor={estadoCotizacion(c)} />
-        <Dato etiqueta="Total" valor={c.mostrarTotal ? pesos(c.total) : pesos(c.total) + ' (no se muestra al cliente)'} />
+        <Dato etiqueta="Total" valor={c.mostrarTotal ? pesos(c.total) : pesos(c.total) + ' (oculto en el documento)'} />
         {c.condiciones && <Dato etiqueta="Condiciones" valor={c.condiciones} />}
         {c.observaciones && <Dato etiqueta="Observaciones" valor={c.observaciones} />}
         {c.motivoAnulacion && <Dato etiqueta="Motivo de la anulación" valor={c.motivoAnulacion} />}

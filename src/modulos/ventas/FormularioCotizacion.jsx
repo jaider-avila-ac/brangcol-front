@@ -113,7 +113,7 @@ function Formulario({ impuestos, anterior }) {
           </label>
           <SelectorVendedor valor={datos.vendedor} onCambiar={(v) => setDatos({ ...datos, vendedor: v })} />
           <div className="flex items-end pb-2">
-            <Casilla etiqueta="Mostrar el total" ayuda="Si no, el cliente ve el precio de cada producto sin sumar" checked={datos.mostrarTotal} onChange={(e) => setDatos({ ...datos, mostrarTotal: e.target.checked })} />
+            <Casilla etiqueta="Ocultar el total general" ayuda="Para cuando cotiza opciones o materiales distintos: el cliente ve el precio de cada una sin sumarlas" checked={!datos.mostrarTotal} onChange={(e) => setDatos({ ...datos, mostrarTotal: !e.target.checked })} />
           </div>
         </div>
       </Seccion>

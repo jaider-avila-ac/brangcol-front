@@ -92,18 +92,38 @@ export default function ImprimirDocumento() {
             {f.texto}
           </button>
         ))}
+        {tipo === 'cotizacion' && (
+          <button
+            type="button"
+            onClick={() => setParametros({ ...Object.fromEntries(parametros), total: conTotal(documento.data, parametros) ? 'no' : 'si', auto: '' })}
+            className="border border-[#cfd6e1] bg-white px-3 py-1.5 text-sm text-[#1e2531]"
+          >
+            {conTotal(documento.data, parametros) ? 'Ocultar el total' : 'Mostrar el total'}
+          </button>
+        )}
         <button type="button" onClick={() => window.print()} className="flex items-center gap-2 bg-[#1f3d6e] px-4 py-1.5 text-sm font-medium text-white">
           <i className="bi bi-printer" /> Imprimir o guardar PDF
         </button>
       </div>
       <div className={'doc-papel ' + clasePapel}>
-        <Contenido tipo={tipo} datos={documento.data} plantilla={plantilla.data} formato={formato} />
+        <Contenido tipo={tipo} datos={documento.data} plantilla={plantilla.data} formato={formato} conTotal={conTotal(documento.data, parametros)} />
       </div>
     </div>
   )
 }
 
-function Contenido({ tipo, datos, plantilla, formato }) {
+// En la cotizacion el total se puede ocultar al imprimir (?total=no) sin cambiar la cotizacion
+function conTotal(datos, parametros) {
+  if (parametros.get('total') === 'no') {
+    return false
+  }
+  if (parametros.get('total') === 'si') {
+    return true
+  }
+  return datos.mostrarTotal !== false
+}
+
+function Contenido({ tipo, datos, plantilla, formato, conTotal: total }) {
   if (tipo === 'reporte') {
     return <ReporteImpreso tabla={datos} plantilla={plantilla} media={formato === 'MEDIA_CARTA'} />
   }
@@ -113,7 +133,7 @@ function Contenido({ tipo, datos, plantilla, formato }) {
   if (tipo === 'estado-cuenta') {
     return <EstadoCuentaImpreso estado={datos} plantilla={plantilla} media={formato === 'MEDIA_CARTA'} />
   }
-  const documento = tipo === 'cotizacion' ? deCotizacion(datos) : deVenta(datos)
+  const documento = tipo === 'cotizacion' ? { ...deCotizacion(datos), mostrarTotal: total } : deVenta(datos)
   if (formato === 'TIRILLA') {
     return <Tirilla documento={documento} plantilla={plantilla} />
   }
