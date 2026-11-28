@@ -31,6 +31,10 @@ import CajasPagina from './modulos/tesoreria/CajasPagina'
 import DetalleTurno from './modulos/tesoreria/DetalleTurno'
 import TurnoCaja from './modulos/tesoreria/TurnoCaja'
 import ImprimirDocumento from './modulos/impresion/ImprimirDocumento'
+import CarteraPagina from './modulos/cartera/CarteraPagina'
+import DetalleRecibo from './modulos/cartera/DetalleRecibo'
+import EstadoCuentaCliente from './modulos/cartera/EstadoCuentaCliente'
+import FormularioNota from './modulos/cartera/FormularioNota'
 import CotizacionesPagina from './modulos/ventas/CotizacionesPagina'
 import DetalleCotizacion from './modulos/ventas/DetalleCotizacion'
 import DetalleVenta from './modulos/ventas/DetalleVenta'
@@ -69,6 +73,10 @@ const construidas = [
   { path: 'ventas', element: <VentasPagina /> },
   { path: 'ventas/nueva', element: <FormularioVenta /> },
   { path: 'ventas/:codigo', element: <DetalleVenta /> },
+  { path: 'ventas/:codigo/nota', element: <FormularioNota /> },
+  { path: 'cartera', element: <CarteraPagina /> },
+  { path: 'cartera/clientes/:codigo', element: <EstadoCuentaCliente /> },
+  { path: 'cartera/recibos/:codigo', element: <DetalleRecibo /> },
   { path: 'cotizaciones', element: <CotizacionesPagina /> },
   { path: 'cotizaciones/nueva', element: <FormularioCotizacion /> },
   { path: 'cotizaciones/:codigo/corregir', element: <FormularioCotizacion /> },

@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { Link, useParams } from 'react-router'
+import { Link, useNavigate, useParams } from 'react-router'
 import Alerta from '../../components/ui/Alerta'
 import Boton from '../../components/ui/Boton'
 import Cargando from '../../components/ui/Cargando'
@@ -19,6 +19,7 @@ const ORIGEN = { SALDO_FAVOR: 'Descontado del saldo a favor', NOTA_CREDITO: 'Not
 export default function DetalleVenta() {
   const { codigo } = useParams()
   const { data: sesion } = useSesion()
+  const navegar = useNavigate()
   const consultas = useQueryClient()
   const venta = useQuery({ queryKey: ['venta', codigo], queryFn: () => ventasApi.obtener(codigo) })
   const documentos = useQuery({ queryKey: ['documentos'], queryFn: empresaApi.documentos, staleTime: 5 * 60 * 1000 })
@@ -87,6 +88,44 @@ export default function DetalleVenta() {
             ))}
           </ul>
         </section>
+      )}
+
+      {v.notas.length > 0 && (
+        <section className="flex flex-col gap-2 border border-borde bg-superficie p-4">
+          <p className="font-semibold">Notas</p>
+          <ul className="divide-y divide-borde text-sm">
+            {v.notas.map((n) => (
+              <li key={n.codigo} className="flex justify-between gap-3 py-2">
+                <span>
+                  {n.tipo === 'CREDITO' ? 'Nota crédito ' : 'Nota débito '}
+                  {n.numero}: {n.motivo}
+                  <span className="ml-2 text-xs text-suave">{fecha(n.fecha)}</span>
+                </span>
+                <span>{(n.tipo === 'CREDITO' ? '−' : '+') + pesos(n.total)}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {v.estado === 'EMITIDA' && (
+        <div className="flex flex-wrap gap-2">
+          {Number(v.saldo) > 0 && !v.consumidorFinal && tienePermiso(sesion, 'cartera:pago:registrar') && (
+            <Boton icono="bi-cash" onClick={() => navegar('/cartera/clientes/' + v.clienteCodigo + '?pagar=' + v.codigo)}>
+              Registrar pago
+            </Boton>
+          )}
+          {tienePermiso(sesion, 'ventas:nota:gestionar') && (
+            <>
+              <Boton variante="secundario" icono="bi-dash-circle" onClick={() => navegar('/ventas/' + v.codigo + '/nota?tipo=CREDITO')}>
+                Nota crédito
+              </Boton>
+              <Boton variante="secundario" icono="bi-plus-circle" onClick={() => navegar('/ventas/' + v.codigo + '/nota?tipo=DEBITO')}>
+                Nota débito
+              </Boton>
+            </>
+          )}
+        </div>
       )}
 
       <div className="flex flex-wrap gap-2">

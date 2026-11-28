@@ -3,10 +3,13 @@ import { useQuery } from '@tanstack/react-query'
 import { useParams, useSearchParams } from 'react-router'
 import Alerta from '../../components/ui/Alerta'
 import Cargando from '../../components/ui/Cargando'
+import { carteraApi } from '../cartera/api'
 import { empresaApi } from '../empresa/api'
 import { cotizacionesApi, ventasApi } from '../ventas/api'
+import EstadoCuentaImpreso from './EstadoCuentaImpreso'
 import Hoja from './Hoja'
 import { deCotizacion, deVenta } from './normalizar'
+import ReciboImpreso from './ReciboImpreso'
 import Tirilla from './Tirilla'
 import './impresion.css'
 
@@ -22,6 +25,19 @@ const FORMATOS = [
   { id: 'CARTA', texto: 'Carta' },
 ]
 
+function leer(tipo, codigo) {
+  if (tipo === 'cotizacion') {
+    return cotizacionesApi.obtener(codigo)
+  }
+  if (tipo === 'recibo') {
+    return carteraApi.recibo(codigo)
+  }
+  if (tipo === 'estado-cuenta') {
+    return carteraApi.estadoCuenta(codigo)
+  }
+  return ventasApi.obtener(codigo)
+}
+
 // Pagina sin menu, lista para imprimir o guardar en PDF desde el navegador
 export default function ImprimirDocumento() {
   const { tipo, codigo } = useParams()
@@ -30,7 +46,7 @@ export default function ImprimirDocumento() {
   const plantilla = useQuery({ queryKey: ['documentos'], queryFn: empresaApi.documentos })
   const documento = useQuery({
     queryKey: [tipo, codigo],
-    queryFn: () => (tipo === 'cotizacion' ? cotizacionesApi.obtener(codigo) : ventasApi.obtener(codigo)),
+    queryFn: () => leer(tipo, codigo),
   })
   const impreso = useRef(false)
   const listo = plantilla.data && documento.data
@@ -55,7 +71,6 @@ export default function ImprimirDocumento() {
       </div>
     )
   }
-  const datos = tipo === 'cotizacion' ? deCotizacion(documento.data) : deVenta(documento.data)
   const clasePapel = formato === 'TIRILLA' ? 'tirilla' : formato === 'MEDIA_CARTA' ? 'media' : 'carta'
 
   return (
@@ -77,8 +92,22 @@ export default function ImprimirDocumento() {
         </button>
       </div>
       <div className={'doc-papel ' + clasePapel}>
-        {formato === 'TIRILLA' ? <Tirilla documento={datos} plantilla={plantilla.data} /> : <Hoja documento={datos} plantilla={plantilla.data} media={formato === 'MEDIA_CARTA'} />}
+        <Contenido tipo={tipo} datos={documento.data} plantilla={plantilla.data} formato={formato} />
       </div>
     </div>
   )
+}
+
+function Contenido({ tipo, datos, plantilla, formato }) {
+  if (tipo === 'recibo') {
+    return <ReciboImpreso recibo={datos} plantilla={plantilla} formato={formato} />
+  }
+  if (tipo === 'estado-cuenta') {
+    return <EstadoCuentaImpreso estado={datos} plantilla={plantilla} media={formato === 'MEDIA_CARTA'} />
+  }
+  const documento = tipo === 'cotizacion' ? deCotizacion(datos) : deVenta(datos)
+  if (formato === 'TIRILLA') {
+    return <Tirilla documento={documento} plantilla={plantilla} />
+  }
+  return <Hoja documento={documento} plantilla={plantilla} media={formato === 'MEDIA_CARTA'} />
 }

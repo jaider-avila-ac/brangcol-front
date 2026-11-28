@@ -5,7 +5,7 @@ import { useDemora } from '../../components/ui/useDemora'
 import { tercerosApi } from '../terceros/api'
 
 // A quien se le vende. Sin cliente queda a nombre del consumidor final
-export default function ClienteVenta({ cliente, credito, onCambiar }) {
+export default function ClienteVenta({ cliente, credito, ayuda, onCambiar }) {
   const [texto, setTexto] = useState('')
   const busqueda = useDemora(texto.trim())
   const resultados = useQuery({
@@ -62,7 +62,7 @@ export default function ClienteVenta({ cliente, credito, onCambiar }) {
         )}
       </div>
       <p className={'text-xs ' + (credito ? 'font-semibold text-marca' : 'text-suave')}>
-        {credito ? 'Para vender a crédito elija el cliente.' : 'Si no lo elige, la venta queda a nombre del consumidor final.'}
+        {ayuda || (credito ? 'Para vender a crédito elija el cliente.' : 'Si no lo elige, la venta queda a nombre del consumidor final.')}
       </p>
     </div>
   )

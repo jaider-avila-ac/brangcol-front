@@ -8,8 +8,9 @@ import { nuevoPago } from './pagos'
 const CLASE = 'border border-borde bg-superficie px-2 py-1.5 text-sm outline-none focus:border-marca'
 
 // Como paga el cliente: uno o varios medios. El primero completa lo que falta.
+// Libre: el valor lo pone quien registra (recibos de caja), sin total que cuadrar.
 // Con efectivo se puede escribir con cuanto paga para ver el cambio (el cambio no se registra).
-export default function PagosVenta({ pagos, total, exacto, conCuenta, conCambio, recibido, onRecibido, onCambiar }) {
+export default function PagosVenta({ pagos, total, exacto, libre, conCuenta, conCambio, recibido, onRecibido, onCambiar }) {
   const medios = useQuery({ queryKey: ['medios'], queryFn: tesoreriaApi.medios, staleTime: 5 * 60 * 1000 })
   const cajas = useQuery({ queryKey: ['cajas'], queryFn: tesoreriaApi.cajas, enabled: Boolean(conCuenta), retry: false })
   const activos = (medios.data || []).filter((m) => m.activo)
@@ -97,7 +98,7 @@ export default function PagosVenta({ pagos, total, exacto, conCuenta, conCambio,
       <button type="button" onClick={agregar} className="self-start text-xs text-marca hover:underline">
         <i className="bi bi-plus-lg" /> Pagar con otro medio también
       </button>
-      {!exacto && suma > total && <p className="text-xs font-semibold text-marca">El abono no puede ser mayor que el total</p>}
+      {!exacto && !libre && suma > total && <p className="text-xs font-semibold text-marca">El abono no puede ser mayor que el total</p>}
       {conCambio && efectivo > 0 && (
         <div className="flex flex-wrap items-center gap-3 border-t border-borde pt-2">
           <label className="flex items-center gap-2 text-sm">
