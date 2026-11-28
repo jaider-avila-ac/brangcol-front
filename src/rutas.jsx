@@ -30,6 +30,8 @@ import FormularioCompra from './modulos/compras/FormularioCompra'
 import CajasPagina from './modulos/tesoreria/CajasPagina'
 import DetalleTurno from './modulos/tesoreria/DetalleTurno'
 import TurnoCaja from './modulos/tesoreria/TurnoCaja'
+import FlujoCaja from './modulos/tesoreria/FlujoCaja'
+import MovimientosPagina from './modulos/tesoreria/MovimientosPagina'
 import ImprimirDocumento from './modulos/impresion/ImprimirDocumento'
 import CarteraPagina from './modulos/cartera/CarteraPagina'
 import DetalleRecibo from './modulos/cartera/DetalleRecibo'
@@ -69,6 +71,8 @@ const construidas = [
   { path: 'turno', element: <TurnoCaja /> },
   { path: 'cajas', element: <CajasPagina /> },
   { path: 'cajas/turnos/:codigo', element: <DetalleTurno /> },
+  { path: 'movimientos', element: <MovimientosPagina /> },
+  { path: 'flujo-caja', element: <FlujoCaja /> },
   { path: 'venta-rapida', element: <VentaRapida /> },
   { path: 'ventas', element: <VentasPagina /> },
   { path: 'ventas/nueva', element: <FormularioVenta /> },

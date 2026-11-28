@@ -18,4 +18,13 @@ export const tesoreriaApi = {
   cerrarTurno: (codigo, billetes, observacion) => api.post('/tesoreria/turnos/' + codigo + '/cerrar', { billetes, observacion }),
   turnos: (pagina) => api.get('/tesoreria/turnos?pagina=' + pagina),
   turno: (codigo) => api.get('/tesoreria/turnos/' + codigo),
+  movimientos: (filtro) => {
+    const parametros = new URLSearchParams({ tipo: filtro.tipo || '', texto: filtro.texto || '', desde: filtro.desde || '', hasta: filtro.hasta || '', pagina: filtro.pagina || 0 })
+    return api.get('/tesoreria/movimientos?' + parametros.toString())
+  },
+  registrarIngreso: (datos) => api.post('/tesoreria/ingresos', datos),
+  registrarGasto: (datos) => api.post('/tesoreria/gastos', datos),
+  registrarTraslado: (datos) => api.post('/tesoreria/traslados', datos),
+  anularMovimiento: (tipo, codigo, motivo) => api.post('/tesoreria/movimientos/' + tipo + '/' + codigo + '/anular', { motivo }),
+  flujo: (desde, hasta) => api.get('/tesoreria/flujo?desde=' + desde + '&hasta=' + hasta),
 }

@@ -42,7 +42,8 @@ export const menu = [
     items: [
       { ruta: '/turno', texto: 'Turno de caja', icono: 'bi-cash-coin', permiso: 'ventas:turno:gestionar' },
       { ruta: '/cajas', texto: 'Cajas y bancos', icono: 'bi-safe', permiso: 'tesoreria:movimiento:consultar' },
-      { ruta: '/movimientos', texto: 'Ingresos y gastos', icono: 'bi-arrow-left-right', permiso: 'tesoreria:movimiento:consultar' },
+      { ruta: '/movimientos', texto: 'Gastos e ingresos', icono: 'bi-arrow-left-right', permiso: 'tesoreria:movimiento:consultar' },
+      { ruta: '/flujo-caja', texto: 'Flujo de caja', icono: 'bi-graph-up', permiso: 'tesoreria:movimiento:consultar' },
     ],
   },
   {
