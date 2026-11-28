@@ -12,7 +12,8 @@ import CuentasCompra from './CuentasCompra'
 import DevolverCompra from './DevolverCompra'
 import LineasDetalleCompra from './LineasDetalleCompra'
 import PagosDetalleCompra from './PagosDetalleCompra'
-import { FORMA_PAGO, estadoCompra } from './textos'
+import RecepcionCompra from './RecepcionCompra'
+import { ESTADO_RECEPCION, FORMA_PAGO, estadoCompra } from './textos'
 
 export default function DetalleCompra() {
   const { codigo } = useParams()
@@ -24,6 +25,8 @@ export default function DetalleCompra() {
     consultas.invalidateQueries({ queryKey: ['compras'] })
     consultas.invalidateQueries({ queryKey: ['existencias'] })
     consultas.invalidateQueries({ queryKey: ['cajas'] })
+    consultas.invalidateQueries({ queryKey: ['ordenes'] })
+    consultas.invalidateQueries({ queryKey: ['orden'] })
   }
   const anular = useMutation({ mutationFn: (motivo) => comprasApi.anular(codigo, motivo), onSuccess: actualizar })
 
@@ -51,11 +54,21 @@ export default function DetalleCompra() {
         {c.bodega && <Dato etiqueta="Bodega" valor={c.bodega} />}
         <Dato etiqueta="Estado" valor={estadoCompra(c)} />
         <Dato etiqueta="Debe" valor={pesos(c.saldo)} />
+        {c.estado === 'CONFIRMADA' && c.estadoRecepcion !== 'NO_APLICA' && <Dato etiqueta="Mercancía" valor={ESTADO_RECEPCION[c.estadoRecepcion]} />}
+        {c.ordenCodigo && (
+          <div>
+            <p className="text-xs text-suave">Orden de compra</p>
+            <Link to={'/compras/ordenes/' + c.ordenCodigo} className="text-sm font-medium text-marca hover:underline">
+              {c.ordenNumero}
+            </Link>
+          </div>
+        )}
         {c.observaciones && <Dato etiqueta="Observaciones" valor={c.observaciones} />}
         {c.motivoAnulacion && <Dato etiqueta="Motivo de la anulación" valor={c.motivoAnulacion} />}
       </section>
 
       <LineasDetalleCompra compra={c} />
+      <RecepcionCompra compra={c} bodegaInicial="" puedeRecibir={tienePermiso(sesion, 'compras:compra:gestionar') || tienePermiso(sesion, 'inventario:recepcion:gestionar')} onListo={actualizar} />
       <PagosDetalleCompra pagos={c.pagos} devoluciones={c.devoluciones} />
       <CuentasCompra cuentas={c.cuentas} />
 

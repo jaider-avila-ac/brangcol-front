@@ -11,3 +11,7 @@ export function estadoCompra(compra) {
   }
   return ESTADO_PAGO[compra.estadoPago] || compra.estadoPago
 }
+
+export const ESTADO_RECEPCION = { NO_APLICA: 'No lleva mercancía', PENDIENTE: 'Por recibir', PARCIAL: 'Recibida en parte', RECIBIDA: 'Recibida' }
+
+export const ESTADO_ORDEN = { EMITIDA: 'Enviada', PARCIAL: 'Comprada en parte', COMPRADA: 'Comprada', ANULADA: 'Anulada' }

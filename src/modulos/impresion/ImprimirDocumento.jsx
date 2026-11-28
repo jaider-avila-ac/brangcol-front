@@ -4,12 +4,13 @@ import { useParams, useSearchParams } from 'react-router'
 import Alerta from '../../components/ui/Alerta'
 import Cargando from '../../components/ui/Cargando'
 import { carteraApi } from '../cartera/api'
+import { comprasApi } from '../compras/api'
 import { empresaApi } from '../empresa/api'
 import { reportesApi } from '../reportes/api'
 import { cotizacionesApi, ventasApi } from '../ventas/api'
 import EstadoCuentaImpreso from './EstadoCuentaImpreso'
 import Hoja from './Hoja'
-import { deCotizacion, deVenta } from './normalizar'
+import { deCotizacion, deOrden, deVenta } from './normalizar'
 import ReciboImpreso from './ReciboImpreso'
 import ReporteImpreso from './ReporteImpreso'
 import Tirilla from './Tirilla'
@@ -33,6 +34,9 @@ function leer(tipo, codigo, parametros) {
   }
   if (tipo === 'cotizacion') {
     return cotizacionesApi.obtener(codigo)
+  }
+  if (tipo === 'orden') {
+    return comprasApi.orden(codigo)
   }
   if (tipo === 'recibo') {
     return carteraApi.recibo(codigo)
@@ -82,7 +86,7 @@ export default function ImprimirDocumento() {
     <div className="min-h-full bg-[#e4e8ee] py-6 print:bg-white print:py-0">
       <style>{PAGINAS[formato]}</style>
       <div className="mx-auto mb-4 flex max-w-3xl flex-wrap items-center justify-center gap-2 px-4 print:hidden">
-        {FORMATOS.filter((f) => f.id !== 'TIRILLA' || (tipo !== 'reporte' && tipo !== 'estado-cuenta')).map((f) => (
+        {FORMATOS.filter((f) => f.id !== 'TIRILLA' || (tipo !== 'reporte' && tipo !== 'estado-cuenta' && tipo !== 'orden')).map((f) => (
           <button
             key={f.id}
             type="button"
@@ -133,7 +137,14 @@ function Contenido({ tipo, datos, plantilla, formato, conTotal: total }) {
   if (tipo === 'estado-cuenta') {
     return <EstadoCuentaImpreso estado={datos} plantilla={plantilla} media={formato === 'MEDIA_CARTA'} />
   }
-  const documento = tipo === 'cotizacion' ? { ...deCotizacion(datos), mostrarTotal: total } : deVenta(datos)
+  let documento
+  if (tipo === 'cotizacion') {
+    documento = { ...deCotizacion(datos), mostrarTotal: total }
+  } else if (tipo === 'orden') {
+    documento = deOrden(datos)
+  } else {
+    documento = deVenta(datos)
+  }
   if (formato === 'TIRILLA') {
     return <Tirilla documento={documento} plantilla={plantilla} />
   }

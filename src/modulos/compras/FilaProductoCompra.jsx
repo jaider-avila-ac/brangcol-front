@@ -19,6 +19,7 @@ export default function FilaProductoCompra({ linea, onCambiar, onQuitar }) {
       <td className="py-2 pr-3">
         <p>{linea.nombre}</p>
         <p className="text-xs text-suave">{linea.ayudaCosto}</p>
+        {linea.maximo !== undefined && <p className="text-xs text-suave">Faltan por comprar {linea.maximo}</p>}
       </td>
       <td className="py-2 pr-3">
         <div className="flex items-center gap-1">
@@ -33,7 +34,7 @@ export default function FilaProductoCompra({ linea, onCambiar, onQuitar }) {
               ))}
             </select>
           ) : (
-            <span className="text-xs text-suave">{linea.unidad}</span>
+            <span className="text-xs text-suave">{linea.unidadOrden || linea.unidad}</span>
           )}
         </div>
       </td>

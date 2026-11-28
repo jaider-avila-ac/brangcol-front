@@ -74,3 +74,40 @@ export function deCotizacion(c) {
     observaciones: c.observaciones,
   }
 }
+
+// Orden de compra para enviar al proveedor: lo pedido, sus costos y la entrega
+export function deOrden(o) {
+  const datos = [{ etiqueta: 'Fecha', valor: fecha(o.fecha) }]
+  if (o.entrega) {
+    datos.push({ etiqueta: 'Entregar el', valor: fecha(o.entrega) })
+  }
+  if (o.bodega) {
+    datos.push({ etiqueta: 'Entregar en', valor: o.bodega })
+  }
+  const lineas = []
+  for (const l of o.lineas) {
+    lineas.push({ ...l, precio: l.costo, descuentoPorcentaje: 0 })
+  }
+  return {
+    titulo: 'Orden de compra',
+    numero: o.numero + (o.revision > 1 ? ' v' + o.revision : ''),
+    anulada: o.estado === 'ANULADA',
+    etiquetaTercero: 'Proveedor',
+    datos,
+    cliente: {
+      nombre: o.proveedor,
+      documento: o.proveedorDocumento,
+      direccion: o.proveedorDireccion,
+      telefono: o.proveedorTelefono,
+      correo: o.proveedorCorreo,
+      consumidorFinal: false,
+    },
+    lineas,
+    mostrarTotal: true,
+    totales: { subtotal: o.subtotal, descuento: 0, impuesto: o.impuesto, total: o.total },
+    pagos: [],
+    saldo: null,
+    condiciones: o.condiciones,
+    observaciones: o.observaciones,
+  }
+}

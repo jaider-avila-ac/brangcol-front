@@ -38,3 +38,24 @@ export async function nuevaLinea(consultas, codigo, proveedor) {
     ayudaCosto: ayuda,
   }
 }
+
+// Linea pendiente de una orden de compra con los datos del producto (precio de venta, costo y factor).
+// La presentacion queda la de la orden.
+export async function lineaDeOrden(consultas, l, proveedor) {
+  const base = await nuevaLinea(consultas, l.item, proveedor)
+  const elegida = base.presentaciones.find((p) => p.unidad === l.presentacion)
+  const pendiente = Number(l.cantidad) - Number(l.comprada)
+  return {
+    ...base,
+    ordenLinea: l.orden,
+    nombre: l.descripcion,
+    unidadOrden: elegida ? elegida.unidadNombre.toLowerCase() : base.unidad,
+    presentaciones: [],
+    presentacion: l.presentacion || '',
+    factor: elegida ? Number(elegida.factor) : 1,
+    cantidad: String(pendiente),
+    maximo: pendiente,
+    costo: String(Number(l.costo)),
+    ayudaCosto: 'De la orden de compra',
+  }
+}

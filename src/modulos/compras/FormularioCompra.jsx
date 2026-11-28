@@ -11,7 +11,8 @@ import { comprasApi } from './api'
 import { totales } from './calculos'
 import DatosCompra from './DatosCompra'
 import GastosCompra from './GastosCompra'
-import { nuevaLinea } from './lineaCompra'
+import Casilla from '../../components/ui/Casilla'
+import { lineaDeOrden, nuevaLinea } from './lineaCompra'
 import { compraAPeticion } from './peticion'
 import PreciosVentaCompra from './PreciosVentaCompra'
 import ProductosCompra from './ProductosCompra'
@@ -26,13 +27,19 @@ function hoy() {
 }
 
 export default function FormularioCompra() {
+  const [parametros] = useSearchParams()
+  const codigoOrden = parametros.get('orden')
   const bodegas = useBodegas()
   const impuestos = useQuery({ queryKey: ['impuestos'], queryFn: productosApi.impuestos, staleTime: 5 * 60 * 1000 })
-  if (bodegas.isPending || impuestos.isPending) {
+  const orden = useQuery({ queryKey: ['orden', codigoOrden], queryFn: () => comprasApi.orden(codigoOrden), enabled: Boolean(codigoOrden) })
+  if (bodegas.isPending || impuestos.isPending || (codigoOrden && orden.isPending)) {
     return <Cargando />
   }
+  if (orden.isError) {
+    return <Alerta>{orden.error.message}</Alerta>
+  }
   const principal = (bodegas.data || []).find((b) => b.predeterminada)
-  return <Formulario bodegaInicial={principal ? principal.codigo : ''} impuestos={impuestos.data || []} />
+  return <Formulario bodegaInicial={principal ? principal.codigo : ''} impuestos={impuestos.data || []} orden={orden.data} />
 }
 
 function Seccion({ titulo, ayuda, children }) {
@@ -47,12 +54,21 @@ function Seccion({ titulo, ayuda, children }) {
   )
 }
 
-function Formulario({ bodegaInicial, impuestos }) {
+function Formulario({ bodegaInicial, impuestos, orden }) {
   const { data: sesion } = useSesion()
   const [parametros] = useSearchParams()
   const navegar = useNavigate()
   const consultas = useQueryClient()
-  const [datos, setDatos] = useState({ proveedor: null, factura: '', fecha: hoy(), vencimiento: '', bodega: bodegaInicial, formaPago: 'CONTADO', observaciones: '' })
+  const [datos, setDatos] = useState(() => ({
+    proveedor: orden ? { codigo: orden.proveedorCodigo, nombre: orden.proveedor, documento: orden.proveedorDocumento } : null,
+    factura: '',
+    fecha: hoy(),
+    vencimiento: '',
+    bodega: orden && orden.bodegaCodigo ? orden.bodegaCodigo : bodegaInicial,
+    formaPago: orden ? 'CREDITO' : 'CONTADO',
+    observaciones: '',
+    recibida: Boolean(parametros.get('producto')),
+  }))
   const [productos, setProductos] = useState([])
   const [gastos, setGastos] = useState([])
   const [pago, setPago] = useState({ cuenta: '', medio: '', referencia: '', abono: '' })
@@ -60,6 +76,24 @@ function Formulario({ bodegaInicial, impuestos }) {
   const cargado = useRef(false)
   const credito = datos.formaPago === 'CREDITO'
   const suma = totales(productos, gastos, impuestos)
+
+  // Viene de una orden de compra: lo que falta por comprar queda en la compra
+  useEffect(() => {
+    if (!orden || cargado.current) {
+      return
+    }
+    cargado.current = true
+    async function cargar() {
+      const lineas = []
+      for (const l of orden.lineas) {
+        if (Number(l.cantidad) > Number(l.comprada)) {
+          lineas.push(await lineaDeOrden(consultas, l, { codigo: orden.proveedorCodigo }))
+        }
+      }
+      setProductos(lineas)
+    }
+    cargar().catch((e) => setErrorInicial(e))
+  }, [orden, consultas])
 
   // Viene desde el catalogo ("Las compré"): el producto ya queda en la compra
   useEffect(() => {
@@ -74,13 +108,15 @@ function Formulario({ bodegaInicial, impuestos }) {
   }, [parametros, consultas])
 
   const registrar = useMutation({
-    mutationFn: () => comprasApi.registrar(compraAPeticion(datos, productos, gastos, pago)),
+    mutationFn: () => comprasApi.registrar(compraAPeticion(datos, productos, gastos, pago, orden)),
     onSuccess: (compra) => {
       consultas.invalidateQueries({ queryKey: ['compras'] })
       consultas.invalidateQueries({ queryKey: ['existencias'] })
       consultas.invalidateQueries({ queryKey: ['productos'] })
       consultas.invalidateQueries({ queryKey: ['producto'] })
       consultas.invalidateQueries({ queryKey: ['cajas'] })
+      consultas.invalidateQueries({ queryKey: ['ordenes'] })
+      consultas.invalidateQueries({ queryKey: ['orden'] })
       navegar('/compras/' + compra.codigo, { replace: true })
     },
   })
@@ -94,17 +130,30 @@ function Formulario({ bodegaInicial, impuestos }) {
         <i className="bi bi-arrow-left" /> Volver
       </Link>
       {errorInicial && <Alerta>{errorInicial.message}</Alerta>}
+      {orden && <Alerta tipo="info">Compra de la orden {orden.numero}. Puede comprar solo una parte y cambiar los costos según la factura del proveedor.</Alerta>}
 
       <Seccion titulo="Proveedor">
-        <ProveedorCompra proveedor={datos.proveedor} credito={credito} onCambiar={(p) => setDatos({ ...datos, proveedor: p })} />
+        {orden ? (
+          <p className="border border-borde px-3 py-2 text-sm font-medium">{orden.proveedor}</p>
+        ) : (
+          <ProveedorCompra proveedor={datos.proveedor} credito={credito} onCambiar={(p) => setDatos({ ...datos, proveedor: p })} />
+        )}
       </Seccion>
 
       <Seccion titulo="Datos de la compra">
         <DatosCompra datos={datos} onCambiar={setDatos} conProductos={productos.length > 0} />
       </Seccion>
 
-      <Seccion titulo="Mercancía" ayuda="Entra al inventario de la bodega y actualiza el costo de cada producto.">
+      <Seccion titulo="Mercancía" ayuda="Actualiza el costo de cada producto. Entra al inventario cuando llega a la bodega.">
         <ProductosCompra lineas={productos} proveedor={datos.proveedor} onCambiar={setProductos} />
+        {productos.length > 0 && (
+          <Casilla
+            etiqueta="La mercancía ya llegó a la bodega"
+            ayuda={datos.recibida ? 'Entra al inventario al registrar la compra.' : 'Queda pendiente por recibir: entra al inventario cuando la reciba desde la compra.'}
+            checked={datos.recibida}
+            onChange={(e) => setDatos({ ...datos, recibida: e.target.checked })}
+          />
+        )}
       </Seccion>
 
       <Seccion titulo="Gastos" ayuda="Servicios, arriendo, transporte u otros gastos de la misma factura.">

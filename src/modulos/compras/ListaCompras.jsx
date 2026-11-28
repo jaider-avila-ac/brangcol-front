@@ -8,18 +8,19 @@ import { useDemora } from '../../components/ui/useDemora'
 import { fecha, pesos } from '../../config/formato'
 import { tienePermiso, useSesion } from '../auth/useSesion'
 import { comprasApi } from './api'
-import { estadoCompra } from './textos'
+import { ESTADO_RECEPCION, estadoCompra } from './textos'
 
 export default function ListaCompras() {
   const { data: sesion } = useSesion()
   const navegar = useNavigate()
   const [texto, setTexto] = useState('')
   const [soloPendientes, setSoloPendientes] = useState(false)
+  const [porRecibir, setPorRecibir] = useState(false)
   const [pagina, setPagina] = useState(0)
   const busqueda = useDemora(texto.trim())
   const compras = useQuery({
-    queryKey: ['compras', busqueda, soloPendientes, pagina],
-    queryFn: () => comprasApi.listar({ texto: busqueda, soloPendientes, pagina }),
+    queryKey: ['compras', busqueda, soloPendientes, porRecibir, pagina],
+    queryFn: () => comprasApi.listar({ texto: busqueda, soloPendientes, porRecibir, pagina }),
     placeholderData: keepPreviousData,
   })
 
@@ -33,6 +34,10 @@ export default function ListaCompras() {
         <label className="flex items-center gap-2 text-sm">
           <input type="checkbox" checked={soloPendientes} onChange={(e) => { setSoloPendientes(e.target.checked); setPagina(0) }} className="accent-marca" />
           Solo las que se deben
+        </label>
+        <label className="flex items-center gap-2 text-sm">
+          <input type="checkbox" checked={porRecibir} onChange={(e) => { setPorRecibir(e.target.checked); setPagina(0) }} className="accent-marca" />
+          Solo las que faltan por llegar
         </label>
         {tienePermiso(sesion, 'compras:compra:gestionar') && (
           <button type="button" onClick={() => navegar('/compras/nueva')} className="inline-flex items-center gap-2 bg-marca px-4 py-2 text-sm font-medium text-sobre-marca hover:bg-marca-hover">
@@ -52,6 +57,7 @@ export default function ListaCompras() {
                   <th className="px-3 py-2 font-medium">Proveedor</th>
                   <th className="hidden px-3 py-2 font-medium md:table-cell">Fecha</th>
                   <th className="hidden px-3 py-2 font-medium sm:table-cell">Estado</th>
+                  <th className="hidden px-3 py-2 font-medium lg:table-cell">Mercancía</th>
                   <th className="px-3 py-2 text-right font-medium">Total</th>
                   <th className="px-3 py-2 text-right font-medium">Debe</th>
                 </tr>
@@ -59,7 +65,7 @@ export default function ListaCompras() {
               <tbody className="divide-y divide-borde">
                 {compras.data.content.length === 0 && (
                   <tr>
-                    <td colSpan={6} className="px-3 py-6 text-center text-suave">
+                    <td colSpan={7} className="px-3 py-6 text-center text-suave">
                       No hay compras registradas
                     </td>
                   </tr>
@@ -73,6 +79,9 @@ export default function ListaCompras() {
                     <td className="px-3 py-2">{c.proveedor}</td>
                     <td className="hidden px-3 py-2 md:table-cell">{fecha(c.fecha)}</td>
                     <td className="hidden px-3 py-2 sm:table-cell">{estadoCompra(c)}</td>
+                    <td className={'hidden px-3 py-2 lg:table-cell ' + (c.estado === 'CONFIRMADA' && (c.estadoRecepcion === 'PENDIENTE' || c.estadoRecepcion === 'PARCIAL') ? 'font-semibold text-marca' : 'text-suave')}>
+                      {c.estado === 'CONFIRMADA' ? ESTADO_RECEPCION[c.estadoRecepcion] : '—'}
+                    </td>
                     <td className="px-3 py-2 text-right">{pesos(c.total)}</td>
                     <td className="px-3 py-2 text-right font-medium">{Number(c.saldo) > 0 ? pesos(c.saldo) : '—'}</td>
                   </tr>

@@ -34,7 +34,7 @@ export default function Hoja({ documento: d, plantilla, media }) {
 
       <div className="doc-bloques">
         <div className="doc-caja">
-          <p className="etiqueta">Cliente</p>
+          <p className="etiqueta">{d.etiquetaTercero || 'Cliente'}</p>
           <p style={{ fontWeight: 600 }}>{d.cliente.nombre}</p>
           {d.cliente.documento && !d.cliente.consumidorFinal && <p>{d.cliente.documento}</p>}
           {d.cliente.direccion && <p className="doc-suave">{d.cliente.direccion}</p>}

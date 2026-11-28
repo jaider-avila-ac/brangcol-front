@@ -32,7 +32,7 @@ export default function DatosCompra({ datos, onCambiar, conProductos }) {
             <span className="text-xs font-normal text-suave">Vacío: según el plazo del proveedor</span>
           </label>
         )}
-        {conProductos && <SelectorBodega id="bodega-compra" etiqueta="Entra a la bodega" valor={datos.bodega} onCambiar={(b) => cambiar('bodega', b)} />}
+        {conProductos && <SelectorBodega id="bodega-compra" etiqueta="Bodega donde llega" valor={datos.bodega} onCambiar={(b) => cambiar('bodega', b)} />}
       </div>
     </div>
   )

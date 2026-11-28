@@ -6,6 +6,7 @@ export const comprasApi = {
       texto: filtro.texto || '',
       proveedor: filtro.proveedor || '',
       soloPendientes: Boolean(filtro.soloPendientes),
+      porRecibir: Boolean(filtro.porRecibir),
       pagina: filtro.pagina || 0,
       tamano: filtro.tamano || 20,
     })
@@ -23,4 +24,12 @@ export const comprasApi = {
   deudas: () => api.get('/compras/cuentas-por-pagar'),
   cuentaProveedor: (codigo) => api.get('/compras/cuentas-por-pagar/' + codigo),
   deProducto: (codigo) => api.get('/productos/' + codigo + '/compras'),
+  recibir: (codigo, datos) => api.post('/compras/' + codigo + '/recepciones', datos),
+  anularRecepcion: (codigo, motivo) => api.post('/compras/recepciones/' + codigo + '/anular', { motivo }),
+  ordenes: (filtro) =>
+    api.get('/compras/ordenes?texto=' + encodeURIComponent(filtro.texto || '') + '&soloPendientes=' + Boolean(filtro.soloPendientes) + '&pagina=' + (filtro.pagina || 0)),
+  orden: (codigo) => api.get('/compras/ordenes/' + codigo),
+  registrarOrden: (datos) => api.post('/compras/ordenes', datos),
+  corregirOrden: (codigo, datos) => api.put('/compras/ordenes/' + codigo, datos),
+  anularOrden: (codigo, motivo) => api.post('/compras/ordenes/' + codigo + '/anular', { motivo }),
 }

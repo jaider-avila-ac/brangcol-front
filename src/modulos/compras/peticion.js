@@ -1,9 +1,14 @@
 // Convierte el formulario de la compra en lo que espera el servidor
-export function compraAPeticion(datos, productos, gastos, pago) {
+export function compraAPeticion(datos, productos, gastos, pago, orden) {
   const lineas = []
   for (const l of productos) {
-    const linea = { item: l.item, cantidad: Number(l.cantidad), costo: l.costo === '' ? null : Number(l.costo) }
-    if (l.presentacion) {
+    const linea = { cantidad: Number(l.cantidad), costo: l.costo === '' ? null : Number(l.costo) }
+    if (l.ordenLinea) {
+      linea.ordenLinea = l.ordenLinea
+    } else {
+      linea.item = l.item
+    }
+    if (l.presentacion && !l.ordenLinea) {
       linea.presentacion = l.presentacion
     }
     lineas.push(linea)
@@ -34,5 +39,7 @@ export function compraAPeticion(datos, productos, gastos, pago) {
     abono,
     lineas,
     precios,
+    recibida: Boolean(datos.recibida),
+    orden: orden ? orden.codigo : null,
   }
 }

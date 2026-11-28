@@ -12,7 +12,7 @@ export default function DevolverCompra({ compra, onListo }) {
   const [abierto, setAbierto] = useState(false)
   const [motivo, setMotivo] = useState('')
   const [cantidades, setCantidades] = useState({})
-  const productos = compra.lineas.filter((l) => l.item && Number(l.cantidad) > Number(l.devuelta))
+  const productos = compra.lineas.filter((l) => l.item && Number(l.recibida) > Number(l.devuelta))
   const devolver = useMutation({
     mutationFn: () => {
       const lineas = []
@@ -56,7 +56,7 @@ export default function DevolverCompra({ compra, onListo }) {
               <td className="py-2 pr-3">
                 <p>{l.descripcion}</p>
                 <p className="text-xs text-suave">
-                  Puede devolver hasta {cantidad(Number(l.cantidad) - Number(l.devuelta))} {l.unidad.toLowerCase()}
+                  Puede devolver hasta {cantidad(Number(l.recibida) - Number(l.devuelta))} {l.unidad.toLowerCase()} (lo recibido)
                 </p>
               </td>
               <td className="py-2 text-right">

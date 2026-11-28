@@ -20,6 +20,11 @@ export default function LineasDetalleCompra({ compra }) {
               <tr key={l.orden}>
                 <td className="py-2 pr-3">
                   <p>{l.descripcion}</p>
+                  {l.item && compra.estadoRecepcion !== 'RECIBIDA' && (
+                    <p className={'text-xs ' + (Number(l.recibida) < Number(l.cantidad) ? 'font-semibold text-marca' : 'text-suave')}>
+                      Recibido {cantidad(l.recibida)} de {cantidad(l.cantidad)}
+                    </p>
+                  )}
                   {Number(l.devuelta) > 0 && <p className="text-xs text-suave">Devueltas: {cantidad(l.devuelta)}</p>}
                 </td>
                 <td className="py-2 pr-3 text-right">
