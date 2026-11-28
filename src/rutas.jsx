@@ -32,6 +32,7 @@ import DetalleTurno from './modulos/tesoreria/DetalleTurno'
 import TurnoCaja from './modulos/tesoreria/TurnoCaja'
 import FlujoCaja from './modulos/tesoreria/FlujoCaja'
 import MovimientosPagina from './modulos/tesoreria/MovimientosPagina'
+import ReportesPagina from './modulos/reportes/ReportesPagina'
 import ImprimirDocumento from './modulos/impresion/ImprimirDocumento'
 import CarteraPagina from './modulos/cartera/CarteraPagina'
 import DetalleRecibo from './modulos/cartera/DetalleRecibo'
@@ -73,6 +74,7 @@ const construidas = [
   { path: 'cajas/turnos/:codigo', element: <DetalleTurno /> },
   { path: 'movimientos', element: <MovimientosPagina /> },
   { path: 'flujo-caja', element: <FlujoCaja /> },
+  { path: 'reportes', element: <ReportesPagina /> },
   { path: 'venta-rapida', element: <VentaRapida /> },
   { path: 'ventas', element: <VentasPagina /> },
   { path: 'ventas/nueva', element: <FormularioVenta /> },

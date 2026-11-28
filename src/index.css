@@ -28,6 +28,17 @@
   --color-suave: color-mix(in srgb, var(--p-texto) 60%, var(--p-superficie));
 }
 
+/* Colores de las graficas (validados para daltonismo y contraste); el oscuro tiene sus propios tonos */
+:root {
+  --grafica-1: #2a5298;
+  --grafica-2: #7ba3e6;
+}
+
+:root[data-tema="oscuro"] {
+  --grafica-1: #6f9be3;
+  --grafica-2: #3a68bd;
+}
+
 @layer base {
   *,
   *::before,

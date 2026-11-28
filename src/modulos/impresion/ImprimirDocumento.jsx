@@ -5,11 +5,13 @@ import Alerta from '../../components/ui/Alerta'
 import Cargando from '../../components/ui/Cargando'
 import { carteraApi } from '../cartera/api'
 import { empresaApi } from '../empresa/api'
+import { reportesApi } from '../reportes/api'
 import { cotizacionesApi, ventasApi } from '../ventas/api'
 import EstadoCuentaImpreso from './EstadoCuentaImpreso'
 import Hoja from './Hoja'
 import { deCotizacion, deVenta } from './normalizar'
 import ReciboImpreso from './ReciboImpreso'
+import ReporteImpreso from './ReporteImpreso'
 import Tirilla from './Tirilla'
 import './impresion.css'
 
@@ -25,7 +27,10 @@ const FORMATOS = [
   { id: 'CARTA', texto: 'Carta' },
 ]
 
-function leer(tipo, codigo) {
+function leer(tipo, codigo, parametros) {
+  if (tipo === 'reporte') {
+    return reportesApi.generar(codigo, parametros.get('desde'), parametros.get('hasta'))
+  }
   if (tipo === 'cotizacion') {
     return cotizacionesApi.obtener(codigo)
   }
@@ -45,8 +50,8 @@ export default function ImprimirDocumento() {
   const formato = PAGINAS[parametros.get('formato')] ? parametros.get('formato') : 'CARTA'
   const plantilla = useQuery({ queryKey: ['documentos'], queryFn: empresaApi.documentos })
   const documento = useQuery({
-    queryKey: [tipo, codigo],
-    queryFn: () => leer(tipo, codigo),
+    queryKey: [tipo, codigo, parametros.get('desde'), parametros.get('hasta')],
+    queryFn: () => leer(tipo, codigo, parametros),
   })
   const impreso = useRef(false)
   const listo = plantilla.data && documento.data
@@ -77,11 +82,11 @@ export default function ImprimirDocumento() {
     <div className="min-h-full bg-[#e4e8ee] py-6 print:bg-white print:py-0">
       <style>{PAGINAS[formato]}</style>
       <div className="mx-auto mb-4 flex max-w-3xl flex-wrap items-center justify-center gap-2 px-4 print:hidden">
-        {FORMATOS.map((f) => (
+        {FORMATOS.filter((f) => f.id !== 'TIRILLA' || (tipo !== 'reporte' && tipo !== 'estado-cuenta')).map((f) => (
           <button
             key={f.id}
             type="button"
-            onClick={() => setParametros({ formato: f.id })}
+            onClick={() => setParametros({ ...Object.fromEntries(parametros), formato: f.id, auto: '' })}
             className={'border px-3 py-1.5 text-sm ' + (f.id === formato ? 'border-[#1f3d6e] bg-[#1f3d6e] text-white' : 'border-[#cfd6e1] bg-white text-[#1e2531]')}
           >
             {f.texto}
@@ -99,6 +104,9 @@ export default function ImprimirDocumento() {
 }
 
 function Contenido({ tipo, datos, plantilla, formato }) {
+  if (tipo === 'reporte') {
+    return <ReporteImpreso tabla={datos} plantilla={plantilla} media={formato === 'MEDIA_CARTA'} />
+  }
   if (tipo === 'recibo') {
     return <ReciboImpreso recibo={datos} plantilla={plantilla} formato={formato} />
   }
