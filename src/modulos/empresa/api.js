@@ -13,5 +13,7 @@ export const empresaApi = {
   actualizarDocumentos: (datos) => api.put('/empresa/documentos', datos),
   subirMembrete: (parte, archivo) => api.subir('/empresa/documentos/membrete/' + parte, formularioImagen(archivo)),
   quitarMembrete: (parte) => api.delete('/empresa/documentos/membrete/' + parte),
+  numeraciones: () => api.get('/empresa/numeraciones'),
+  actualizarNumeracion: (codigo, datos) => api.put('/empresa/numeraciones/' + codigo, datos),
   municipios: (buscar) => api.get('/parametros/municipios?buscar=' + encodeURIComponent(buscar)),
 }
