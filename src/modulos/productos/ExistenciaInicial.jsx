@@ -35,7 +35,6 @@ export default function ExistenciaInicial({ register, control, setValue, unidadB
   return (
     <section className="flex flex-col gap-3 border border-borde bg-superficie p-4">
       <div>
-        <p className="font-semibold">¿Ya tiene unidades?</p>
         <p className="text-xs text-suave">Opcional</p>
       </div>
       <div className="flex">
