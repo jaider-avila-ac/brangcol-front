@@ -10,6 +10,7 @@ import ProveedoresProducto from './ProveedoresProducto'
 import TableroProducto from './TableroProducto'
 import UnidadesBodega from './UnidadesBodega'
 import { nombreTipo } from './tipos'
+import ResumenProducto from './ResumenProducto'
 
 const PARTES_FORMULARIO = ['datos', 'presentaciones', 'clasificacion', 'barras']
 
@@ -18,7 +19,8 @@ export default function FichaProducto({ producto, impuestos }) {
   const { data: sesion } = useSesion()
   const ubicacion = useLocation()
   const [parametros, setParametros] = useSearchParams()
-  const secciones = useAvanceProducto(producto, sesion)
+  const avance = useAvanceProducto(producto, sesion)
+  const secciones = avance.secciones
   const pedida = parametros.get('ver')
   const activa = secciones.some((s) => s.id === pedida) ? pedida : null
   const gestiona = tienePermiso(sesion, 'productos:item:gestionar')
@@ -38,6 +40,7 @@ export default function FichaProducto({ producto, impuestos }) {
       </p>
       {creado && !activa && <Alerta tipo="exito">Producto creado</Alerta>}
       <TableroProducto secciones={secciones} activa={activa} onElegir={(id) => setParametros(id ? { ver: id } : {}, { replace: true })} />
+      {!activa && <ResumenProducto producto={producto} impuestos={impuestos} avance={avance} onCompletar={(id) => setParametros({ ver: id }, { replace: true })} />}
       {activa && (
         <div className="mt-2 flex flex-col gap-3">
           <p className="font-semibold">{secciones.find((s) => s.id === activa).texto}</p>

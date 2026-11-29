@@ -4,7 +4,7 @@ import { tienePermiso } from '../auth/useSesion'
 import { inventarioApi } from '../inventario/api'
 import { productosApi } from './api'
 import { tituloReceta } from './receta'
-import { CON_RECETA, nombreTipo } from './tipos'
+import { CON_RECETA, RECETA_OBLIGATORIA, nombreTipo } from './tipos'
 
 function cobroCompleto(producto, medida) {
   if (producto.formaCobro === 'AREA') {
@@ -26,7 +26,8 @@ function detalleCobro(producto) {
   return Number(producto.precioVenta) > 0 ? pesos(producto.precioVenta) + ' sin IVA' : 'Sin precio'
 }
 
-// Las partes de la ficha y si ya estan completas (completo null = solo consulta, sin check)
+// Las partes de la ficha y si ya estan completas (completo null = solo consulta, sin check).
+// efecto: lo que pasa mientras falte; las opcionales no afectan la venta.
 export function useAvanceProducto(producto, sesion) {
   const fisico = producto.tipo !== 'SERVICIO' && producto.tipo !== 'COMPUESTO'
   const conReceta = CON_RECETA.includes(producto.tipo)
@@ -43,18 +44,18 @@ export function useAvanceProducto(producto, sesion) {
 
   const secciones = [{ id: 'datos', texto: 'Datos básicos', icono: 'bi-pencil', completo: true, detalle: nombreTipo(producto.tipo) + ' · se mide en ' + producto.unidadSimbolo }]
   if (producto.seVende) {
-    secciones.push({ id: 'cobro', texto: 'Cómo se cobra', icono: 'bi-tag', completo: cobroCompleto(producto, medida.data), detalle: detalleCobro(producto) })
+    secciones.push({ id: 'cobro', texto: 'Cómo se cobra', icono: 'bi-tag', completo: cobroCompleto(producto, medida.data), detalle: detalleCobro(producto), efecto: 'Al vender se escribe el precio a mano' })
   }
   if (conReceta) {
     const cuantos = receta.data ? receta.data.componentes.length : 0
-    secciones.push({ id: 'receta', texto: tituloReceta(producto.tipo), icono: 'bi-diagram-3', completo: cuantos > 0, detalle: cuantos > 0 ? cuantos + ' productos' : 'Falta' })
+    secciones.push({ id: 'receta', texto: tituloReceta(producto.tipo), icono: 'bi-diagram-3', completo: cuantos > 0, opcional: !RECETA_OBLIGATORIA.includes(producto.tipo), detalle: cuantos > 0 ? cuantos + ' productos' : RECETA_OBLIGATORIA.includes(producto.tipo) ? 'Falta' : 'Material que gasta', efecto: producto.tipo === 'FABRICADO' ? 'No se puede producir' : 'No se deja vender' })
   }
   if (fisico) {
     const cuantas = producto.unidades.length
     secciones.push({ id: 'presentaciones', texto: 'Presentaciones', icono: 'bi-box', completo: cuantas > 0, opcional: true, detalle: cuantas > 0 ? producto.unidades.map((u) => u.unidadNombre.toLowerCase()).join(', ') : 'Caja, rollo, bulto...' })
   }
   if (verBodega) {
-    secciones.push({ id: 'bodega', texto: 'Unidades en bodega', icono: 'bi-boxes', completo: total > 0, detalle: total.toLocaleString('es-CO') + ' ' + producto.unidadSimbolo })
+    secciones.push({ id: 'bodega', texto: 'Unidades en bodega', icono: 'bi-boxes', completo: total > 0, detalle: total.toLocaleString('es-CO') + ' ' + producto.unidadSimbolo, efecto: producto.seVende ? 'No se deja vender hasta que entren unidades' : 'No se puede gastar hasta que entren unidades' })
   }
   if (fisico) {
     const cuantos = proveedores.data ? proveedores.data.length : 0
@@ -67,5 +68,5 @@ export function useAvanceProducto(producto, sesion) {
   if (fisico && tienePermiso(sesion, 'compras:compra:consultar')) {
     secciones.push({ id: 'compras', texto: 'Compras', icono: 'bi-cart3', completo: null, detalle: 'Historial' })
   }
-  return secciones
+  return { secciones, medida: medida.data, receta: receta.data, proveedores: proveedores.data, existencias: verBodega ? total : null }
 }
