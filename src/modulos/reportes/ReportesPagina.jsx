@@ -11,7 +11,8 @@ import TablaReporte from './TablaReporte'
 
 const CLASE = 'border border-borde bg-superficie px-3 py-2 text-sm outline-none focus:border-marca'
 
-// Informes: se elige uno, el periodo, y se ve en pantalla, se imprime o guarda en PDF o se descarga en Excel
+// Informes: arriba el grupo y el informe (la tabla queda con todo el ancho); se elige el periodo y se ve,
+// se imprime o guarda en PDF o se descarga en Excel
 export default function ReportesPagina() {
   const [parametros, setParametros] = useSearchParams()
   const disponibles = useQuery({ queryKey: ['reportes'], queryFn: reportesApi.disponibles, staleTime: 10 * 60 * 1000 })
@@ -35,6 +36,7 @@ export default function ReportesPagina() {
     grupo.reportes.push(r)
   }
   const definicion = disponibles.data.find((r) => r.nombre === elegido) || disponibles.data[0]
+  const grupo = grupos.find((g) => g.reportes.includes(definicion))
 
   function cambiar(cambios) {
     setParametros({ ver: definicion.nombre, desde, hasta, ...cambios })
@@ -43,26 +45,33 @@ export default function ReportesPagina() {
   return (
     <div className="flex flex-col gap-4">
       <Titulo descripcion="Elija un informe y el periodo. Puede verlo aquí, imprimirlo o guardarlo en PDF y descargarlo en Excel." />
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[16rem_minmax(0,1fr)]">
-        <nav className="flex flex-col gap-3 self-start border border-borde bg-superficie p-3">
+      <nav className="border border-borde bg-superficie">
+        <div className="flex overflow-x-auto border-b border-borde">
           {grupos.map((g) => (
-            <div key={g.nombre} className="flex flex-col">
-              <p className="px-2 pb-1 text-xs font-semibold text-suave uppercase">{g.nombre}</p>
-              {g.reportes.map((r) => (
-                <button
-                  key={r.nombre}
-                  type="button"
-                  onClick={() => cambiar({ ver: r.nombre })}
-                  className={'px-2 py-1.5 text-left text-sm ' + (r.nombre === definicion.nombre ? 'bg-marca text-sobre-marca' : 'hover:bg-superficie-alt')}
-                >
-                  {r.titulo}
-                </button>
-              ))}
-            </div>
+            <button
+              key={g.nombre}
+              type="button"
+              onClick={() => cambiar({ ver: g.reportes[0].nombre })}
+              className={'shrink-0 border-b-2 px-4 py-2.5 text-sm ' + (g.nombre === grupo.nombre ? 'border-marca font-semibold text-marca' : 'border-transparent text-suave hover:text-texto')}
+            >
+              {g.nombre}
+            </button>
           ))}
-        </nav>
-        <Informe definicion={definicion} desde={desde} hasta={hasta} onCambiar={cambiar} />
-      </div>
+        </div>
+        <div className="flex flex-wrap gap-1 p-2">
+          {grupo.reportes.map((r) => (
+            <button
+              key={r.nombre}
+              type="button"
+              onClick={() => cambiar({ ver: r.nombre })}
+              className={'px-3 py-1.5 text-sm ' + (r.nombre === definicion.nombre ? 'bg-marca text-sobre-marca' : 'text-texto hover:bg-superficie-alt')}
+            >
+              {r.titulo}
+            </button>
+          ))}
+        </div>
+      </nav>
+      <Informe definicion={definicion} desde={desde} hasta={hasta} onCambiar={cambiar} />
     </div>
   )
 }
