@@ -123,6 +123,11 @@ export default function FormularioProductoCampos({ producto, impuestos, tipoInic
               Lleva existencias <Ayuda tema="existencias" />
             </label>
           )}
+          {tipo === 'SIMPLE' && manejaInventario && (
+            <div className="max-w-xs">
+              <Campo id="mermaPorcentaje" etiqueta="Merma %" type="number" min="0" max="50" step="0.01" disabled={!editable} ayuda={<Ayuda tema="merma" />} error={errores.mermaPorcentaje && errores.mermaPorcentaje.message} registro={register('mermaPorcentaje', { validate: (v) => v === '' || (Number(v) >= 0 && Number(v) <= 50) || 'Entre 0 y 50' })} />
+            </div>
+          )}
         </section>
 
         <section className="grid grid-cols-1 gap-4 border border-borde bg-superficie p-4 md:grid-cols-2">

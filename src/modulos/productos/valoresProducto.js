@@ -27,6 +27,7 @@ export function valoresIniciales(producto, impuestos, tipoInicial) {
       codigosBarras: [],
       unidades: [],
       manejaInventario: true,
+      mermaPorcentaje: 0,
       inicial: { origen: 'TENIA', bodega: '', cantidad: '', presentacion: '', costo: '' },
     }
   }
@@ -45,6 +46,7 @@ export function valoresIniciales(producto, impuestos, tipoInicial) {
     incluyeImpuesto: true,
     codigosBarras: producto.codigosBarras,
     manejaInventario: producto.manejaInventario,
+    mermaPorcentaje: producto.mermaPorcentaje ?? 0,
     inicial: { origen: 'TENIA', bodega: '', cantidad: '', presentacion: '', costo: '' },
     unidades: producto.unidades.map((u) => ({
       unidad: u.unidad,
@@ -79,6 +81,7 @@ export function aPeticion(valores, impuestos) {
   const precio = Number(valores.precio || 0)
   return {
     manejaInventario: valores.manejaInventario,
+    mermaPorcentaje: valores.tipo === 'SIMPLE' && valores.manejaInventario ? Number(valores.mermaPorcentaje || 0) : 0,
     inicial: controlaInventario(valores) ? inicialAPeticion(valores.inicial) : null,
     tipo: valores.tipo,
     nombre: valores.nombre,

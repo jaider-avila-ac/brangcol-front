@@ -1,8 +1,9 @@
-export default function Campo({ etiqueta, error, registro, id, ...props }) {
+export default function Campo({ etiqueta, ayuda, error, registro, id, ...props }) {
   return (
     <div className="flex flex-col gap-1">
-      <label htmlFor={id} className="text-sm font-medium text-texto">
+      <label htmlFor={id} className="flex items-center text-sm font-medium text-texto">
         {etiqueta}
+        {ayuda}
       </label>
       <input
         id={id}
