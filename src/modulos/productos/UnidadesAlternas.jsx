@@ -1,6 +1,6 @@
-import CampoDinero from '../../components/ui/CampoDinero'
+import CampoDineroFormulario from '../../components/ui/CampoDineroFormulario'
 import Ayuda from '../../components/ui/Ayuda'
-import { Controller, useFieldArray, useWatch } from 'react-hook-form'
+import { useFieldArray, useWatch } from 'react-hook-form'
 import { useUnidades } from './useCatalogosProducto'
 
 export default function UnidadesAlternas({ control, register, unidadBase, editable }) {
@@ -51,13 +51,7 @@ export default function UnidadesAlternas({ control, register, unidadBase, editab
           <span>=</span>
           <input type="number" step="any" min="0" disabled={!editable} {...register('unidades.' + indice + '.factor', { required: true })} className={clase + ' w-24'} />
           <span>{base ? base.nombre.toLowerCase() : ''}</span>
-          <Controller
-            name={'unidades.' + indice + '.precioVenta'}
-            control={control}
-            render={({ field }) => (
-              <CampoDinero value={field.value} onChange={(e) => field.onChange(e.target.value)} placeholder="Precio de venta (opcional)" disabled={!editable} className={clase + ' w-40'} />
-            )}
-          />
+          <CampoDineroFormulario name={'unidades.' + indice + '.precioVenta'} control={control} placeholder="Precio de venta (opcional)" disabled={!editable} className={clase + ' w-40'} />
           <label className="flex items-center gap-1">
             <input type="checkbox" disabled={!editable} {...register('unidades.' + indice + '.paraCompra')} className="accent-marca" /> Se compra por {nombreDe(indice)}
           </label>

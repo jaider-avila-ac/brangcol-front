@@ -1,3 +1,4 @@
+import CampoDinero from '../../components/ui/CampoDinero'
 import { useEffect } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { useDemora } from '../../components/ui/useDemora'
@@ -79,15 +80,7 @@ export default function MedidaLinea({ linea, onCambiar }) {
         {m.forma === 'AREA' && (
           <label className="flex flex-col gap-1 text-xs text-suave">
             Valor cm²
-            <input
-              type="number"
-              min="0"
-              step="any"
-              value={m.valorCm2}
-              onChange={(e) => cambiar({ valorCm2: e.target.value })}
-              placeholder={m.valorProducto === null ? '' : String(m.valorProducto)}
-              className={CAMPO + ' w-20'}
-            />
+            <CampoDinero value={m.valorCm2} onChange={(e) => cambiar({ valorCm2: e.target.value })} placeholder={m.valorProducto === null ? '' : String(m.valorProducto)} className={CAMPO + ' w-20'} />
           </label>
         )}
       </div>

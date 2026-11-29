@@ -160,7 +160,7 @@ export default function FormularioTerceroCampos({ tercero }) {
             registro={register('esProveedor')}
           />
         </div>
-        {esCliente && <CondicionesCliente register={register} editable={editable} />}
+        {esCliente && <CondicionesCliente register={register} control={control} editable={editable} />}
         {esProveedor && <CondicionesProveedor register={register} editable={editable} />}
       </section>
 
