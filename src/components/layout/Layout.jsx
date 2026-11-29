@@ -36,7 +36,7 @@ export default function Layout() {
   }
 
   return (
-    <div className="flex h-full">
+    <div className="flex h-full overflow-hidden">
       <MenuLateral
         contraido={contraido}
         abiertoMovil={abiertoMovil}
