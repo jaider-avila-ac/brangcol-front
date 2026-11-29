@@ -129,7 +129,7 @@ function Formulario({ impuestos, anterior }) {
         ) : (
           <div className="flex flex-col gap-1">
             <BuscadorProveedor excluir={[]} onElegir={setProveedor} />
-            <p className="text-xs text-suave">Opcional. Sin proveedor la orden sirve como lista de lo que se piensa comprar; el proveedor se elige al registrar la compra.</p>
+            <p className="text-xs text-suave">Opcional: se puede elegir al comprar</p>
           </div>
         )}
       </Seccion>
