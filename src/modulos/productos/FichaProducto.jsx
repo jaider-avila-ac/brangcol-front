@@ -11,7 +11,7 @@ import TableroProducto from './TableroProducto'
 import UnidadesBodega from './UnidadesBodega'
 import { nombreTipo } from './tipos'
 
-const PARTES_FORMULARIO = ['datos', 'presentaciones', 'mas']
+const PARTES_FORMULARIO = ['datos', 'presentaciones', 'clasificacion', 'barras']
 
 // Todo lo de un producto en un tablero: cada parte se abre y se completa cuando se quiera
 export default function FichaProducto({ producto, impuestos }) {

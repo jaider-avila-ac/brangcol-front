@@ -60,8 +60,10 @@ export function useAvanceProducto(producto, sesion) {
     const cuantos = proveedores.data ? proveedores.data.length : 0
     secciones.push({ id: 'proveedores', texto: 'Proveedores', icono: 'bi-truck', completo: cuantos > 0, opcional: true, detalle: cuantos > 0 ? cuantos + ' proveedor' + (cuantos > 1 ? 'es' : '') : 'A quién se le compra' })
   }
-  const conMas = Boolean(producto.categoria || producto.marca || producto.codigosBarras.length > 0 || producto.descripcion)
-  secciones.push({ id: 'mas', texto: 'Más datos', icono: 'bi-list-ul', completo: conMas, opcional: true, detalle: 'Categoría, marca, códigos de barras' })
+  const clasificado = [producto.categoria, producto.marca].filter(Boolean).map((r) => r.nombre)
+  secciones.push({ id: 'clasificacion', texto: 'Categoría y marca', icono: 'bi-tags', completo: clasificado.length > 0, opcional: true, detalle: clasificado.length > 0 ? clasificado.join(' · ') : 'Para agrupar y buscar' })
+  const barras = producto.codigosBarras.length
+  secciones.push({ id: 'barras', texto: 'Códigos de barras', icono: 'bi-upc-scan', completo: barras > 0, opcional: true, detalle: barras > 0 ? producto.codigosBarras.join(', ') : 'Para vender con lector' })
   if (fisico && tienePermiso(sesion, 'compras:compra:consultar')) {
     secciones.push({ id: 'compras', texto: 'Compras', icono: 'bi-cart3', completo: null, detalle: 'Historial' })
   }

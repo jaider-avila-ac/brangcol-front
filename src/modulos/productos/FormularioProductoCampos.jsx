@@ -18,7 +18,7 @@ import UnidadesAlternas from './UnidadesAlternas'
 import { useCategorias, useMarcas, useUnidades } from './useCatalogosProducto'
 import { aPeticion, valoresIniciales } from './valoresProducto'
 
-// Crear pide solo lo minimo; en la ficha cada tarjeta abre una parte (seccion): datos, presentaciones o mas
+// Crear pide solo lo minimo; en la ficha cada tarjeta abre una parte (seccion): datos, presentaciones, clasificacion o barras
 export default function FormularioProductoCampos({ producto, impuestos, tipoInicial, seccion }) {
   const { data: sesion } = useSesion()
   const navegar = useNavigate()
@@ -131,7 +131,7 @@ export default function FormularioProductoCampos({ producto, impuestos, tipoInic
           </section>
         )}
 
-        {ver('mas') && (
+        {ver('clasificacion') && (
           <section className="grid grid-cols-1 gap-4 border border-borde bg-superficie p-4 md:grid-cols-2">
             <Campo id="sku" etiqueta="Código interno" placeholder="Automático" disabled={!editable} registro={register('sku')} />
             <span />
@@ -151,7 +151,12 @@ export default function FormularioProductoCampos({ producto, impuestos, tipoInic
                 </button>
               )
             )}
-            <div className="flex flex-col gap-4 md:col-span-2">
+          </section>
+        )}
+
+        {ver('barras') && (
+          <section className="border border-borde bg-superficie p-4">
+            <div className="flex flex-col gap-4">
               <Controller
                 name="codigosBarras"
                 control={control}
