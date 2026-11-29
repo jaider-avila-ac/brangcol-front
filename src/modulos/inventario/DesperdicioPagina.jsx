@@ -1,3 +1,4 @@
+import Ayuda from '../../components/ui/Ayuda'
 import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import Alerta from '../../components/ui/Alerta'
@@ -45,14 +46,17 @@ export default function DesperdicioPagina() {
 
   return (
     <div className="flex max-w-5xl flex-col gap-4">
-      <Titulo descripcion="Material dañado o sobrante. Se anota cuando se quiera y sale del inventario a su costo como pérdida por desperdicio.">Desperdicio</Titulo>
+      <Titulo descripcion="Material dañado por un error. Sale del inventario como pérdida.">Desperdicio</Titulo>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <input type="month" value={mes} onChange={(e) => e.target.value && setMes(e.target.value)} className="border border-borde bg-superficie px-3 py-2 text-sm" />
-        {puede && (
-          <Boton icono="bi-plus-lg" onClick={() => setRegistrando(true)}>
-            Registrar desperdicio
-          </Boton>
-        )}
+        <div className="flex items-center gap-1">
+          <Ayuda tema="desperdicio" />
+          {puede && (
+            <Boton icono="bi-plus-lg" onClick={() => setRegistrando(true)}>
+              Registrar desperdicio
+            </Boton>
+          )}
+        </div>
       </div>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">

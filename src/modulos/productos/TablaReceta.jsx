@@ -1,3 +1,4 @@
+import Ayuda from '../../components/ui/Ayuda'
 import { pesos } from '../../config/formato'
 import BuscadorComponente from './BuscadorComponente'
 import { costoFila, filaDesdeProducto } from './receta'
@@ -37,7 +38,11 @@ export default function TablaReceta({ filas, onCambiar, editable, excluir, rinde
             <tr>
               <th className="py-1 font-medium">Lleva</th>
               <th className="w-48 py-1 font-medium">Cantidad</th>
-              <th className="w-24 py-1 font-medium">Merma %</th>
+              <th className="w-24 py-1 font-medium">
+                <span className="inline-flex items-center">
+                  Merma % <Ayuda tema="merma" />
+                </span>
+              </th>
               <th className="hidden w-28 py-1 text-right font-medium sm:table-cell">Costo</th>
               <th className="w-8" />
             </tr>

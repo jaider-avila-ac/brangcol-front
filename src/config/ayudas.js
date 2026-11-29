@@ -62,4 +62,21 @@ export const AYUDAS = {
       { subtitulo: 'Dónde se cambian', texto: 'En Productos → Acabados y multiplicadores.' },
     ],
   },
+  desperdicio: {
+    titulo: 'Desperdicio',
+    partes: [
+      { subtitulo: 'Qué es', texto: 'Material que se pierde por un error o un daño: una impresión que salió mal, un vinilo que se arrugó, material mojado. No se puede prever.' },
+      { subtitulo: 'Cómo se registra', texto: 'Se anota cuando se quiera, con el material y la cantidad. Sale del inventario a su costo.' },
+      { subtitulo: 'En las cuentas', texto: 'Es una pérdida (gasto), no parte del costo de un trabajo.' },
+      { subtitulo: 'No confundir con merma', texto: 'La merma es la pérdida normal del proceso (refile, prueba de color). Se configura como % en las recetas y se descuenta sola.' },
+    ],
+  },
+  merma: {
+    titulo: 'Merma %',
+    partes: [
+      { subtitulo: 'Qué es', texto: 'La pérdida normal y esperada al usar el material, aunque todo salga bien. Ej. el sobrante al cortar o lo que gasta la máquina al arrancar.' },
+      { subtitulo: 'Cómo funciona', texto: 'Con 5 %, si el producto lleva 1 m, al venderlo se descuentan 1,05 m y ese costo queda en el producto.' },
+      { subtitulo: 'No confundir con desperdicio', texto: 'El desperdicio es por un error o daño y se anota aparte en Inventario → Desperdicio.' },
+    ],
+  },
 }
