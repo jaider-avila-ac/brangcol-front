@@ -178,9 +178,12 @@ export default function FormularioProductoCampos({ producto, impuestos, tipoInic
             ) : (
               <span />
             )}
+            <div className="md:col-span-2">
+              <UnidadesAlternas control={control} register={register} unidadBase={unidad} editable={editable} />
+            </div>
             {nuevo && (
               <button type="button" onClick={() => setMasOpciones(!masOpciones)} className="justify-self-start text-xs text-marca hover:underline md:col-span-2">
-                <i className={'bi ' + (masOpciones ? 'bi-dash-lg' : 'bi-plus-lg')} /> {masOpciones ? 'Menos opciones' : 'Más opciones (código, categoría, marca, presentaciones)'}
+                <i className={'bi ' + (masOpciones ? 'bi-dash-lg' : 'bi-plus-lg')} /> {masOpciones ? 'Menos opciones' : 'Más opciones (código, categoría, marca, códigos de barras)'}
               </button>
             )}
           </section>
@@ -214,7 +217,6 @@ export default function FormularioProductoCampos({ producto, impuestos, tipoInic
             )}
             <div className="flex flex-col gap-4 md:col-span-2">
               <Controller name="codigosBarras" control={control} render={({ field }) => <CodigosBarras valor={field.value} onCambiar={field.onChange} disabled={!editable} />} />
-              <UnidadesAlternas control={control} register={register} unidadBase={unidad} editable={editable} />
             </div>
           </section>
         )}
