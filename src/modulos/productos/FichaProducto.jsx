@@ -1,37 +1,28 @@
-import { Link, useSearchParams } from 'react-router'
-import Pestanas from '../../components/ui/Pestanas'
+import { Link, useLocation, useSearchParams } from 'react-router'
+import Alerta from '../../components/ui/Alerta'
 import { tienePermiso, useSesion } from '../auth/useSesion'
 import ComprasProducto from '../compras/ComprasProducto'
-import MovimientosProducto from '../inventario/MovimientosProducto'
+import { useAvanceProducto } from './avanceProducto'
 import CobroProducto from './CobroProducto'
 import EditorReceta from './EditorReceta'
 import FormularioProductoCampos from './FormularioProductoCampos'
 import ProveedoresProducto from './ProveedoresProducto'
-import { tituloReceta } from './receta'
-import { CON_RECETA, nombreTipo } from './tipos'
+import TableroProducto from './TableroProducto'
+import UnidadesBodega from './UnidadesBodega'
+import { nombreTipo } from './tipos'
 
-// Todo lo de un producto en un solo lugar: sus datos, lo que lleva y sus movimientos de inventario
+const PARTES_FORMULARIO = ['datos', 'presentaciones', 'mas']
+
+// Todo lo de un producto en un tablero: cada parte se abre y se completa cuando se quiera
 export default function FichaProducto({ producto, impuestos }) {
   const { data: sesion } = useSesion()
+  const ubicacion = useLocation()
   const [parametros, setParametros] = useSearchParams()
-  const pestanas = [{ id: 'datos', texto: 'Datos', icono: 'bi-pencil' }]
-  if (CON_RECETA.includes(producto.tipo)) {
-    pestanas.push({ id: 'receta', texto: tituloReceta(producto.tipo), icono: 'bi-diagram-3' })
-  }
-  if (producto.tipo !== 'SERVICIO' && producto.tipo !== 'COMPUESTO') {
-    pestanas.push({ id: 'proveedores', texto: 'Proveedores', icono: 'bi-truck' })
-  }
-  if (producto.tipo !== 'SERVICIO' && producto.tipo !== 'COMPUESTO' && tienePermiso(sesion, 'compras:compra:consultar')) {
-    pestanas.push({ id: 'compras', texto: 'Compras', icono: 'bi-cart3' })
-  }
-  if (producto.manejaInventario && tienePermiso(sesion, 'inventario:existencia:consultar')) {
-    pestanas.push({ id: 'movimientos', texto: 'Movimientos', icono: 'bi-arrow-left-right' })
-  }
-  if (producto.seVende) {
-    pestanas.push({ id: 'cobro', texto: 'Cobro por medida', icono: 'bi-rulers' })
-  }
+  const secciones = useAvanceProducto(producto, sesion)
   const pedida = parametros.get('ver')
-  const activa = pestanas.some((p) => p.id === pedida) ? pedida : 'datos'
+  const activa = secciones.some((s) => s.id === pedida) ? pedida : null
+  const gestiona = tienePermiso(sesion, 'productos:item:gestionar')
+  const creado = ubicacion.state && ubicacion.state.creado
 
   return (
     <div className="flex max-w-5xl flex-col gap-3">
@@ -45,13 +36,19 @@ export default function FichaProducto({ producto, impuestos }) {
           {!producto.activo && ' · inactivo'}
         </span>
       </p>
-      {pestanas.length > 1 && <Pestanas pestanas={pestanas} activa={activa} onCambiar={(id) => setParametros({ ver: id }, { replace: true })} />}
-      {activa === 'datos' && <FormularioProductoCampos producto={producto} impuestos={impuestos} />}
-      {activa === 'receta' && <EditorReceta producto={producto} editable={tienePermiso(sesion, 'productos:receta:gestionar')} />}
-      {activa === 'proveedores' && <ProveedoresProducto producto={producto} editable={tienePermiso(sesion, 'productos:item:gestionar')} />}
-      {activa === 'cobro' && <CobroProducto producto={producto} editable={tienePermiso(sesion, 'productos:item:gestionar')} />}
-      {activa === 'compras' && <ComprasProducto producto={producto} />}
-      {activa === 'movimientos' && <MovimientosProducto item={producto.codigo} unidad={producto.unidadSimbolo} />}
+      {creado && !activa && <Alerta tipo="exito">Producto creado</Alerta>}
+      <TableroProducto secciones={secciones} activa={activa} onElegir={(id) => setParametros(id ? { ver: id } : {}, { replace: true })} />
+      {activa && (
+        <div className="mt-2 flex flex-col gap-3">
+          <p className="font-semibold">{secciones.find((s) => s.id === activa).texto}</p>
+          {PARTES_FORMULARIO.includes(activa) && <FormularioProductoCampos key={activa} producto={producto} impuestos={impuestos} seccion={activa} />}
+          {activa === 'cobro' && <CobroProducto producto={producto} impuestos={impuestos} editable={gestiona} />}
+          {activa === 'receta' && <EditorReceta producto={producto} editable={tienePermiso(sesion, 'productos:receta:gestionar')} />}
+          {activa === 'bodega' && <UnidadesBodega producto={producto} />}
+          {activa === 'proveedores' && <ProveedoresProducto producto={producto} editable={gestiona} />}
+          {activa === 'compras' && <ComprasProducto producto={producto} />}
+        </div>
+      )}
     </div>
   )
 }

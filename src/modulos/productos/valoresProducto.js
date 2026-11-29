@@ -52,6 +52,7 @@ export function valoresIniciales(producto, impuestos, tipoInicial) {
       precioVenta: u.precioVenta ?? '',
       paraCompra: u.paraCompra,
       paraVenta: u.paraVenta,
+      contenidoVariable: Boolean(u.contenidoVariable),
     })),
   }
 }
@@ -97,6 +98,7 @@ export function aPeticion(valores, impuestos) {
       precioVenta: u.precioVenta === '' ? null : Number(u.precioVenta),
       paraCompra: u.paraCompra,
       paraVenta: u.paraVenta,
+      contenidoVariable: Boolean(u.contenidoVariable),
     })),
   }
 }
