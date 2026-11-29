@@ -77,15 +77,16 @@ export const AYUDAS = {
       { subtitulo: 'Qué es', texto: 'Material o producto que se pierde por un error o un daño: algo que se dañó, se venció, se rompió o se hizo mal. No se puede prever.' },
       { subtitulo: 'Cómo se registra', texto: 'Se anota cuando se quiera, con el producto y la cantidad. Sale del inventario a su costo.' },
       { subtitulo: 'En las cuentas', texto: 'Es una pérdida (gasto), no parte del costo de lo que se vende.' },
-      { subtitulo: 'No confundir con merma', texto: 'La merma es la pérdida normal del proceso, que pasa aunque todo salga bien. Se configura como % en las recetas y se descuenta sola.' },
+      { subtitulo: 'No confundir con merma', texto: 'La merma es la pérdida normal del proceso, que pasa aunque todo salga bien. Se anota aparte como Merma, con su cantidad.' },
     ],
   },
   merma: {
-    titulo: 'Merma %',
+    titulo: 'Merma',
     partes: [
       { subtitulo: 'Qué es', texto: 'La pérdida normal y esperada al usar un material, aunque todo salga bien. Ej. el sobrante al cortar una tela, lo que se evapora al cocinar, las cáscaras al pelar.' },
-      { subtitulo: 'Cómo funciona', texto: 'Con 5 %, si la receta lleva 1 kg, al venderla se descuentan 1,05 kg y ese costo queda en el producto.' },
-      { subtitulo: 'No confundir con desperdicio', texto: 'El desperdicio es por un error o daño y se anota aparte en Inventario → Desperdicio.' },
+      { subtitulo: 'Cómo se registra', texto: 'Se anota cuando ocurre, con el material y la cantidad en su unidad: kg, g, L, ml, unidades, m, cm o m². Baja del inventario a su costo.' },
+      { subtitulo: 'El porcentaje', texto: 'Muestra cuánto representa lo perdido frente a lo que había. Sirve para analizar las pérdidas; no hay que llenarlo aparte.' },
+      { subtitulo: 'No confundir con desperdicio', texto: 'El desperdicio es por un error o daño. La merma es la pérdida normal del proceso.' },
     ],
   },
 }

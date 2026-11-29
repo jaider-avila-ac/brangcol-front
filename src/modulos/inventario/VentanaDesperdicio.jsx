@@ -15,10 +15,11 @@ function hoy() {
   return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0')
 }
 
-// Material que se daño o sobro: se anota cuando se quiera y es perdida por desperdicio, sin trabajo ni cliente.
-// Primero el material, luego cuanto; la fecha y la nota solo si hacen falta.
+// Perdida opcional: merma normal o desperdicio por un error. Se anota cuando ocurre,
+// con el material y la cantidad en su unidad; la fecha y la nota solo si hacen falta.
 export default function VentanaDesperdicio({ onListo, onCerrar }) {
   const consultas = useQueryClient()
+  const [causa, setCausa] = useState('MERMA')
   const [material, setMaterial] = useState(null)
   const [cantidad, setCantidad] = useState('')
   const [en, setEn] = useState('')
@@ -36,6 +37,7 @@ export default function VentanaDesperdicio({ onListo, onCerrar }) {
         en: en || null,
         fecha: otraFecha ? dia : null,
         motivo: motivo.trim() || null,
+        causa,
       }),
     onSuccess: (respuesta) => {
       consultas.invalidateQueries({ queryKey: ['desperdicios'] })
@@ -55,12 +57,23 @@ export default function VentanaDesperdicio({ onListo, onCerrar }) {
   }
 
   return (
-    <Ventana titulo="Registrar desperdicio" ancho="max-w-xl" onCerrar={onCerrar}>
+    <Ventana titulo="Registrar pérdida" ancho="max-w-xl" onCerrar={onCerrar}>
       {(error || guardar.error) && <Alerta>{error || guardar.error.message}</Alerta>}
+
+      <div className="flex flex-wrap gap-4 text-sm">
+        <label className="flex items-center gap-2">
+          <input type="radio" name="causa" value="MERMA" checked={causa === 'MERMA'} onChange={() => setCausa('MERMA')} className="accent-marca" />
+          Merma (pérdida normal)
+        </label>
+        <label className="flex items-center gap-2">
+          <input type="radio" name="causa" value="DESPERDICIO" checked={causa === 'DESPERDICIO'} onChange={() => setCausa('DESPERDICIO')} className="accent-marca" />
+          Desperdicio (por un error)
+        </label>
+      </div>
 
       {!material ? (
         <div className="flex flex-col gap-1 text-sm">
-          <span className="font-medium">¿Qué material se desperdició?</span>
+          <span className="font-medium">¿Qué se perdió?</span>
           <BuscadorProductoVenta onElegir={elegir} />
         </div>
       ) : (
@@ -102,7 +115,7 @@ export default function VentanaDesperdicio({ onListo, onCerrar }) {
               </button>
             )}
           </div>
-          {conNota && <input value={motivo} onChange={(e) => setMotivo(e.target.value)} maxLength={300} placeholder="Ej. Se arrugó al laminar" className={CAMPO} />}
+          {conNota && <input value={motivo} onChange={(e) => setMotivo(e.target.value)} maxLength={300} placeholder="Ej. Sobrante al cortar" className={CAMPO} />}
 
           <div className="flex gap-2">
             <Boton onClick={() => guardar.mutate()} cargando={guardar.isPending} disabled={!(Number(cantidad) > 0)}>
