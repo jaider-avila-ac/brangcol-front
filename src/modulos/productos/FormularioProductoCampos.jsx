@@ -178,9 +178,9 @@ export default function FormularioProductoCampos({ producto, impuestos, tipoInic
             ) : (
               <span />
             )}
-            {nuevo && !masOpciones && (
-              <button type="button" onClick={() => setMasOpciones(true)} className="justify-self-start text-xs text-marca hover:underline md:col-span-2">
-                <i className="bi bi-plus-lg" /> Más opciones (código, categoría, marca, presentaciones)
+            {nuevo && (
+              <button type="button" onClick={() => setMasOpciones(!masOpciones)} className="justify-self-start text-xs text-marca hover:underline md:col-span-2">
+                <i className={'bi ' + (masOpciones ? 'bi-dash-lg' : 'bi-plus-lg')} /> {masOpciones ? 'Menos opciones' : 'Más opciones (código, categoría, marca, presentaciones)'}
               </button>
             )}
           </section>
