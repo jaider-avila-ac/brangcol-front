@@ -1,3 +1,4 @@
+import CampoDinero from '../../components/ui/CampoDinero'
 import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import Alerta from '../../components/ui/Alerta'
@@ -92,7 +93,7 @@ function Formulario({ producto, impuestos, inicial, editable, onGuardado, unidad
           {porUnidad && (
             <label className="flex flex-col gap-1 text-sm font-medium">
               Precio por {unidadNombre}
-              <input type="number" min="0" step="any" value={precio.precio} onChange={(e) => cambiarPrecio({ precio: e.target.value })} disabled={!editable} className={CAMPO} />
+              <CampoDinero value={precio.precio} onChange={(e) => cambiarPrecio({ precio: e.target.value })} disabled={!editable} className={CAMPO} />
             </label>
           )}
           <label className="flex flex-col gap-1 text-sm font-medium">

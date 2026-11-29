@@ -1,3 +1,4 @@
+import CampoDinero from '../../components/ui/CampoDinero'
 import AvisoPrecio from './AvisoPrecio'
 import { pesos } from '../../config/formato'
 import { valoresLinea } from './calculos'
@@ -51,7 +52,11 @@ export default function FilaVenta({ linea, impuestos, onCambiar, onQuitar }) {
           <div className="flex items-center gap-1">
             <input type="number" min="0" max={linea.maximo} step="any" value={linea.cantidad} onChange={(e) => onCambiar({ ...linea, cantidad: e.target.value })} className={CLASE + ' w-20'} />
             {(linea.presentaciones && linea.presentaciones.length > 0) || menores.length > 0 ? (
-              <select value={linea.en ? 'en:' + linea.en : linea.presentacion} onChange={(e) => onCambiar(cambiarPresentacion(linea, e.target.value))} className="border border-borde bg-superficie px-1 py-1.5 text-xs">
+              <select
+                value={linea.en ? 'en:' + linea.en : linea.presentacion}
+                onChange={(e) => onCambiar(cambiarPresentacion(linea, e.target.value))}
+                className="border border-borde bg-superficie px-1 py-1.5 text-xs"
+              >
                 <option value="">{linea.unidad}</option>
                 {(linea.presentaciones || []).map((p) => (
                   <option key={p.unidad} value={p.unidad}>
@@ -71,10 +76,7 @@ export default function FilaVenta({ linea, impuestos, onCambiar, onQuitar }) {
           {linea.maximo !== undefined && <p className="mt-1 text-xs text-suave">Faltan por facturar {linea.maximo}</p>}
         </td>
         <td className="py-2 pr-3">
-          <input
-            type="number"
-            min="0"
-            step="any"
+          <CampoDinero
             value={linea.precio}
             onChange={(e) =>
               onCambiar({

@@ -1,3 +1,4 @@
+import CampoDinero from '../../components/ui/CampoDinero'
 import { useState } from 'react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import Alerta from '../../components/ui/Alerta'
@@ -64,18 +65,31 @@ export default function FormularioPagoProveedor({ proveedor, onListo }) {
   return (
     <section className="flex flex-col gap-3 border border-borde bg-superficie p-4">
       <p className="font-semibold">Registrar pago</p>
-      {hecho && <p className="text-sm">Pago {hecho.numero} registrado por {pesos(hecho.valor)}.</p>}
+      {hecho && (
+        <p className="text-sm">
+          Pago {hecho.numero} registrado por {pesos(hecho.valor)}.
+        </p>
+      )}
       {pagar.isError && <Alerta>{pagar.error.message}</Alerta>}
       <div className="flex">
-        {[[false, 'Abonar a compras'], [true, 'Anticipo']].map(([es, texto]) => (
-          <button key={texto} type="button" disabled={!es && proveedor.pendientes.length === 0} onClick={() => setAnticipo(es)} className={'border px-4 py-2 text-sm disabled:text-suave ' + (anticipo === es ? 'border-marca bg-marca text-sobre-marca' : 'border-borde bg-superficie hover:bg-superficie-alt')}>
+        {[
+          [false, 'Abonar a compras'],
+          [true, 'Anticipo'],
+        ].map(([es, texto]) => (
+          <button
+            key={texto}
+            type="button"
+            disabled={!es && proveedor.pendientes.length === 0}
+            onClick={() => setAnticipo(es)}
+            className={'border px-4 py-2 text-sm disabled:text-suave ' + (anticipo === es ? 'border-marca bg-marca text-sobre-marca' : 'border-borde bg-superficie hover:bg-superficie-alt')}
+          >
             {texto}
           </button>
         ))}
       </div>
       <label className="flex max-w-xs flex-col gap-1 text-sm font-medium">
         Valor
-        <input type="number" min="0" step="any" value={valor} onChange={(e) => cambiarValor(e.target.value)} className={CLASE} />
+        <CampoDinero value={valor} onChange={(e) => cambiarValor(e.target.value)} className={CLASE} />
       </label>
       {!anticipo && proveedor.pendientes.length > 0 && (
         <div className="flex flex-col gap-2">
@@ -85,7 +99,7 @@ export default function FormularioPagoProveedor({ proveedor, onListo }) {
               <span>
                 {p.numero} <span className="text-xs text-suave">debe {pesos(p.saldo)}</span>
               </span>
-              <input type="number" min="0" max={p.saldo} step="any" value={abonos[p.codigo] || ''} onChange={(e) => setAbonos({ ...abonos, [p.codigo]: e.target.value })} className={CLASE + ' w-36'} />
+              <CampoDinero value={abonos[p.codigo] || ''} onChange={(e) => setAbonos({ ...abonos, [p.codigo]: e.target.value })} className={CLASE + ' w-36'} />
             </label>
           ))}
           {sobrante > 0 && <p className="text-xs text-suave">Sobran {pesos(sobrante)}: quedan como saldo a favor con el proveedor.</p>}

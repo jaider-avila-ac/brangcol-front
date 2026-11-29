@@ -1,3 +1,4 @@
+import CampoDinero from '../../components/ui/CampoDinero'
 import { useQuery } from '@tanstack/react-query'
 import Boton from '../../components/ui/Boton'
 import { tesoreriaApi } from '../tesoreria/api'
@@ -52,7 +53,7 @@ export default function GastosCompra({ gastos, impuestos, onCambiar }) {
                     <input value={g.descripcion} onChange={(e) => cambiar(indice, 'descripcion', e.target.value)} maxLength={500} placeholder="Ej. Arriendo de noviembre" className={CLASE} />
                   </td>
                   <td className="py-2 pr-3">
-                    <input type="number" min="0" step="any" value={g.valor} onChange={(e) => cambiar(indice, 'valor', e.target.value)} className={CLASE + ' w-32'} />
+                    <CampoDinero value={g.valor} onChange={(e) => cambiar(indice, 'valor', e.target.value)} className={CLASE + ' w-32'} />
                   </td>
                   <td className="py-2 pr-3">
                     <select value={g.impuesto} onChange={(e) => cambiar(indice, 'impuesto', e.target.value)} className={CLASE}>

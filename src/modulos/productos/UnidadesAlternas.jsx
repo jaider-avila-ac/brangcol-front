@@ -1,5 +1,6 @@
+import CampoDinero from '../../components/ui/CampoDinero'
 import Ayuda from '../../components/ui/Ayuda'
-import { useFieldArray, useWatch } from 'react-hook-form'
+import { Controller, useFieldArray, useWatch } from 'react-hook-form'
 import { useUnidades } from './useCatalogosProducto'
 
 export default function UnidadesAlternas({ control, register, unidadBase, editable }) {
@@ -50,7 +51,13 @@ export default function UnidadesAlternas({ control, register, unidadBase, editab
           <span>=</span>
           <input type="number" step="any" min="0" disabled={!editable} {...register('unidades.' + indice + '.factor', { required: true })} className={clase + ' w-24'} />
           <span>{base ? base.nombre.toLowerCase() : ''}</span>
-          <input type="number" min="0" placeholder="Precio de venta (opcional)" disabled={!editable} {...register('unidades.' + indice + '.precioVenta')} className={clase + ' w-40'} />
+          <Controller
+            name={'unidades.' + indice + '.precioVenta'}
+            control={control}
+            render={({ field }) => (
+              <CampoDinero value={field.value} onChange={(e) => field.onChange(e.target.value)} placeholder="Precio de venta (opcional)" disabled={!editable} className={clase + ' w-40'} />
+            )}
+          />
           <label className="flex items-center gap-1">
             <input type="checkbox" disabled={!editable} {...register('unidades.' + indice + '.paraCompra')} className="accent-marca" /> Se compra por {nombreDe(indice)}
           </label>
@@ -58,7 +65,8 @@ export default function UnidadesAlternas({ control, register, unidadBase, editab
             <input type="checkbox" disabled={!editable} {...register('unidades.' + indice + '.paraVenta')} className="accent-marca" /> Se vende por {nombreDe(indice)}
           </label>
           <label className="flex items-center gap-1">
-            <input type="checkbox" disabled={!editable} {...register('unidades.' + indice + '.contenidoVariable')} className="accent-marca" /> Cada {nombreDe(indice)} trae distinto <Ayuda tema="cantidadVariable" />
+            <input type="checkbox" disabled={!editable} {...register('unidades.' + indice + '.contenidoVariable')} className="accent-marca" /> Cada {nombreDe(indice)} trae distinto{' '}
+            <Ayuda tema="cantidadVariable" />
           </label>
           {editable && (
             <button type="button" onClick={() => remove(indice)} className="px-2 text-suave hover:text-texto" aria-label="Quitar">

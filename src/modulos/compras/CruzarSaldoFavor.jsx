@@ -1,3 +1,4 @@
+import CampoDinero from '../../components/ui/CampoDinero'
 import { useState } from 'react'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import Alerta from '../../components/ui/Alerta'
@@ -29,7 +30,12 @@ export default function CruzarSaldoFavor({ compra, onListo }) {
       <p className="text-sm text-suave">Tiene {pesos(disponible)} a favor con este proveedor.</p>
       {cruzar.isError && <Alerta>{cruzar.error.message}</Alerta>}
       <div className="flex flex-wrap items-center gap-2">
-        <input type="number" min="0" max={maximo} step="any" value={valor} onChange={(e) => setValor(e.target.value)} placeholder={String(maximo)} className="w-40 border border-borde bg-superficie px-3 py-2 text-sm outline-none focus:border-marca" />
+        <CampoDinero
+          value={valor}
+          onChange={(e) => setValor(e.target.value)}
+          placeholder={String(maximo)}
+          className="w-40 border border-borde bg-superficie px-3 py-2 text-sm outline-none focus:border-marca"
+        />
         <Boton variante="secundario" onClick={() => setValor(String(maximo))}>
           Todo
         </Boton>

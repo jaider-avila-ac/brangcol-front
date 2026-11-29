@@ -1,3 +1,4 @@
+import CampoDinero from '../../components/ui/CampoDinero'
 import { useEffect, useRef, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link, useNavigate, useSearchParams } from 'react-router'
@@ -169,7 +170,12 @@ function Formulario({ bodegaInicial, impuestos, orden }) {
         {credito && (
           <label className="flex max-w-xs flex-col gap-1 text-sm font-medium">
             Valor del abono
-            <input type="number" min="0" step="any" value={pago.abono} onChange={(e) => setPago({ ...pago, abono: e.target.value })} placeholder="0" className="border border-borde bg-superficie px-3 py-2 text-sm outline-none focus:border-marca" />
+            <CampoDinero
+              value={pago.abono}
+              onChange={(e) => setPago({ ...pago, abono: e.target.value })}
+              placeholder="0"
+              className="border border-borde bg-superficie px-3 py-2 text-sm outline-none focus:border-marca"
+            />
           </label>
         )}
         {(!credito || Number(pago.abono) > 0) && <SalidaDinero valor={pago} onCambiar={setPago} />}
@@ -177,7 +183,13 @@ function Formulario({ bodegaInicial, impuestos, orden }) {
       </Seccion>
 
       <Seccion titulo="Observaciones">
-        <textarea value={datos.observaciones} onChange={(e) => setDatos({ ...datos, observaciones: e.target.value })} maxLength={1000} rows={2} className="border border-borde bg-superficie px-3 py-2 text-sm outline-none focus:border-marca" />
+        <textarea
+          value={datos.observaciones}
+          onChange={(e) => setDatos({ ...datos, observaciones: e.target.value })}
+          maxLength={1000}
+          rows={2}
+          className="border border-borde bg-superficie px-3 py-2 text-sm outline-none focus:border-marca"
+        />
       </Seccion>
 
       {registrar.isError && <Alerta>{registrar.error.message}</Alerta>}

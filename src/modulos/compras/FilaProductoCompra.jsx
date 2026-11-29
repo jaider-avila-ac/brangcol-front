@@ -1,3 +1,4 @@
+import CampoDinero from '../../components/ui/CampoDinero'
 import { pesos } from '../../config/formato'
 import { subtotalProducto } from './calculos'
 
@@ -43,12 +44,16 @@ export default function FilaProductoCompra({ linea, onCambiar, onQuitar }) {
             Trae
             <input type="number" min="0" step="any" value={linea.contenido} onChange={(e) => onCambiar({ ...linea, contenido: e.target.value })} className={CLASE + ' w-20'} />
             {linea.unidad}
-            {Number(linea.cantidad) > 0 && Number(linea.contenido) > 0 && <span>= {Math.round(Number(linea.cantidad) * Number(linea.contenido) * 100) / 100} {linea.unidad}</span>}
+            {Number(linea.cantidad) > 0 && Number(linea.contenido) > 0 && (
+              <span>
+                = {Math.round(Number(linea.cantidad) * Number(linea.contenido) * 100) / 100} {linea.unidad}
+              </span>
+            )}
           </div>
         )}
       </td>
       <td className="py-2 pr-3">
-        <input type="number" min="0" step="any" value={linea.costo} onChange={(e) => onCambiar({ ...linea, costo: e.target.value })} className={CLASE + ' w-32'} />
+        <CampoDinero value={linea.costo} onChange={(e) => onCambiar({ ...linea, costo: e.target.value })} className={CLASE + ' w-32'} />
       </td>
       <td className="py-2 pr-3 text-suave">{Number(linea.tarifa) > 0 ? Number(linea.tarifa) + ' %' : 'Sin IVA'}</td>
       <td className="py-2 pr-3 text-right">{pesos(subtotalProducto(linea))}</td>

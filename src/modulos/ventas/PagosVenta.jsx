@@ -1,3 +1,4 @@
+import CampoDinero from '../../components/ui/CampoDinero'
 import { useEffect } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { pesos } from '../../config/formato'
@@ -65,15 +66,7 @@ export default function PagosVenta({ pagos, total, exacto, libre, conCuenta, con
                 </option>
               ))}
             </select>
-            <input
-              type="number"
-              min="0"
-              step="any"
-              value={p.valor}
-              onChange={(e) => cambiar({ ...p, valor: e.target.value, resto: false })}
-              className={CLASE + ' w-32'}
-              aria-label="Valor"
-            />
+            <CampoDinero value={p.valor} onChange={(e) => cambiar({ ...p, valor: e.target.value, resto: false })} className={CLASE + ' w-32'} aria-label="Valor" />
             {medio && medio.requiereReferencia && (
               <input value={p.referencia} onChange={(e) => cambiar({ ...p, referencia: e.target.value })} maxLength={60} placeholder="Referencia" className={CLASE + ' w-32'} />
             )}
@@ -103,14 +96,16 @@ export default function PagosVenta({ pagos, total, exacto, libre, conCuenta, con
         <div className="flex flex-wrap items-center gap-3 border-t border-borde pt-2">
           <label className="flex items-center gap-2 text-sm">
             Con cuánto paga
-            <input type="number" min="0" step="any" value={recibido} onChange={(e) => onRecibido(e.target.value)} className={CLASE + ' w-32'} />
+            <CampoDinero value={recibido} onChange={(e) => onRecibido(e.target.value)} className={CLASE + ' w-32'} />
           </label>
-          {numero(recibido) > 0 && (
-            <p className={'text-sm font-semibold ' + (cambio < 0 ? 'text-marca' : '')}>{cambio < 0 ? 'Faltan ' + pesos(-cambio) : 'Cambio: ' + pesos(cambio)}</p>
-          )}
+          {numero(recibido) > 0 && <p className={'text-sm font-semibold ' + (cambio < 0 ? 'text-marca' : '')}>{cambio < 0 ? 'Faltan ' + pesos(-cambio) : 'Cambio: ' + pesos(cambio)}</p>}
         </div>
       )}
-      {exacto && Math.abs(suma - total) >= 0.01 && <p className="text-xs font-semibold text-marca">Los pagos suman {pesos(suma)} y el total es {pesos(total)}</p>}
+      {exacto && Math.abs(suma - total) >= 0.01 && (
+        <p className="text-xs font-semibold text-marca">
+          Los pagos suman {pesos(suma)} y el total es {pesos(total)}
+        </p>
+      )}
     </div>
   )
 }

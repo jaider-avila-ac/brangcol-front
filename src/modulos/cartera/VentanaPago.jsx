@@ -1,3 +1,4 @@
+import CampoDinero from '../../components/ui/CampoDinero'
 import { useState } from 'react'
 import { useMutation } from '@tanstack/react-query'
 import Alerta from '../../components/ui/Alerta'
@@ -113,10 +114,7 @@ export default function VentanaPago({ cliente, facturas, anticipo, preferida, on
                       <td className="px-3 py-2 text-right">{pesos(f.saldo)}</td>
                       <td className="px-3 py-1.5 text-right">
                         {aMano ? (
-                          <input
-                            type="number"
-                            min="0"
-                            step="any"
+                          <CampoDinero
                             value={reparto[f.codigo] || ''}
                             onChange={(e) => setReparto({ ...reparto, [f.codigo]: e.target.value })}
                             className={CLASE + ' w-32 text-right ' + (numero(reparto[f.codigo]) > Number(f.saldo) ? 'border-marca' : '')}
@@ -151,7 +149,11 @@ export default function VentanaPago({ cliente, facturas, anticipo, preferida, on
         <dt className="text-suave">Queda a favor</dt>
         <dd className="text-right">{pesos(Math.max(aFavor, 0))}</dd>
       </dl>
-      {aMano && aplicado > valor && <Alerta>Lo repartido ({pesos(aplicado)}) es más de lo que pagó ({pesos(valor)}).</Alerta>}
+      {aMano && aplicado > valor && (
+        <Alerta>
+          Lo repartido ({pesos(aplicado)}) es más de lo que pagó ({pesos(valor)}).
+        </Alerta>
+      )}
       {aMano && excedida && <Alerta>A una factura le aplicó más de lo que debe.</Alerta>}
       {registrar.isError && <Alerta>{registrar.error.message}</Alerta>}
 

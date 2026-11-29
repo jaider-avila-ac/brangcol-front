@@ -1,3 +1,4 @@
+import CampoDinero from '../../components/ui/CampoDinero'
 import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import Alerta from '../../components/ui/Alerta'
@@ -69,7 +70,13 @@ function TarjetaCaja({ caja, onAbierto, onCerrar }) {
             <label htmlFor={'base-' + caja.caja} className="text-sm font-medium">
               Base de efectivo
             </label>
-            <input id={'base-' + caja.caja} type="number" min="0" step="any" value={base} onChange={(e) => setBase(e.target.value)} placeholder="0" className="w-40 border border-borde bg-superficie px-3 py-2 text-sm outline-none focus:border-marca" />
+            <CampoDinero
+              id={'base-' + caja.caja}
+              value={base}
+              onChange={(e) => setBase(e.target.value)}
+              placeholder="0"
+              className="w-40 border border-borde bg-superficie px-3 py-2 text-sm outline-none focus:border-marca"
+            />
           </div>
           <Boton icono="bi-unlock" cargando={abrir.isPending} onClick={() => abrir.mutate()}>
             Abrir turno

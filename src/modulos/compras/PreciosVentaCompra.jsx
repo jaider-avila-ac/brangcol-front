@@ -1,3 +1,4 @@
+import CampoDinero from '../../components/ui/CampoDinero'
 import { pesos } from '../../config/formato'
 import { costoBase, margen } from './calculos'
 
@@ -41,7 +42,7 @@ export default function PreciosVentaCompra({ lineas, editable, onCambiar }) {
                 <td className="py-2 pr-3 text-right">{textoMargen(margen(l.precioVenta, costo))}</td>
                 {editable && (
                   <td className="py-2 pr-3">
-                    <input type="number" min="0" step="any" value={l.precioNuevo} onChange={(e) => cambiar(indice, e.target.value)} placeholder="Igual" className={CLASE} />
+                    <CampoDinero value={l.precioNuevo} onChange={(e) => cambiar(indice, e.target.value)} placeholder="Igual" className={CLASE} />
                   </td>
                 )}
                 {editable && <td className="py-2 text-right">{l.precioNuevo === '' ? '—' : textoMargen(margen(l.precioNuevo, costo))}</td>}

@@ -1,3 +1,4 @@
+import CampoDinero from '../../components/ui/CampoDinero'
 import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import Alerta from '../../components/ui/Alerta'
@@ -97,7 +98,7 @@ export default function ProveedoresProducto({ producto, editable }) {
                 </button>
               </div>
               <input value={codigo} onChange={(e) => setCodigo(e.target.value)} maxLength={40} placeholder="Su código (opcional)" className={clase} />
-              <input type="number" min="0" step="any" value={costo} onChange={(e) => setCosto(e.target.value)} placeholder={'Costo por ' + producto.unidadSimbolo + ' (opcional)'} className={clase} />
+              <CampoDinero value={costo} onChange={(e) => setCosto(e.target.value)} placeholder={'Costo por ' + producto.unidadSimbolo + ' (opcional)'} className={clase} />
               <div className="md:col-span-4">
                 <Boton icono="bi-check-lg" cargando={guardar.isPending} onClick={() => guardar.mutate()}>
                   Agregar

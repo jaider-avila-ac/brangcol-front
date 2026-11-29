@@ -21,7 +21,7 @@ export function valoresIniciales(producto, impuestos, tipoInicial) {
       marca: '',
       unidad: '94',
       permiteFraccion: false,
-      impuesto: impuestos && impuestos.length > 0 ? impuestos[0].codigo : '',
+      impuesto: '',
       precio: '',
       incluyeImpuesto: true,
       codigosBarras: [],

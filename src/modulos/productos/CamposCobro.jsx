@@ -1,3 +1,4 @@
+import CampoDinero from '../../components/ui/CampoDinero'
 import Ayuda from '../../components/ui/Ayuda'
 import { pesos } from '../../config/formato'
 
@@ -75,7 +76,7 @@ export default function CamposCobro({ datos, onCambiar, unidad, unidadNombre, ma
         <section className="flex flex-col gap-4 border border-borde bg-superficie p-4">
           <label className="flex max-w-xs flex-col gap-1 text-sm font-medium">
             Valor del cm²
-            <input type="number" min="0" step="any" value={datos.valorCm2} onChange={(e) => cambiar({ valorCm2: e.target.value })} disabled={!editable} placeholder="Ej. 2" className={CAMPO} />
+            <CampoDinero value={datos.valorCm2} onChange={(e) => cambiar({ valorCm2: e.target.value })} disabled={!editable} placeholder="Ej. 2" className={CAMPO} />
             <span className="text-xs font-normal text-suave">Se puede cambiar al cotizar</span>
           </label>
           <CostoCm2 unidad={unidad} costoUnidad={costoUnidad} anchoFijo={Number(datos.anchoFijo)} valor={Number(datos.valorCm2)} />

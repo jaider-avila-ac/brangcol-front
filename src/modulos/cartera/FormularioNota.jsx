@@ -1,3 +1,4 @@
+import CampoDinero from '../../components/ui/CampoDinero'
 import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
@@ -133,18 +134,29 @@ function Formulario({ venta, tipo, impuestos }) {
               ))}
             </tbody>
           </table>
-          <Casilla etiqueta="Los productos vuelven al inventario" ayuda="Márquelo si el cliente los devolvió y están en buen estado" checked={devuelve} onChange={(e) => setDevuelve(e.target.checked)} />
+          <Casilla
+            etiqueta="Los productos vuelven al inventario"
+            ayuda="Márquelo si el cliente los devolvió y están en buen estado"
+            checked={devuelve}
+            onChange={(e) => setDevuelve(e.target.checked)}
+          />
         </Seccion>
       ) : (
         <Seccion titulo="Valor de la nota">
           <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
             <label className="flex flex-col gap-1 text-sm font-medium md:col-span-2">
               Descripción
-              <input value={libre.descripcion} onChange={(e) => setLibre({ ...libre, descripcion: e.target.value })} maxLength={500} placeholder={credito ? 'Ej. Rebaja acordada' : 'Ej. Intereses de mora'} className={CLASE + ' px-3 py-2'} />
+              <input
+                value={libre.descripcion}
+                onChange={(e) => setLibre({ ...libre, descripcion: e.target.value })}
+                maxLength={500}
+                placeholder={credito ? 'Ej. Rebaja acordada' : 'Ej. Intereses de mora'}
+                className={CLASE + ' px-3 py-2'}
+              />
             </label>
             <label className="flex flex-col gap-1 text-sm font-medium">
               Valor sin IVA
-              <input type="number" min="0" step="any" value={libre.valor} onChange={(e) => setLibre({ ...libre, valor: e.target.value })} className={CLASE + ' px-3 py-2'} />
+              <CampoDinero value={libre.valor} onChange={(e) => setLibre({ ...libre, valor: e.target.value })} className={CLASE + ' px-3 py-2'} />
             </label>
             <label className="flex flex-col gap-1 text-sm font-medium">
               IVA

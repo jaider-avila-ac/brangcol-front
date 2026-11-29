@@ -1,3 +1,4 @@
+import CampoDinero from '../../components/ui/CampoDinero'
 import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import Alerta from '../../components/ui/Alerta'
@@ -39,7 +40,12 @@ export default function FormularioCaja({ caja, onListo }) {
       {!caja && (
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
           {Object.keys(TIPOS_CAJA).map((t) => (
-            <button key={t} type="button" onClick={() => cambiar('tipo', t)} className={'border px-3 py-2 text-left text-sm ' + (datos.tipo === t ? 'border-marca bg-marca text-sobre-marca' : 'border-borde hover:bg-superficie-alt')}>
+            <button
+              key={t}
+              type="button"
+              onClick={() => cambiar('tipo', t)}
+              className={'border px-3 py-2 text-left text-sm ' + (datos.tipo === t ? 'border-marca bg-marca text-sobre-marca' : 'border-borde hover:bg-superficie-alt')}
+            >
               {TIPOS_CAJA[t]}
             </button>
           ))}
@@ -47,7 +53,13 @@ export default function FormularioCaja({ caja, onListo }) {
       )}
       <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
         <Campo etiqueta="Nombre">
-          <input value={datos.nombre} onChange={(e) => cambiar('nombre', e.target.value)} maxLength={80} placeholder={datos.tipo === 'BANCO' ? 'Ej. Bancolombia ahorros' : 'Ej. Caja 2'} className={clase} />
+          <input
+            value={datos.nombre}
+            onChange={(e) => cambiar('nombre', e.target.value)}
+            maxLength={80}
+            placeholder={datos.tipo === 'BANCO' ? 'Ej. Bancolombia ahorros' : 'Ej. Caja 2'}
+            className={clase}
+          />
         </Campo>
         {datos.tipo === 'BANCO' && (
           <>
@@ -77,7 +89,7 @@ export default function FormularioCaja({ caja, onListo }) {
         )}
         {datos.tipo === 'CAJA_MENOR' && (
           <Campo etiqueta="Monto del fondo">
-            <input type="number" min="0" step="any" value={datos.montoFondo} onChange={(e) => cambiar('montoFondo', e.target.value)} className={clase} />
+            <CampoDinero value={datos.montoFondo} onChange={(e) => cambiar('montoFondo', e.target.value)} className={clase} />
           </Campo>
         )}
       </div>

@@ -1,3 +1,4 @@
+import CampoDinero from '../../components/ui/CampoDinero'
 import { useState } from 'react'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import Alerta from '../../components/ui/Alerta'
@@ -91,7 +92,7 @@ export default function VentanaMovimiento({ tipo, onListo, onCerrar }) {
         )}
         <label className="flex flex-col gap-1 text-sm font-medium">
           Valor
-          <input type="number" min="0" step="any" value={datos.valor} onChange={cambiar('valor')} autoFocus className={CLASE} />
+          <CampoDinero value={datos.valor} onChange={cambiar('valor')} autoFocus className={CLASE} />
           {Number(datos.valor) > 0 && <span className="text-xs font-normal text-suave">{pesos(datos.valor)}</span>}
         </label>
         <label className="flex flex-col gap-1 text-sm font-medium">
@@ -155,7 +156,13 @@ export default function VentanaMovimiento({ tipo, onListo, onCerrar }) {
         )}
         <label className="flex flex-col gap-1 text-sm font-medium sm:col-span-2">
           {tipo === 'TRASLADO' ? 'Descripción (opcional)' : 'Descripción'}
-          <input value={datos.descripcion} onChange={cambiar('descripcion')} maxLength={300} placeholder={tipo === 'GASTO' ? 'Ej. Energía de noviembre' : tipo === 'INGRESO' ? 'Ej. Intereses del CDT' : 'Ej. Consignación del efectivo'} className={CLASE} />
+          <input
+            value={datos.descripcion}
+            onChange={cambiar('descripcion')}
+            maxLength={300}
+            placeholder={tipo === 'GASTO' ? 'Ej. Energía de noviembre' : tipo === 'INGRESO' ? 'Ej. Intereses del CDT' : 'Ej. Consignación del efectivo'}
+            className={CLASE}
+          />
         </label>
       </div>
       {guardar.isError && <Alerta>{guardar.error.message}</Alerta>}

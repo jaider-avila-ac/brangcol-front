@@ -1,3 +1,4 @@
+import CampoDinero from '../../components/ui/CampoDinero'
 import { cantidad } from '../../config/formato'
 import BuscadorExistencia from './BuscadorExistencia'
 import UnidadLinea from './UnidadLinea'
@@ -90,7 +91,7 @@ export default function LineasInventario({ lineas, onCambiar, bodega, conSentido
                   {conCosto && (
                     <td className="py-2 pr-3">
                       {l.sentido === 'ENTRADA' ? (
-                        <input type="number" min="0" step="any" value={l.costo} onChange={(e) => cambiar(indice, 'costo', e.target.value)} placeholder="Costo actual" className={clase + ' w-32'} />
+                        <CampoDinero value={l.costo} onChange={(e) => cambiar(indice, 'costo', e.target.value)} placeholder="Costo actual" className={clase + ' w-32'} />
                       ) : (
                         <span className="text-xs text-suave">Al costo actual</span>
                       )}

@@ -1,3 +1,4 @@
+import CampoDinero from '../../components/ui/CampoDinero'
 import { useState } from 'react'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import Alerta from '../../components/ui/Alerta'
@@ -85,7 +86,7 @@ export default function VentanaSaldoFavor({ cliente, saldo, facturas, devolver, 
       )}
       <label className="flex flex-col gap-1 text-sm font-medium">
         Valor
-        <input type="number" min="0" step="any" value={valor} onChange={(e) => setValor(e.target.value)} className={CLASE} />
+        <CampoDinero value={valor} onChange={(e) => setValor(e.target.value)} className={CLASE} />
         <span className="text-xs font-normal text-suave">Máximo {pesos(maximo)}</span>
       </label>
       {guardar.isError && <Alerta>{guardar.error.message}</Alerta>}
