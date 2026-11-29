@@ -9,9 +9,9 @@ import { productosApi } from './api'
 const CAMPO = 'border border-borde bg-superficie px-2 py-1.5 text-sm outline-none focus:border-marca'
 
 const FORMAS = [
-  { valor: 'UNIDAD', texto: 'Por unidad', ayuda: 'Como siempre: precio por unidad o presentación' },
-  { valor: 'AREA', texto: 'Por centímetro cuadrado', ayuda: 'Vinilo, banner, lona: ancho x largo x valor del cm²' },
-  { valor: 'MEDIDA_FIJA', texto: 'Por tamaño fijo', ayuda: 'Acrílico, borrador positivo: cada tamaño con su precio' },
+  { valor: 'UNIDAD', texto: 'Por unidad', ayuda: 'Precio fijo por unidad' },
+  { valor: 'AREA', texto: 'Por cm²', ayuda: 'Vinilo, banner, lona' },
+  { valor: 'MEDIDA_FIJA', texto: 'Por tamaño', ayuda: 'Acrílico: cada tamaño con su precio' },
 ]
 
 // Como se cobra el producto al venderlo o cotizarlo
@@ -36,10 +36,10 @@ function CostoCm2({ producto, costoUnidad, anchoRollo, valor }) {
   let detalle = ''
   if (producto.unidad === 'MTR' && anchoRollo > 0) {
     costo = Number(costoUnidad) / (anchoRollo * 100)
-    detalle = 'el metro del rollo de ' + anchoRollo + ' cm cuesta ' + pesos(costoUnidad)
+    detalle = 'metro a ' + pesos(costoUnidad)
   } else if (producto.unidad === 'MTK') {
     costo = Number(costoUnidad) / 10000
-    detalle = 'el metro cuadrado cuesta ' + pesos(costoUnidad)
+    detalle = 'm² a ' + pesos(costoUnidad)
   }
   if (costo === null) {
     return null
@@ -48,7 +48,7 @@ function CostoCm2({ producto, costoUnidad, anchoRollo, valor }) {
   return (
     <p className="text-sm">
       Costo del cm²: <span className="font-semibold">$ {texto}</span> <span className="text-xs text-suave">({detalle})</span>
-      {valor > 0 && <span className="block text-xs text-suave">Vendido a {valor} el cm² es {(valor / costo).toLocaleString('es-CO', { maximumFractionDigits: 1 })} veces el costo.</span>}
+      {valor > 0 && <span className="block text-xs text-suave">Se vende a {(valor / costo).toLocaleString('es-CO', { maximumFractionDigits: 1 })} veces el costo</span>}
     </p>
   )
 }
@@ -98,7 +98,7 @@ function Formulario({ producto, inicial, multiplicadores, editable }) {
   return (
     <div className="flex flex-col gap-4">
       {guardar.isError && <Alerta>{guardar.error.message}</Alerta>}
-      {guardado && <Alerta tipo="exito">Guardado. Al venderlo o cotizarlo se piden sus medidas.</Alerta>}
+      {guardado && <Alerta tipo="exito">Guardado</Alerta>}
 
       <section className="flex flex-col gap-3 border border-borde bg-superficie p-4">
         <p className="font-semibold">¿Cómo se cobra?</p>
@@ -121,27 +121,25 @@ function Formulario({ producto, inicial, multiplicadores, editable }) {
       {datos.formaCobro === 'AREA' && (
         <section className="flex flex-col gap-4 border border-borde bg-superficie p-4">
           <label className="flex max-w-xs flex-col gap-1 text-sm font-medium">
-            Valor del centímetro cuadrado
+            Valor del cm²
             <input type="number" min="0" step="any" value={datos.valorCm2} onChange={(e) => cambiar({ valorCm2: e.target.value })} disabled={!editable} placeholder="Ej. 2" className={CAMPO} />
-            <span className="text-xs font-normal text-suave">Al cotizar se puede cambiar (por ejemplo a 1.7) solo para esa venta.</span>
+            <span className="text-xs font-normal text-suave">Se puede cambiar al cotizar</span>
           </label>
           <CostoCm2 producto={producto} costoUnidad={inicial.costoUnidad} anchoRollo={datos.enRollo ? Number(datos.anchoRollo) : 0} valor={Number(datos.valorCm2)} />
 
           <div className="flex flex-col gap-2">
             <label className="flex items-center gap-2 text-sm">
               <input type="checkbox" checked={datos.enRollo} onChange={(e) => cambiar({ enRollo: e.target.checked })} disabled={!editable} className="accent-marca" />
-              Viene en rollo de ancho fijo
+              Es un rollo
             </label>
             {datos.enRollo && (
               <div className="flex flex-col gap-1 pl-6">
                 <label className="flex max-w-xs flex-col gap-1 text-sm font-medium">
-                  Ancho del rollo en centímetros
+                  Ancho (cm)
                   <input type="number" min="1" step="any" value={datos.anchoRollo} onChange={(e) => cambiar({ anchoRollo: e.target.value })} disabled={!editable} placeholder="Ej. 120" className={CAMPO} />
                 </label>
-                <p className="text-xs text-suave">
-                  Al vender solo se pide el largo. Se cobra siempre el ancho completo del rollo: si el rollo es de 120 y se imprime 115 x 80, se cobra 120 x 80. El inventario baja en metros de largo.
-                </p>
-                {!enMetros && <p className="text-xs text-marca">Para manejarlo en rollo cambie la unidad del producto a metro en la pestaña Datos.</p>}
+                <p className="text-xs text-suave">Se cobra todo el ancho. Al vender se pide el largo.</p>
+                {!enMetros && <p className="text-xs text-marca">La unidad del producto debe ser metro (pestaña Datos)</p>}
               </div>
             )}
           </div>
@@ -149,11 +147,9 @@ function Formulario({ producto, inicial, multiplicadores, editable }) {
           <div className="flex flex-col gap-1">
             <label className="flex items-center gap-2 text-sm">
               <input type="checkbox" checked={datos.usaMultiplicadores} onChange={(e) => cambiar({ usaMultiplicadores: e.target.checked })} disabled={!editable} className="accent-marca" />
-              Mostrar precios con multiplicadores
+              Usar multiplicadores
             </label>
-            <p className="pl-6 text-xs text-suave">
-              Al cotizar muestra la base multiplicada por {multiplicadores.map((m) => 'x' + Number(m)).join(', ')} para elegir uno. Los multiplicadores se cambian en Productos → Acabados y multiplicadores.
-            </p>
+            <p className="pl-6 text-xs text-suave">{multiplicadores.map((m) => 'x' + Number(m)).join(', ')}</p>
           </div>
         </section>
       )}
@@ -162,7 +158,7 @@ function Formulario({ producto, inicial, multiplicadores, editable }) {
         <section className="flex flex-col gap-3 border border-borde bg-superficie p-4">
           <div>
             <p className="font-semibold">Tamaños y precios</p>
-            <p className="text-xs text-suave">Se cobra el precio del tamaño, sin multiplicar. Medidas en centímetros.</p>
+            <p className="text-xs text-suave">Medidas en cm</p>
           </div>
           <table className="w-full max-w-xl text-sm">
             <thead className="text-left text-xs text-suave">

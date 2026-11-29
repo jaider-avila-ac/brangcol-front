@@ -90,7 +90,7 @@ export default function MedidaLinea({ linea, onCambiar }) {
         ) : (
           <>
             <label className="flex flex-col gap-1 text-xs text-suave">
-              {m.anchoRollo ? 'Ancho impreso (opcional)' : 'Ancho cm'}
+              {m.anchoRollo ? 'Ancho (opcional)' : 'Ancho cm'}
               <input
                 type="number"
                 min="0"
@@ -143,7 +143,7 @@ export default function MedidaLinea({ linea, onCambiar }) {
         )}
       </div>
 
-      {m.anchoRollo && <p className="text-xs text-suave">Rollo de {m.anchoRollo} cm: se cobra el ancho completo del rollo.</p>}
+      {m.anchoRollo && <p className="text-xs text-suave">Se cobra el ancho del rollo: {m.anchoRollo} cm</p>}
       {calculo.isError && pedido !== '' && <p className="text-xs text-marca">{calculo.error.message}</p>}
       {datos && (
         <div className="flex flex-col gap-2 text-sm">
@@ -168,7 +168,7 @@ export default function MedidaLinea({ linea, onCambiar }) {
               />
             ))}
           </div>
-          <p className="text-xs text-suave">Elija un precio o escriba otro en la columna Precio.</p>
+          <p className="text-xs text-suave">Elija un precio o escriba otro</p>
         </div>
       )}
     </div>

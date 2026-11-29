@@ -40,7 +40,7 @@ export default function FilaProductoCompra({ linea, onCambiar, onQuitar }) {
         </div>
         {linea.variable && (
           <div className="mt-1 flex items-center gap-1 text-xs text-suave">
-            Cada uno trae
+            Trae
             <input type="number" min="0" step="any" value={linea.contenido} onChange={(e) => onCambiar({ ...linea, contenido: e.target.value })} className={CLASE + ' w-20'} />
             {linea.unidad}
             {Number(linea.cantidad) > 0 && Number(linea.contenido) > 0 && <span>= {Math.round(Number(linea.cantidad) * Number(linea.contenido) * 100) / 100} {linea.unidad}</span>}

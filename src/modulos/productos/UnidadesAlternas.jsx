@@ -48,8 +48,8 @@ export default function UnidadesAlternas({ control, register, unidadBase, editab
           <label className="flex items-center gap-1">
             <input type="checkbox" disabled={!editable} {...register('unidades.' + indice + '.paraVenta')} className="accent-marca" /> Venta
           </label>
-          <label className="flex items-center gap-1" title="Rollos o empaques que no traen siempre lo mismo: al comprar se escribe lo que trajo cada uno">
-            <input type="checkbox" disabled={!editable} {...register('unidades.' + indice + '.contenidoVariable')} className="accent-marca" /> Trae distinto cada vez
+          <label className="flex items-center gap-1" title="Al comprar se escribe lo que trajo">
+            <input type="checkbox" disabled={!editable} {...register('unidades.' + indice + '.contenidoVariable')} className="accent-marca" /> Cantidad variable
           </label>
           {editable && (
             <button type="button" onClick={() => remove(indice)} className="px-2 text-suave hover:text-texto" aria-label="Quitar">
