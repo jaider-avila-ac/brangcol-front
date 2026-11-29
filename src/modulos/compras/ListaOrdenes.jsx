@@ -36,9 +36,14 @@ export default function ListaOrdenes() {
           Solo las que faltan por comprar
         </label>
         {tienePermiso(sesion, 'compras:compra:gestionar') && (
+          <>
           <button type="button" onClick={() => navegar('/compras/ordenes/nueva')} className="inline-flex items-center gap-2 bg-marca px-4 py-2 text-sm font-medium text-sobre-marca hover:bg-marca-hover">
             <i className="bi bi-plus-lg" /> Nueva orden
           </button>
+          <button type="button" onClick={() => navegar('/compras/ordenes/nueva?tipo=REPOSICION')} className="inline-flex items-center gap-2 border border-borde bg-superficie px-4 py-2 text-sm font-medium hover:bg-superficie-alt">
+            <i className="bi bi-arrow-repeat" /> Reposición
+          </button>
+          </>
         )}
       </div>
       {ordenes.isPending && <Cargando />}
@@ -68,7 +73,10 @@ export default function ListaOrdenes() {
                 {ordenes.data.content.map((o) => (
                   <tr key={o.codigo} onClick={() => navegar('/compras/ordenes/' + o.codigo)} className={'cursor-pointer hover:bg-superficie-alt ' + (o.estado === 'ANULADA' ? 'text-suave' : '')}>
                     <td className="px-3 py-2 font-medium">{o.numero}</td>
-                    <td className="px-3 py-2">{o.proveedor}</td>
+                    <td className="px-3 py-2">
+                      {o.proveedor || <span className="text-suave">Sin proveedor</span>}
+                      {o.tipo === 'REPOSICION' && <span className="block text-xs text-suave">Reposición</span>}
+                    </td>
                     <td className="hidden px-3 py-2 md:table-cell">{fecha(o.fecha)}</td>
                     <td className="hidden px-3 py-2 md:table-cell">{o.entrega ? fecha(o.entrega) : '—'}</td>
                     <td className="hidden px-3 py-2 sm:table-cell">{ESTADO_ORDEN[o.estado]}</td>

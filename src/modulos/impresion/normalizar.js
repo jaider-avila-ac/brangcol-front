@@ -138,13 +138,13 @@ export function deOrden(o) {
     lineas.push({ ...l, precio: l.costo, descuentoPorcentaje: 0 })
   }
   return {
-    titulo: 'Orden de compra',
+    titulo: o.tipo === 'REPOSICION' ? 'Orden de reposición' : 'Orden de compra',
     numero: o.numero + (o.revision > 1 ? ' v' + o.revision : ''),
     anulada: o.estado === 'ANULADA',
     etiquetaTercero: 'Proveedor',
     datos,
     cliente: {
-      nombre: o.proveedor,
+      nombre: o.proveedor || 'Por definir',
       documento: o.proveedorDocumento,
       direccion: o.proveedorDireccion,
       telefono: o.proveedorTelefono,

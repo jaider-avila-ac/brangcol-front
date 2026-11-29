@@ -31,5 +31,6 @@ export const comprasApi = {
   orden: (codigo) => api.get('/compras/ordenes/' + codigo),
   registrarOrden: (datos) => api.post('/compras/ordenes', datos),
   corregirOrden: (codigo, datos) => api.put('/compras/ordenes/' + codigo, datos),
+  reposicion: () => api.get('/compras/reposicion'),
   anularOrden: (codigo, motivo) => api.post('/compras/ordenes/' + codigo + '/anular', { motivo }),
 }

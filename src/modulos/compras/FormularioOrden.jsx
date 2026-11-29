@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { Link, useNavigate, useParams } from 'react-router'
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
 import Alerta from '../../components/ui/Alerta'
 import Boton from '../../components/ui/Boton'
 import Cargando from '../../components/ui/Cargando'
 import SelectorBodega from '../inventario/SelectorBodega'
 import BuscadorProveedor from '../productos/BuscadorProveedor'
+import SugerenciasReposicion from './SugerenciasReposicion'
 import { productosApi } from '../productos/api'
 import { comprasApi } from './api'
 import { totales } from './calculos'
@@ -44,7 +45,9 @@ export default function FormularioOrden() {
 function Formulario({ impuestos, anterior }) {
   const navegar = useNavigate()
   const consultas = useQueryClient()
-  const [proveedor, setProveedor] = useState(anterior ? { codigo: anterior.proveedorCodigo, nombre: anterior.proveedor, documento: anterior.proveedorDocumento } : null)
+  const [parametros] = useSearchParams()
+  const tipo = anterior ? anterior.tipo : parametros.get('tipo') === 'REPOSICION' ? 'REPOSICION' : 'COMPRA'
+  const [proveedor, setProveedor] = useState(anterior && anterior.proveedorCodigo ? { codigo: anterior.proveedorCodigo, nombre: anterior.proveedor, documento: anterior.proveedorDocumento } : null)
   const [datos, setDatos] = useState({
     entrega: anterior && anterior.entrega ? anterior.entrega : '',
     bodega: anterior ? anterior.bodegaCodigo || '' : '',
@@ -80,6 +83,7 @@ function Formulario({ impuestos, anterior }) {
   const guardar = useMutation({
     mutationFn: () => {
       const cuerpo = {
+        tipo,
         proveedor: proveedor ? proveedor.codigo : null,
         entrega: datos.entrega || null,
         bodega: datos.bodega || null,
@@ -99,7 +103,7 @@ function Formulario({ impuestos, anterior }) {
   if (cargando) {
     return <Cargando />
   }
-  const incompleta = !proveedor || lineas.length === 0 || lineas.some((l) => !(Number(l.cantidad) > 0))
+  const incompleta = lineas.length === 0 || lineas.some((l) => !(Number(l.cantidad) > 0))
 
   return (
     <div className="flex max-w-5xl flex-col gap-4">
@@ -107,6 +111,7 @@ function Formulario({ impuestos, anterior }) {
         <i className="bi bi-arrow-left" /> Volver
       </Link>
       {anterior && <Alerta tipo="info">Corrige la orden {anterior.numero}. Conserva su número.</Alerta>}
+      {tipo === 'REPOSICION' && !anterior && <Alerta tipo="info">Orden de reposición: para los materiales que siempre se necesitan y hacen parte del inventario.</Alerta>}
       {errorCarga && <Alerta>{errorCarga.message}</Alerta>}
 
       <Seccion titulo="Proveedor">
@@ -116,16 +121,23 @@ function Formulario({ impuestos, anterior }) {
               <p className="text-sm font-medium">{proveedor.nombre}</p>
               {proveedor.documento && <p className="text-xs text-suave">{proveedor.documento}</p>}
             </div>
-            {!anterior && (
-              <button type="button" onClick={() => setProveedor(null)} className="text-xs text-marca hover:underline">
-                Cambiar
-              </button>
-            )}
+            <button type="button" onClick={() => setProveedor(null)} className="text-xs text-marca hover:underline">
+              Quitar
+            </button>
           </div>
         ) : (
-          <BuscadorProveedor excluir={[]} onElegir={setProveedor} />
+          <div className="flex flex-col gap-1">
+            <BuscadorProveedor excluir={[]} onElegir={setProveedor} />
+            <p className="text-xs text-suave">Opcional. Sin proveedor la orden sirve como lista de lo que se piensa comprar; el proveedor se elige al registrar la compra.</p>
+          </div>
         )}
       </Seccion>
+
+      {tipo === 'REPOSICION' && (
+        <Seccion titulo="Lo que se está agotando" ayuda="Materiales que siempre se necesitan y están en el mínimo o por debajo.">
+          <SugerenciasReposicion proveedor={proveedor} yaEstan={lineas.map((l) => l.item)} onAgregar={(nuevas) => setLineas([...lineas, ...nuevas])} />
+        </Seccion>
+      )}
 
       <Seccion titulo="Entrega">
         <div className="grid grid-cols-1 gap-3 md:grid-cols-3">

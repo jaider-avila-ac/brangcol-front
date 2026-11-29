@@ -43,7 +43,7 @@ export default function DetalleOrden() {
       </Link>
       <section className="grid grid-cols-2 gap-4 border border-borde bg-superficie p-4 md:grid-cols-4">
         <Dato etiqueta="Orden de compra" valor={o.numero + (o.revision > 1 ? ' (versión ' + o.revision + ')' : '')} />
-        <Dato etiqueta="Proveedor" valor={o.proveedor} />
+        <Dato etiqueta={o.tipo === 'REPOSICION' ? 'Reposición · proveedor' : 'Proveedor'} valor={o.proveedor || 'Sin proveedor'} />
         <Dato etiqueta="Fecha" valor={fecha(o.fecha)} />
         <Dato etiqueta="Entrega" valor={o.entrega ? fecha(o.entrega) : 'Sin fecha'} />
         {o.bodega && <Dato etiqueta="Llega a" valor={o.bodega} />}

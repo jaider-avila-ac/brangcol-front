@@ -60,7 +60,7 @@ function Formulario({ bodegaInicial, impuestos, orden }) {
   const navegar = useNavigate()
   const consultas = useQueryClient()
   const [datos, setDatos] = useState(() => ({
-    proveedor: orden ? { codigo: orden.proveedorCodigo, nombre: orden.proveedor, documento: orden.proveedorDocumento } : null,
+    proveedor: orden && orden.proveedorCodigo ? { codigo: orden.proveedorCodigo, nombre: orden.proveedor, documento: orden.proveedorDocumento } : null,
     factura: '',
     fecha: hoy(),
     vencimiento: '',
@@ -133,10 +133,9 @@ function Formulario({ bodegaInicial, impuestos, orden }) {
       {orden && <Alerta tipo="info">Compra de la orden {orden.numero}. Puede comprar solo una parte y cambiar los costos según la factura del proveedor.</Alerta>}
 
       <Seccion titulo="Proveedor">
-        {orden ? (
-          <p className="border border-borde px-3 py-2 text-sm font-medium">{orden.proveedor}</p>
-        ) : (
-          <ProveedorCompra proveedor={datos.proveedor} credito={credito} onCambiar={(p) => setDatos({ ...datos, proveedor: p })} />
+        <ProveedorCompra proveedor={datos.proveedor} credito={credito} onCambiar={(p) => setDatos({ ...datos, proveedor: p })} />
+        {orden && (
+          <p className="text-xs text-suave">{orden.proveedor ? 'La orden dice ' + orden.proveedor + '; si compró a otro, cámbielo.' : 'La orden no tiene proveedor: elija a quién le compró.'}</p>
         )}
       </Seccion>
 
