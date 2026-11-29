@@ -1,5 +1,5 @@
 import Ayuda from '../../components/ui/Ayuda'
-import { useFieldArray } from 'react-hook-form'
+import { useFieldArray, useWatch } from 'react-hook-form'
 import { useUnidades } from './useCatalogosProducto'
 
 export default function UnidadesAlternas({ control, register, unidadBase, editable }) {
@@ -8,6 +8,12 @@ export default function UnidadesAlternas({ control, register, unidadBase, editab
   const lista = unidades.data || []
   const base = lista.find((u) => u.codigo === unidadBase)
   const clase = 'border border-borde bg-superficie px-2 py-1.5 text-sm outline-none focus:border-marca'
+  const valores = useWatch({ control, name: 'unidades' }) || []
+  // Nombre de la presentacion elegida en la fila, para que las casillas digan "Se compra por rollo"
+  const nombreDe = (indice) => {
+    const elegida = lista.find((u) => valores[indice] && u.codigo === valores[indice].unidad)
+    return elegida ? elegida.nombre.toLowerCase() : 'esta presentación'
+  }
 
   return (
     <div className="flex flex-col gap-2">
@@ -16,7 +22,7 @@ export default function UnidadesAlternas({ control, register, unidadBase, editab
           <p className="flex items-center text-sm font-semibold">
             Otras presentaciones <Ayuda tema="presentaciones" />
           </p>
-          <p className="text-xs text-suave">Ej. caja de 12, bulto de 50 kg, rollo de 100 m</p>
+          <p className="text-xs text-suave">Qué trae cada una. Cuántas se compran se escribe al comprar.</p>
         </div>
         {editable && (
           <button
@@ -44,15 +50,15 @@ export default function UnidadesAlternas({ control, register, unidadBase, editab
           <span>=</span>
           <input type="number" step="any" min="0" disabled={!editable} {...register('unidades.' + indice + '.factor', { required: true })} className={clase + ' w-24'} />
           <span>{base ? base.nombre.toLowerCase() : ''}</span>
-          <input type="number" min="0" placeholder="Precio (opcional)" disabled={!editable} {...register('unidades.' + indice + '.precioVenta')} className={clase + ' w-40'} />
+          <input type="number" min="0" placeholder="Precio de venta (opcional)" disabled={!editable} {...register('unidades.' + indice + '.precioVenta')} className={clase + ' w-40'} />
           <label className="flex items-center gap-1">
-            <input type="checkbox" disabled={!editable} {...register('unidades.' + indice + '.paraCompra')} className="accent-marca" /> Compra
+            <input type="checkbox" disabled={!editable} {...register('unidades.' + indice + '.paraCompra')} className="accent-marca" /> Se compra por {nombreDe(indice)}
           </label>
           <label className="flex items-center gap-1">
-            <input type="checkbox" disabled={!editable} {...register('unidades.' + indice + '.paraVenta')} className="accent-marca" /> Venta
+            <input type="checkbox" disabled={!editable} {...register('unidades.' + indice + '.paraVenta')} className="accent-marca" /> Se vende por {nombreDe(indice)}
           </label>
-          <label className="flex items-center gap-1" title="Al comprar se escribe lo que trajo">
-            <input type="checkbox" disabled={!editable} {...register('unidades.' + indice + '.contenidoVariable')} className="accent-marca" /> Cantidad variable <Ayuda tema="cantidadVariable" />
+          <label className="flex items-center gap-1">
+            <input type="checkbox" disabled={!editable} {...register('unidades.' + indice + '.contenidoVariable')} className="accent-marca" /> Cada {nombreDe(indice)} trae distinto <Ayuda tema="cantidadVariable" />
           </label>
           {editable && (
             <button type="button" onClick={() => remove(indice)} className="px-2 text-suave hover:text-texto" aria-label="Quitar">

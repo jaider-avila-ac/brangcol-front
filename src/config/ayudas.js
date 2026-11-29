@@ -30,7 +30,10 @@ export const AYUDAS = {
     partes: [
       { subtitulo: 'Para qué sirven', texto: 'Para comprar o vender el mismo producto en otra cantidad. El inventario siempre se lleva en la unidad del producto.' },
       { subtitulo: 'Ejemplos', texto: 'Caja de 12 que se vende por unidad. Bulto de 50 kg que se vende por kilo. Rollo de 100 m que se vende por metro.' },
-      { subtitulo: 'Compra / Venta', texto: 'Marque si esa presentación se usa al comprar, al vender o en ambos.' },
+      { subtitulo: 'Qué se escribe aquí', texto: 'Solo qué trae cada presentación. Ej. 1 rollo = 50 metros. No es cuántos rollos se compraron.' },
+      { subtitulo: 'Cuántos se compraron', texto: 'Se escribe al registrar la compra (Ej. 3 rollos) o, al crear el producto, en el paso "¿Ya tiene unidades?".' },
+      { subtitulo: 'Se compra por...', texto: 'Marcada: al comprar se puede elegir esa presentación. Ej. comprar 3 rollos.' },
+      { subtitulo: 'Se vende por...', texto: 'Marcada: al vender se puede elegir esa presentación. Ej. vender un rollo completo. Si solo se vende por metros, déjela sin marcar.' },
     ],
   },
   cantidadVariable: {
