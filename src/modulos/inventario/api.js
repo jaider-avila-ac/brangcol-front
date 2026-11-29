@@ -32,5 +32,8 @@ export const inventarioApi = {
   producciones: (pagina) => api.get('/inventario/producciones?pagina=' + pagina),
   produccion: (codigo) => api.get('/inventario/producciones/' + codigo),
   registrarProduccion: (datos) => api.post('/inventario/producciones', datos),
+  desperdicios: (filtro) => api.get('/inventario/desperdicios?' + consulta(filtro)),
+  registrarDesperdicio: (datos) => api.post('/inventario/desperdicios', datos),
+  anularDesperdicio: (codigo, motivo) => api.post('/inventario/desperdicios/' + codigo + '/anular', { motivo }),
   anularProduccion: (codigo, motivo) => api.post('/inventario/producciones/' + codigo + '/anular', { motivo }),
 }

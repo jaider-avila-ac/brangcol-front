@@ -31,6 +31,7 @@ export default function Hoja({ documento: d, plantilla, media }) {
       )}
 
       {d.anulada && <div className="doc-anulada">ANULADA</div>}
+      {d.aviso && <p className="doc-aviso">{d.aviso}</p>}
 
       <div className="doc-bloques">
         <div className="doc-caja">

@@ -22,6 +22,9 @@ import DetalleTraslado from './modulos/inventario/DetalleTraslado'
 import FormularioAjuste from './modulos/inventario/FormularioAjuste'
 import FormularioTraslado from './modulos/inventario/FormularioTraslado'
 import InventarioPagina from './modulos/inventario/InventarioPagina'
+import DesperdicioPagina from './modulos/inventario/DesperdicioPagina'
+import CuentasPagina from './modulos/ventas/CuentasPagina'
+import DetalleCuenta from './modulos/ventas/DetalleCuenta'
 import DetalleProduccion from './modulos/inventario/DetalleProduccion'
 import FormularioProduccion from './modulos/inventario/FormularioProduccion'
 import ComprasPagina from './modulos/compras/ComprasPagina'
@@ -63,6 +66,7 @@ const construidas = [
   { path: 'productos/acabados', element: <AcabadosPagina /> },
   { path: 'productos/:codigo', element: <FormularioProducto /> },
   { path: 'inventario', element: <InventarioPagina /> },
+  { path: 'inventario/desperdicio', element: <DesperdicioPagina /> },
   { path: 'inventario/ajustes/nuevo', element: <FormularioAjuste /> },
   { path: 'inventario/ajustes/:codigo', element: <DetalleAjuste /> },
   { path: 'inventario/traslados/nuevo', element: <FormularioTraslado /> },
@@ -90,6 +94,8 @@ const construidas = [
   { path: 'cartera', element: <CarteraPagina /> },
   { path: 'cartera/clientes/:codigo', element: <EstadoCuentaCliente /> },
   { path: 'cartera/recibos/:codigo', element: <DetalleRecibo /> },
+  { path: 'cuentas', element: <CuentasPagina /> },
+  { path: 'cuentas/:codigo', element: <DetalleCuenta /> },
   { path: 'cotizaciones', element: <CotizacionesPagina /> },
   { path: 'cotizaciones/nueva', element: <FormularioCotizacion /> },
   { path: 'cotizaciones/:codigo/corregir', element: <FormularioCotizacion /> },

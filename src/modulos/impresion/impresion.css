@@ -329,3 +329,12 @@
     padding: 0;
   }
 }
+
+.doc-aviso {
+  margin: 0;
+  border: 1px solid #1e3a5f;
+  padding: 4px 8px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 11px;
+}

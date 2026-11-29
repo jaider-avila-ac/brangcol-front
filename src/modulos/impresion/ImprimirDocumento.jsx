@@ -7,10 +7,10 @@ import { carteraApi } from '../cartera/api'
 import { comprasApi } from '../compras/api'
 import { empresaApi } from '../empresa/api'
 import { reportesApi } from '../reportes/api'
-import { cotizacionesApi, ventasApi } from '../ventas/api'
+import { cotizacionesApi, cuentasApi, ventasApi } from '../ventas/api'
 import EstadoCuentaImpreso from './EstadoCuentaImpreso'
 import Hoja from './Hoja'
-import { deCotizacion, deOrden, deVenta } from './normalizar'
+import { deCotizacion, deCuenta, deOrden, deVenta } from './normalizar'
 import ReciboImpreso from './ReciboImpreso'
 import ReporteImpreso from './ReporteImpreso'
 import Tirilla from './Tirilla'
@@ -37,6 +37,9 @@ function leer(tipo, codigo, parametros) {
   }
   if (tipo === 'orden') {
     return comprasApi.orden(codigo)
+  }
+  if (tipo === 'cuenta') {
+    return cuentasApi.obtener(codigo)
   }
   if (tipo === 'recibo') {
     return carteraApi.recibo(codigo)
@@ -142,6 +145,8 @@ function Contenido({ tipo, datos, plantilla, formato, conTotal: total }) {
     documento = { ...deCotizacion(datos), mostrarTotal: total }
   } else if (tipo === 'orden') {
     documento = deOrden(datos)
+  } else if (tipo === 'cuenta') {
+    documento = deCuenta(datos)
   } else {
     documento = deVenta(datos)
   }

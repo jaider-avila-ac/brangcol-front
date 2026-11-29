@@ -80,6 +80,50 @@ export function deCotizacion(c) {
   }
 }
 
+function hoy() {
+  const d = new Date()
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0')
+}
+
+// Cuenta de cobro: los trabajos con su fecha y los abonos; deja claro que no es una factura
+export function deCuenta(c) {
+  const r = c.resumen
+  const lineas = []
+  let subtotal = 0
+  let descuento = 0
+  let impuesto = 0
+  for (const t of c.trabajos) {
+    lineas.push({ ...t.linea, descripcion: fecha(t.fecha) + ' · ' + t.linea.descripcion })
+    subtotal += Number(t.linea.subtotal)
+    descuento += Number(t.linea.descuento)
+    impuesto += Number(t.linea.impuesto)
+  }
+  const pagos = []
+  for (const a of c.abonos) {
+    if (a.estado === 'ACTIVO') {
+      pagos.push({ texto: 'Abono ' + fecha(a.fecha), valor: a.valor })
+    }
+  }
+  return {
+    titulo: 'Cuenta de cobro',
+    numero: r.numero,
+    anulada: r.estado === 'ANULADA',
+    aviso: 'Este documento no es una factura de venta',
+    datos: [
+      { etiqueta: 'Fecha', valor: fecha(hoy()) },
+      { etiqueta: 'Abierta el', valor: fecha(r.fecha) },
+    ],
+    cliente: { nombre: r.cliente, documento: c.clienteDocumento, direccion: c.clienteDireccion, telefono: c.clienteTelefono, correo: c.clienteCorreo, consumidorFinal: false },
+    lineas: conPiezas(lineas),
+    mostrarTotal: true,
+    totales: { subtotal, descuento, impuesto, total: r.total },
+    pagos,
+    saldo: r.falta,
+    condiciones: null,
+    observaciones: c.observaciones,
+  }
+}
+
 // Orden de compra para enviar al proveedor: lo pedido, sus costos y la entrega
 export function deOrden(o) {
   const datos = [{ etiqueta: 'Fecha', valor: fecha(o.fecha) }]

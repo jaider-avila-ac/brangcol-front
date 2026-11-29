@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link, useNavigate, useParams } from 'react-router'
 import Alerta from '../../components/ui/Alerta'
@@ -8,6 +9,7 @@ import { tienePermiso, useSesion } from '../auth/useSesion'
 import { empresaApi } from '../empresa/api'
 import Anular from '../inventario/Anular'
 import Dato from '../inventario/Dato'
+import VentanaDesperdicio from '../inventario/VentanaDesperdicio'
 import { ventasApi } from './api'
 import { abrirImpresion } from './imprimir'
 import TablaLineas from './TablaLineas'
@@ -22,6 +24,7 @@ export default function DetalleVenta() {
   const navegar = useNavigate()
   const consultas = useQueryClient()
   const venta = useQuery({ queryKey: ['venta', codigo], queryFn: () => ventasApi.obtener(codigo) })
+  const [desperdicio, setDesperdicio] = useState(false)
   const documentos = useQuery({ queryKey: ['documentos'], queryFn: empresaApi.documentos, staleTime: 5 * 60 * 1000 })
   const anular = useMutation({
     mutationFn: (motivo) => ventasApi.anular(codigo, motivo),
@@ -125,6 +128,11 @@ export default function DetalleVenta() {
               </Boton>
             </>
           )}
+          {tienePermiso(sesion, 'inventario:desperdicio:gestionar') && (
+            <Boton variante="secundario" icono="bi-scissors" onClick={() => setDesperdicio(true)}>
+              Desperdicio del trabajo
+            </Boton>
+          )}
         </div>
       )}
 
@@ -142,6 +150,8 @@ export default function DetalleVenta() {
           Carta o PDF
         </Boton>
       </div>
+
+      {desperdicio && <VentanaDesperdicio venta={{ codigo: v.codigo, numero: v.numero }} onListo={() => setDesperdicio(false)} onCerrar={() => setDesperdicio(false)} />}
 
       {v.estado === 'EMITIDA' && tienePermiso(sesion, 'ventas:factura:anular') && (
         <div>

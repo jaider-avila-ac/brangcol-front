@@ -18,6 +18,7 @@ export default function Tirilla({ documento: d, plantilla }) {
           {d.titulo} {d.numero}
         </p>
         {d.anulada && <p className="fuerte">*** ANULADA ***</p>}
+        {d.aviso && <p className="fuerte">{d.aviso}</p>}
         {d.datos.map((dato) => (
           <p key={dato.etiqueta}>
             {dato.etiqueta}: {dato.valor}

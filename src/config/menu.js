@@ -12,6 +12,7 @@ export const menu = [
       { ruta: '/venta-rapida', texto: 'Venta rápida', icono: 'bi-lightning-charge', permiso: 'ventas:pos:vender' },
       { ruta: '/ventas', texto: 'Facturas', icono: 'bi-receipt', permiso: 'ventas:factura:consultar' },
       { ruta: '/cotizaciones', texto: 'Cotizaciones', icono: 'bi-file-earmark-text', permiso: 'ventas:cotizacion:gestionar' },
+      { ruta: '/cuentas', texto: 'Cuentas abiertas', icono: 'bi-journal-text', permiso: 'ventas:factura:emitir' },
       { ruta: '/cartera', texto: 'Cartera', icono: 'bi-wallet2', permiso: 'cartera:estado_cuenta:consultar' },
     ],
   },
@@ -34,6 +35,7 @@ export const menu = [
     icono: 'bi-boxes',
     items: [
       { ruta: '/inventario', texto: 'Movimientos', icono: 'bi-arrow-left-right', permiso: 'inventario:existencia:consultar' },
+      { ruta: '/inventario/desperdicio', texto: 'Desperdicio', icono: 'bi-scissors', permiso: 'inventario:existencia:consultar' },
       { ruta: '/compras', texto: 'Compras', icono: 'bi-cart3', permiso: 'compras:compra:consultar' },
     ],
   },

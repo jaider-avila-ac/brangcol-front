@@ -18,6 +18,17 @@ export const ventasApi = {
   vendedores: () => api.get('/ventas/vendedores'),
 }
 
+export const cuentasApi = {
+  listar: (estado, texto) => api.get('/ventas/cuentas?' + new URLSearchParams({ estado: estado || '', texto: texto || '' }).toString()),
+  obtener: (codigo) => api.get('/ventas/cuentas/' + codigo),
+  abrir: (cliente, observaciones) => api.post('/ventas/cuentas', { cliente, observaciones }),
+  agregarTrabajos: (codigo, lineas) => api.post('/ventas/cuentas/' + codigo + '/trabajos', { lineas }),
+  quitarTrabajo: (codigo, orden) => api.delete('/ventas/cuentas/' + codigo + '/trabajos/' + orden),
+  abonar: (codigo, datos) => api.post('/ventas/cuentas/' + codigo + '/abonos', datos),
+  facturar: (codigo, vencimiento) => api.post('/ventas/cuentas/' + codigo + '/facturar', { vencimiento }),
+  anular: (codigo, motivo) => api.post('/ventas/cuentas/' + codigo + '/anular', { motivo }),
+}
+
 export const cotizacionesApi = {
   listar: (filtro) => {
     const parametros = new URLSearchParams({

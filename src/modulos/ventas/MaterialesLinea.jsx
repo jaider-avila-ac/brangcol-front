@@ -1,24 +1,14 @@
 import { useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { productosApi } from '../productos/api'
+import { unidadesDe } from '../productos/unidadesMaterial'
 import BuscadorProductoVenta from './BuscadorProductoVenta'
 import { nuevaClave } from './lineaVenta'
 
 const CAMPO = 'border border-borde bg-superficie px-2 py-1 text-sm outline-none focus:border-marca'
 
-// En que se puede escribir lo gastado segun la unidad del producto: el primero es el que se ofrece
-const UNIDADES = {
-  MTR: [['CM', 'cm'], ['M', 'metros'], ['MM', 'mm']],
-  CMT: [['CM', 'cm'], ['M', 'metros'], ['MM', 'mm']],
-  MTK: [['CM2', 'cm²'], ['M2', 'm²']],
-  KGM: [['G', 'gramos'], ['KG', 'kg']],
-  GRM: [['G', 'gramos'], ['KG', 'kg']],
-  LTR: [['ML', 'ml'], ['L', 'litros']],
-  MLT: [['ML', 'ml'], ['L', 'litros']],
-}
-
 function opciones(m) {
-  return UNIDADES[m.unidad] || [['', m.unidadNombre.toLowerCase()]]
+  return unidadesDe(m.unidad, m.unidadNombre)
 }
 
 // Material que gasta la linea y no sale en el documento: baja del inventario y suma al costo
