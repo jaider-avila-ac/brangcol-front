@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { Link } from 'react-router'
 import Alerta from '../../components/ui/Alerta'
 import Boton from '../../components/ui/Boton'
 import Cargando from '../../components/ui/Cargando'
@@ -26,7 +25,7 @@ function rango(mes) {
   }
 }
 
-// Material desperdiciado en el mes: lo que va a trabajos y lo que es perdida
+// Material desperdiciado en el mes: es perdida por desperdicio, sin trabajos ni clientes
 export default function DesperdicioPagina() {
   const { data: sesion } = useSesion()
   const puede = tienePermiso(sesion, 'inventario:desperdicio:gestionar')
@@ -39,19 +38,14 @@ export default function DesperdicioPagina() {
   })
 
   const vigentes = lista.data ? lista.data.filter((d) => d.estado === 'REGISTRADO') : []
-  let enTrabajos = 0
   let perdida = 0
   for (const d of vigentes) {
-    if (d.venta) {
-      enTrabajos += Number(d.costo)
-    } else {
-      perdida += Number(d.costo)
-    }
+    perdida += Number(d.costo)
   }
 
   return (
     <div className="flex max-w-5xl flex-col gap-4">
-      <Titulo descripcion="Material dañado o sobrante. Sale del inventario a su costo: en un trabajo suma al costo de esa venta, si no es pérdida.">Desperdicio</Titulo>
+      <Titulo descripcion="Material dañado o sobrante. Se anota cuando se quiera y sale del inventario a su costo como pérdida por desperdicio.">Desperdicio</Titulo>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <input type="month" value={mes} onChange={(e) => e.target.value && setMes(e.target.value)} className="border border-borde bg-superficie px-3 py-2 text-sm" />
         {puede && (
@@ -62,9 +56,7 @@ export default function DesperdicioPagina() {
       </div>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <Cifra titulo="En trabajos" valor={enTrabajos} ayuda="Suma al costo de las ventas" />
-        <Cifra titulo="Pérdida" valor={perdida} ayuda="Pérdida por desperdicio" />
-        <Cifra titulo="Total del mes" valor={enTrabajos + perdida} />
+        <Cifra titulo="Pérdida por desperdicio del mes" valor={perdida} ayuda={vigentes.length + (vigentes.length === 1 ? ' registro' : ' registros')} />
       </div>
 
       {lista.isPending ? (
@@ -82,7 +74,6 @@ export default function DesperdicioPagina() {
                 <th className="px-3 py-2 font-medium">Material</th>
                 <th className="px-3 py-2 text-right font-medium">Cantidad</th>
                 <th className="px-3 py-2 text-right font-medium">Costo</th>
-                <th className="px-3 py-2 font-medium">Va a</th>
                 {puede && <th className="px-3 py-2" />}
               </tr>
             </thead>
@@ -98,15 +89,6 @@ export default function DesperdicioPagina() {
                     {cantidad(d.cantidad)} {d.unidad.toLowerCase()}
                   </td>
                   <td className="px-3 py-2 text-right">{pesos(d.costo)}</td>
-                  <td className="px-3 py-2">
-                    {d.venta ? (
-                      <Link to={'/ventas/' + d.venta} className="text-marca hover:underline">
-                        Venta {d.ventaNumero}
-                      </Link>
-                    ) : (
-                      'Pérdida'
-                    )}
-                  </td>
                   {puede && (
                     <td className="px-3 py-2 text-right">
                       {d.estado === 'REGISTRADO' && (
