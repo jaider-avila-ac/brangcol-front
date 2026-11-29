@@ -27,6 +27,32 @@ export default function CobroProducto({ producto, editable }) {
   return <Formulario producto={producto} inicial={medida.data} multiplicadores={multiplicadores.data ? multiplicadores.data.multiplicadores : []} editable={editable} />
 }
 
+// Lo que cuesta el cm² segun la compra (costo promedio), al lado del valor de venta
+function CostoCm2({ producto, costoUnidad, anchoRollo, valor }) {
+  if (costoUnidad === null || costoUnidad === undefined || Number(costoUnidad) <= 0) {
+    return null
+  }
+  let costo = null
+  let detalle = ''
+  if (producto.unidad === 'MTR' && anchoRollo > 0) {
+    costo = Number(costoUnidad) / (anchoRollo * 100)
+    detalle = 'el metro del rollo de ' + anchoRollo + ' cm cuesta ' + pesos(costoUnidad)
+  } else if (producto.unidad === 'MTK') {
+    costo = Number(costoUnidad) / 10000
+    detalle = 'el metro cuadrado cuesta ' + pesos(costoUnidad)
+  }
+  if (costo === null) {
+    return null
+  }
+  const texto = costo.toLocaleString('es-CO', { maximumFractionDigits: 3 })
+  return (
+    <p className="text-sm">
+      Costo del cm²: <span className="font-semibold">$ {texto}</span> <span className="text-xs text-suave">({detalle})</span>
+      {valor > 0 && <span className="block text-xs text-suave">Vendido a {valor} el cm² es {(valor / costo).toLocaleString('es-CO', { maximumFractionDigits: 1 })} veces el costo.</span>}
+    </p>
+  )
+}
+
 function Formulario({ producto, inicial, multiplicadores, editable }) {
   const consultas = useQueryClient()
   const [datos, setDatos] = useState({
@@ -99,6 +125,7 @@ function Formulario({ producto, inicial, multiplicadores, editable }) {
             <input type="number" min="0" step="any" value={datos.valorCm2} onChange={(e) => cambiar({ valorCm2: e.target.value })} disabled={!editable} placeholder="Ej. 2" className={CAMPO} />
             <span className="text-xs font-normal text-suave">Al cotizar se puede cambiar (por ejemplo a 1.7) solo para esa venta.</span>
           </label>
+          <CostoCm2 producto={producto} costoUnidad={inicial.costoUnidad} anchoRollo={datos.enRollo ? Number(datos.anchoRollo) : 0} valor={Number(datos.valorCm2)} />
 
           <div className="flex flex-col gap-2">
             <label className="flex items-center gap-2 text-sm">

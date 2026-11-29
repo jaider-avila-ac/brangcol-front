@@ -16,6 +16,7 @@ export const ventasApi = {
   registrar: (datos) => api.post('/ventas', datos),
   anular: (codigo, motivo) => api.post('/ventas/' + codigo + '/anular', { motivo }),
   vendedores: () => api.get('/ventas/vendedores'),
+  reglasPrecio: () => api.get('/ventas/reglas-precio'),
 }
 
 export const cuentasApi = {

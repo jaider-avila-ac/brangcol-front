@@ -21,7 +21,9 @@ export default function MedidaLinea({ linea, onCambiar }) {
   const m = linea.medida
   const acabados = useQuery({ queryKey: ['acabados'], queryFn: productosApi.acabados, staleTime: 60 * 1000 })
   const pedido = useDemora(
-    completa(m) ? JSON.stringify({ item: linea.item, ancho: m.ancho === '' ? null : Number(m.ancho), alto: Number(m.alto), acabado: m.acabado || null, valorCm2: m.valorCm2 === '' ? null : Number(m.valorCm2) }) : '',
+    completa(m)
+      ? JSON.stringify({ item: linea.item, ancho: m.ancho === '' ? null : Number(m.ancho), alto: Number(m.alto), acabado: m.acabado || null, valorCm2: m.valorCm2 === '' ? null : Number(m.valorCm2) })
+      : '',
   )
   const calculo = useQuery({
     queryKey: ['calculoMedida', pedido],
@@ -31,22 +33,27 @@ export default function MedidaLinea({ linea, onCambiar }) {
   })
   const datos = pedido !== '' ? calculo.data : null
 
-  // El precio sigue a la base (o al multiplicador elegido) mientras no venga de un documento guardado
+  // La linea guarda la base como precio de referencia y el costo de la pieza. El precio sigue a la base
+  // (o al multiplicador elegido) mientras no se haya escrito a mano o venga de un documento guardado.
   useEffect(() => {
-    if (!datos || m.precioFijo) {
+    if (!datos) {
       return
     }
-    let precio = Number(datos.base)
-    if (m.multiplicador) {
-      const elegido = datos.precios.find((p) => Number(p.multiplicador) === m.multiplicador)
-      if (elegido) {
-        precio = Number(elegido.precio)
+    const costo = datos.costo === undefined || datos.costo === null ? null : Number(datos.costo)
+    let precio = linea.precio
+    if (!m.precioFijo) {
+      precio = String(Number(datos.base))
+      if (m.multiplicador) {
+        const elegido = datos.precios.find((p) => Number(p.multiplicador) === m.multiplicador)
+        if (elegido) {
+          precio = String(Number(elegido.precio))
+        }
       }
     }
-    if (String(precio) !== linea.precio) {
-      onCambiar({ ...linea, precio: String(precio) })
+    if (precio !== linea.precio || Number(datos.base) !== linea.referencia || costo !== (m.costoPieza === undefined ? null : m.costoPieza)) {
+      onCambiar({ ...linea, precio, referencia: Number(datos.base), medida: { ...m, costoPieza: costo } })
     }
-  }, [datos, m.multiplicador, m.precioFijo, linea, onCambiar])
+  }, [datos, m, linea, onCambiar])
 
   function cambiar(cambios) {
     onCambiar({ ...linea, medida: { ...m, ...cambios, precioFijo: false } })
@@ -84,7 +91,15 @@ export default function MedidaLinea({ linea, onCambiar }) {
           <>
             <label className="flex flex-col gap-1 text-xs text-suave">
               {m.anchoRollo ? 'Ancho impreso (opcional)' : 'Ancho cm'}
-              <input type="number" min="0" step="any" value={m.ancho} onChange={(e) => cambiar({ ancho: e.target.value })} placeholder={m.anchoRollo ? String(m.anchoRollo) : ''} className={CAMPO + ' w-28'} />
+              <input
+                type="number"
+                min="0"
+                step="any"
+                value={m.ancho}
+                onChange={(e) => cambiar({ ancho: e.target.value })}
+                placeholder={m.anchoRollo ? String(m.anchoRollo) : ''}
+                className={CAMPO + ' w-28'}
+              />
             </label>
             <label className="flex flex-col gap-1 text-xs text-suave">
               {m.anchoRollo ? 'Largo cm' : 'Alto cm'}
@@ -115,7 +130,15 @@ export default function MedidaLinea({ linea, onCambiar }) {
         {m.forma === 'AREA' && (
           <label className="flex flex-col gap-1 text-xs text-suave">
             Valor cm²
-            <input type="number" min="0" step="any" value={m.valorCm2} onChange={(e) => cambiar({ valorCm2: e.target.value })} placeholder={m.valorProducto === null ? '' : String(m.valorProducto)} className={CAMPO + ' w-20'} />
+            <input
+              type="number"
+              min="0"
+              step="any"
+              value={m.valorCm2}
+              onChange={(e) => cambiar({ valorCm2: e.target.value })}
+              placeholder={m.valorProducto === null ? '' : String(m.valorProducto)}
+              className={CAMPO + ' w-20'}
+            />
           </label>
         )}
       </div>
@@ -126,15 +149,23 @@ export default function MedidaLinea({ linea, onCambiar }) {
         <div className="flex flex-col gap-2 text-sm">
           {datos.formaCobro === 'AREA' && (
             <p className="text-xs text-suave">
-              Se cobra {cantidad(datos.anchoCobrado)} x {cantidad(datos.largoCobrado)} cm = {cantidad(datos.areaCm2)} cm² a {Number(datos.valorCm2) + Number(datos.valorAcabado)} · gasta {cantidad(datos.consumo)} {datos.unidad.toLowerCase()}
-              {datos.materialAcabado && ' y ' + cantidad(datos.consumoAcabado) + ' de ' + datos.materialAcabado}
-              {' '}por pieza
+              Se cobra {cantidad(datos.anchoCobrado)} x {cantidad(datos.largoCobrado)} cm = {cantidad(datos.areaCm2)} cm² a {Number(datos.valorCm2) + Number(datos.valorAcabado)} · gasta{' '}
+              {cantidad(datos.consumo)} {datos.unidad.toLowerCase()}
+              {datos.materialAcabado && ' y ' + cantidad(datos.consumoAcabado) + ' de ' + datos.materialAcabado} por pieza
+              {datos.costo !== null && datos.costo !== undefined && ' · costo del material ' + pesos(datos.costo)}
             </p>
           )}
           <div className="flex flex-wrap gap-2">
-            <BotonPrecio activo={!m.multiplicador} texto="Base" precio={datos.base} onClick={() => elegirPrecio(null, datos.base)} />
+            <BotonPrecio activo={!m.multiplicador} texto="Base" precio={datos.base} costo={datos.costo} onClick={() => elegirPrecio(null, datos.base)} />
             {datos.precios.map((p) => (
-              <BotonPrecio key={p.multiplicador} activo={m.multiplicador === Number(p.multiplicador)} texto={'x' + Number(p.multiplicador)} precio={p.precio} onClick={() => elegirPrecio(Number(p.multiplicador), p.precio)} />
+              <BotonPrecio
+                key={p.multiplicador}
+                activo={m.multiplicador === Number(p.multiplicador)}
+                texto={'x' + Number(p.multiplicador)}
+                precio={p.precio}
+                costo={datos.costo}
+                onClick={() => elegirPrecio(Number(p.multiplicador), p.precio)}
+              />
             ))}
           </div>
           <p className="text-xs text-suave">Elija un precio o escriba otro en la columna Precio.</p>
@@ -144,11 +175,17 @@ export default function MedidaLinea({ linea, onCambiar }) {
   )
 }
 
-function BotonPrecio({ activo, texto, precio, onClick }) {
+// Cada opcion de precio; quien puede ver costos ve tambien cuanto gana
+function BotonPrecio({ activo, texto, precio, costo, onClick }) {
   return (
-    <button type="button" onClick={onClick} className={'flex flex-col items-start border px-3 py-1.5 text-left ' + (activo ? 'border-marca bg-superficie' : 'border-borde bg-superficie hover:border-marca')}>
+    <button
+      type="button"
+      onClick={onClick}
+      className={'flex flex-col items-start border px-3 py-1.5 text-left ' + (activo ? 'border-marca bg-superficie' : 'border-borde bg-superficie hover:border-marca')}
+    >
       <span className="text-xs text-suave">{texto}</span>
       <span className="font-medium">{pesos(precio)}</span>
+      {costo !== null && costo !== undefined && <span className="text-xs text-suave">gana {pesos(Number(precio) - Number(costo))}</span>}
     </button>
   )
 }

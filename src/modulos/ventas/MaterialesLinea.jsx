@@ -26,7 +26,7 @@ export default function MaterialesLinea({ linea, onCambiar }) {
         setError(p.nombre + ' no maneja inventario')
         return
       }
-      const material = { clave: nuevaClave(), item: p.codigo, nombre: p.nombre, unidad: p.unidad, unidadNombre: p.unidadSimbolo, en: '', cantidad: '' }
+      const material = { clave: nuevaClave(), item: p.codigo, nombre: p.nombre, unidad: p.unidad, unidadNombre: p.unidadSimbolo, en: '', cantidad: '', costo: Number(p.costoPromedio || 0) }
       material.en = opciones(material)[0][0]
       onCambiar({ ...linea, materiales: [...materiales, material] })
       setBuscando(false)

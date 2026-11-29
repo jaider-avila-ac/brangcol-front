@@ -52,6 +52,10 @@ export async function lineaDeProducto(consultas, codigo) {
     nombre: producto.nombre,
     unidad: producto.unidadSimbolo,
     precioBase: Number(producto.precioVenta || 0),
+    referencia: medida ? null : Number(producto.precioVenta || 0),
+    costoBase: Number(producto.costoPromedio || 0),
+    manejaInventario: producto.manejaInventario,
+    factor: 1,
     presentaciones,
     presentacion: '',
     cantidad: '1',
@@ -132,5 +136,5 @@ export function nuevaClave() {
 export function cambiarPresentacion(linea, codigo) {
   const elegida = linea.presentaciones.find((p) => p.unidad === codigo)
   const precio = elegida ? elegida.precio : linea.precioBase
-  return { ...linea, presentacion: codigo, precio: String(precio) }
+  return { ...linea, presentacion: codigo, precio: String(precio), referencia: precio, factor: elegida ? Number(elegida.factor) : 1 }
 }

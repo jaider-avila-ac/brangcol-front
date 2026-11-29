@@ -44,13 +44,28 @@ function Formulario({ inicial, puedeEditar }) {
         <Campo id="decimalesPrecio" etiqueta="Decimales en precios (0 a 2)" type="number" min="0" max="2" disabled={!puedeEditar} registro={register('decimalesPrecio', numero)} />
       </Seccion>
 
+      <Seccion titulo="Precios de venta">
+        <Campo
+          id="rebajaMaxima"
+          etiqueta="Rebaja máxima sin autorización (%)"
+          type="number"
+          min="0"
+          max="100"
+          step="any"
+          placeholder="Sin límite"
+          disabled={!puedeEditar}
+          registro={register('rebajaMaxima', { setValueAs: (v) => (v === '' || v === null ? null : Number(v)) })}
+        />
+        <p className="text-xs text-suave md:col-span-2">El precio de cada producto es de referencia y se puede ajustar al vender. Venderlo por debajo del costo o rebajarlo más de este porcentaje solo lo puede hacer quien tenga el permiso de autorizar precios. Vacío: sin límite de rebaja.</p>
+      </Seccion>
+
       <Seccion titulo="Inventario">
         <Casilla id="controlaInventario" etiqueta="Controlar inventario" ayuda="Las ventas y compras mueven las existencias" disabled={!puedeEditar} registro={register('controlaInventario')} />
         <Casilla id="permiteInventarioNegativo" etiqueta="Permitir vender sin existencias" ayuda="Si se desactiva, la venta se bloquea cuando no hay unidades" disabled={!puedeEditar} registro={register('permiteInventarioNegativo')} />
       </Seccion>
 
       <Seccion titulo="Cartera">
-        <Selector id="aplicacionPagos" etiqueta="Los abonos de un cliente se aplican" opciones={APLICACION_PAGOS} disabled={!puedeEditar} registro={register('aplicacionPagos')} />
+        <Selector id="aplicacionPagos" etiqueta="Los pagos de un cliente se aplican" opciones={APLICACION_PAGOS} disabled={!puedeEditar} registro={register('aplicacionPagos')} />
       </Seccion>
 
       <Seccion titulo="Seguridad">
