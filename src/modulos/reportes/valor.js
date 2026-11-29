@@ -5,8 +5,11 @@ export function valorCelda(valor, tipo) {
   if (valor === null || valor === undefined) {
     return ''
   }
-  if (tipo === 'DINERO') {
+  if (tipo === 'DINERO' || tipo === 'PRECIO') {
     return pesos(valor)
+  }
+  if (tipo === 'PORCENTAJE') {
+    return Number(valor).toLocaleString('es-CO', { maximumFractionDigits: 1 }) + ' %'
   }
   if (tipo === 'CANTIDAD') {
     return cantidad(valor)
@@ -22,5 +25,5 @@ export function valorCelda(valor, tipo) {
 }
 
 export function esNumero(tipo) {
-  return tipo === 'DINERO' || tipo === 'CANTIDAD' || tipo === 'ENTERO'
+  return tipo === 'DINERO' || tipo === 'CANTIDAD' || tipo === 'ENTERO' || tipo === 'PRECIO' || tipo === 'PORCENTAJE'
 }
