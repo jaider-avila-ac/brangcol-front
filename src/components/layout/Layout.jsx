@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Outlet } from 'react-router'
 import BarraSuperior from './BarraSuperior'
 import MenuLateral from './MenuLateral'
@@ -16,6 +16,16 @@ function contraidoGuardado() {
 export default function Layout() {
   const [contraido, setContraido] = useState(contraidoGuardado)
   const [abiertoMovil, setAbiertoMovil] = useState(false)
+
+  // El desplazamiento es solo el del contenido: la pagina no se desplaza aunque el navegador
+  // (una extension, por ejemplo) agregue algo debajo del programa. Las pantallas de impresion no usan este marco.
+  useEffect(() => {
+    const anterior = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = anterior
+    }
+  }, [])
 
   function alternarContraido() {
     const nuevo = !contraido
