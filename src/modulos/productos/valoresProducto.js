@@ -23,7 +23,7 @@ export function valoresIniciales(producto, impuestos, tipoInicial) {
       permiteFraccion: false,
       impuesto: '',
       precio: '',
-      incluyeImpuesto: true,
+      incluyeImpuesto: false,
       codigosBarras: [],
       unidades: [],
       manejaInventario: true,

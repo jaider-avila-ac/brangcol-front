@@ -41,11 +41,13 @@ function Formulario({ producto, impuestos, inicial, editable, onGuardado, unidad
   const consultas = useQueryClient()
   const valores = valoresIniciales(producto, impuestos)
   const [datos, setDatos] = useState(cobroInicial(inicial))
-  const [precio, setPrecio] = useState({ precio: String(valores.precio), impuesto: valores.impuesto, incluyeImpuesto: true })
+  // El precio se muestra sin impuesto; si se marca la casilla, lo escrito ya trae el impuesto
+  const precioGuardado = String(Number(producto.precioVenta || 0))
+  const [precio, setPrecio] = useState({ precio: precioGuardado, impuesto: valores.impuesto, incluyeImpuesto: false })
   const [guardado, setGuardado] = useState(false)
   const guardar = useMutation({
     mutationFn: async () => {
-      if (precio.precio !== String(valores.precio) || precio.impuesto !== valores.impuesto || !precio.incluyeImpuesto) {
+      if (precio.precio !== precioGuardado || precio.impuesto !== valores.impuesto || precio.incluyeImpuesto) {
         await productosApi.actualizar(producto.codigo, aPeticion({ ...valores, ...precio }, impuestos))
       }
       return productosApi.guardarMedida(producto.codigo, cobroAPeticion(datos))
@@ -64,7 +66,12 @@ function Formulario({ producto, impuestos, inicial, editable, onGuardado, unidad
 
   function cambiarPrecio(cambios) {
     setGuardado(false)
-    setPrecio({ ...precio, ...cambios })
+    const nuevo = { ...precio, ...cambios }
+    // Sin impuesto no hay nada que incluir
+    if (nuevo.impuesto === '') {
+      nuevo.incluyeImpuesto = false
+    }
+    setPrecio(nuevo)
   }
 
   const tarifa = tarifaDe(impuestos, precio.impuesto)
@@ -108,8 +115,8 @@ function Formulario({ producto, impuestos, inicial, editable, onGuardado, unidad
             </select>
           </label>
           {porUnidad && (
-            <label className="flex items-end gap-2 pb-2 text-sm">
-              <input type="checkbox" checked={precio.incluyeImpuesto} onChange={(e) => cambiarPrecio({ incluyeImpuesto: e.target.checked })} disabled={!editable} className="accent-marca" />
+            <label className={'flex items-end gap-2 pb-2 text-sm ' + (precio.impuesto === '' ? 'text-suave' : '')}>
+              <input type="checkbox" checked={precio.incluyeImpuesto} onChange={(e) => cambiarPrecio({ incluyeImpuesto: e.target.checked })} disabled={!editable || precio.impuesto === ''} className="accent-marca" />
               El precio ya incluye el impuesto
             </label>
           )}
