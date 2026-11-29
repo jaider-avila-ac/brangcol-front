@@ -37,7 +37,7 @@ function filasCobro(producto, impuestos, medida) {
       'Valor del cm²',
       area
         ? Number(m.valorCm2) > 0
-          ? valor(pesos(m.valorCm2) + (m.multiplicadores.length > 0 ? ' · ' + m.multiplicadores.map((x) => 'x' + Number(x)).join(' ') : ''))
+          ? valor(pesos(m.valorCm2) + (m.multiplicadores.length > 0 ? ' · factores ' + m.multiplicadores.map((x) => 'x' + Number(x)).join(' ') : ''))
           : { texto: 'Falta', falta: true, seccion: 'cobro' }
         : NO_APLICA,
     ],

@@ -13,7 +13,7 @@ function completa(m) {
   return Number(m.ancho) > 0 && Number(m.alto) > 0
 }
 
-// Medidas de un producto por medida: calcula lo que se cobra y deja elegir el precio con los multiplicadores
+// Medidas de un producto por medida: calcula lo que se cobra y deja elegir el precio con los factores de precio
 export default function MedidaLinea({ linea, onCambiar }) {
   const m = linea.medida
   const pedido = useDemora(

@@ -1,4 +1,4 @@
-// Lista que se ofrece al marcar "Usar multiplicadores"
+// Lista que se ofrece al marcar "Usar factores de precio"
 const SUGERIDOS = '2, 3, 4, 5, 7, 8'
 
 // Datos de cobro para el formulario, desde lo guardado (o vacios para un producto nuevo)

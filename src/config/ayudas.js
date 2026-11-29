@@ -87,10 +87,13 @@ export const AYUDAS = {
     ],
   },
   multiplicadores: {
-    titulo: 'Multiplicadores',
+    titulo: 'Factores de precio',
     partes: [
-      { subtitulo: 'Qué hacen', texto: 'Al cotizar muestran la base multiplicada (x2, x3, x4...) para elegir el precio. Ej. base $24.000, x4 = $96.000.' },
-      { subtitulo: 'De cada producto', texto: 'Cada producto tiene los suyos. Se escriben separados por coma, Ej. 2, 3, 4. Si no se marcan, al cotizar solo sale la base.' },
+      { subtitulo: 'Qué son', texto: 'Niveles de precio sobre la base. Al cotizar se ve la base y la base por cada factor (x2, x3, x4...) para elegir el precio, o escribir otro.' },
+      { subtitulo: 'Qué es la base', texto: 'Ancho x largo x valor del cm². Ej. 100 x 80 cm a $2 = $16.000. Con x3 = $48.000.' },
+      { subtitulo: 'Multiplican la base, no el costo', texto: 'La base ya es un precio, así que el factor no dice cuánto se gana. Lo que se gana se ve en cada botón ("gana $...") para quien puede ver costos.' },
+      { subtitulo: 'Factor sobre el costo', texto: 'Si se usara sobre el costo: x2 = 100 % de recargo pero 50 % de margen sobre la venta; x3 = 200 % de recargo y 66,7 % de margen; x4 = 300 % y 75 %. Doblar el costo no es ganar el 100 % de lo que se cobra.' },
+      { subtitulo: 'De cada producto', texto: 'Cada producto tiene los suyos. Se escriben separados por coma, Ej. 2, 3, 4. Si no se marca, al cotizar solo sale la base.' },
     ],
   },
   desperdicio: {

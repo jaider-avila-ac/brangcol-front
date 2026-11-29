@@ -101,7 +101,7 @@ export default function CamposCobro({ datos, onCambiar, unidad, costoUnidad, edi
           <div className="flex flex-col gap-1">
             <label className="flex items-center gap-2 text-sm">
               <input type="checkbox" checked={datos.usaMultiplicadores} onChange={(e) => cambiar({ usaMultiplicadores: e.target.checked })} disabled={!editable} className="accent-marca" />
-              Usar multiplicadores <Ayuda tema="multiplicadores" />
+              Usar factores de precio <Ayuda tema="multiplicadores" />
             </label>
             {datos.usaMultiplicadores && (
               <label className="flex max-w-xs flex-col gap-1 pl-6 text-xs text-suave">
