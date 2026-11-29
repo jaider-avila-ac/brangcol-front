@@ -26,7 +26,7 @@ function filasCobro(producto, impuestos, medida) {
   const m = medida || { valorCm2: null, anchoRollo: null, usaMultiplicadores: false }
   let filaPrecio = NO_APLICA
   if (producto.formaCobro === 'UNIDAD') {
-    filaPrecio = precio > 0 ? valor(pesos(precio) + ' sin impuesto · ' + pesos(precio * (1 + tarifa / 100)) + ' al cliente') : { texto: 'Falta', falta: true, seccion: 'cobro' }
+    filaPrecio = precio > 0 ? valor(pesos(precio) + ' sin impuesto · ' + pesos(precio * (1 + tarifa / 100)) + ' al cliente') : { texto: 'Sin precio, se escribe al vender', suave: true, seccion: 'cobro' }
   }
   return [
     ['Cómo se cobra', valor(FORMAS[producto.formaCobro] || 'Por unidad')],
