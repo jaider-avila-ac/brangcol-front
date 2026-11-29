@@ -16,7 +16,7 @@ import { abrirImpresion } from './imprimir'
 import LineasVenta from './LineasVenta'
 import { nuevoPago } from './pagos'
 import PagosVenta from './PagosVenta'
-import { autorizacionDe, lineasAPeticion, pagosAPeticion } from './peticion'
+import { lineasAPeticion, pagosAPeticion } from './peticion'
 
 // Cuenta abierta de un cliente: trabajos, abonos y lo que falta. Cada accion abre su propia ventana.
 export default function DetalleCuenta() {
@@ -198,7 +198,7 @@ function VentanaTrabajo({ codigo, onListo, onCerrar }) {
   })
   const [lineas, setLineas] = useState([])
   const guardar = useMutation({
-    mutationFn: () => cuentasApi.agregarTrabajos(codigo, lineasAPeticion(lineas), autorizacionDe(lineas)),
+    mutationFn: () => cuentasApi.agregarTrabajos(codigo, lineasAPeticion(lineas)),
     onSuccess: onListo,
   })
   const suma = totales(lineas)

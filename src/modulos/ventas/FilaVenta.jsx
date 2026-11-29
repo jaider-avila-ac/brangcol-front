@@ -9,7 +9,7 @@ import { unidadesMenores } from '../productos/unidadesMaterial'
 const CLASE = 'border border-borde bg-superficie px-2 py-1.5 text-sm outline-none focus:border-marca'
 
 // Una linea de la venta: cantidad en la presentacion elegida, precio sin IVA y descuento; quien vende los puede cambiar
-export default function FilaVenta({ linea, impuestos, onCambiar, onQuitar, onAutorizar }) {
+export default function FilaVenta({ linea, impuestos, onCambiar, onQuitar }) {
   const valores = valoresLinea(linea)
   const menores = linea.medida || linea.libre || linea.cotizacionLinea || !linea.unidadCodigo ? [] : unidadesMenores(linea.unidadCodigo)
 
@@ -86,7 +86,7 @@ export default function FilaVenta({ linea, impuestos, onCambiar, onQuitar, onAut
             className={CLASE + ' w-28'}
           />
           {linea.en && <p className="mt-1 text-xs text-suave">Precio por {linea.unidad}</p>}
-          <AvisoPrecio linea={linea} onAutorizar={onAutorizar} />
+          <AvisoPrecio linea={linea} />
         </td>
         <td className="py-2 pr-3">
           <input type="number" min="0" max="100" step="any" value={linea.descuento} onChange={(e) => onCambiar({ ...linea, descuento: e.target.value })} placeholder="0" className={CLASE + ' w-16'} />

@@ -56,12 +56,6 @@ export function descripcionMedida(l) {
   return partes.join(' ')
 }
 
-// La autorizacion de precio que se pidio para el documento (la lleva cualquiera de sus lineas)
-export function autorizacionDe(lineas) {
-  const conAutorizacion = lineas.find((l) => l.autorizacion)
-  return conAutorizacion ? conAutorizacion.autorizacion : null
-}
-
 export function pagosAPeticion(pagos) {
   const resultado = []
   for (const p of pagos) {

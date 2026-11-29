@@ -17,14 +17,13 @@ export const ventasApi = {
   anular: (codigo, motivo) => api.post('/ventas/' + codigo + '/anular', { motivo }),
   vendedores: () => api.get('/ventas/vendedores'),
   reglasPrecio: () => api.get('/ventas/reglas-precio'),
-  autorizar: (correo, contrasena) => api.post('/ventas/autorizaciones', { correo, contrasena }),
 }
 
 export const cuentasApi = {
   listar: (estado, texto) => api.get('/ventas/cuentas?' + new URLSearchParams({ estado: estado || '', texto: texto || '' }).toString()),
   obtener: (codigo) => api.get('/ventas/cuentas/' + codigo),
   abrir: (cliente, observaciones) => api.post('/ventas/cuentas', { cliente, observaciones }),
-  agregarTrabajos: (codigo, lineas, autorizacion) => api.post('/ventas/cuentas/' + codigo + '/trabajos', { lineas, autorizacion }),
+  agregarTrabajos: (codigo, lineas) => api.post('/ventas/cuentas/' + codigo + '/trabajos', { lineas }),
   quitarTrabajo: (codigo, orden) => api.delete('/ventas/cuentas/' + codigo + '/trabajos/' + orden),
   abonar: (codigo, datos) => api.post('/ventas/cuentas/' + codigo + '/abonos', datos),
   facturar: (codigo, vencimiento) => api.post('/ventas/cuentas/' + codigo + '/facturar', { vencimiento }),

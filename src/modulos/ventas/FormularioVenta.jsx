@@ -14,7 +14,7 @@ import LineasVenta from './LineasVenta'
 import { lineaDeCotizacion } from './lineaVenta'
 import { pagoInicial } from './pagos'
 import PagosVenta from './PagosVenta'
-import { autorizacionDe, lineasAPeticion, pagosAPeticion } from './peticion'
+import { lineasAPeticion, pagosAPeticion } from './peticion'
 import Seccion from './Seccion'
 import SelectorVendedor from './SelectorVendedor'
 import TotalesVenta from './TotalesVenta'
@@ -85,7 +85,6 @@ function Formulario({ bodegaInicial, impuestos, cotizacion }) {
         cotizacion: cotizacion ? cotizacion.codigo : null,
         observaciones: datos.observaciones,
         lineas: lineasAPeticion(lineas),
-        autorizacion: autorizacionDe(lineas),
         pagos: pagosAPeticion(pagosFinales),
       }),
     onSuccess: (venta) => {

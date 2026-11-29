@@ -33,11 +33,6 @@ const LineasVenta = forwardRef(function LineasVenta({ lineas, impuestos, onCambi
     onCambiar(nuevas)
   }
 
-  // Una autorizacion vale para todo el documento
-  function autorizar(datos) {
-    onCambiar(lineas.map((l) => ({ ...l, autorizacion: datos.codigo, autorizadoPor: datos.autorizado })))
-  }
-
   function quitar(clave) {
     onCambiar(lineas.filter((l) => l.clave !== clave))
   }
@@ -72,7 +67,7 @@ const LineasVenta = forwardRef(function LineasVenta({ lineas, impuestos, onCambi
             </thead>
             <tbody className="divide-y divide-borde">
               {lineas.map((l) => (
-                <FilaVenta key={l.clave} linea={l} impuestos={impuestos} onCambiar={cambiar} onQuitar={() => quitar(l.clave)} onAutorizar={autorizar} />
+                <FilaVenta key={l.clave} linea={l} impuestos={impuestos} onCambiar={cambiar} onQuitar={() => quitar(l.clave)} />
               ))}
             </tbody>
           </table>

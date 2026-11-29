@@ -15,7 +15,7 @@ import { abrirImpresion } from './imprimir'
 import LineasVenta from './LineasVenta'
 import { pagoInicial } from './pagos'
 import PagosVenta from './PagosVenta'
-import { autorizacionDe, lineasAPeticion, pagosAPeticion } from './peticion'
+import { lineasAPeticion, pagosAPeticion } from './peticion'
 import TotalesVenta from './TotalesVenta'
 
 // Venta de mostrador: buscar o leer el codigo, cobrar con F9 e imprimir la tirilla
@@ -63,7 +63,6 @@ function Mostrador({ caja }) {
         clase: 'COMPROBANTE_POS',
         cliente: cliente ? cliente.codigo : null,
         lineas: lineasAPeticion(lineas),
-        autorizacion: autorizacionDe(lineas),
         pagos: pagosAPeticion(resueltos),
       }),
     onSuccess: (venta) => {
