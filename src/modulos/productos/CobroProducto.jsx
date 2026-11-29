@@ -81,6 +81,7 @@ function Formulario({ producto, impuestos, inicial, multiplicadores, editable })
           <label className="flex flex-col gap-1 text-sm font-medium">
             Impuesto
             <select value={precio.impuesto} onChange={(e) => cambiarPrecio({ impuesto: e.target.value })} disabled={!editable} className={CAMPO}>
+              <option value="">Sin impuesto</option>
               {impuestos.map((i) => (
                 <option key={i.codigo} value={i.codigo}>
                   {i.nombre}

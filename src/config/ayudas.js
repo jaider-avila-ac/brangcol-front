@@ -29,7 +29,7 @@ export const AYUDAS = {
     titulo: 'Se mide en',
     partes: [
       { subtitulo: 'Qué es', texto: 'La unidad en que se cuenta el inventario y se gasta el producto. Ej. metro para una tela o un vinilo, kilo para el azúcar, unidad para una camisa.' },
-      { subtitulo: 'No es lo mismo que...', texto: 'Cómo se compra va en "Otras presentaciones" (Ej. rollo = 50 metros). Cómo se le cobra al cliente va en "Cobro por medida" (por unidad, por cm² o por tamaño).' },
+      { subtitulo: 'No es lo mismo que...', texto: 'Cómo se compra va en "Otras presentaciones" (Ej. rollo = 50 metros). Cómo se le cobra al cliente va en "Cobro por medida" (por unidad o por cm²).' },
       { subtitulo: 'Ejemplo', texto: 'Vinilo de 120 cm: se mide en metro, se compra por rollo de 50 metros y se cobra por cm² al ancho del rollo.' },
       { subtitulo: 'Permite decimales', texto: 'Márquelo si se puede usar o vender una parte. Ej. 0,50 m o 1,5 kg.' },
     ],
@@ -74,7 +74,7 @@ export const AYUDAS = {
     partes: [
       { subtitulo: 'Por unidad', texto: 'Un precio fijo por cada unidad o presentación. Es lo más común.' },
       { subtitulo: 'Por cm²', texto: 'Se cobra por el área: ancho x largo x valor del cm². Ej. vidrios, telas, lonas, láminas.' },
-      { subtitulo: 'Por tamaño', texto: 'Cada tamaño tiene su precio y no se multiplica. Ej. un espejo de 40 x 60 a un precio y uno de 60 x 60 a otro.' },
+      { subtitulo: 'Varios tamaños', texto: 'Si cada tamaño tiene su propio precio, cree un producto por tamaño y cóbrelo por unidad. Ej. Espejo 40 x 60 y Espejo 60 x 60.' },
       { subtitulo: 'Ejemplo completo: material en rollo', texto: 'Vinilo de 120 cm que viene en rollos de 50 m y se cobra por cm²: 1) Se mide en metro, con decimales. 2) Presentación rollo = 50 metros, se compra por rollo, no se vende por rollo. 3) Aquí: por cm², el valor del cm² y "Es un rollo" con ancho 120. 4) La compra se registra por rollos.' },
     ],
   },

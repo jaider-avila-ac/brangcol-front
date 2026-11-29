@@ -4,21 +4,26 @@ import { CON_RECETA, RECETA_OBLIGATORIA, nombreTipo } from './tipos'
 
 const NO_APLICA = { texto: 'No aplica', suave: true }
 const VACIO = { texto: '—', suave: true }
-const FORMAS = { UNIDAD: 'Por unidad', AREA: 'Por cm²', MEDIDA_FIJA: 'Por tamaño' }
+const FORMAS = { UNIDAD: 'Por unidad', AREA: 'Por cm²' }
 
 const valor = (texto) => ({ texto })
 const siNo = (si) => valor(si ? 'Sí' : 'No')
 
 function filasCobro(producto, impuestos, medida) {
   if (!producto.seVende) {
-    return [['Cómo se cobra', NO_APLICA], ['Precio', NO_APLICA], ['Impuesto', NO_APLICA], ['Valor del cm²', NO_APLICA], ['Rollo', NO_APLICA], ['Tamaños', NO_APLICA]]
+    return [
+      ['Cómo se cobra', NO_APLICA],
+      ['Precio', NO_APLICA],
+      ['Impuesto', NO_APLICA],
+      ['Valor del cm²', NO_APLICA],
+      ['Rollo', NO_APLICA],
+    ]
   }
   const impuesto = impuestos.find((i) => i.codigo === producto.impuesto)
   const tarifa = Number(producto.tarifaImpuesto || 0)
   const precio = Number(producto.precioVenta)
   const area = producto.formaCobro === 'AREA'
-  const fija = producto.formaCobro === 'MEDIDA_FIJA'
-  const m = medida || { valorCm2: null, anchoRollo: null, usaMultiplicadores: false, medidasFijas: [] }
+  const m = medida || { valorCm2: null, anchoRollo: null, usaMultiplicadores: false }
   let filaPrecio = NO_APLICA
   if (producto.formaCobro === 'UNIDAD') {
     filaPrecio = precio > 0 ? valor(pesos(precio) + ' sin impuesto · ' + pesos(precio * (1 + tarifa / 100)) + ' al cliente') : { texto: 'Falta', falta: true, seccion: 'cobro' }
@@ -27,9 +32,11 @@ function filasCobro(producto, impuestos, medida) {
     ['Cómo se cobra', valor(FORMAS[producto.formaCobro] || 'Por unidad')],
     ['Precio', filaPrecio],
     ['Impuesto', valor(impuesto ? impuesto.nombre : 'Sin impuesto')],
-    ['Valor del cm²', area ? (Number(m.valorCm2) > 0 ? valor(pesos(m.valorCm2) + (m.usaMultiplicadores ? ' · con multiplicadores' : '')) : { texto: 'Falta', falta: true, seccion: 'cobro' }) : NO_APLICA],
+    [
+      'Valor del cm²',
+      area ? (Number(m.valorCm2) > 0 ? valor(pesos(m.valorCm2) + (m.usaMultiplicadores ? ' · con multiplicadores' : '')) : { texto: 'Falta', falta: true, seccion: 'cobro' }) : NO_APLICA,
+    ],
     ['Rollo', area ? valor(m.anchoRollo ? 'Ancho ' + cantidad(m.anchoRollo) + ' cm' : 'No') : NO_APLICA],
-    ['Tamaños', fija ? (m.medidasFijas.length > 0 ? valor(m.medidasFijas.map((f) => cantidad(f.ancho) + ' x ' + cantidad(f.alto) + ' cm: ' + pesos(f.precio)).join(' · ')) : { texto: 'Falta', falta: true, seccion: 'cobro' }) : NO_APLICA],
   ]
 }
 

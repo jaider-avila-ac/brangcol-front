@@ -1,5 +1,4 @@
 import Ayuda from '../../components/ui/Ayuda'
-import Boton from '../../components/ui/Boton'
 import { pesos } from '../../config/formato'
 
 const CAMPO = 'border border-borde bg-superficie px-2 py-1.5 text-sm outline-none focus:border-marca'
@@ -7,7 +6,6 @@ const CAMPO = 'border border-borde bg-superficie px-2 py-1.5 text-sm outline-non
 const FORMAS = [
   { valor: 'UNIDAD', texto: 'Por unidad', ayuda: 'Precio fijo por unidad' },
   { valor: 'AREA', texto: 'Por cm²', ayuda: 'Ancho x largo' },
-  { valor: 'MEDIDA_FIJA', texto: 'Por tamaño', ayuda: 'Cada tamaño con su precio' },
 ]
 
 // Lo que cuesta el cm² segun la compra (costo promedio), al lado del valor de venta
@@ -36,19 +34,11 @@ function CostoCm2({ unidad, costoUnidad, anchoRollo, valor }) {
   )
 }
 
-// Como se cobra: por unidad (el precio va en children), por cm² o por tamaño.
+// Como se cobra: por unidad (el precio va en children) o por cm².
 // Lo usan el producto nuevo (paso 2) y la pestaña Cobro por medida.
 export default function CamposCobro({ datos, onCambiar, unidad, costoUnidad, multiplicadores, editable, children }) {
   function cambiar(cambios) {
     onCambiar({ ...datos, ...cambios })
-  }
-
-  function cambiarFija(indice, cambios) {
-    const nuevas = []
-    for (let i = 0; i < datos.medidasFijas.length; i++) {
-      nuevas.push(i === indice ? { ...datos.medidasFijas[i], ...cambios } : datos.medidasFijas[i])
-    }
-    cambiar({ medidasFijas: nuevas })
   }
 
   return (
@@ -57,7 +47,7 @@ export default function CamposCobro({ datos, onCambiar, unidad, costoUnidad, mul
         <p className="flex items-center font-semibold">
           ¿Cómo se cobra? <Ayuda tema="cobroMedida" />
         </p>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {FORMAS.map((f) => (
             <button
               key={f.valor}
@@ -91,7 +81,16 @@ export default function CamposCobro({ datos, onCambiar, unidad, costoUnidad, mul
               <div className="flex flex-col gap-1 pl-6">
                 <label className="flex max-w-xs flex-col gap-1 text-sm font-medium">
                   Ancho (cm)
-                  <input type="number" min="1" step="any" value={datos.anchoRollo} onChange={(e) => cambiar({ anchoRollo: e.target.value })} disabled={!editable} placeholder="Ej. 120" className={CAMPO} />
+                  <input
+                    type="number"
+                    min="1"
+                    step="any"
+                    value={datos.anchoRollo}
+                    onChange={(e) => cambiar({ anchoRollo: e.target.value })}
+                    disabled={!editable}
+                    placeholder="Ej. 120"
+                    className={CAMPO}
+                  />
                 </label>
                 <p className="text-xs text-suave">Se cobra todo el ancho. Al vender se pide el largo.</p>
                 {unidad !== 'MTR' && <p className="text-xs text-marca">Para un rollo, "Se mide en" debe ser metro</p>}
@@ -106,55 +105,6 @@ export default function CamposCobro({ datos, onCambiar, unidad, costoUnidad, mul
             </label>
             <p className="pl-6 text-xs text-suave">{(multiplicadores || []).map((m) => 'x' + Number(m)).join(', ')}</p>
           </div>
-        </section>
-      )}
-
-      {datos.formaCobro === 'MEDIDA_FIJA' && (
-        <section className="flex flex-col gap-3 border border-borde bg-superficie p-4">
-          <div>
-            <p className="font-semibold">Tamaños y precios</p>
-            <p className="text-xs text-suave">Medidas en cm</p>
-          </div>
-          <table className="w-full max-w-xl text-sm">
-            <thead className="text-left text-xs text-suave">
-              <tr>
-                <th className="pb-1 font-medium">Ancho</th>
-                <th className="pb-1 font-medium">Alto</th>
-                <th className="pb-1 font-medium">Precio sin IVA</th>
-                <th />
-              </tr>
-            </thead>
-            <tbody>
-              {datos.medidasFijas.map((f, indice) => (
-                <tr key={indice}>
-                  <td className="py-1 pr-2">
-                    <input type="number" min="1" step="any" value={f.ancho} onChange={(e) => cambiarFija(indice, { ancho: e.target.value })} disabled={!editable} className={CAMPO + ' w-24'} />
-                  </td>
-                  <td className="py-1 pr-2">
-                    <input type="number" min="1" step="any" value={f.alto} onChange={(e) => cambiarFija(indice, { alto: e.target.value })} disabled={!editable} className={CAMPO + ' w-24'} />
-                  </td>
-                  <td className="py-1 pr-2">
-                    <input type="number" min="0" step="any" value={f.precio} onChange={(e) => cambiarFija(indice, { precio: e.target.value })} disabled={!editable} className={CAMPO + ' w-32'} />
-                    {f.precio !== '' && <span className="ml-2 text-xs text-suave">{pesos(f.precio)}</span>}
-                  </td>
-                  <td className="py-1 text-right">
-                    {editable && (
-                      <button type="button" onClick={() => cambiar({ medidasFijas: datos.medidasFijas.filter((_, i) => i !== indice) })} className="px-1 text-suave hover:text-marca" aria-label="Quitar">
-                        <i className="bi bi-trash" />
-                      </button>
-                    )}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          {editable && (
-            <div>
-              <Boton variante="secundario" icono="bi-plus-lg" onClick={() => cambiar({ medidasFijas: [...datos.medidasFijas, { ancho: '', alto: '', precio: '' }] })}>
-                Agregar tamaño
-              </Boton>
-            </div>
-          )}
         </section>
       )}
 

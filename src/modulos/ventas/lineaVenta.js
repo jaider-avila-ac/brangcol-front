@@ -37,7 +37,6 @@ export async function lineaDeProducto(consultas, codigo) {
       anchoRollo: cobro.anchoRollo === null ? null : Number(cobro.anchoRollo),
       valorProducto: cobro.valorCm2 === null ? null : Number(cobro.valorCm2),
       usaMultiplicadores: cobro.usaMultiplicadores,
-      fijas: cobro.medidasFijas,
       ancho: '',
       alto: '',
       acabado: '',

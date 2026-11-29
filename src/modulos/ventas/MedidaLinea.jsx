@@ -7,9 +7,6 @@ import { productosApi } from '../productos/api'
 const CAMPO = 'border border-borde bg-superficie px-2 py-1 text-sm outline-none focus:border-marca'
 
 function completa(m) {
-  if (m.forma === 'MEDIDA_FIJA') {
-    return m.ancho !== '' && m.alto !== ''
-  }
   if (m.anchoRollo) {
     return Number(m.alto) > 0
   }
@@ -68,45 +65,22 @@ export default function MedidaLinea({ linea, onCambiar }) {
   return (
     <div className="flex flex-col gap-2 bg-superficie-alt p-3">
       <div className="flex flex-wrap items-end gap-3">
-        {m.forma === 'MEDIDA_FIJA' ? (
-          <label className="flex flex-col gap-1 text-xs text-suave">
-            Tamaño
-            <select
-              value={m.ancho === '' ? '' : m.ancho + 'x' + m.alto}
-              onChange={(e) => {
-                const [ancho, alto] = e.target.value === '' ? ['', ''] : e.target.value.split('x')
-                cambiar({ ancho, alto })
-              }}
-              className={CAMPO}
-            >
-              <option value="">Elija el tamaño</option>
-              {m.fijas.map((f) => (
-                <option key={f.ancho + 'x' + f.alto} value={Number(f.ancho) + 'x' + Number(f.alto)}>
-                  {Number(f.ancho)} x {Number(f.alto)} cm · {pesos(f.precio)}
-                </option>
-              ))}
-            </select>
-          </label>
-        ) : (
-          <>
-            <label className="flex flex-col gap-1 text-xs text-suave">
-              {m.anchoRollo ? 'Ancho (opcional)' : 'Ancho cm'}
-              <input
-                type="number"
-                min="0"
-                step="any"
-                value={m.ancho}
-                onChange={(e) => cambiar({ ancho: e.target.value })}
-                placeholder={m.anchoRollo ? String(m.anchoRollo) : ''}
-                className={CAMPO + ' w-28'}
-              />
-            </label>
-            <label className="flex flex-col gap-1 text-xs text-suave">
-              {m.anchoRollo ? 'Largo cm' : 'Alto cm'}
-              <input type="number" min="0" step="any" value={m.alto} onChange={(e) => cambiar({ alto: e.target.value })} className={CAMPO + ' w-28'} />
-            </label>
-          </>
-        )}
+        <label className="flex flex-col gap-1 text-xs text-suave">
+          {m.anchoRollo ? 'Ancho (opcional)' : 'Ancho cm'}
+          <input
+            type="number"
+            min="0"
+            step="any"
+            value={m.ancho}
+            onChange={(e) => cambiar({ ancho: e.target.value })}
+            placeholder={m.anchoRollo ? String(m.anchoRollo) : ''}
+            className={CAMPO + ' w-28'}
+          />
+        </label>
+        <label className="flex flex-col gap-1 text-xs text-suave">
+          {m.anchoRollo ? 'Largo cm' : 'Alto cm'}
+          <input type="number" min="0" step="any" value={m.alto} onChange={(e) => cambiar({ alto: e.target.value })} className={CAMPO + ' w-28'} />
+        </label>
         {lista.length > 0 && m.forma === 'AREA' && (
           <label className="flex flex-col gap-1 text-xs text-suave">
             Acabado

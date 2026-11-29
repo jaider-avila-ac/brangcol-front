@@ -10,18 +10,12 @@ function cobroCompleto(producto, medida) {
   if (producto.formaCobro === 'AREA') {
     return Boolean(medida && Number(medida.valorCm2) > 0)
   }
-  if (producto.formaCobro === 'MEDIDA_FIJA') {
-    return Boolean(medida && medida.medidasFijas.length > 0)
-  }
   return Number(producto.precioVenta) > 0
 }
 
 function detalleCobro(producto) {
   if (producto.formaCobro === 'AREA') {
     return 'Por cm²'
-  }
-  if (producto.formaCobro === 'MEDIDA_FIJA') {
-    return 'Por tamaño'
   }
   return Number(producto.precioVenta) > 0 ? pesos(producto.precioVenta) + ' sin IVA' : 'Sin precio'
 }
