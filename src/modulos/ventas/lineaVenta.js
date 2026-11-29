@@ -34,7 +34,7 @@ export async function lineaDeProducto(consultas, codigo) {
     })
     medida = {
       forma: cobro.formaCobro,
-      anchoRollo: cobro.anchoRollo === null ? null : Number(cobro.anchoRollo),
+      anchoFijo: cobro.anchoFijo === null ? null : Number(cobro.anchoFijo),
       valorProducto: cobro.valorCm2 === null ? null : Number(cobro.valorCm2),
       ancho: '',
       alto: '',

@@ -42,7 +42,7 @@ function textoUnidad(l) {
 // Lo que ve el cliente: el producto con su medida
 export function descripcionMedida(l) {
   const m = l.medida
-  const ancho = m.ancho !== '' ? m.ancho : m.anchoRollo
+  const ancho = m.ancho !== '' ? m.ancho : m.anchoFijo
   const partes = [l.nombre]
   if (ancho && m.alto !== '') {
     partes.push(Number(ancho) + ' x ' + Number(m.alto) + ' cm')

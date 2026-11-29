@@ -30,7 +30,7 @@ export const AYUDAS = {
     partes: [
       { subtitulo: 'Qué es', texto: 'La unidad en que se cuenta el inventario y se gasta el producto. Ej. metro para una tela o un vinilo, kilo para el azúcar, unidad para una camisa.' },
       { subtitulo: 'No es lo mismo que...', texto: 'Cómo se compra va en "Otras presentaciones" (Ej. rollo = 50 metros). Cómo se le cobra al cliente va en "Cobro por medida" (por unidad o por cm²).' },
-      { subtitulo: 'Ejemplo', texto: 'Vinilo de 120 cm: se mide en metro, se compra por rollo de 50 metros y se cobra por cm² al ancho del rollo.' },
+      { subtitulo: 'Ejemplo', texto: 'Vinilo de 120 cm: se mide en metro, se compra por rollo de 50 metros y se cobra por cm² con ancho fijo de 120.' },
       { subtitulo: 'Permite decimales', texto: 'Márquelo si se puede usar o vender una parte. Ej. 0,50 m o 1,5 kg.' },
     ],
   },
@@ -75,15 +75,17 @@ export const AYUDAS = {
       { subtitulo: 'Por unidad', texto: 'Un precio fijo por cada unidad o presentación. Es lo más común.' },
       { subtitulo: 'Por cm²', texto: 'Se cobra por el área: ancho x largo x valor del cm². Ej. vidrios, telas, lonas, láminas.' },
       { subtitulo: 'Varios tamaños', texto: 'Si cada tamaño tiene su propio precio, cree un producto por tamaño y cóbrelo por unidad. Ej. Espejo 40 x 60 y Espejo 60 x 60.' },
-      { subtitulo: 'Ejemplo completo: material en rollo', texto: 'Vinilo de 120 cm que viene en rollos de 50 m y se cobra por cm²: 1) Se mide en metro, con decimales. 2) Presentación rollo = 50 metros, se compra por rollo, no se vende por rollo. 3) Aquí: por cm², el valor del cm² y "Es un rollo" con ancho 120. 4) La compra se registra por rollos.' },
+      { subtitulo: 'Ejemplo completo: material en rollo', texto: 'Vinilo de 120 cm que viene en rollos de 50 m y se cobra por cm²: 1) Se mide en metro, con decimales. 2) Presentación rollo = 50 metros, se compra por rollo, no se vende por rollo. 3) Aquí: por cm², el valor del cm² y ancho fijo 120. 4) La compra se registra por rollos.' },
     ],
   },
-  rollo: {
-    titulo: 'Es un rollo',
+  anchoFijo: {
+    titulo: 'Ancho fijo',
     partes: [
-      { subtitulo: 'Ancho completo', texto: 'Se cobra siempre todo el ancho del rollo. Rollo de 120 cm y pedido de 115 x 80: se cobra 120 x 80.' },
+      { subtitulo: 'Qué es', texto: 'El ancho del material: un rollo, una lámina o una tela de 120 cm. Si se deja vacío, al vender se pide ancho y alto.' },
+      { subtitulo: 'Se cobra todo el ancho', texto: 'Material de 120 cm y pedido de 115 x 80: se cobra 120 x 80, porque lo que sobra del ancho no se vende.' },
       { subtitulo: 'Al vender', texto: 'Solo se pide el largo. El inventario baja en metros de largo.' },
-      { subtitulo: 'Unidad', texto: 'El producto debe medirse en metros.' },
+      { subtitulo: 'Se mide en metros', texto: 'Para usar ancho fijo, el producto se mide en metros de largo. Ej. lámina de 120 x 240 = 2,4 m de largo.' },
+      { subtitulo: 'No es la presentación', texto: 'La presentación dice cómo se compra (1 rollo = 50 m, 1 lámina = 2,4 m). El ancho fijo dice cómo se cobra. Son independientes.' },
     ],
   },
   factoresPrecio: {

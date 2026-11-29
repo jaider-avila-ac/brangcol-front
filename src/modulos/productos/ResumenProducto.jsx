@@ -16,14 +16,14 @@ function filasCobro(producto, impuestos, medida) {
       ['Precio', NO_APLICA],
       ['Impuesto', NO_APLICA],
       ['Valor del cm²', NO_APLICA],
-      ['Rollo', NO_APLICA],
+      ['Ancho fijo', NO_APLICA],
     ]
   }
   const impuesto = impuestos.find((i) => i.codigo === producto.impuesto)
   const tarifa = Number(producto.tarifaImpuesto || 0)
   const precio = Number(producto.precioVenta)
   const area = producto.formaCobro === 'AREA'
-  const m = medida || { valorCm2: null, anchoRollo: null, factoresPrecio: [] }
+  const m = medida || { valorCm2: null, anchoFijo: null, factoresPrecio: [] }
   let filaPrecio = NO_APLICA
   if (producto.formaCobro === 'UNIDAD') {
     filaPrecio =
@@ -41,7 +41,7 @@ function filasCobro(producto, impuestos, medida) {
           : { texto: 'Falta', falta: true, seccion: 'cobro' }
         : NO_APLICA,
     ],
-    ['Rollo', area ? valor(m.anchoRollo ? 'Ancho ' + cantidad(m.anchoRollo) + ' cm' : 'No') : NO_APLICA],
+    ['Ancho fijo', area ? valor(m.anchoFijo ? cantidad(m.anchoFijo) + ' cm' : 'No') : NO_APLICA],
   ]
 }
 
