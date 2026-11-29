@@ -12,7 +12,7 @@ import { aPeticion, tarifaDe, valoresIniciales } from './valoresProducto'
 const CAMPO = 'border border-borde bg-superficie px-2 py-1.5 text-sm outline-none focus:border-marca'
 
 // Como se cobra el producto al venderlo o cotizarlo, con su precio e impuesto
-export default function CobroProducto({ producto, impuestos, editable }) {
+export default function CobroProducto({ producto, impuestos, editable, onGuardado }) {
   const medida = useQuery({ queryKey: ['medida', producto.codigo], queryFn: () => productosApi.medida(producto.codigo) })
   if (medida.isPending) {
     return <Cargando />
@@ -20,10 +20,10 @@ export default function CobroProducto({ producto, impuestos, editable }) {
   if (medida.isError) {
     return <Alerta>{medida.error.message}</Alerta>
   }
-  return <Formulario producto={producto} impuestos={impuestos} inicial={medida.data} editable={editable} />
+  return <Formulario producto={producto} impuestos={impuestos} inicial={medida.data} editable={editable} onGuardado={onGuardado} />
 }
 
-function Formulario({ producto, impuestos, inicial, editable }) {
+function Formulario({ producto, impuestos, inicial, editable, onGuardado }) {
   const consultas = useQueryClient()
   const valores = valoresIniciales(producto, impuestos)
   const [datos, setDatos] = useState(cobroInicial(inicial))
@@ -40,6 +40,10 @@ function Formulario({ producto, impuestos, inicial, editable }) {
       consultas.setQueryData(['medida', producto.codigo], respuesta)
       consultas.invalidateQueries({ queryKey: ['producto', producto.codigo] })
       consultas.invalidateQueries({ queryKey: ['productos'] })
+      if (onGuardado) {
+        onGuardado()
+        return
+      }
       setGuardado(true)
     },
   })

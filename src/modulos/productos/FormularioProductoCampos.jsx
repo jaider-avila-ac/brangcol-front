@@ -19,7 +19,7 @@ import { useCategorias, useMarcas, useUnidades } from './useCatalogosProducto'
 import { aPeticion, valoresIniciales } from './valoresProducto'
 
 // Crear pide solo lo minimo; en la ficha cada tarjeta abre una parte (seccion): datos, presentaciones, clasificacion o barras
-export default function FormularioProductoCampos({ producto, impuestos, tipoInicial, seccion }) {
+export default function FormularioProductoCampos({ producto, impuestos, tipoInicial, seccion, onGuardado }) {
   const { data: sesion } = useSesion()
   const navegar = useNavigate()
   const consultas = useQueryClient()
@@ -43,6 +43,10 @@ export default function FormularioProductoCampos({ producto, impuestos, tipoInic
       consultas.setQueryData(['producto', datos.codigo], datos)
       if (nuevo) {
         navegar('/productos/' + datos.codigo, { replace: true, state: { creado: true } })
+        return
+      }
+      if (onGuardado) {
+        onGuardado()
         return
       }
       setGuardado(true)
@@ -121,7 +125,9 @@ export default function FormularioProductoCampos({ producto, impuestos, tipoInic
               disabled={!editable}
               registro={register('unidad')}
             />
-            {unidadElegida && unidadElegida.permiteFraccion && <Casilla id="permiteFraccion" etiqueta="Permite decimales" ayuda={'Ej. 1,5 ' + unidadElegida.simbolo} disabled={!editable} registro={register('permiteFraccion')} />}
+            {unidadElegida && unidadElegida.permiteFraccion && (
+              <Casilla id="permiteFraccion" etiqueta="Permite decimales" ayuda={'Ej. 1,5 ' + unidadElegida.simbolo} disabled={!editable} registro={register('permiteFraccion')} />
+            )}
           </section>
         )}
 
@@ -142,7 +148,13 @@ export default function FormularioProductoCampos({ producto, impuestos, tipoInic
                 <label htmlFor="descripcion" className="text-sm font-medium">
                   Descripción
                 </label>
-                <textarea id="descripcion" rows="2" disabled={!editable} {...register('descripcion')} className="mt-1 w-full border border-borde bg-superficie px-3 py-2 text-sm outline-none focus:border-marca" />
+                <textarea
+                  id="descripcion"
+                  rows="2"
+                  disabled={!editable}
+                  {...register('descripcion')}
+                  className="mt-1 w-full border border-borde bg-superficie px-3 py-2 text-sm outline-none focus:border-marca"
+                />
               </div>
             ) : (
               editable && (

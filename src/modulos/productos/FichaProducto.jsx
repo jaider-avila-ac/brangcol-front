@@ -1,5 +1,6 @@
 import { Link, useLocation, useSearchParams } from 'react-router'
 import Alerta from '../../components/ui/Alerta'
+import Ventana from '../../components/ui/Ventana'
 import { tienePermiso, useSesion } from '../auth/useSesion'
 import ComprasProducto from '../compras/ComprasProducto'
 import { useAvanceProducto } from './avanceProducto'
@@ -14,7 +15,10 @@ import ResumenProducto from './ResumenProducto'
 
 const PARTES_FORMULARIO = ['datos', 'presentaciones', 'clasificacion', 'barras']
 
-// Todo lo de un producto en un tablero: cada parte se abre y se completa cuando se quiera
+// Tablas con muchas columnas: ventana mas ancha
+const ANCHAS = ['receta', 'bodega', 'compras', 'proveedores']
+
+// Todo lo de un producto en un tablero: cada parte se abre en una ventana y se completa cuando se quiera
 export default function FichaProducto({ producto, impuestos }) {
   const { data: sesion } = useSesion()
   const ubicacion = useLocation()
@@ -25,6 +29,9 @@ export default function FichaProducto({ producto, impuestos }) {
   const activa = secciones.some((s) => s.id === pedida) ? pedida : null
   const gestiona = tienePermiso(sesion, 'productos:item:gestionar')
   const creado = ubicacion.state && ubicacion.state.creado
+  const seccion = secciones.find((s) => s.id === activa)
+  const abrir = (id) => setParametros(id ? { ver: id } : {}, { replace: true })
+  const cerrar = () => setParametros({}, { replace: true })
 
   return (
     <div className="flex max-w-5xl flex-col gap-6">
@@ -40,27 +47,26 @@ export default function FichaProducto({ producto, impuestos }) {
           </p>
         </div>
       </div>
-      {creado && !activa && <Alerta tipo="exito">Producto creado</Alerta>}
-      <TableroProducto producto={producto} secciones={secciones} activa={activa} onElegir={(id) => setParametros(id ? { ver: id } : {}, { replace: true })} />
-      {!activa && <ResumenProducto producto={producto} impuestos={impuestos} avance={avance} onCompletar={(id) => setParametros({ ver: id }, { replace: true })} />}
-      {activa && (
-        <div className="flex flex-col gap-3">
-          <div className="flex items-center justify-between">
-            <p className="flex items-center gap-2 text-lg font-semibold">
-              <i className={'ph-light text-2xl text-marca ' + secciones.find((s) => s.id === activa).icono} />
-              {secciones.find((s) => s.id === activa).texto}
-            </p>
-            <button type="button" onClick={() => setParametros({}, { replace: true })} className="flex items-center gap-1 text-sm text-suave hover:text-marca">
-              <i className="ph-light ph-x" /> Cerrar
-            </button>
-          </div>
-          {PARTES_FORMULARIO.includes(activa) && <FormularioProductoCampos key={activa} producto={producto} impuestos={impuestos} seccion={activa} />}
-          {activa === 'cobro' && <CobroProducto producto={producto} impuestos={impuestos} editable={gestiona} />}
+      {creado && <Alerta tipo="exito">Producto creado</Alerta>}
+      <TableroProducto producto={producto} secciones={secciones} activa={activa} onElegir={abrir} />
+      <ResumenProducto producto={producto} impuestos={impuestos} avance={avance} onCompletar={abrir} />
+      {seccion && (
+        <Ventana
+          titulo={
+            <span className="flex items-center gap-2">
+              <i className={'ph-light text-xl text-marca ' + seccion.icono} /> {seccion.texto}
+            </span>
+          }
+          ancho={ANCHAS.includes(activa) ? 'max-w-5xl' : 'max-w-3xl'}
+          onCerrar={cerrar}
+        >
+          {PARTES_FORMULARIO.includes(activa) && <FormularioProductoCampos key={activa} producto={producto} impuestos={impuestos} seccion={activa} onGuardado={cerrar} />}
+          {activa === 'cobro' && <CobroProducto producto={producto} impuestos={impuestos} editable={gestiona} onGuardado={cerrar} />}
           {activa === 'receta' && <EditorReceta producto={producto} editable={tienePermiso(sesion, 'productos:receta:gestionar')} />}
           {activa === 'bodega' && <UnidadesBodega producto={producto} />}
           {activa === 'proveedores' && <ProveedoresProducto producto={producto} editable={gestiona} />}
           {activa === 'compras' && <ComprasProducto producto={producto} />}
-        </div>
+        </Ventana>
       )}
     </div>
   )
