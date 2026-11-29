@@ -4,7 +4,7 @@ export default function TableroProducto({ producto, secciones, activa, onElegir 
   const necesarias = secciones.filter((s) => s.completo !== null && !s.opcional)
   const bloqueos = necesarias.filter((s) => !s.completo && s.bloquea)
   const opcionales = secciones.filter((s) => s.completo !== null && s.opcional)
-  const historial = secciones.filter((s) => s.completo === null)
+  const historial = secciones.filter((s) => s.completo === null && s.id !== 'compras')
   const listas = necesarias.filter((s) => s.completo).length
   const siguiente = bloqueos[0] || necesarias.find((s) => !s.completo)
   const uso = producto.seVende ? 'vender' : 'usar'

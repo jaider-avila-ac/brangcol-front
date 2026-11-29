@@ -48,7 +48,16 @@ export default function FichaProducto({ producto, impuestos }) {
               {!producto.activo && ' · inactivo'}
             </p>
           </div>
-          {gestiona && <AccionesProducto producto={producto} />}
+          {(gestiona || tienePermiso(sesion, 'compras:compra:consultar')) && (
+            <div className="flex flex-wrap items-center gap-4">
+              {tienePermiso(sesion, 'compras:compra:consultar') && (
+                <button type="button" onClick={() => abrir('compras')} className="flex items-center gap-1 text-sm text-suave hover:text-marca">
+                  <i className="ph-light ph-clock-counter-clockwise" /> Compras
+                </button>
+              )}
+              {gestiona && <AccionesProducto producto={producto} />}
+            </div>
+          )}
         </div>
       </div>
       {creado && <Alerta tipo="exito">Producto creado</Alerta>}
