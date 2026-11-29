@@ -63,7 +63,7 @@ export default function FichaProducto({ producto, impuestos }) {
           {PARTES_FORMULARIO.includes(activa) && <FormularioProductoCampos key={activa} producto={producto} impuestos={impuestos} seccion={activa} onGuardado={cerrar} />}
           {activa === 'cobro' && <CobroProducto producto={producto} impuestos={impuestos} editable={gestiona} onGuardado={cerrar} />}
           {activa === 'receta' && <EditorReceta producto={producto} editable={tienePermiso(sesion, 'productos:receta:gestionar')} />}
-          {activa === 'bodega' && <UnidadesBodega producto={producto} />}
+          {activa === 'bodega' && <UnidadesBodega producto={producto} impuestos={impuestos} onListo={cerrar} />}
           {activa === 'proveedores' && <ProveedoresProducto producto={producto} editable={gestiona} />}
           {activa === 'compras' && <ComprasProducto producto={producto} />}
         </Ventana>
