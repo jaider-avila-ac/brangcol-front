@@ -36,7 +36,7 @@ export default function ExistenciaInicial({ register, control, setValue, unidadB
     <section className="flex flex-col gap-3 border border-borde bg-superficie p-4">
       <div>
         <p className="font-semibold">¿Ya tiene unidades?</p>
-        <p className="text-xs text-suave">Si ya las tenía en la bodega, anote cuántas y lo que le costaron. Si las acaba de comprar, al guardar se abre la compra para anotar el proveedor, el costo y si fue de contado o a crédito. Si lo deja vacío queda en 0.</p>
+        <p className="text-xs text-suave">Opcional</p>
       </div>
       <div className="flex">
         {[['TENIA', 'Ya las tenía', puedeCargar], ['COMPRA', 'Las compré', puedeComprar]].map(([valor, texto, permitido]) => (

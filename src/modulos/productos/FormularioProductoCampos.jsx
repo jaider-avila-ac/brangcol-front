@@ -33,6 +33,7 @@ export default function FormularioProductoCampos({ producto, impuestos, tipoInic
   const { register, handleSubmit, control, formState, setValue } = useForm({ defaultValues: valoresIniciales(producto, impuestos, tipoInicial) })
   const [componentes, setComponentes] = useState([])
   const [rinde, setRinde] = useState(1)
+  const [conDescripcion, setConDescripcion] = useState(Boolean(producto && producto.descripcion))
   const aviso = ubicacion.state && ubicacion.state.aviso
   const [tipo, unidad, impuesto, precio, incluyeImpuesto, manejaInventario] = useWatch({ control, name: ['tipo', 'unidad', 'impuesto', 'precio', 'incluyeImpuesto', 'manejaInventario'] })
   const controla = controlaInventario({ tipo, manejaInventario })
@@ -110,36 +111,42 @@ export default function FormularioProductoCampos({ producto, impuestos, tipoInic
           {FISICOS.includes(tipo) && (
             <label className="flex items-center gap-2 text-sm">
               <input type="checkbox" checked={tipo === 'SIMPLE'} disabled={!editable} onChange={(e) => setValue('tipo', e.target.checked ? 'SIMPLE' : 'INSUMO')} className="accent-marca" />
-              Se vende a los clientes
-              <span className="text-xs text-suave">(desmárquelo si es un insumo, como papel o tinta)</span>
+              Se vende
             </label>
           )}
           {tipo === 'SIMPLE' && (
             <label className="flex items-center gap-2 text-sm">
               <input type="checkbox" disabled={!editable} {...register('manejaInventario')} className="accent-marca" />
-              Controla existencias
-              <span className="text-xs text-suave">(desmárquelo si lo vende por encargo y no necesita contar unidades)</span>
+              Lleva existencias
             </label>
           )}
         </section>
 
         <section className="grid grid-cols-1 gap-4 border border-borde bg-superficie p-4 md:grid-cols-2">
           <Campo id="nombre" etiqueta="Nombre" disabled={!editable} error={errores.nombre && errores.nombre.message} registro={register('nombre', { validate: (v) => v.trim() !== '' || 'Escriba el nombre' })} />
-          <Campo id="sku" etiqueta="Código interno" placeholder="Se genera solo si lo deja vacío" disabled={!editable} registro={register('sku')} />
+          <Campo id="sku" etiqueta="Código interno" placeholder="Automático" disabled={!editable} registro={register('sku')} />
           <Selector id="categoria" etiqueta="Categoría" vacio="Sin categoría" opciones={opcionesCategoria} disabled={!editable} registro={register('categoria')} />
           <Selector id="marca" etiqueta="Marca" vacio="Sin marca" opciones={opcionesMarca} disabled={!editable} registro={register('marca')} />
           <Selector id="unidad" etiqueta="Se mide en" opciones={opcionesUnidad} disabled={!editable} registro={register('unidad')} />
           {unidadElegida && unidadElegida.permiteFraccion ? (
-            <Casilla id="permiteFraccion" etiqueta="Se vende en cantidades con decimales" ayuda={'Ej. 1,5 ' + unidadElegida.simbolo} disabled={!editable} registro={register('permiteFraccion')} />
+            <Casilla id="permiteFraccion" etiqueta="Permite decimales" ayuda={'Ej. 1,5 ' + unidadElegida.simbolo} disabled={!editable} registro={register('permiteFraccion')} />
           ) : (
             <span />
           )}
-          <div className="md:col-span-2">
-            <label htmlFor="descripcion" className="text-sm font-medium">
-              Descripción
-            </label>
-            <textarea id="descripcion" rows="2" disabled={!editable} {...register('descripcion')} className="mt-1 w-full border border-borde bg-superficie px-3 py-2 text-sm outline-none focus:border-marca" />
-          </div>
+          {conDescripcion ? (
+            <div className="md:col-span-2">
+              <label htmlFor="descripcion" className="text-sm font-medium">
+                Descripción
+              </label>
+              <textarea id="descripcion" rows="2" disabled={!editable} {...register('descripcion')} className="mt-1 w-full border border-borde bg-superficie px-3 py-2 text-sm outline-none focus:border-marca" />
+            </div>
+          ) : (
+            editable && (
+              <button type="button" onClick={() => setConDescripcion(true)} className="justify-self-start text-xs text-marca hover:underline md:col-span-2">
+                <i className="bi bi-plus-lg" /> Descripción
+              </button>
+            )
+          )}
         </section>
 
         {tipo !== 'INSUMO' && (

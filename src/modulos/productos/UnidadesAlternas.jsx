@@ -13,7 +13,7 @@ export default function UnidadesAlternas({ control, register, unidadBase, editab
       <div className="flex items-center justify-between">
         <div>
           <p className="text-sm font-semibold">Otras presentaciones</p>
-          <p className="text-xs text-suave">Ej. se compra por resma de 500 hojas y se vende por hoja</p>
+          <p className="text-xs text-suave">Ej. rollo de 50 m, resma de 500 hojas</p>
         </div>
         {editable && (
           <button
