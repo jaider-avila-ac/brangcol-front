@@ -23,7 +23,8 @@ function leerEscrito(texto, decimales) {
       conComa = true
     }
   }
-  return limpio
+  // Sin ceros a la izquierda: 0150 pasa a 150, pero 0,5 se deja
+  return limpio.replace(/^0+(?=\d)/, '')
 }
 
 // Cuantos digitos (y coma) hay antes de una posicion, para dejar el cursor donde estaba
