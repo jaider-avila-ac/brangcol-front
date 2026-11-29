@@ -110,6 +110,7 @@ export default function FormularioProductoCampos({ producto, impuestos, tipoInic
               error={errores.nombre && errores.nombre.message}
               registro={registroNormalizado(register, setValue, 'nombre', catalogo, { validate: (v) => v.trim() !== '' || 'Escriba el nombre' })}
             />
+            <Campo id="sku" etiqueta="Código interno" placeholder="Automático" disabled={!editable} registro={registroNormalizado(register, setValue, 'sku', codigo)} />
             <Selector
               id="unidad"
               etiqueta={
@@ -135,8 +136,6 @@ export default function FormularioProductoCampos({ producto, impuestos, tipoInic
 
         {ver('clasificacion') && (
           <section className="grid grid-cols-1 gap-4 border border-borde bg-superficie p-4 md:grid-cols-2">
-            <Campo id="sku" etiqueta="Código interno" placeholder="Automático" disabled={!editable} registro={registroNormalizado(register, setValue, 'sku', codigo)} />
-            <span />
             <Selector id="categoria" etiqueta="Categoría" vacio="Sin categoría" opciones={opcionesCategoria} disabled={!editable} registro={register('categoria')} />
             <Selector id="marca" etiqueta="Marca" vacio="Sin marca" opciones={opcionesMarca} disabled={!editable} registro={register('marca')} />
             {conDescripcion ? (

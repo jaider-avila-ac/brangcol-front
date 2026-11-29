@@ -25,12 +25,16 @@ function costoLinea(l) {
   return costo
 }
 
-// Minimo por unidad de la linea: el del producto en proporcion a la presentacion, o el de la pieza por medida
+// Minimo por unidad de la linea: el del producto en proporcion a la presentacion (si no tiene precio propio),
+// o el de la pieza por medida
 function minimoLinea(l) {
   if (l.medida) {
     return l.medida.minimoPieza === undefined ? null : l.medida.minimoPieza
   }
-  return l.minimoBase === undefined || l.minimoBase === null ? null : l.minimoBase * (l.factor || 1)
+  if (l.precioPropio || l.minimoBase === undefined || l.minimoBase === null) {
+    return null
+  }
+  return l.minimoBase * (l.factor || 1)
 }
 
 // Lo que se avisa antes de guardar: costo, ganancia y si queda por debajo del costo o del minimo

@@ -136,9 +136,10 @@ function Formulario({ producto, impuestos, inicial, editable, onGuardado, unidad
               </span>
             </label>
           )}
-          {porUnidad && (
+          {porUnidad && tarifa > 0 && (
             <p className="text-sm text-suave md:col-span-3">
-              Sin impuesto: <strong className="text-texto">{pesos(sinImpuesto)}</strong> · Al cliente: <strong className="text-texto">{pesos(alCliente)}</strong>
+              {precio.incluyeImpuesto ? 'Sin impuesto: ' : 'Al cliente: '}
+              <strong className="text-texto">{pesos(precio.incluyeImpuesto ? sinImpuesto : alCliente)}</strong>
             </p>
           )}
         </section>

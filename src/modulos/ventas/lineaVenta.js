@@ -92,10 +92,13 @@ export function lineaDeCotizacion(l) {
 // Linea de una cotizacion que se va a corregir: queda igual que al escribirla
 export function lineaParaCorregir(l, producto) {
   const base = producto ? { ...producto, clave: siguienteClave++ } : lineaLibre()
+  const elegida = l.presentacion && base.presentaciones ? base.presentaciones.find((p) => p.unidad === l.presentacion) : null
   return {
     ...base,
     nombre: l.descripcion,
     presentacion: l.presentacion || '',
+    factor: elegida ? Number(elegida.factor) : base.factor,
+    precioPropio: Boolean(elegida && elegida.precioVenta !== null && elegida.precioVenta !== undefined),
     cantidad: String(Number(l.cantidad)),
     precio: String(Number(l.precio)),
     descuento: Number(l.descuentoPorcentaje) > 0 ? String(Number(l.descuentoPorcentaje)) : '',
@@ -133,9 +136,10 @@ export function nuevaClave() {
 // Presentacion elegida o, con "en:", otra unidad para escribir la cantidad (25 cm de un producto en metros)
 export function cambiarPresentacion(linea, codigo) {
   if (codigo.startsWith('en:')) {
-    return { ...linea, presentacion: '', en: codigo.slice(3), precio: String(linea.precioBase), referencia: linea.precioBase, factor: 1 }
+    return { ...linea, presentacion: '', en: codigo.slice(3), precio: String(linea.precioBase), referencia: linea.precioBase, factor: 1, precioPropio: false }
   }
   const elegida = linea.presentaciones.find((p) => p.unidad === codigo)
   const precio = elegida ? elegida.precio : linea.precioBase
-  return { ...linea, presentacion: codigo, en: '', precio: String(precio), referencia: precio, factor: elegida ? Number(elegida.factor) : 1 }
+  const precioPropio = Boolean(elegida && elegida.precioVenta !== null && elegida.precioVenta !== undefined)
+  return { ...linea, presentacion: codigo, en: '', precio: String(precio), referencia: precio, factor: elegida ? Number(elegida.factor) : 1, precioPropio }
 }
