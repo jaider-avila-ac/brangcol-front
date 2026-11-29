@@ -32,7 +32,7 @@ export default function ProductosCompra({ lineas, proveedor, onCambiar }) {
   return (
     <div className="flex flex-col gap-3">
       {error && <Alerta>{error.message}</Alerta>}
-      <BuscadorProductoCompra excluir={lineas.map((l) => l.item)} onElegir={agregar} />
+      <BuscadorProductoCompra excluir={lineas.filter((l) => !l.variable).map((l) => l.item)} onElegir={agregar} />
       {cargando && <p className="text-sm text-suave">Agregando...</p>}
       {lineas.length > 0 && (
         <div className="overflow-x-auto">

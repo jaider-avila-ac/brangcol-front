@@ -18,7 +18,7 @@ export default function UnidadesAlternas({ control, register, unidadBase, editab
         {editable && (
           <button
             type="button"
-            onClick={() => append({ unidad: '', factor: '', precioVenta: '', paraCompra: true, paraVenta: true })}
+            onClick={() => append({ unidad: '', factor: '', precioVenta: '', paraCompra: true, paraVenta: true, contenidoVariable: false })}
             className="flex items-center gap-1 border border-borde px-2 py-1 text-sm hover:bg-superficie-alt"
           >
             <i className="bi bi-plus" /> Agregar
@@ -47,6 +47,9 @@ export default function UnidadesAlternas({ control, register, unidadBase, editab
           </label>
           <label className="flex items-center gap-1">
             <input type="checkbox" disabled={!editable} {...register('unidades.' + indice + '.paraVenta')} className="accent-marca" /> Venta
+          </label>
+          <label className="flex items-center gap-1" title="Rollos o empaques que no traen siempre lo mismo: al comprar se escribe lo que trajo cada uno">
+            <input type="checkbox" disabled={!editable} {...register('unidades.' + indice + '.contenidoVariable')} className="accent-marca" /> Trae distinto cada vez
           </label>
           {editable && (
             <button type="button" onClick={() => remove(indice)} className="px-2 text-suave hover:text-texto" aria-label="Quitar">

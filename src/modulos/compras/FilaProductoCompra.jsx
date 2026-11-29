@@ -11,7 +11,8 @@ export default function FilaProductoCompra({ linea, onCambiar, onQuitar }) {
     const elegida = compra.find((p) => p.unidad === codigo)
     const factor = elegida ? Number(elegida.factor) : 1
     const costo = linea.costoSugeridoBase > 0 ? String(Math.round(linea.costoSugeridoBase * factor * 100) / 100) : linea.costo
-    onCambiar({ ...linea, presentacion: codigo, factor, costo })
+    const variable = Boolean(elegida && elegida.contenidoVariable)
+    onCambiar({ ...linea, presentacion: codigo, factor, costo, variable, contenido: variable ? String(factor) : '' })
   }
 
   return (
@@ -37,6 +38,14 @@ export default function FilaProductoCompra({ linea, onCambiar, onQuitar }) {
             <span className="text-xs text-suave">{linea.unidadOrden || linea.unidad}</span>
           )}
         </div>
+        {linea.variable && (
+          <div className="mt-1 flex items-center gap-1 text-xs text-suave">
+            Cada uno trae
+            <input type="number" min="0" step="any" value={linea.contenido} onChange={(e) => onCambiar({ ...linea, contenido: e.target.value })} className={CLASE + ' w-20'} />
+            {linea.unidad}
+            {Number(linea.cantidad) > 0 && Number(linea.contenido) > 0 && <span>= {Math.round(Number(linea.cantidad) * Number(linea.contenido) * 100) / 100} {linea.unidad}</span>}
+          </div>
+        )}
       </td>
       <td className="py-2 pr-3">
         <input type="number" min="0" step="any" value={linea.costo} onChange={(e) => onCambiar({ ...linea, costo: e.target.value })} className={CLASE + ' w-32'} />

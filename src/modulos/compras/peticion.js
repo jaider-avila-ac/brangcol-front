@@ -11,6 +11,9 @@ export function compraAPeticion(datos, productos, gastos, pago, orden) {
     if (l.presentacion && !l.ordenLinea) {
       linea.presentacion = l.presentacion
     }
+    if (l.variable && l.contenido !== '') {
+      linea.contenido = Number(l.contenido)
+    }
     lineas.push(linea)
   }
   for (const g of gastos) {

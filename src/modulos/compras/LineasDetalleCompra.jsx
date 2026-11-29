@@ -29,6 +29,7 @@ export default function LineasDetalleCompra({ compra }) {
                 </td>
                 <td className="py-2 pr-3 text-right">
                   {cantidad(l.cantidad)} <span className="text-xs text-suave">{l.unidad.toLowerCase()}</span>
+                  {l.contenido && <span className="block text-xs text-suave">{cantidad(l.contenido)} {l.unidadBase} c/u</span>}
                 </td>
                 <td className="py-2 pr-3 text-right">{pesos(l.costo)}</td>
                 <td className="py-2 pr-3 text-right">{pesos(l.impuesto)}</td>
