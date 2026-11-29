@@ -37,8 +37,13 @@ export function unidadesDe(unidad, unidadNombre) {
   return UNIDADES[unidad] || [['', (unidadNombre || 'unidad').toLowerCase(), 1]]
 }
 
+// Otras unidades en que se puede escribir la cantidad de un producto (cm para uno en metros, g para uno en kg)
+export function unidadesMenores(unidad) {
+  return (UNIDADES[unidad] || []).filter((o) => o[2] !== 1)
+}
+
 // Cantidad escrita (25 cm) pasada a la unidad del producto (0,25 m)
 export function aUnidadBase(cantidad, en, unidad) {
   const opcion = (UNIDADES[unidad] || []).find((o) => o[0] === en)
-  return Number(cantidad || 0) * (opcion ? opcion[2] : 1)
+  return Math.round(Number(cantidad || 0) * (opcion ? opcion[2] : 1) * 10000) / 10000
 }

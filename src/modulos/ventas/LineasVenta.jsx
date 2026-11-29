@@ -12,7 +12,7 @@ const LineasVenta = forwardRef(function LineasVenta({ lineas, impuestos, onCambi
 
   async function agregar(codigo) {
     setError(null)
-    const existente = lineas.find((l) => l.item === codigo && !l.presentacion && !l.cotizacionLinea && !l.medida)
+    const existente = lineas.find((l) => l.item === codigo && !l.presentacion && !l.en && !l.cotizacionLinea && !l.medida)
     if (existente) {
       cambiar({ ...existente, cantidad: String(Number(existente.cantidad || 0) + 1) })
       return
@@ -31,6 +31,11 @@ const LineasVenta = forwardRef(function LineasVenta({ lineas, impuestos, onCambi
       nuevas.push(l.clave === linea.clave ? linea : l)
     }
     onCambiar(nuevas)
+  }
+
+  // Una autorizacion vale para todo el documento
+  function autorizar(datos) {
+    onCambiar(lineas.map((l) => ({ ...l, autorizacion: datos.codigo, autorizadoPor: datos.autorizado })))
   }
 
   function quitar(clave) {
@@ -67,7 +72,7 @@ const LineasVenta = forwardRef(function LineasVenta({ lineas, impuestos, onCambi
             </thead>
             <tbody className="divide-y divide-borde">
               {lineas.map((l) => (
-                <FilaVenta key={l.clave} linea={l} impuestos={impuestos} onCambiar={cambiar} onQuitar={() => quitar(l.clave)} />
+                <FilaVenta key={l.clave} linea={l} impuestos={impuestos} onCambiar={cambiar} onQuitar={() => quitar(l.clave)} onAutorizar={autorizar} />
               ))}
             </tbody>
           </table>

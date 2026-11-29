@@ -82,6 +82,7 @@ export default function Tablero() {
           <Fila texto="Facturado este mes" valor={t.facturadoMes} />
           <Fila texto="Cobrado este mes" valor={t.cobradoMes} />
           <Fila texto="Gastos este mes" valor={t.gastadoMes} />
+          {Number(t.desperdicioMes) > 0 && <Fila texto="Pérdida por desperdicio este mes" valor={t.desperdicioMes} />}
           <div className="my-1 border-t border-borde" />
           <Fila texto="Nos deben" valor={e.nosDeben} />
           <Fila texto="Debemos a proveedores" valor={e.debemos} />

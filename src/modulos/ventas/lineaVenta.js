@@ -55,6 +55,8 @@ export async function lineaDeProducto(consultas, codigo) {
     referencia: medida ? null : Number(producto.precioVenta || 0),
     costoBase: Number(producto.costoPromedio || 0),
     manejaInventario: producto.manejaInventario,
+    unidadCodigo: producto.unidad,
+    en: '',
     factor: 1,
     presentaciones,
     presentacion: '',
@@ -133,8 +135,12 @@ export function nuevaClave() {
   return siguienteClave++
 }
 
+// Presentacion elegida o, con "en:", otra unidad para escribir la cantidad (25 cm de un producto en metros)
 export function cambiarPresentacion(linea, codigo) {
+  if (codigo.startsWith('en:')) {
+    return { ...linea, presentacion: '', en: codigo.slice(3), precio: String(linea.precioBase), referencia: linea.precioBase, factor: 1 }
+  }
   const elegida = linea.presentaciones.find((p) => p.unidad === codigo)
   const precio = elegida ? elegida.precio : linea.precioBase
-  return { ...linea, presentacion: codigo, precio: String(precio), referencia: precio, factor: elegida ? Number(elegida.factor) : 1 }
+  return { ...linea, presentacion: codigo, en: '', precio: String(precio), referencia: precio, factor: elegida ? Number(elegida.factor) : 1 }
 }

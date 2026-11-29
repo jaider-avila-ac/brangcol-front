@@ -4,12 +4,14 @@ import { valoresLinea } from './calculos'
 import { cambiarPresentacion } from './lineaVenta'
 import MaterialesLinea from './MaterialesLinea'
 import MedidaLinea from './MedidaLinea'
+import { unidadesMenores } from '../productos/unidadesMaterial'
 
 const CLASE = 'border border-borde bg-superficie px-2 py-1.5 text-sm outline-none focus:border-marca'
 
 // Una linea de la venta: cantidad en la presentacion elegida, precio sin IVA y descuento; quien vende los puede cambiar
-export default function FilaVenta({ linea, impuestos, onCambiar, onQuitar }) {
+export default function FilaVenta({ linea, impuestos, onCambiar, onQuitar, onAutorizar }) {
   const valores = valoresLinea(linea)
+  const menores = linea.medida || linea.libre || linea.cotizacionLinea || !linea.unidadCodigo ? [] : unidadesMenores(linea.unidadCodigo)
 
   return (
     <>
@@ -48,12 +50,17 @@ export default function FilaVenta({ linea, impuestos, onCambiar, onQuitar }) {
         <td className="py-2 pr-3">
           <div className="flex items-center gap-1">
             <input type="number" min="0" max={linea.maximo} step="any" value={linea.cantidad} onChange={(e) => onCambiar({ ...linea, cantidad: e.target.value })} className={CLASE + ' w-20'} />
-            {linea.presentaciones && linea.presentaciones.length > 0 ? (
-              <select value={linea.presentacion} onChange={(e) => onCambiar(cambiarPresentacion(linea, e.target.value))} className="border border-borde bg-superficie px-1 py-1.5 text-xs">
+            {(linea.presentaciones && linea.presentaciones.length > 0) || menores.length > 0 ? (
+              <select value={linea.en ? 'en:' + linea.en : linea.presentacion} onChange={(e) => onCambiar(cambiarPresentacion(linea, e.target.value))} className="border border-borde bg-superficie px-1 py-1.5 text-xs">
                 <option value="">{linea.unidad}</option>
-                {linea.presentaciones.map((p) => (
+                {(linea.presentaciones || []).map((p) => (
                   <option key={p.unidad} value={p.unidad}>
                     {p.unidadNombre.toLowerCase()} ({Number(p.factor)})
+                  </option>
+                ))}
+                {menores.map(([codigo, texto]) => (
+                  <option key={codigo} value={'en:' + codigo}>
+                    {texto}
                   </option>
                 ))}
               </select>
@@ -78,7 +85,8 @@ export default function FilaVenta({ linea, impuestos, onCambiar, onQuitar }) {
             }
             className={CLASE + ' w-28'}
           />
-          <AvisoPrecio linea={linea} />
+          {linea.en && <p className="mt-1 text-xs text-suave">Precio por {linea.unidad}</p>}
+          <AvisoPrecio linea={linea} onAutorizar={onAutorizar} />
         </td>
         <td className="py-2 pr-3">
           <input type="number" min="0" max="100" step="any" value={linea.descuento} onChange={(e) => onCambiar({ ...linea, descuento: e.target.value })} placeholder="0" className={CLASE + ' w-16'} />

@@ -1,3 +1,5 @@
+import { aUnidadBase } from '../productos/unidadesMaterial'
+
 // Calculos de la venta en pantalla, redondeados igual que la base de datos
 
 export function numero(valor) {
@@ -9,8 +11,13 @@ export function redondear(valor) {
   return Math.round((valor + Number.EPSILON) * 100) / 100
 }
 
+// Cantidad en la unidad del precio: si se escribio en otra unidad (25 cm), pasada a la del producto (0,25 m)
+export function cantidadLinea(linea) {
+  return linea.en ? aUnidadBase(linea.cantidad, linea.en, linea.unidadCodigo) : numero(linea.cantidad)
+}
+
 export function valoresLinea(linea) {
-  const subtotal = redondear(numero(linea.cantidad) * numero(linea.precio))
+  const subtotal = redondear(cantidadLinea(linea) * numero(linea.precio))
   const descuento = redondear((subtotal * numero(linea.descuento)) / 100)
   const impuesto = redondear(((subtotal - descuento) * numero(linea.tarifa)) / 100)
   return { subtotal, descuento, impuesto, total: redondear(subtotal - descuento + impuesto) }

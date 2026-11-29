@@ -1,11 +1,12 @@
-import { numero } from './calculos'
+import { unidadesDe } from '../productos/unidadesMaterial'
+import { cantidadLinea, numero } from './calculos'
 
 // Convierte las lineas de la pantalla en lo que espera el servidor
 export function lineasAPeticion(lineas) {
   const resultado = []
   for (const l of lineas) {
     const linea = {
-      cantidad: numero(l.cantidad),
+      cantidad: cantidadLinea(l),
       precio: l.precio === '' ? null : numero(l.precio),
       descuento: numero(l.descuento),
     }
@@ -19,7 +20,7 @@ export function lineasAPeticion(lineas) {
       if (l.presentacion) {
         linea.presentacion = l.presentacion
       }
-      linea.descripcion = l.medida ? descripcionMedida(l) : l.nombre
+      linea.descripcion = l.medida ? descripcionMedida(l) : l.en ? l.nombre + ' (' + numero(l.cantidad) + ' ' + textoUnidad(l) + ')' : l.nombre
       if (l.medida) {
         linea.ancho = l.medida.ancho === '' ? null : numero(l.medida.ancho)
         linea.alto = l.medida.alto === '' ? null : numero(l.medida.alto)
@@ -32,6 +33,11 @@ export function lineasAPeticion(lineas) {
     resultado.push(linea)
   }
   return resultado
+}
+
+function textoUnidad(l) {
+  const opcion = unidadesDe(l.unidadCodigo, l.unidad).find((o) => o[0] === l.en)
+  return opcion ? opcion[1] : l.en.toLowerCase()
 }
 
 // Lo que ve el cliente: el producto con su medida y su acabado
@@ -48,6 +54,12 @@ export function descripcionMedida(l) {
     partes.push(m.acabadoNombre.toLowerCase())
   }
   return partes.join(' ')
+}
+
+// La autorizacion de precio que se pidio para el documento (la lleva cualquiera de sus lineas)
+export function autorizacionDe(lineas) {
+  const conAutorizacion = lineas.find((l) => l.autorizacion)
+  return conAutorizacion ? conAutorizacion.autorizacion : null
 }
 
 export function pagosAPeticion(pagos) {

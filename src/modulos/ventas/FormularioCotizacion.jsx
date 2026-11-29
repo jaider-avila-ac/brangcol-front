@@ -11,7 +11,7 @@ import { numero, totales } from './calculos'
 import ClienteVenta from './ClienteVenta'
 import LineasVenta from './LineasVenta'
 import { lineaDeProducto, lineaParaCorregir } from './lineaVenta'
-import { lineasAPeticion } from './peticion'
+import { autorizacionDe, lineasAPeticion } from './peticion'
 import Seccion from './Seccion'
 import SelectorVendedor from './SelectorVendedor'
 import TotalesVenta from './TotalesVenta'
@@ -78,6 +78,7 @@ function Formulario({ impuestos, anterior }) {
         condiciones: datos.condiciones,
         observaciones: datos.observaciones,
         lineas: lineasAPeticion(lineas),
+        autorizacion: autorizacionDe(lineas),
       }
       return anterior ? cotizacionesApi.corregir(anterior.codigo, cuerpo) : cotizacionesApi.registrar(cuerpo)
     },
