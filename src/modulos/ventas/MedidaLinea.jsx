@@ -28,7 +28,7 @@ export default function MedidaLinea({ linea, onCambiar }) {
   const datos = pedido !== '' ? calculo.data : null
 
   // La linea guarda la base como precio de referencia y el costo de la pieza. El precio sigue a la base
-  // (o al multiplicador elegido) mientras no se haya escrito a mano o venga de un documento guardado.
+  // (o al factor elegido) mientras no se haya escrito a mano o venga de un documento guardado.
   useEffect(() => {
     if (!datos) {
       return
@@ -37,8 +37,8 @@ export default function MedidaLinea({ linea, onCambiar }) {
     let precio = linea.precio
     if (!m.precioFijo) {
       precio = String(Number(datos.base))
-      if (m.multiplicador) {
-        const elegido = datos.precios.find((p) => Number(p.multiplicador) === m.multiplicador)
+      if (m.factorPrecio) {
+        const elegido = datos.precios.find((p) => Number(p.factor) === m.factorPrecio)
         if (elegido) {
           precio = String(Number(elegido.precio))
         }
@@ -53,8 +53,8 @@ export default function MedidaLinea({ linea, onCambiar }) {
     onCambiar({ ...linea, medida: { ...m, ...cambios, precioFijo: false } })
   }
 
-  function elegirPrecio(multiplicador, precio) {
-    onCambiar({ ...linea, precio: String(Number(precio)), medida: { ...m, multiplicador, precioFijo: false } })
+  function elegirPrecio(factorPrecio, precio) {
+    onCambiar({ ...linea, precio: String(Number(precio)), medida: { ...m, factorPrecio, precioFijo: false } })
   }
 
   return (
@@ -104,15 +104,15 @@ export default function MedidaLinea({ linea, onCambiar }) {
             </p>
           )}
           <div className="flex flex-wrap gap-2">
-            <BotonPrecio activo={!m.multiplicador} texto="Base" precio={datos.base} costo={datos.costo} onClick={() => elegirPrecio(null, datos.base)} />
+            <BotonPrecio activo={!m.factorPrecio} texto="Base" precio={datos.base} costo={datos.costo} onClick={() => elegirPrecio(null, datos.base)} />
             {datos.precios.map((p) => (
               <BotonPrecio
-                key={p.multiplicador}
-                activo={m.multiplicador === Number(p.multiplicador)}
-                texto={'x' + Number(p.multiplicador)}
+                key={p.factor}
+                activo={m.factorPrecio === Number(p.factor)}
+                texto={'x' + Number(p.factor)}
                 precio={p.precio}
                 costo={datos.costo}
-                onClick={() => elegirPrecio(Number(p.multiplicador), p.precio)}
+                onClick={() => elegirPrecio(Number(p.factor), p.precio)}
               />
             ))}
           </div>

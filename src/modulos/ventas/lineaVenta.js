@@ -39,7 +39,7 @@ export async function lineaDeProducto(consultas, codigo) {
       ancho: '',
       alto: '',
       valorCm2: '',
-      multiplicador: null,
+      factorPrecio: null,
     }
   }
   return {

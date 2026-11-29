@@ -100,12 +100,12 @@ export default function CamposCobro({ datos, onCambiar, unidad, costoUnidad, edi
 
           <div className="flex flex-col gap-1">
             <label className="flex items-center gap-2 text-sm">
-              <input type="checkbox" checked={datos.usaMultiplicadores} onChange={(e) => cambiar({ usaMultiplicadores: e.target.checked })} disabled={!editable} className="accent-marca" />
-              Usar factores de precio <Ayuda tema="multiplicadores" />
+              <input type="checkbox" checked={datos.usaFactores} onChange={(e) => cambiar({ usaFactores: e.target.checked })} disabled={!editable} className="accent-marca" />
+              Usar factores de precio <Ayuda tema="factoresPrecio" />
             </label>
-            {datos.usaMultiplicadores && (
+            {datos.usaFactores && (
               <label className="flex max-w-xs flex-col gap-1 pl-6 text-xs text-suave">
-                <input value={datos.multiplicadores} onChange={(e) => cambiar({ multiplicadores: e.target.value })} disabled={!editable} placeholder="2, 3, 4" className={CAMPO} />
+                <input value={datos.factoresPrecio} onChange={(e) => cambiar({ factoresPrecio: e.target.value })} disabled={!editable} placeholder="2, 3, 4" className={CAMPO} />
                 Separados por coma. Al cotizar se ofrece la base por cada uno.
               </label>
             )}

@@ -86,7 +86,7 @@ export const AYUDAS = {
       { subtitulo: 'Unidad', texto: 'El producto debe medirse en metros.' },
     ],
   },
-  multiplicadores: {
+  factoresPrecio: {
     titulo: 'Factores de precio',
     partes: [
       { subtitulo: 'Qué son', texto: 'Niveles de precio sobre la base. Al cotizar se ve la base y la base por cada factor (x2, x3, x4...) para elegir el precio, o escribir otro.' },
