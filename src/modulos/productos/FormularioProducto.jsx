@@ -3,8 +3,8 @@ import { useParams, useSearchParams } from 'react-router'
 import Alerta from '../../components/ui/Alerta'
 import Cargando from '../../components/ui/Cargando'
 import { productosApi } from './api'
+import AsistenteNuevoProducto from './AsistenteNuevoProducto'
 import FichaProducto from './FichaProducto'
-import FormularioProductoCampos from './FormularioProductoCampos'
 import { TIPOS } from './tipos'
 import { useCategorias, useImpuestos, useMarcas, useUnidades } from './useCatalogosProducto'
 
@@ -33,5 +33,5 @@ export default function FormularioProducto() {
   if (codigo) {
     return <FichaProducto key={codigo} producto={producto.data} impuestos={impuestos.data} />
   }
-  return <FormularioProductoCampos key="nuevo" producto={null} impuestos={impuestos.data} tipoInicial={tipoInicial} />
+  return <AsistenteNuevoProducto key="nuevo" impuestos={impuestos.data} tipoInicial={tipoInicial} />
 }

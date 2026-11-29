@@ -72,8 +72,9 @@ export const AYUDAS = {
   cobroMedida: {
     titulo: '¿Cómo se cobra?',
     partes: [
-      { subtitulo: 'Por unidad', texto: 'Un precio fijo por cada unidad o presentación. Es lo más común.' },
-      { subtitulo: 'Por cm²', texto: 'Se cobra por el área: ancho x largo x valor del cm². Ej. vidrios, telas, lonas, láminas.' },
+      { subtitulo: 'Depende de en qué se mide', texto: 'Si se mide en unidades, empaques, peso, volumen o tiempo, se cobra por esa unidad y no se pregunta nada más. Solo lo que se mide en metros o metros cuadrados puede cobrarse por medida.' },
+      { subtitulo: 'Por metro (o su unidad)', texto: 'Un precio por cada metro, kilo, paquete... Es lo más común.' },
+      { subtitulo: 'Por medida', texto: 'Se cobra por el área: ancho x largo x valor del cm². Ej. vidrios, telas, lonas, láminas.' },
       { subtitulo: 'Varios tamaños', texto: 'Si cada tamaño tiene su propio precio, cree un producto por tamaño y cóbrelo por unidad. Ej. Espejo 40 x 60 y Espejo 60 x 60.' },
       { subtitulo: 'Ejemplo completo: material en rollo', texto: 'Vinilo de 120 cm que viene en rollos de 50 m y se cobra por cm²: 1) Se mide en metro, con decimales. 2) Presentación rollo = 50 metros, se compra por rollo, no se vende por rollo. 3) Aquí: por cm², el valor del cm² y ancho fijo 120. 4) La compra se registra por rollos.' },
     ],

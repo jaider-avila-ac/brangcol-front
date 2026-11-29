@@ -3,10 +3,15 @@ import { pesos } from '../../config/formato'
 
 const CAMPO = 'border border-borde bg-superficie px-2 py-1.5 text-sm outline-none focus:border-marca'
 
-const FORMAS = [
-  { valor: 'UNIDAD', texto: 'Por unidad', ayuda: 'Precio fijo por unidad' },
-  { valor: 'AREA', texto: 'Por cm²', ayuda: 'Ancho x largo' },
-]
+// Solo lo que se mide en largo o area se puede cobrar por medida (ancho x largo)
+const MEDIBLES = ['LONGITUD', 'AREA']
+
+function formas(nombreUnidad) {
+  return [
+    { valor: 'UNIDAD', texto: 'Por ' + nombreUnidad, ayuda: 'Un precio por cada ' + nombreUnidad },
+    { valor: 'AREA', texto: 'Por medida', ayuda: 'Ancho x largo x valor del cm²' },
+  ]
+}
 
 // Lo que cuesta el cm² segun la compra (costo promedio), al lado del valor de venta
 function CostoCm2({ unidad, costoUnidad, anchoFijo, valor }) {
@@ -34,36 +39,39 @@ function CostoCm2({ unidad, costoUnidad, anchoFijo, valor }) {
   )
 }
 
-// Como se cobra: por unidad (el precio va en children) o por cm².
-// Lo usan el producto nuevo (paso 2) y la pestaña Cobro por medida.
-export default function CamposCobro({ datos, onCambiar, unidad, costoUnidad, editable, children }) {
+// Como se cobra: por su unidad (el precio va en children) o por medida si se mide en largo o area.
+// Si se mide en unidades, empaques, peso, volumen o tiempo no se pregunta: solo va el precio.
+export default function CamposCobro({ datos, onCambiar, unidad, unidadNombre, magnitud, costoUnidad, editable, children }) {
+  const medible = MEDIBLES.includes(magnitud)
   function cambiar(cambios) {
     onCambiar({ ...datos, ...cambios })
   }
 
   return (
     <div className="flex flex-col gap-4">
-      <section className="flex flex-col gap-3 border border-borde bg-superficie p-4">
-        <p className="flex items-center font-semibold">
-          ¿Cómo se cobra? <Ayuda tema="cobroMedida" />
-        </p>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          {FORMAS.map((f) => (
-            <button
-              key={f.valor}
-              type="button"
-              disabled={!editable}
-              onClick={() => cambiar({ formaCobro: f.valor })}
-              className={'flex flex-col gap-1 border p-3 text-left ' + (datos.formaCobro === f.valor ? 'border-marca' : 'border-borde hover:bg-superficie-alt')}
-            >
-              <span className="text-sm font-medium">{f.texto}</span>
-              <span className="text-xs text-suave">{f.ayuda}</span>
-            </button>
-          ))}
-        </div>
-      </section>
+      {medible && (
+        <section className="flex flex-col gap-3 border border-borde bg-superficie p-4">
+          <p className="flex items-center font-semibold">
+            ¿Cómo se cobra? <Ayuda tema="cobroMedida" />
+          </p>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {formas(unidadNombre).map((f) => (
+              <button
+                key={f.valor}
+                type="button"
+                disabled={!editable}
+                onClick={() => cambiar({ formaCobro: f.valor })}
+                className={'flex flex-col gap-1 border p-3 text-left ' + (datos.formaCobro === f.valor ? 'border-marca' : 'border-borde hover:bg-superficie-alt')}
+              >
+                <span className="text-sm font-medium">{f.texto}</span>
+                <span className="text-xs text-suave">{f.ayuda}</span>
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
 
-      {datos.formaCobro === 'AREA' && (
+      {medible && datos.formaCobro === 'AREA' && (
         <section className="flex flex-col gap-4 border border-borde bg-superficie p-4">
           <label className="flex max-w-xs flex-col gap-1 text-sm font-medium">
             Valor del cm²

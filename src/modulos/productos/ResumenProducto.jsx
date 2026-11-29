@@ -4,7 +4,7 @@ import { CON_RECETA, RECETA_OBLIGATORIA, nombreTipo } from './tipos'
 
 const NO_APLICA = { texto: 'No aplica', suave: true }
 const VACIO = { texto: '—', suave: true }
-const FORMAS = { UNIDAD: 'Por unidad', AREA: 'Por cm²' }
+const FORMAS = { AREA: 'Por medida (ancho x largo)' }
 
 const valor = (texto) => ({ texto })
 const siNo = (si) => valor(si ? 'Sí' : 'No')
@@ -30,7 +30,7 @@ function filasCobro(producto, impuestos, medida) {
       precio > 0 ? valor(pesos(precio) + ' sin impuesto · ' + pesos(precio * (1 + tarifa / 100)) + ' al cliente') : { texto: 'Sin precio, se escribe al vender', suave: true, seccion: 'cobro' }
   }
   return [
-    ['Cómo se cobra', valor(FORMAS[producto.formaCobro] || 'Por unidad')],
+    ['Cómo se cobra', valor(producto.formaCobro === 'AREA' ? FORMAS.AREA : 'Por ' + producto.unidadSimbolo)],
     ['Precio', filaPrecio],
     ['Impuesto', valor(impuesto ? impuesto.nombre : 'Sin impuesto')],
     [

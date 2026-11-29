@@ -15,7 +15,7 @@ function cobroCompleto(producto, medida) {
 
 function detalleCobro(producto) {
   if (producto.formaCobro === 'AREA') {
-    return 'Por cm²'
+    return 'Por medida'
   }
   return Number(producto.precioVenta) > 0 ? pesos(producto.precioVenta) + ' sin IVA' : 'Sin precio'
 }

@@ -5,6 +5,7 @@ import Boton from '../../components/ui/Boton'
 import Cargando from '../../components/ui/Cargando'
 import { pesos } from '../../config/formato'
 import { productosApi } from './api'
+import { useUnidades } from './useCatalogosProducto'
 import CamposCobro from './CamposCobro'
 import { cobroAPeticion, cobroInicial } from './cobro'
 import { aPeticion, tarifaDe, valoresIniciales } from './valoresProducto'
@@ -14,16 +15,28 @@ const CAMPO = 'border border-borde bg-superficie px-2 py-1.5 text-sm outline-non
 // Como se cobra el producto al venderlo o cotizarlo, con su precio e impuesto
 export default function CobroProducto({ producto, impuestos, editable, onGuardado }) {
   const medida = useQuery({ queryKey: ['medida', producto.codigo], queryFn: () => productosApi.medida(producto.codigo) })
-  if (medida.isPending) {
+  const unidades = useUnidades()
+  if (medida.isPending || unidades.isPending) {
     return <Cargando />
   }
   if (medida.isError) {
     return <Alerta>{medida.error.message}</Alerta>
   }
-  return <Formulario producto={producto} impuestos={impuestos} inicial={medida.data} editable={editable} onGuardado={onGuardado} />
+  const info = (unidades.data || []).find((u) => u.codigo === producto.unidad)
+  return (
+    <Formulario
+      producto={producto}
+      impuestos={impuestos}
+      inicial={medida.data}
+      editable={editable}
+      onGuardado={onGuardado}
+      unidadNombre={info ? info.nombre.toLowerCase() : producto.unidadSimbolo}
+      magnitud={info ? info.magnitud : 'UNIDAD'}
+    />
+  )
 }
 
-function Formulario({ producto, impuestos, inicial, editable, onGuardado }) {
+function Formulario({ producto, impuestos, inicial, editable, onGuardado, unidadNombre, magnitud }) {
   const consultas = useQueryClient()
   const valores = valoresIniciales(producto, impuestos)
   const [datos, setDatos] = useState(cobroInicial(inicial))
@@ -70,13 +83,15 @@ function Formulario({ producto, impuestos, inicial, editable, onGuardado }) {
           setDatos(d)
         }}
         unidad={producto.unidad}
+        unidadNombre={unidadNombre}
+        magnitud={magnitud}
         costoUnidad={inicial.costoUnidad}
         editable={editable}
       >
         <section className="grid grid-cols-1 gap-4 border border-borde bg-superficie p-4 md:grid-cols-3">
           {porUnidad && (
             <label className="flex flex-col gap-1 text-sm font-medium">
-              Precio por {producto.unidadSimbolo}
+              Precio por {unidadNombre}
               <input type="number" min="0" step="any" value={precio.precio} onChange={(e) => cambiarPrecio({ precio: e.target.value })} disabled={!editable} className={CAMPO} />
             </label>
           )}

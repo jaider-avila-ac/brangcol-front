@@ -6,22 +6,41 @@ export default function Selector({ etiqueta, error, registro, id, opciones, vaci
           {etiqueta}
         </label>
       )}
-      <select
-        id={id}
-        className={
-          'border bg-superficie px-3 py-2 text-sm outline-none focus:border-marca ' + (error ? 'border-marca' : 'border-borde')
-        }
-        {...registro}
-        {...props}
-      >
+      <select id={id} className={'border bg-superficie px-3 py-2 text-sm outline-none focus:border-marca ' + (error ? 'border-marca' : 'border-borde')} {...registro} {...props}>
         {vacio && <option value="">{vacio}</option>}
-        {opciones.map((opcion) => (
-          <option key={opcion.valor} value={opcion.valor}>
-            {opcion.texto}
-          </option>
-        ))}
+        {agrupar(opciones).map(([grupo, lista]) =>
+          grupo ? (
+            <optgroup key={grupo} label={grupo}>
+              {lista.map((opcion) => (
+                <option key={opcion.valor} value={opcion.valor}>
+                  {opcion.texto}
+                </option>
+              ))}
+            </optgroup>
+          ) : (
+            lista.map((opcion) => (
+              <option key={opcion.valor} value={opcion.valor}>
+                {opcion.texto}
+              </option>
+            ))
+          ),
+        )}
       </select>
       {error && <span className="text-xs text-marca">{error}</span>}
     </div>
   )
+}
+
+// Opciones con "grupo" se muestran en grupos, en el orden en que llegan
+function agrupar(opciones) {
+  const grupos = []
+  for (const opcion of opciones) {
+    const ultimo = grupos[grupos.length - 1]
+    if (ultimo && ultimo[0] === (opcion.grupo || null)) {
+      ultimo[1].push(opcion)
+    } else {
+      grupos.push([opcion.grupo || null, [opcion]])
+    }
+  }
+  return grupos
 }

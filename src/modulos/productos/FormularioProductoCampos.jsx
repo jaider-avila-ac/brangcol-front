@@ -13,6 +13,7 @@ import { productosApi } from './api'
 import CodigosBarras from './CodigosBarras'
 import CostosProducto from './CostosProducto'
 import SelectorTipo from './SelectorTipo'
+import { opcionesAgrupadas } from './gruposUnidad'
 import { FISICOS } from './tipos'
 import UnidadesAlternas from './UnidadesAlternas'
 import { useCategorias, useMarcas, useUnidades } from './useCatalogosProducto'
@@ -53,7 +54,7 @@ export default function FormularioProductoCampos({ producto, impuestos, tipoInic
     },
   })
 
-  const opcionesUnidad = (unidades.data || []).map((u) => ({ valor: u.codigo, texto: u.nombre + ' (' + u.simbolo + ')' }))
+  const opcionesUnidad = opcionesAgrupadas(unidades.data)
   const opcionesCategoria = (categorias.data || []).filter((c) => c.activa).map((c) => ({ valor: c.codigo, texto: c.padreNombre ? c.padreNombre + ' / ' + c.nombre : c.nombre }))
   const opcionesMarca = (marcas.data || []).filter((m) => m.activa).map((m) => ({ valor: m.codigo, texto: m.nombre }))
 
