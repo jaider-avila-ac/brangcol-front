@@ -1,3 +1,5 @@
+import { correo, esCorreo, esNombrePersona, esTelefono, MENSAJES, mayusculas, telefono } from '../../config/normalizar'
+import { formato, registroNormalizado } from '../../components/formulario/registroNormalizado'
 import { useState } from 'react'
 import { Controller, useForm, useWatch } from 'react-hook-form'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
@@ -23,15 +25,14 @@ export default function FormularioTerceroCampos({ tercero }) {
   const tipos = useTiposDocumento()
   const [coincidencia, setCoincidencia] = useState(null)
   const editable = tienePermiso(sesion, tercero ? 'terceros:tercero:editar' : 'terceros:tercero:crear')
-  const { register, handleSubmit, control, getValues, formState } = useForm({ defaultValues: valoresIniciales(tercero) })
+  const { register, handleSubmit, control, getValues, setValue, formState } = useForm({ defaultValues: valoresIniciales(tercero) })
   const tipoPersona = useWatch({ control, name: 'tipoPersona' })
   const esCliente = useWatch({ control, name: 'esCliente' })
   const esProveedor = useWatch({ control, name: 'esProveedor' })
   const errores = formState.errors
 
   const guardar = useMutation({
-    mutationFn: (valores) =>
-      tercero ? tercerosApi.actualizar(tercero.codigo, aPeticion(valores, tercero)) : tercerosApi.crear(aPeticion(valores, null)),
+    mutationFn: (valores) => (tercero ? tercerosApi.actualizar(tercero.codigo, aPeticion(valores, tercero)) : tercerosApi.crear(aPeticion(valores, null))),
     onSuccess: () => {
       consultas.invalidateQueries({ queryKey: ['terceros'] })
       consultas.invalidateQueries({ queryKey: ['tercero'] })
@@ -107,7 +108,10 @@ export default function FormularioTerceroCampos({ tercero }) {
               etiqueta="Razón social"
               disabled={!editable}
               error={errores.razonSocial && errores.razonSocial.message}
-              registro={register('razonSocial', { validate: (valor, valores) => valores.tipoPersona !== 'JURIDICA' || valor.trim() !== '' || 'Escriba la razón social' })}
+              style={{ textTransform: 'uppercase' }}
+              registro={registroNormalizado(register, setValue, 'razonSocial', mayusculas, {
+                validate: (valor, valores) => valores.tipoPersona !== 'JURIDICA' || valor.trim() !== '' || 'Escriba la razón social',
+              })}
             />
           ) : (
             <>
@@ -116,15 +120,46 @@ export default function FormularioTerceroCampos({ tercero }) {
                 etiqueta="Nombres"
                 disabled={!editable}
                 error={errores.nombres && errores.nombres.message}
-                registro={register('nombres', { validate: (valor, valores) => valores.tipoPersona !== 'NATURAL' || valor.trim() !== '' || 'Escriba el nombre' })}
+                style={{ textTransform: 'uppercase' }}
+                registro={registroNormalizado(register, setValue, 'nombres', mayusculas, {
+                  validate: (valor, valores) => valores.tipoPersona !== 'NATURAL' || (valor.trim() !== '' ? esNombrePersona(valor.trim()) || MENSAJES.nombre : 'Escriba el nombre'),
+                })}
               />
-              <Campo id="apellidos" etiqueta="Apellidos" disabled={!editable} registro={register('apellidos')} />
+              <Campo
+                id="apellidos"
+                etiqueta="Apellidos"
+                disabled={!editable}
+                style={{ textTransform: 'uppercase' }}
+                error={errores.apellidos && errores.apellidos.message}
+                registro={registroNormalizado(register, setValue, 'apellidos', mayusculas, { validate: formato(esNombrePersona, MENSAJES.nombre) })}
+              />
             </>
           )}
-          <Campo id="nombreComercial" etiqueta="Nombre comercial" disabled={!editable} registro={register('nombreComercial')} />
-          <Campo id="telefono" etiqueta="Teléfono" disabled={!editable} registro={register('telefono')} />
-          <Campo id="correo" etiqueta="Correo" type="email" disabled={!editable} registro={register('correo')} />
-          <Campo id="direccion" etiqueta="Dirección" disabled={!editable} registro={register('direccion')} />
+          <Campo
+            id="nombreComercial"
+            etiqueta="Nombre comercial"
+            disabled={!editable}
+            style={{ textTransform: 'uppercase' }}
+            registro={registroNormalizado(register, setValue, 'nombreComercial', mayusculas)}
+          />
+          <Campo
+            id="telefono"
+            etiqueta="Teléfono"
+            inputMode="tel"
+            placeholder="Ej. 3001234567"
+            disabled={!editable}
+            error={errores.telefono && errores.telefono.message}
+            registro={registroNormalizado(register, setValue, 'telefono', telefono, { validate: formato((v) => esTelefono(telefono(v)), MENSAJES.telefono) })}
+          />
+          <Campo
+            id="correo"
+            etiqueta="Correo"
+            type="email"
+            disabled={!editable}
+            error={errores.correo && errores.correo.message}
+            registro={registroNormalizado(register, setValue, 'correo', correo, { validate: formato((v) => esCorreo(correo(v)), MENSAJES.correo) })}
+          />
+          <Campo id="direccion" etiqueta="Dirección" disabled={!editable} style={{ textTransform: 'uppercase' }} registro={registroNormalizado(register, setValue, 'direccion', mayusculas)} />
           <Controller
             name="municipio"
             control={control}

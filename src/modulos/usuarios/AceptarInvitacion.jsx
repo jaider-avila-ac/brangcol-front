@@ -1,3 +1,5 @@
+import { esNombrePersona, MENSAJES, titulo } from '../../config/normalizar'
+import { formato, registroNormalizado } from '../../components/formulario/registroNormalizado'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useMutation, useQuery } from '@tanstack/react-query'
@@ -39,7 +41,7 @@ export default function AceptarInvitacion() {
 }
 
 function Formulario({ token, invitacion }) {
-  const { register, handleSubmit, formState } = useForm({
+  const { register, handleSubmit, setValue, formState } = useForm({
     defaultValues: { nombres: '', apellidos: '', contrasena: '', confirmacion: '' },
   })
   const aceptar = useMutation({ mutationFn: usuariosApi.aceptarInvitacion })
@@ -63,8 +65,7 @@ function Formulario({ token, invitacion }) {
   return (
     <form onSubmit={handleSubmit(enviar)} noValidate className="flex flex-col gap-4">
       <p className="text-sm">
-        Lo invitaron a <strong>{invitacion.empresa}</strong> con el rol <strong>{invitacion.rol}</strong>. Su usuario
-        será <strong className="break-all">{invitacion.correo}</strong>.
+        Lo invitaron a <strong>{invitacion.empresa}</strong> con el rol <strong>{invitacion.rol}</strong>. Su usuario será <strong className="break-all">{invitacion.correo}</strong>.
       </p>
       {aceptar.isError && <Alerta>{aceptar.error.message}</Alerta>}
 
@@ -84,9 +85,15 @@ function Formulario({ token, invitacion }) {
             etiqueta="Nombres"
             autoComplete="given-name"
             error={errores.nombres && errores.nombres.message}
-            registro={register('nombres', { required: 'Escriba su nombre' })}
+            registro={registroNormalizado(register, setValue, 'nombres', titulo, { required: 'Escriba su nombre', validate: formato(esNombrePersona, MENSAJES.nombre) })}
           />
-          <Campo id="apellidos" etiqueta="Apellidos" autoComplete="family-name" registro={register('apellidos')} />
+          <Campo
+            id="apellidos"
+            etiqueta="Apellidos"
+            autoComplete="family-name"
+            error={errores.apellidos && errores.apellidos.message}
+            registro={registroNormalizado(register, setValue, 'apellidos', titulo, { validate: formato(esNombrePersona, MENSAJES.nombre) })}
+          />
           <Campo
             id="contrasena"
             etiqueta="Contraseña"

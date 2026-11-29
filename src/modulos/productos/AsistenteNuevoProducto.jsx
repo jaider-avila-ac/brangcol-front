@@ -1,3 +1,4 @@
+import { catalogo } from '../../config/normalizar'
 import Ayuda from '../../components/ui/Ayuda'
 import { useState } from 'react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
@@ -33,7 +34,7 @@ export default function AsistenteNuevoProducto({ impuestos, tipoInicial }) {
 
   const crear = useMutation({
     mutationFn: () => {
-      const valores = { ...valoresIniciales(null, impuestos, null), tipo: tipoFinal, nombre: nombre.trim(), unidad: unidad.codigo, permiteFraccion: fraccion, manejaInventario: llevaExistencias }
+      const valores = { ...valoresIniciales(null, impuestos, null), tipo: tipoFinal, nombre: catalogo(nombre), unidad: unidad.codigo, permiteFraccion: fraccion, manejaInventario: llevaExistencias }
       return productosApi.crear(aPeticion(valores, impuestos))
     },
     onSuccess: (datos) => {
@@ -112,6 +113,7 @@ export default function AsistenteNuevoProducto({ impuestos, tipoInicial }) {
             autoFocus
             value={nombre}
             onChange={(e) => setNombre(e.target.value)}
+            onBlur={(e) => setNombre(catalogo(e.target.value))}
             onKeyDown={(e) => e.key === 'Enter' && siguiente()}
             maxLength={150}
             placeholder="Ej. Tarjetas de presentación x 1000"
@@ -133,7 +135,7 @@ export default function AsistenteNuevoProducto({ impuestos, tipoInicial }) {
               Se puede vender o gastar una parte (Ej. 0,5 {unidad.simbolo})
             </label>
           )}
-          {unidad && <Resumen tipo={tipoFinal} seVende={seVende} bodega={llevaExistencias} nombre={nombre.trim()} unidad={unidad} />}
+          {unidad && <Resumen tipo={tipoFinal} seVende={seVende} bodega={llevaExistencias} nombre={catalogo(nombre)} unidad={unidad} />}
         </section>
       )}
 

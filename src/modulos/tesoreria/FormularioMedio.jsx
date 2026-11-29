@@ -1,3 +1,4 @@
+import { catalogo } from '../../config/normalizar'
 import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import Alerta from '../../components/ui/Alerta'
@@ -34,7 +35,14 @@ export default function FormularioMedio({ medio, onListo }) {
       <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
         <label className="flex flex-col gap-1 text-sm font-medium">
           Nombre
-          <input value={datos.nombre} onChange={(e) => cambiar('nombre', e.target.value)} maxLength={40} placeholder="Ej. Bold, Nequi" className={clase} />
+          <input
+            value={datos.nombre}
+            onChange={(e) => cambiar('nombre', e.target.value)}
+            onBlur={(e) => cambiar('nombre', catalogo(e.target.value))}
+            maxLength={40}
+            placeholder="Ej. Bold, Nequi"
+            className={clase}
+          />
         </label>
         <label className="flex flex-col gap-1 text-sm font-medium">
           Tipo

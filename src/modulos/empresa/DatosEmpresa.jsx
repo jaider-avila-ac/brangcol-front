@@ -1,3 +1,5 @@
+import { correo, esCorreo, espacios, esTelefono, MENSAJES, mayusculas, telefono } from '../../config/normalizar'
+import { formato, registroNormalizado } from '../../components/formulario/registroNormalizado'
 import { Controller, useForm } from 'react-hook-form'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import Alerta from '../../components/ui/Alerta'
@@ -24,7 +26,7 @@ export default function DatosEmpresa({ puedeEditar }) {
 
 function Formulario({ empresa, puedeEditar }) {
   const consultas = useQueryClient()
-  const { register, handleSubmit, control, formState } = useForm({
+  const { register, handleSubmit, control, setValue, formState } = useForm({
     defaultValues: {
       razonSocial: empresa.razonSocial,
       nombreComercial: empresa.nombreComercial || '',
@@ -60,15 +62,22 @@ function Formulario({ empresa, puedeEditar }) {
           etiqueta="Razón social"
           disabled={!puedeEditar}
           error={errores.razonSocial && errores.razonSocial.message}
-          registro={register('razonSocial', { required: 'La razón social es obligatoria' })}
+          style={{ textTransform: 'uppercase' }}
+          registro={registroNormalizado(register, setValue, 'razonSocial', mayusculas, { required: 'La razón social es obligatoria' })}
         />
-        <Campo id="nombreComercial" etiqueta="Nombre comercial" disabled={!puedeEditar} registro={register('nombreComercial')} />
+        <Campo
+          id="nombreComercial"
+          etiqueta="Nombre comercial"
+          disabled={!puedeEditar}
+          registro={registroNormalizado(register, setValue, 'nombreComercial', espacios)}
+        />
         <Campo
           id="direccion"
           etiqueta="Dirección"
           disabled={!puedeEditar}
           error={errores.direccion && errores.direccion.message}
-          registro={register('direccion', { required: 'La dirección es obligatoria' })}
+          style={{ textTransform: 'uppercase' }}
+          registro={registroNormalizado(register, setValue, 'direccion', mayusculas, { required: 'La dirección es obligatoria' })}
         />
         <Controller
           name="municipio"
@@ -86,14 +95,21 @@ function Formulario({ empresa, puedeEditar }) {
             />
           )}
         />
-        <Campo id="telefono" etiqueta="Teléfono" disabled={!puedeEditar} registro={register('telefono')} />
+        <Campo
+          id="telefono"
+          etiqueta="Teléfono"
+          inputMode="tel"
+          disabled={!puedeEditar}
+          error={errores.telefono && errores.telefono.message}
+          registro={registroNormalizado(register, setValue, 'telefono', telefono, { validate: formato((v) => esTelefono(telefono(v)), MENSAJES.telefono) })}
+        />
         <Campo
           id="correo"
           etiqueta="Correo"
           type="email"
           disabled={!puedeEditar}
           error={errores.correo && errores.correo.message}
-          registro={register('correo', { required: 'El correo es obligatorio' })}
+          registro={registroNormalizado(register, setValue, 'correo', correo, { required: 'El correo es obligatorio', validate: formato((v) => esCorreo(correo(v)), MENSAJES.correo) })}
         />
         <Casilla id="responsableIva" etiqueta="Responsable de IVA" disabled={!puedeEditar} registro={register('responsableIva')} />
       </section>

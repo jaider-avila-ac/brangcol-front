@@ -1,3 +1,4 @@
+import { catalogo } from '../../config/normalizar'
 import CampoDinero from '../../components/ui/CampoDinero'
 import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
@@ -56,6 +57,7 @@ export default function FormularioCaja({ caja, onListo }) {
           <input
             value={datos.nombre}
             onChange={(e) => cambiar('nombre', e.target.value)}
+            onBlur={(e) => cambiar('nombre', catalogo(e.target.value))}
             maxLength={80}
             placeholder={datos.tipo === 'BANCO' ? 'Ej. Bancolombia ahorros' : 'Ej. Caja 2'}
             className={clase}

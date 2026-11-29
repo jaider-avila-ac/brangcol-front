@@ -1,3 +1,4 @@
+import { catalogo } from '../../config/normalizar'
 import { useState } from 'react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import Alerta from '../../components/ui/Alerta'
@@ -42,7 +43,14 @@ export default function FormularioConcepto({ concepto, tipo, categorias, onListo
       <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
         <label className="flex flex-col gap-1 text-sm font-medium">
           Nombre
-          <input value={datos.nombre} onChange={(e) => cambiar('nombre', e.target.value)} maxLength={80} placeholder={tipo === 'INGRESO' ? 'Ej. Venta de reciclaje' : 'Ej. Aseo'} className={clase} />
+          <input
+            value={datos.nombre}
+            onChange={(e) => cambiar('nombre', e.target.value)}
+            onBlur={(e) => cambiar('nombre', catalogo(e.target.value))}
+            maxLength={80}
+            placeholder={tipo === 'INGRESO' ? 'Ej. Venta de reciclaje' : 'Ej. Aseo'}
+            className={clase}
+          />
         </label>
         {!datos.esAgrupador && !concepto && (
           <label className="flex flex-col gap-1 text-sm font-medium">

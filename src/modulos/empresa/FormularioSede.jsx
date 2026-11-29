@@ -1,3 +1,5 @@
+import { catalogo, esTelefono, MENSAJES, mayusculas, telefono } from '../../config/normalizar'
+import { formato, registroNormalizado } from '../../components/formulario/registroNormalizado'
 import { Controller, useForm } from 'react-hook-form'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import Alerta from '../../components/ui/Alerta'
@@ -9,7 +11,7 @@ import SelectorMunicipio from './SelectorMunicipio'
 
 export default function FormularioSede({ sede, onCerrar }) {
   const consultas = useQueryClient()
-  const { register, handleSubmit, control, formState } = useForm({
+  const { register, handleSubmit, control, setValue, formState } = useForm({
     defaultValues: {
       nombre: sede ? sede.nombre : '',
       direccion: sede ? sede.direccion : '',
@@ -28,11 +30,7 @@ export default function FormularioSede({ sede, onCerrar }) {
   const errores = formState.errors
 
   return (
-    <form
-      onSubmit={handleSubmit((valores) => guardar.mutate(valores))}
-      noValidate
-      className="flex flex-col gap-4 border border-borde bg-superficie p-4"
-    >
+    <form onSubmit={handleSubmit((valores) => guardar.mutate(valores))} noValidate className="flex flex-col gap-4 border border-borde bg-superficie p-4">
       <h2 className="font-semibold text-marca">{sede ? 'Editar sede' : 'Nueva sede'}</h2>
       {guardar.isError && <Alerta>{guardar.error.message}</Alerta>}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -40,13 +38,14 @@ export default function FormularioSede({ sede, onCerrar }) {
           id="sede-nombre"
           etiqueta="Nombre"
           error={errores.nombre && errores.nombre.message}
-          registro={register('nombre', { required: 'El nombre es obligatorio' })}
+          registro={registroNormalizado(register, setValue, 'nombre', catalogo, { required: 'El nombre es obligatorio' })}
         />
         <Campo
           id="sede-direccion"
           etiqueta="Dirección"
           error={errores.direccion && errores.direccion.message}
-          registro={register('direccion', { required: 'La dirección es obligatoria' })}
+          style={{ textTransform: 'uppercase' }}
+          registro={registroNormalizado(register, setValue, 'direccion', mayusculas, { required: 'La dirección es obligatoria' })}
         />
         <Controller
           name="municipio"
@@ -63,7 +62,13 @@ export default function FormularioSede({ sede, onCerrar }) {
             />
           )}
         />
-        <Campo id="sede-telefono" etiqueta="Teléfono" registro={register('telefono')} />
+        <Campo
+          id="sede-telefono"
+          etiqueta="Teléfono"
+          inputMode="tel"
+          error={errores.telefono && errores.telefono.message}
+          registro={registroNormalizado(register, setValue, 'telefono', telefono, { validate: formato((v) => esTelefono(telefono(v)), MENSAJES.telefono) })}
+        />
         {!(sede && sede.esPrincipal) && <Casilla id="sede-activa" etiqueta="Sede activa" registro={register('activa')} />}
       </div>
       <div className="flex gap-2">

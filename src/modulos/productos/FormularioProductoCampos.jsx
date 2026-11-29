@@ -1,3 +1,5 @@
+import { catalogo, codigo } from '../../config/normalizar'
+import { registroNormalizado } from '../../components/formulario/registroNormalizado'
 import Ayuda from '../../components/ui/Ayuda'
 import { useState } from 'react'
 import { Controller, useForm, useWatch } from 'react-hook-form'
@@ -106,7 +108,7 @@ export default function FormularioProductoCampos({ producto, impuestos, tipoInic
               etiqueta="Nombre"
               disabled={!editable}
               error={errores.nombre && errores.nombre.message}
-              registro={register('nombre', { validate: (v) => v.trim() !== '' || 'Escriba el nombre' })}
+              registro={registroNormalizado(register, setValue, 'nombre', catalogo, { validate: (v) => v.trim() !== '' || 'Escriba el nombre' })}
             />
             <Selector
               id="unidad"
@@ -133,7 +135,7 @@ export default function FormularioProductoCampos({ producto, impuestos, tipoInic
 
         {ver('clasificacion') && (
           <section className="grid grid-cols-1 gap-4 border border-borde bg-superficie p-4 md:grid-cols-2">
-            <Campo id="sku" etiqueta="Código interno" placeholder="Automático" disabled={!editable} registro={register('sku')} />
+            <Campo id="sku" etiqueta="Código interno" placeholder="Automático" disabled={!editable} registro={registroNormalizado(register, setValue, 'sku', codigo)} />
             <span />
             <Selector id="categoria" etiqueta="Categoría" vacio="Sin categoría" opciones={opcionesCategoria} disabled={!editable} registro={register('categoria')} />
             <Selector id="marca" etiqueta="Marca" vacio="Sin marca" opciones={opcionesMarca} disabled={!editable} registro={register('marca')} />

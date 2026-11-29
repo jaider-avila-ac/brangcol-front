@@ -1,3 +1,5 @@
+import { correo, esCorreo, MENSAJES } from '../../config/normalizar'
+import { formato, registroNormalizado } from '../../components/formulario/registroNormalizado'
 import { useForm } from 'react-hook-form'
 import { useMutation } from '@tanstack/react-query'
 import Alerta from '../../components/ui/Alerta'
@@ -9,7 +11,7 @@ import { opcionesDeRoles, useRoles } from './useRoles'
 
 export default function FormularioInvitacion({ onCreada }) {
   const roles = useRoles()
-  const { register, handleSubmit, reset, formState } = useForm({ defaultValues: { correo: '', rol: '' } })
+  const { register, handleSubmit, reset, setValue, formState } = useForm({ defaultValues: { correo: '', rol: '' } })
   const invitar = useMutation({
     mutationFn: usuariosApi.invitar,
     onSuccess: (invitacion) => {
@@ -30,7 +32,7 @@ export default function FormularioInvitacion({ onCreada }) {
             etiqueta="Correo"
             type="email"
             error={errores.correo && errores.correo.message}
-            registro={register('correo', { required: 'Escriba el correo' })}
+            registro={registroNormalizado(register, setValue, 'correo', correo, { required: 'Escriba el correo', validate: formato((v) => esCorreo(correo(v)), MENSAJES.correo) })}
           />
           <Selector
             id="invitar-rol"

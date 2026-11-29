@@ -1,3 +1,4 @@
+import { catalogo } from '../../config/normalizar'
 import { useState } from 'react'
 import Alerta from './Alerta'
 import Boton from './Boton'
@@ -22,7 +23,14 @@ export default function ListaNombres({ titulo, items, editable, error, guardando
       {error && <Alerta>{error.message}</Alerta>}
       {editable && (
         <form onSubmit={crear} className="flex gap-2">
-          <input value={nuevo} onChange={(e) => setNuevo(e.target.value)} placeholder="Nombre" maxLength={80} className="flex-1 border border-borde bg-superficie px-3 py-2 text-sm outline-none focus:border-marca" />
+          <input
+            value={nuevo}
+            onChange={(e) => setNuevo(e.target.value)}
+            onBlur={(e) => setNuevo(catalogo(e.target.value))}
+            placeholder="Nombre"
+            maxLength={80}
+            className="flex-1 border border-borde bg-superficie px-3 py-2 text-sm outline-none focus:border-marca"
+          />
           <Boton type="submit" icono="bi-plus-lg" cargando={guardando}>
             Agregar
           </Boton>
@@ -34,8 +42,22 @@ export default function ListaNombres({ titulo, items, editable, error, guardando
           <li key={item.codigo} className={'flex items-center gap-2 px-3 py-2 text-sm ' + (item.activa ? '' : 'text-suave')}>
             {editando === item.codigo ? (
               <>
-                <input value={texto} onChange={(e) => setTexto(e.target.value)} maxLength={80} autoFocus className="flex-1 border border-borde bg-superficie px-2 py-1" />
-                <button type="button" onClick={() => { onActualizar(item.codigo, { nombre: texto, activa: item.activa }); setEditando(null) }} className="text-marca">
+                <input
+                  value={texto}
+                  onChange={(e) => setTexto(e.target.value)}
+                  onBlur={(e) => setTexto(catalogo(e.target.value))}
+                  maxLength={80}
+                  autoFocus
+                  className="flex-1 border border-borde bg-superficie px-2 py-1"
+                />
+                <button
+                  type="button"
+                  onClick={() => {
+                    onActualizar(item.codigo, { nombre: texto, activa: item.activa })
+                    setEditando(null)
+                  }}
+                  className="text-marca"
+                >
                   Guardar
                 </button>
                 <button type="button" onClick={() => setEditando(null)} className="text-suave">
@@ -51,7 +73,14 @@ export default function ListaNombres({ titulo, items, editable, error, guardando
                 </span>
                 {editable && (
                   <>
-                    <button type="button" onClick={() => { setEditando(item.codigo); setTexto(item.nombre) }} className="text-marca hover:underline">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setEditando(item.codigo)
+                        setTexto(item.nombre)
+                      }}
+                      className="text-marca hover:underline"
+                    >
                       Renombrar
                     </button>
                     <button type="button" onClick={() => onActualizar(item.codigo, { nombre: item.nombre, activa: !item.activa })} className="text-suave hover:text-texto">
