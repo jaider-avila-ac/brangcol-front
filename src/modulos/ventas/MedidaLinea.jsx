@@ -35,6 +35,7 @@ export default function MedidaLinea({ linea, onCambiar }) {
       return
     }
     const costo = datos.costo === undefined || datos.costo === null ? null : Number(datos.costo)
+    const minimo = datos.minimo === undefined || datos.minimo === null ? null : Number(datos.minimo)
     let precio = linea.precio
     if (!m.precioFijo) {
       precio = String(Number(datos.base))
@@ -45,8 +46,13 @@ export default function MedidaLinea({ linea, onCambiar }) {
         }
       }
     }
-    if (precio !== linea.precio || Number(datos.base) !== linea.referencia || costo !== (m.costoPieza === undefined ? null : m.costoPieza)) {
-      onCambiar({ ...linea, precio, referencia: Number(datos.base), medida: { ...m, costoPieza: costo } })
+    if (
+      precio !== linea.precio ||
+      Number(datos.base) !== linea.referencia ||
+      costo !== (m.costoPieza === undefined ? null : m.costoPieza) ||
+      minimo !== (m.minimoPieza === undefined ? null : m.minimoPieza)
+    ) {
+      onCambiar({ ...linea, precio, referencia: Number(datos.base), medida: { ...m, costoPieza: costo, minimoPieza: minimo } })
     }
   }, [datos, m, linea, onCambiar])
 

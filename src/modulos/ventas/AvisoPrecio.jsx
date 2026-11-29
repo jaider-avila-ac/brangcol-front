@@ -10,7 +10,7 @@ export default function AvisoPrecio({ linea }) {
   if (!reglas.data || linea.libre || linea.cotizacionLinea) {
     return null
   }
-  const r = revisarPrecio(linea, reglas.data)
+  const r = revisarPrecio(linea)
   const bloqueo = reglas.data.autoriza ? '' : ': no se puede guardar así'
   return (
     <div className="mt-1 flex flex-col text-xs">
@@ -22,10 +22,9 @@ export default function AvisoPrecio({ linea }) {
         </span>
       )}
       {r.bajoCosto && <span className="font-semibold text-marca">Por debajo del costo{bloqueo}</span>}
-      {r.rebaja !== null && (
+      {r.bajoMinimo && (
         <span className="font-semibold text-marca">
-          Rebaja de {r.rebaja} % sobre {pesos(linea.referencia)}
-          {bloqueo}
+          Por debajo del mínimo ({pesos(r.minimo)}){bloqueo}
         </span>
       )}
     </div>

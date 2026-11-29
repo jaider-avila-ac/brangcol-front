@@ -43,11 +43,12 @@ function Formulario({ producto, impuestos, inicial, editable, onGuardado, unidad
   const [datos, setDatos] = useState(cobroInicial(inicial))
   // El precio se muestra sin impuesto; si se marca la casilla, lo escrito ya trae el impuesto
   const precioGuardado = String(Number(producto.precioVenta || 0))
-  const [precio, setPrecio] = useState({ precio: precioGuardado, impuesto: valores.impuesto, incluyeImpuesto: false })
+  const minimoGuardado = producto.precioMinimo === null || producto.precioMinimo === undefined ? '' : String(Number(producto.precioMinimo))
+  const [precio, setPrecio] = useState({ precio: precioGuardado, precioMinimo: minimoGuardado, impuesto: valores.impuesto, incluyeImpuesto: false })
   const [guardado, setGuardado] = useState(false)
   const guardar = useMutation({
     mutationFn: async () => {
-      if (precio.precio !== precioGuardado || precio.impuesto !== valores.impuesto || precio.incluyeImpuesto) {
+      if (precio.precio !== precioGuardado || precio.precioMinimo !== minimoGuardado || precio.impuesto !== valores.impuesto || precio.incluyeImpuesto) {
         await productosApi.actualizar(producto.codigo, aPeticion({ ...valores, ...precio }, impuestos))
       }
       return productosApi.guardarMedida(producto.codigo, cobroAPeticion(datos))
@@ -116,8 +117,23 @@ function Formulario({ producto, impuestos, inicial, editable, onGuardado, unidad
           </label>
           {porUnidad && (
             <label className={'flex items-end gap-2 pb-2 text-sm ' + (precio.impuesto === '' ? 'text-suave' : '')}>
-              <input type="checkbox" checked={precio.incluyeImpuesto} onChange={(e) => cambiarPrecio({ incluyeImpuesto: e.target.checked })} disabled={!editable || precio.impuesto === ''} className="accent-marca" />
+              <input
+                type="checkbox"
+                checked={precio.incluyeImpuesto}
+                onChange={(e) => cambiarPrecio({ incluyeImpuesto: e.target.checked })}
+                disabled={!editable || precio.impuesto === ''}
+                className="accent-marca"
+              />
               El precio ya incluye el impuesto
+            </label>
+          )}
+          {porUnidad && (
+            <label className="flex flex-col gap-1 text-sm font-medium">
+              Precio mínimo (opcional)
+              <CampoDinero value={precio.precioMinimo} onChange={(e) => cambiarPrecio({ precioMinimo: e.target.value })} disabled={!editable} placeholder="Sin mínimo" className={CAMPO} />
+              <span className="text-xs font-normal text-suave">
+                {precio.precioMinimo !== '' && Number(precio.precioMinimo) > Number(precio.precio || 0) ? 'Es mayor que el precio de referencia' : 'Por debajo solo vende quien tiene permiso'}
+              </span>
             </label>
           )}
           {porUnidad && (

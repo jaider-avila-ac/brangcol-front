@@ -14,6 +14,7 @@ function filasCobro(producto, impuestos, medida) {
     return [
       ['Cómo se cobra', NO_APLICA],
       ['Precio', NO_APLICA],
+      ['Precio mínimo', NO_APLICA],
       ['Impuesto', NO_APLICA],
       ['Valor del cm²', NO_APLICA],
       ['Ancho fijo', NO_APLICA],
@@ -32,6 +33,7 @@ function filasCobro(producto, impuestos, medida) {
   return [
     ['Cómo se cobra', valor(producto.formaCobro === 'AREA' ? FORMAS.AREA : 'Por ' + producto.unidadSimbolo)],
     ['Precio', filaPrecio],
+    ['Precio mínimo', minimoTexto(producto, m)],
     ['Impuesto', valor(impuesto ? impuesto.nombre : 'Sin impuesto')],
     [
       'Valor del cm²',
@@ -69,6 +71,14 @@ function filaReceta(producto, receta) {
     return RECETA_OBLIGATORIA.includes(producto.tipo) ? { texto: 'Falta', falta: true, seccion: 'receta' } : { ...VACIO, seccion: 'receta' }
   }
   return valor(componentes.map((c) => c.nombre + ': ' + cantidad(c.cantidad) + ' ' + (c.unidad || '')).join(' · '))
+}
+
+// Precio minimo opcional: por unidad o, si se cobra por medida, el valor minimo del cm2
+function minimoTexto(producto, m) {
+  if (producto.formaCobro === 'AREA') {
+    return m.valorCm2Minimo ? valor(pesos(m.valorCm2Minimo) + ' el cm²') : { ...VACIO, seccion: 'cobro' }
+  }
+  return producto.precioMinimo !== null && producto.precioMinimo !== undefined ? valor(pesos(producto.precioMinimo) + ' sin impuesto') : { ...VACIO, seccion: 'cobro' }
 }
 
 // Ficha con el mismo formato para todo producto: lo que no aplica lo dice y lo que falta se puede completar

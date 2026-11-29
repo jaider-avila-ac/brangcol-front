@@ -23,6 +23,7 @@ export function valoresIniciales(producto, impuestos, tipoInicial) {
       permiteFraccion: false,
       impuesto: '',
       precio: '',
+      precioMinimo: '',
       incluyeImpuesto: false,
       codigosBarras: [],
       unidades: [],
@@ -42,6 +43,7 @@ export function valoresIniciales(producto, impuestos, tipoInicial) {
     permiteFraccion: producto.permiteFraccion,
     impuesto: producto.impuesto || '',
     precio: redondear(Number(producto.precioVenta) * (1 + tarifa / 100)),
+    precioMinimo: producto.precioMinimo === null || producto.precioMinimo === undefined ? '' : redondear(Number(producto.precioMinimo) * (1 + tarifa / 100)),
     incluyeImpuesto: true,
     codigosBarras: producto.codigosBarras,
     manejaInventario: producto.manejaInventario,
@@ -91,6 +93,7 @@ export function aPeticion(valores, impuestos) {
     permiteFraccion: valores.permiteFraccion,
     impuesto: valores.impuesto,
     precioVenta: valores.incluyeImpuesto ? redondear(precio / (1 + tarifa / 100)) : precio,
+    precioMinimo: minimoAPeticion(valores.precioMinimo, valores.incluyeImpuesto, tarifa),
     codigosBarras: valores.codigosBarras,
     unidades: valores.unidades.map((u) => ({
       unidad: u.unidad,
@@ -101,4 +104,13 @@ export function aPeticion(valores, impuestos) {
       contenidoVariable: Boolean(u.contenidoVariable),
     })),
   }
+}
+
+// Precio minimo opcional: vacio es sin minimo
+function minimoAPeticion(valor, incluyeImpuesto, tarifa) {
+  if (valor === '' || valor === null || valor === undefined) {
+    return null
+  }
+  const numero = Number(valor)
+  return incluyeImpuesto ? redondear(numero / (1 + tarifa / 100)) : numero
 }

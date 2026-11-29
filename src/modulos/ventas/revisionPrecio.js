@@ -25,22 +25,27 @@ function costoLinea(l) {
   return costo
 }
 
-// Lo que se avisa antes de guardar: costo, ganancia, si queda por debajo del costo o con mucha rebaja
-export function revisarPrecio(l, reglas) {
+// Minimo por unidad de la linea: el del producto en proporcion a la presentacion, o el de la pieza por medida
+function minimoLinea(l) {
+  if (l.medida) {
+    return l.medida.minimoPieza === undefined ? null : l.medida.minimoPieza
+  }
+  return l.minimoBase === undefined || l.minimoBase === null ? null : l.minimoBase * (l.factor || 1)
+}
+
+// Lo que se avisa antes de guardar: costo, ganancia y si queda por debajo del costo o del minimo
+export function revisarPrecio(l) {
   const neto = numero(l.precio) * (1 - numero(l.descuento) / 100)
   const costo = costoLinea(l)
-  const referencia = l.referencia === undefined || l.referencia === null ? null : Number(l.referencia)
-  const resultado = { neto, costo, ganancia: null, porcentaje: null, bajoCosto: false, rebaja: null }
+  const minimo = minimoLinea(l)
+  const resultado = { neto, costo, ganancia: null, porcentaje: null, bajoCosto: false, minimo, bajoMinimo: false }
   if (costo !== null && costo > 0 && l.precio !== '') {
     resultado.ganancia = neto - costo
     resultado.porcentaje = neto > 0 ? Math.round(((neto - costo) / neto) * 100) : null
     resultado.bajoCosto = neto < costo
   }
-  if (reglas && reglas.rebajaMaxima !== null && referencia && referencia > 0 && l.precio !== '') {
-    const rebaja = ((referencia - neto) / referencia) * 100
-    if (rebaja > Number(reglas.rebajaMaxima)) {
-      resultado.rebaja = Math.round(rebaja)
-    }
+  if (minimo !== null && l.precio !== '') {
+    resultado.bajoMinimo = neto < minimo
   }
   return resultado
 }

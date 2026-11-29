@@ -49,6 +49,7 @@ export async function lineaDeProducto(consultas, codigo) {
     unidad: producto.unidadSimbolo,
     precioBase: Number(producto.precioVenta || 0),
     referencia: medida ? null : Number(producto.precioVenta || 0),
+    minimoBase: producto.precioMinimo === null || producto.precioMinimo === undefined ? null : Number(producto.precioMinimo),
     costoBase: Number(producto.costoPromedio || 0),
     manejaInventario: producto.manejaInventario,
     unidadCodigo: producto.unidad,
