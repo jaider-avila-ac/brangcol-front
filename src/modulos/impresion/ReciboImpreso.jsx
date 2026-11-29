@@ -4,9 +4,24 @@ import EmpresaDocumento from './EmpresaDocumento'
 const TITULO = { ABONO: 'Recibo de caja', ANTICIPO: 'Recibo de anticipo', CONTADO: 'Pago de contado' }
 const DISENOS = { CLASICO: 'clasico', FRANJA: 'franja', LINEA: 'linea' }
 
+// Pago a una factura: abono si quedo saldo, pago total si quedo en cero (saldo guardado al registrarlo)
+function conceptoFactura(f) {
+  if (f.saldoDespues === null || f.saldoDespues === undefined) {
+    return 'Pago a la factura ' + f.numero
+  }
+  return Number(f.saldoDespues) > 0 ? 'Abono a la factura ' + f.numero + ' · queda debiendo ' + pesos(f.saldoDespues) : 'Pago total de la factura ' + f.numero
+}
+
+function conceptoCuenta(r) {
+  if (r.saldoDespues === null || r.saldoDespues === undefined) {
+    return 'Pago a la cuenta ' + r.cuentaNumero
+  }
+  return Number(r.saldoDespues) > 0 ? 'Abono a la cuenta ' + r.cuentaNumero + ' · queda debiendo ' + pesos(r.saldoDespues) : 'Pago total de la cuenta ' + r.cuentaNumero
+}
+
 // Recibo de caja o de anticipo: cuanto pago el cliente, como y a que facturas
 export default function ReciboImpreso({ recibo: r, plantilla, formato }) {
-  const titulo = TITULO[r.tipo] || 'Recibo'
+  const titulo = r.cuenta ? 'Recibo de caja' : TITULO[r.tipo] || 'Recibo'
   if (formato === 'TIRILLA') {
     return (
       <div className="doc doc-tirilla">
@@ -26,11 +41,17 @@ export default function ReciboImpreso({ recibo: r, plantilla, formato }) {
           <tbody>
             {r.facturas.map((f) => (
               <tr key={f.factura}>
-                <td>Abono a {f.numero}</td>
+                <td>{conceptoFactura(f)}</td>
                 <td className="der">{pesos(f.valor)}</td>
               </tr>
             ))}
-            {Number(r.aFavor) > 0 && (
+            {r.cuenta && (
+              <tr>
+                <td>{conceptoCuenta(r)}</td>
+                <td className="der">{pesos(r.valor)}</td>
+              </tr>
+            )}
+            {Number(r.aFavor) > 0 && !r.cuenta && (
               <tr>
                 <td>Queda a favor</td>
                 <td className="der">{pesos(r.aFavor)}</td>
@@ -91,11 +112,17 @@ export default function ReciboImpreso({ recibo: r, plantilla, formato }) {
         <tbody>
           {r.facturas.map((f) => (
             <tr key={f.factura}>
-              <td>Abono a la factura {f.numero}</td>
+              <td>{conceptoFactura(f)}</td>
               <td className="der">{pesos(f.valor)}</td>
             </tr>
           ))}
-          {Number(r.aFavor) > 0 && (
+          {r.cuenta && (
+            <tr>
+              <td>{conceptoCuenta(r)}</td>
+              <td className="der">{pesos(r.valor)}</td>
+            </tr>
+          )}
+          {Number(r.aFavor) > 0 && !r.cuenta && (
             <tr>
               <td>{r.tipo === 'ANTICIPO' ? 'Anticipo (queda a favor del cliente)' : 'Queda a favor del cliente'}</td>
               <td className="der">{pesos(r.aFavor)}</td>

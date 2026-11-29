@@ -9,7 +9,7 @@ import Anular from '../inventario/Anular'
 import Dato from '../inventario/Dato'
 import { abrirImpresion } from '../ventas/imprimir'
 import { carteraApi } from './api'
-import { TIPO_RECIBO } from './textos'
+import { TIPO_RECIBO, efectoPago } from './textos'
 
 export default function DetalleRecibo() {
   const { codigo } = useParams()
@@ -77,7 +77,10 @@ export default function DetalleRecibo() {
                 <Link to={'/ventas/' + f.factura} className="text-marca hover:underline">
                   {f.numero}
                 </Link>
-                <span>{pesos(f.valor)}</span>
+                <span className="text-right">
+                  {pesos(f.valor)}
+                  {efectoPago(f.saldoDespues) && <span className="block text-xs text-suave">{efectoPago(f.saldoDespues)}</span>}
+                </span>
               </li>
             ))}
           </ul>

@@ -101,7 +101,7 @@ export function deCuenta(c) {
   const pagos = []
   for (const a of c.abonos) {
     if (a.estado === 'ACTIVO') {
-      pagos.push({ texto: 'Abono ' + fecha(a.fecha), valor: a.valor })
+      pagos.push({ texto: 'Pago ' + fecha(a.fecha) + (a.saldoDespues === null ? '' : Number(a.saldoDespues) > 0 ? ' (abono)' : ' (pago total)'), valor: a.valor })
     }
   }
   return {

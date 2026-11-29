@@ -1,3 +1,14 @@
+import { pesos } from '../../config/formato'
+
+// Lo que hizo un pago con la deuda, segun el saldo que quedo al registrarlo: si quedo saldo fue un abono,
+// si quedo en cero fue el pago total. Pagos anteriores a este dato no lo tienen.
+export function efectoPago(saldoDespues) {
+  if (saldoDespues === null || saldoDespues === undefined) {
+    return null
+  }
+  return Number(saldoDespues) > 0 ? 'Abono · quedó debiendo ' + pesos(saldoDespues) : 'Pago total'
+}
+
 export const ESTADO_FACTURA = { PENDIENTE: 'Por cobrar', PARCIAL: 'Con abono', PAGADA: 'Pagada', VENCIDA: 'Vencida' }
 
 export const TIPO_RECIBO = { ABONO: 'Recibo de caja', ANTICIPO: 'Anticipo', CONTADO: 'Pago de contado' }
