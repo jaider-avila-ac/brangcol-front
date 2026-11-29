@@ -16,11 +16,8 @@ function completa(m) {
 // Medidas de un producto por medida: calcula lo que se cobra y deja elegir el precio con los multiplicadores
 export default function MedidaLinea({ linea, onCambiar }) {
   const m = linea.medida
-  const acabados = useQuery({ queryKey: ['acabados'], queryFn: productosApi.acabados, staleTime: 60 * 1000 })
   const pedido = useDemora(
-    completa(m)
-      ? JSON.stringify({ item: linea.item, ancho: m.ancho === '' ? null : Number(m.ancho), alto: Number(m.alto), acabado: m.acabado || null, valorCm2: m.valorCm2 === '' ? null : Number(m.valorCm2) })
-      : '',
+    completa(m) ? JSON.stringify({ item: linea.item, ancho: m.ancho === '' ? null : Number(m.ancho), alto: Number(m.alto), valorCm2: m.valorCm2 === '' ? null : Number(m.valorCm2) }) : '',
   )
   const calculo = useQuery({
     queryKey: ['calculoMedida', pedido],
@@ -60,8 +57,6 @@ export default function MedidaLinea({ linea, onCambiar }) {
     onCambiar({ ...linea, precio: String(Number(precio)), medida: { ...m, multiplicador, precioFijo: false } })
   }
 
-  const lista = acabados.data ? acabados.data.filter((a) => a.activo) : []
-
   return (
     <div className="flex flex-col gap-2 bg-superficie-alt p-3">
       <div className="flex flex-wrap items-end gap-3">
@@ -81,26 +76,6 @@ export default function MedidaLinea({ linea, onCambiar }) {
           {m.anchoRollo ? 'Largo cm' : 'Alto cm'}
           <input type="number" min="0" step="any" value={m.alto} onChange={(e) => cambiar({ alto: e.target.value })} className={CAMPO + ' w-28'} />
         </label>
-        {lista.length > 0 && m.forma === 'AREA' && (
-          <label className="flex flex-col gap-1 text-xs text-suave">
-            Acabado
-            <select
-              value={m.acabado}
-              onChange={(e) => {
-                const elegido = lista.find((a) => a.codigo === e.target.value)
-                cambiar({ acabado: e.target.value, acabadoNombre: elegido ? elegido.nombre : '' })
-              }}
-              className={CAMPO}
-            >
-              <option value="">Sin acabado</option>
-              {lista.map((a) => (
-                <option key={a.codigo} value={a.codigo}>
-                  {a.nombre}
-                </option>
-              ))}
-            </select>
-          </label>
-        )}
         {m.forma === 'AREA' && (
           <label className="flex flex-col gap-1 text-xs text-suave">
             Valor cm²
@@ -123,9 +98,8 @@ export default function MedidaLinea({ linea, onCambiar }) {
         <div className="flex flex-col gap-2 text-sm">
           {datos.formaCobro === 'AREA' && (
             <p className="text-xs text-suave">
-              Se cobra {cantidad(datos.anchoCobrado)} x {cantidad(datos.largoCobrado)} cm = {cantidad(datos.areaCm2)} cm² a {Number(datos.valorCm2) + Number(datos.valorAcabado)} · gasta{' '}
-              {cantidad(datos.consumo)} {datos.unidad.toLowerCase()}
-              {datos.materialAcabado && ' y ' + cantidad(datos.consumoAcabado) + ' de ' + datos.materialAcabado} por pieza
+              Se cobra {cantidad(datos.anchoCobrado)} x {cantidad(datos.largoCobrado)} cm = {cantidad(datos.areaCm2)} cm² a {Number(datos.valorCm2)} · gasta {cantidad(datos.consumo)}{' '}
+              {datos.unidad.toLowerCase()} por pieza
               {datos.costo !== null && datos.costo !== undefined && ' · costo del material ' + pesos(datos.costo)}
             </p>
           )}

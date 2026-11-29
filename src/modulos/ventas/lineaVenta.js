@@ -36,11 +36,8 @@ export async function lineaDeProducto(consultas, codigo) {
       forma: cobro.formaCobro,
       anchoRollo: cobro.anchoRollo === null ? null : Number(cobro.anchoRollo),
       valorProducto: cobro.valorCm2 === null ? null : Number(cobro.valorCm2),
-      usaMultiplicadores: cobro.usaMultiplicadores,
       ancho: '',
       alto: '',
-      acabado: '',
-      acabadoNombre: '',
       valorCm2: '',
       multiplicador: null,
     }
@@ -113,8 +110,6 @@ function medidaGuardada(medida, guardada) {
     ...medida,
     ancho: guardada.ancho === null ? '' : String(Number(guardada.ancho)),
     alto: guardada.alto === null ? '' : String(Number(guardada.alto)),
-    acabado: guardada.acabado || '',
-    acabadoNombre: guardada.acabadoNombre || '',
     precioFijo: true,
   }
 }

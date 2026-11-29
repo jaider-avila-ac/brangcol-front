@@ -23,10 +23,11 @@ function filasCobro(producto, impuestos, medida) {
   const tarifa = Number(producto.tarifaImpuesto || 0)
   const precio = Number(producto.precioVenta)
   const area = producto.formaCobro === 'AREA'
-  const m = medida || { valorCm2: null, anchoRollo: null, usaMultiplicadores: false }
+  const m = medida || { valorCm2: null, anchoRollo: null, multiplicadores: [] }
   let filaPrecio = NO_APLICA
   if (producto.formaCobro === 'UNIDAD') {
-    filaPrecio = precio > 0 ? valor(pesos(precio) + ' sin impuesto · ' + pesos(precio * (1 + tarifa / 100)) + ' al cliente') : { texto: 'Sin precio, se escribe al vender', suave: true, seccion: 'cobro' }
+    filaPrecio =
+      precio > 0 ? valor(pesos(precio) + ' sin impuesto · ' + pesos(precio * (1 + tarifa / 100)) + ' al cliente') : { texto: 'Sin precio, se escribe al vender', suave: true, seccion: 'cobro' }
   }
   return [
     ['Cómo se cobra', valor(FORMAS[producto.formaCobro] || 'Por unidad')],
@@ -34,7 +35,11 @@ function filasCobro(producto, impuestos, medida) {
     ['Impuesto', valor(impuesto ? impuesto.nombre : 'Sin impuesto')],
     [
       'Valor del cm²',
-      area ? (Number(m.valorCm2) > 0 ? valor(pesos(m.valorCm2) + (m.usaMultiplicadores ? ' · con multiplicadores' : '')) : { texto: 'Falta', falta: true, seccion: 'cobro' }) : NO_APLICA,
+      area
+        ? Number(m.valorCm2) > 0
+          ? valor(pesos(m.valorCm2) + (m.multiplicadores.length > 0 ? ' · ' + m.multiplicadores.map((x) => 'x' + Number(x)).join(' ') : ''))
+          : { texto: 'Falta', falta: true, seccion: 'cobro' }
+        : NO_APLICA,
     ],
     ['Rollo', area ? valor(m.anchoRollo ? 'Ancho ' + cantidad(m.anchoRollo) + ' cm' : 'No') : NO_APLICA],
   ]

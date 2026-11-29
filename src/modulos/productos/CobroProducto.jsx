@@ -14,17 +14,16 @@ const CAMPO = 'border border-borde bg-superficie px-2 py-1.5 text-sm outline-non
 // Como se cobra el producto al venderlo o cotizarlo, con su precio e impuesto
 export default function CobroProducto({ producto, impuestos, editable }) {
   const medida = useQuery({ queryKey: ['medida', producto.codigo], queryFn: () => productosApi.medida(producto.codigo) })
-  const multiplicadores = useQuery({ queryKey: ['multiplicadores'], queryFn: productosApi.multiplicadores })
-  if (medida.isPending || multiplicadores.isPending) {
+  if (medida.isPending) {
     return <Cargando />
   }
   if (medida.isError) {
     return <Alerta>{medida.error.message}</Alerta>
   }
-  return <Formulario producto={producto} impuestos={impuestos} inicial={medida.data} multiplicadores={multiplicadores.data ? multiplicadores.data.multiplicadores : []} editable={editable} />
+  return <Formulario producto={producto} impuestos={impuestos} inicial={medida.data} editable={editable} />
 }
 
-function Formulario({ producto, impuestos, inicial, multiplicadores, editable }) {
+function Formulario({ producto, impuestos, inicial, editable }) {
   const consultas = useQueryClient()
   const valores = valoresIniciales(producto, impuestos)
   const [datos, setDatos] = useState(cobroInicial(inicial))
@@ -68,7 +67,6 @@ function Formulario({ producto, impuestos, inicial, multiplicadores, editable })
         }}
         unidad={producto.unidad}
         costoUnidad={inicial.costoUnidad}
-        multiplicadores={multiplicadores}
         editable={editable}
       >
         <section className="grid grid-cols-1 gap-4 border border-borde bg-superficie p-4 md:grid-cols-3">

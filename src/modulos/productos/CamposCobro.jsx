@@ -36,7 +36,7 @@ function CostoCm2({ unidad, costoUnidad, anchoRollo, valor }) {
 
 // Como se cobra: por unidad (el precio va en children) o por cm².
 // Lo usan el producto nuevo (paso 2) y la pestaña Cobro por medida.
-export default function CamposCobro({ datos, onCambiar, unidad, costoUnidad, multiplicadores, editable, children }) {
+export default function CamposCobro({ datos, onCambiar, unidad, costoUnidad, editable, children }) {
   function cambiar(cambios) {
     onCambiar({ ...datos, ...cambios })
   }
@@ -103,7 +103,12 @@ export default function CamposCobro({ datos, onCambiar, unidad, costoUnidad, mul
               <input type="checkbox" checked={datos.usaMultiplicadores} onChange={(e) => cambiar({ usaMultiplicadores: e.target.checked })} disabled={!editable} className="accent-marca" />
               Usar multiplicadores <Ayuda tema="multiplicadores" />
             </label>
-            <p className="pl-6 text-xs text-suave">{(multiplicadores || []).map((m) => 'x' + Number(m)).join(', ')}</p>
+            {datos.usaMultiplicadores && (
+              <label className="flex max-w-xs flex-col gap-1 pl-6 text-xs text-suave">
+                <input value={datos.multiplicadores} onChange={(e) => cambiar({ multiplicadores: e.target.value })} disabled={!editable} placeholder="2, 3, 4" className={CAMPO} />
+                Separados por coma. Al cotizar se ofrece la base por cada uno.
+              </label>
+            )}
           </div>
         </section>
       )}

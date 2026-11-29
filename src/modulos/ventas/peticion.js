@@ -24,7 +24,6 @@ export function lineasAPeticion(lineas) {
       if (l.medida) {
         linea.ancho = l.medida.ancho === '' ? null : numero(l.medida.ancho)
         linea.alto = l.medida.alto === '' ? null : numero(l.medida.alto)
-        linea.acabado = l.medida.acabado || null
       }
     }
     if (!l.cotizacionLinea && l.materiales && l.materiales.length > 0) {
@@ -40,7 +39,7 @@ function textoUnidad(l) {
   return opcion ? opcion[1] : l.en.toLowerCase()
 }
 
-// Lo que ve el cliente: el producto con su medida y su acabado
+// Lo que ve el cliente: el producto con su medida
 export function descripcionMedida(l) {
   const m = l.medida
   const ancho = m.ancho !== '' ? m.ancho : m.anchoRollo
@@ -49,9 +48,6 @@ export function descripcionMedida(l) {
     partes.push(Number(ancho) + ' x ' + Number(m.alto) + ' cm')
   } else if (m.alto !== '') {
     partes.push('largo ' + Number(m.alto) + ' cm')
-  }
-  if (m.acabadoNombre) {
-    partes.push(m.acabadoNombre.toLowerCase())
   }
   return partes.join(' ')
 }

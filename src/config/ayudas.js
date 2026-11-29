@@ -90,15 +90,7 @@ export const AYUDAS = {
     titulo: 'Multiplicadores',
     partes: [
       { subtitulo: 'Qué hacen', texto: 'Al cotizar muestran la base multiplicada (x2, x3, x4...) para elegir el precio. Ej. base $24.000, x4 = $96.000.' },
-      { subtitulo: 'Dónde se cambian', texto: 'En Productos → Acabados y multiplicadores.' },
-    ],
-  },
-  acabados: {
-    titulo: 'Acabados',
-    partes: [
-      { subtitulo: 'Qué son', texto: 'Algo que se le agrega a un producto que se cobra por cm². Ej. pulido de un vidrio, un recubrimiento, un marco.' },
-      { subtitulo: 'Valor', texto: 'Su valor por cm² se suma al del producto al calcular el precio.' },
-      { subtitulo: 'Material que gasta', texto: 'Si el acabado usa otro material, se descuenta del inventario la misma medida del trabajo.' },
+      { subtitulo: 'De cada producto', texto: 'Cada producto tiene los suyos. Se escriben separados por coma, Ej. 2, 3, 4. Si no se marcan, al cotizar solo sale la base.' },
     ],
   },
   desperdicio: {
