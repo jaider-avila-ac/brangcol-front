@@ -1,3 +1,4 @@
+import Ayuda from '../../components/ui/Ayuda'
 import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link } from 'react-router'
@@ -13,7 +14,7 @@ const CAMPO = 'border border-borde bg-superficie px-2 py-1.5 text-sm outline-non
 
 const VACIO = { codigo: null, nombre: '', valorCm2: '', material: '', materialNombre: '', activo: true }
 
-// Acabados (mate, brillante, laminado) con su valor por cm2 y el material que gastan; multiplicadores de precio
+// Acabados con su valor por cm2 y el material que gastan; multiplicadores de precio
 export default function AcabadosPagina() {
   const { data: sesion } = useSesion()
   const editable = tienePermiso(sesion, 'productos:item:gestionar')
@@ -56,8 +57,10 @@ function Acabados({ lista, editable }) {
     <section className="flex flex-col gap-3 border border-borde bg-superficie p-4">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
-          <p className="font-semibold">Acabados</p>
-          <p className="text-xs text-suave">Su valor por cm² se suma al del material. Si gasta otro material (el laminado gasta vinilo transparente) se descuenta de la misma medida.</p>
+          <p className="flex items-center font-semibold">
+            Acabados <Ayuda tema="acabados" />
+          </p>
+          <p className="text-xs text-suave">Se suman al valor del cm²</p>
         </div>
         {editable && !editando && (
           <Boton variante="secundario" icono="bi-plus-lg" onClick={() => setEditando(VACIO)}>
@@ -68,7 +71,7 @@ function Acabados({ lista, editable }) {
       {guardar.isError && <Alerta>{guardar.error.message}</Alerta>}
       {editando && <FormularioAcabado inicial={editando} guardando={guardar.isPending} onGuardar={(a) => guardar.mutate(a)} onCancelar={() => setEditando(null)} />}
       {lista.length === 0 ? (
-        <p className="py-4 text-center text-sm text-suave">Todavía no hay acabados. Ejemplo: Mate, Brillante, Laminado.</p>
+        <p className="py-4 text-center text-sm text-suave">Todavía no hay acabados</p>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
@@ -119,7 +122,7 @@ function FormularioAcabado({ inicial, guardando, onGuardar, onCancelar }) {
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <label className="flex flex-col gap-1 text-sm font-medium">
           Nombre
-          <input value={a.nombre} onChange={(e) => setA({ ...a, nombre: e.target.value })} maxLength={60} placeholder="Ej. Laminado" className={CAMPO} />
+          <input value={a.nombre} onChange={(e) => setA({ ...a, nombre: e.target.value })} maxLength={60} placeholder="Ej. Pulido" className={CAMPO} />
         </label>
         <label className="flex flex-col gap-1 text-sm font-medium">
           Valor del cm²

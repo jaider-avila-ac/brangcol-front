@@ -11,8 +11,8 @@ const CAMPO = 'border border-borde bg-superficie px-2 py-1.5 text-sm outline-non
 
 const FORMAS = [
   { valor: 'UNIDAD', texto: 'Por unidad', ayuda: 'Precio fijo por unidad' },
-  { valor: 'AREA', texto: 'Por cm²', ayuda: 'Vinilo, banner, lona' },
-  { valor: 'MEDIDA_FIJA', texto: 'Por tamaño', ayuda: 'Acrílico: cada tamaño con su precio' },
+  { valor: 'AREA', texto: 'Por cm²', ayuda: 'Ancho x largo' },
+  { valor: 'MEDIDA_FIJA', texto: 'Por tamaño', ayuda: 'Cada tamaño con su precio' },
 ]
 
 // Como se cobra el producto al venderlo o cotizarlo

@@ -16,7 +16,7 @@ export default function UnidadesAlternas({ control, register, unidadBase, editab
           <p className="flex items-center text-sm font-semibold">
             Otras presentaciones <Ayuda tema="presentaciones" />
           </p>
-          <p className="text-xs text-suave">Ej. rollo de 50 m, resma de 500 hojas</p>
+          <p className="text-xs text-suave">Ej. caja de 12, bulto de 50 kg, rollo de 100 m</p>
         </div>
         {editable && (
           <button
