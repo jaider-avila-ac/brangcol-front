@@ -19,6 +19,7 @@ export const productosApi = {
   crear: (datos) => api.post('/productos', datos),
   actualizar: (codigo, datos) => api.put('/productos/' + codigo, datos),
   cambiarEstado: (codigo, activo) => api.put('/productos/' + codigo + '/estado', { activo }),
+  eliminar: (codigo) => api.delete('/productos/' + codigo),
   proveedores: (codigo) => api.get('/productos/' + codigo + '/proveedores'),
   guardarProveedor: (codigo, tercero, datos) => api.put('/productos/' + codigo + '/proveedores/' + tercero, datos),
   quitarProveedor: (codigo, tercero) => api.delete('/productos/' + codigo + '/proveedores/' + tercero),

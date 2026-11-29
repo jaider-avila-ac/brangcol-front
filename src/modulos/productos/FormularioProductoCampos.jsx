@@ -52,13 +52,6 @@ export default function FormularioProductoCampos({ producto, impuestos, tipoInic
       setGuardado(true)
     },
   })
-  const estado = useMutation({
-    mutationFn: () => productosApi.cambiarEstado(producto.codigo, !producto.activo),
-    onSuccess: (datos) => {
-      consultas.setQueryData(['producto', producto.codigo], datos)
-      consultas.invalidateQueries({ queryKey: ['productos'] })
-    },
-  })
 
   const opcionesUnidad = (unidades.data || []).map((u) => ({ valor: u.codigo, texto: u.nombre + ' (' + u.simbolo + ')' }))
   const opcionesCategoria = (categorias.data || []).filter((c) => c.activa).map((c) => ({ valor: c.codigo, texto: c.padreNombre ? c.padreNombre + ' / ' + c.nombre : c.nombre }))
@@ -192,11 +185,6 @@ export default function FormularioProductoCampos({ producto, impuestos, tipoInic
             <Boton type="submit" cargando={guardar.isPending} icono="bi-check-lg">
               {nuevo ? 'Crear producto' : 'Guardar'}
             </Boton>
-            {!nuevo && seccion === 'datos' && (
-              <Boton variante="secundario" cargando={estado.isPending} onClick={() => estado.mutate()}>
-                {producto.activo ? 'Desactivar' : 'Activar'}
-              </Boton>
-            )}
           </div>
         )}
       </form>

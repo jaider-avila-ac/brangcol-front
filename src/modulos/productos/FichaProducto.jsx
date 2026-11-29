@@ -4,6 +4,7 @@ import Ventana from '../../components/ui/Ventana'
 import { tienePermiso, useSesion } from '../auth/useSesion'
 import ComprasProducto from '../compras/ComprasProducto'
 import { useAvanceProducto } from './avanceProducto'
+import AccionesProducto from './AccionesProducto'
 import CobroProducto from './CobroProducto'
 import EditorReceta from './EditorReceta'
 import FormularioProductoCampos from './FormularioProductoCampos'
@@ -39,12 +40,15 @@ export default function FichaProducto({ producto, impuestos }) {
         <Link to="/productos" className="flex items-center gap-1 self-start text-sm text-suave hover:text-marca">
           <i className="ph-light ph-arrow-left" /> Productos
         </Link>
-        <div>
-          <h1 className="text-2xl font-semibold">{producto.nombre}</h1>
-          <p className="mt-1 text-sm text-suave">
-            {nombreTipo(producto.tipo)} · {producto.sku} · se mide en {producto.unidadSimbolo}
-            {!producto.activo && ' · inactivo'}
-          </p>
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h1 className="text-2xl font-semibold">{producto.nombre}</h1>
+            <p className="mt-1 text-sm text-suave">
+              {nombreTipo(producto.tipo)} · {producto.sku} · se mide en {producto.unidadSimbolo}
+              {!producto.activo && ' · inactivo'}
+            </p>
+          </div>
+          {gestiona && <AccionesProducto producto={producto} />}
         </div>
       </div>
       {creado && <Alerta tipo="exito">Producto creado</Alerta>}
