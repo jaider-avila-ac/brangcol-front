@@ -4,6 +4,7 @@ import { useSearchParams } from 'react-router'
 import Alerta from '../../components/ui/Alerta'
 import Boton from '../../components/ui/Boton'
 import Cargando from '../../components/ui/Cargando'
+import Paginacion from '../../components/ui/Paginacion'
 import Titulo from '../../components/ui/Titulo'
 import { hoy } from '../ventas/textos'
 import { reportesApi } from './api'
@@ -19,6 +20,7 @@ export default function ReportesPagina() {
   const elegido = parametros.get('ver') || 'finanzas'
   const desde = parametros.get('desde') || hoy().substring(0, 8) + '01'
   const hasta = parametros.get('hasta') || hoy()
+  const pagina = Math.max(Number(parametros.get('pagina')) || 1, 1) - 1
 
   if (disponibles.isPending) {
     return <Cargando />
@@ -71,15 +73,16 @@ export default function ReportesPagina() {
           ))}
         </div>
       </nav>
-      <Informe definicion={definicion} desde={desde} hasta={hasta} onCambiar={cambiar} />
+      <Informe definicion={definicion} desde={desde} hasta={hasta} pagina={pagina} onCambiar={cambiar} />
     </div>
   )
 }
 
-function Informe({ definicion, desde, hasta, onCambiar }) {
+// En pantalla se ve una pagina; los totales son de todo el informe
+function Informe({ definicion, desde, hasta, pagina, onCambiar }) {
   const tabla = useQuery({
-    queryKey: ['reporte', definicion.nombre, definicion.conFechas ? desde : '', definicion.conFechas ? hasta : ''],
-    queryFn: () => (definicion.conFechas ? reportesApi.generar(definicion.nombre, desde, hasta) : reportesApi.generar(definicion.nombre)),
+    queryKey: ['reporte', definicion.nombre, definicion.conFechas ? desde : '', definicion.conFechas ? hasta : '', pagina],
+    queryFn: () => (definicion.conFechas ? reportesApi.generar(definicion.nombre, desde, hasta, pagina) : reportesApi.generar(definicion.nombre, null, null, pagina)),
     placeholderData: keepPreviousData,
   })
   const [descargando, setDescargando] = useState(false)
@@ -137,6 +140,7 @@ function Informe({ definicion, desde, hasta, onCambiar }) {
         <>
           <p className="text-xs text-suave">{tabla.data.subtitulo}</p>
           <TablaReporte tabla={tabla.data} />
+          <Paginacion pagina={tabla.data.pagina} totalPaginas={tabla.data.totalPaginas} total={tabla.data.totalFilas} onCambiar={(p) => onCambiar({ pagina: p + 1 })} />
         </>
       )}
     </section>
