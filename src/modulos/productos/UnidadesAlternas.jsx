@@ -1,3 +1,4 @@
+import Ayuda from '../../components/ui/Ayuda'
 import { useFieldArray } from 'react-hook-form'
 import { useUnidades } from './useCatalogosProducto'
 
@@ -12,7 +13,9 @@ export default function UnidadesAlternas({ control, register, unidadBase, editab
     <div className="flex flex-col gap-2">
       <div className="flex items-center justify-between">
         <div>
-          <p className="text-sm font-semibold">Otras presentaciones</p>
+          <p className="flex items-center text-sm font-semibold">
+            Otras presentaciones <Ayuda tema="presentaciones" />
+          </p>
           <p className="text-xs text-suave">Ej. rollo de 50 m, resma de 500 hojas</p>
         </div>
         {editable && (
@@ -49,7 +52,7 @@ export default function UnidadesAlternas({ control, register, unidadBase, editab
             <input type="checkbox" disabled={!editable} {...register('unidades.' + indice + '.paraVenta')} className="accent-marca" /> Venta
           </label>
           <label className="flex items-center gap-1" title="Al comprar se escribe lo que trajo">
-            <input type="checkbox" disabled={!editable} {...register('unidades.' + indice + '.contenidoVariable')} className="accent-marca" /> Cantidad variable
+            <input type="checkbox" disabled={!editable} {...register('unidades.' + indice + '.contenidoVariable')} className="accent-marca" /> Cantidad variable <Ayuda tema="cantidadVariable" />
           </label>
           {editable && (
             <button type="button" onClick={() => remove(indice)} className="px-2 text-suave hover:text-texto" aria-label="Quitar">

@@ -1,3 +1,4 @@
+import Ayuda from '../../components/ui/Ayuda'
 import { useState } from 'react'
 import { Controller, useForm, useWatch } from 'react-hook-form'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
@@ -106,18 +107,20 @@ export default function FormularioProductoCampos({ producto, impuestos, tipoInic
         {producto && producto.manejaInventario && <CostosProducto producto={producto} />}
 
         <section className="flex flex-col gap-3 border border-borde bg-superficie p-4">
-          <p className="font-semibold">¿Qué es?</p>
+          <p className="flex items-center font-semibold">
+            ¿Qué es? <Ayuda tema="tipoProducto" />
+          </p>
           <Controller name="tipo" control={control} render={({ field }) => <SelectorTipo valor={field.value} onCambiar={field.onChange} disabled={!editable} />} />
           {FISICOS.includes(tipo) && (
             <label className="flex items-center gap-2 text-sm">
               <input type="checkbox" checked={tipo === 'SIMPLE'} disabled={!editable} onChange={(e) => setValue('tipo', e.target.checked ? 'SIMPLE' : 'INSUMO')} className="accent-marca" />
-              Se vende
+              Se vende <Ayuda tema="seVende" />
             </label>
           )}
           {tipo === 'SIMPLE' && (
             <label className="flex items-center gap-2 text-sm">
               <input type="checkbox" disabled={!editable} {...register('manejaInventario')} className="accent-marca" />
-              Lleva existencias
+              Lleva existencias <Ayuda tema="existencias" />
             </label>
           )}
         </section>

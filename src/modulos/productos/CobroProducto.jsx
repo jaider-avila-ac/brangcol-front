@@ -1,3 +1,4 @@
+import Ayuda from '../../components/ui/Ayuda'
 import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import Alerta from '../../components/ui/Alerta'
@@ -101,7 +102,9 @@ function Formulario({ producto, inicial, multiplicadores, editable }) {
       {guardado && <Alerta tipo="exito">Guardado</Alerta>}
 
       <section className="flex flex-col gap-3 border border-borde bg-superficie p-4">
-        <p className="font-semibold">¿Cómo se cobra?</p>
+        <p className="flex items-center font-semibold">
+          ¿Cómo se cobra? <Ayuda tema="cobroMedida" />
+        </p>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           {FORMAS.map((f) => (
             <button
@@ -130,7 +133,7 @@ function Formulario({ producto, inicial, multiplicadores, editable }) {
           <div className="flex flex-col gap-2">
             <label className="flex items-center gap-2 text-sm">
               <input type="checkbox" checked={datos.enRollo} onChange={(e) => cambiar({ enRollo: e.target.checked })} disabled={!editable} className="accent-marca" />
-              Es un rollo
+              Es un rollo <Ayuda tema="rollo" />
             </label>
             {datos.enRollo && (
               <div className="flex flex-col gap-1 pl-6">
@@ -147,7 +150,7 @@ function Formulario({ producto, inicial, multiplicadores, editable }) {
           <div className="flex flex-col gap-1">
             <label className="flex items-center gap-2 text-sm">
               <input type="checkbox" checked={datos.usaMultiplicadores} onChange={(e) => cambiar({ usaMultiplicadores: e.target.checked })} disabled={!editable} className="accent-marca" />
-              Usar multiplicadores
+              Usar multiplicadores <Ayuda tema="multiplicadores" />
             </label>
             <p className="pl-6 text-xs text-suave">{multiplicadores.map((m) => 'x' + Number(m)).join(', ')}</p>
           </div>
