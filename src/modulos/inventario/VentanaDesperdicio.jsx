@@ -60,17 +60,6 @@ export default function VentanaDesperdicio({ onListo, onCerrar }) {
     <Ventana titulo="Registrar pérdida" ancho="max-w-xl" onCerrar={onCerrar}>
       {(error || guardar.error) && <Alerta>{error || guardar.error.message}</Alerta>}
 
-      <div className="flex flex-wrap gap-4 text-sm">
-        <label className="flex items-center gap-2">
-          <input type="radio" name="causa" value="MERMA" checked={causa === 'MERMA'} onChange={() => setCausa('MERMA')} className="accent-marca" />
-          Merma (pérdida normal)
-        </label>
-        <label className="flex items-center gap-2">
-          <input type="radio" name="causa" value="DESPERDICIO" checked={causa === 'DESPERDICIO'} onChange={() => setCausa('DESPERDICIO')} className="accent-marca" />
-          Desperdicio (por un error)
-        </label>
-      </div>
-
       {!material ? (
         <div className="flex flex-col gap-1 text-sm">
           <span className="font-medium">¿Qué se perdió?</span>
@@ -95,6 +84,20 @@ export default function VentanaDesperdicio({ onListo, onCerrar }) {
                   </option>
                 ))}
               </select>
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-1 text-sm">
+            <span className="font-medium">¿Por qué?</span>
+            <div className="flex flex-wrap gap-4">
+              <label className="flex items-center gap-2">
+                <input type="radio" name="causa" value="MERMA" checked={causa === 'MERMA'} onChange={() => setCausa('MERMA')} className="accent-marca" />
+                Merma (pérdida normal)
+              </label>
+              <label className="flex items-center gap-2">
+                <input type="radio" name="causa" value="DESPERDICIO" checked={causa === 'DESPERDICIO'} onChange={() => setCausa('DESPERDICIO')} className="accent-marca" />
+                Desperdicio (por un error)
+              </label>
             </div>
           </div>
 
