@@ -35,9 +35,9 @@ export default function TablaReporte({ tabla }) {
         {tabla.totales && tabla.filas.length > 0 && (
           <tfoot className="bg-superficie-alt font-semibold">
             <tr>
-              {tabla.columnas.map((c) => (
+              {tabla.columnas.map((c, indice) => (
                 <td key={c.clave} className={'px-3 py-2 ' + (esNumero(c.tipo) ? 'text-right whitespace-nowrap' : '')}>
-                  {c.tipo === 'CANTIDAD' ? '' : valorCelda(tabla.totales[c.clave], c.tipo)}
+                  {indice === 0 ? String(tabla.totales[c.clave] ?? '') : c.tipo === 'CANTIDAD' ? '' : valorCelda(tabla.totales[c.clave], c.tipo)}
                 </td>
               ))}
             </tr>

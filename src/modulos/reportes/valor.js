@@ -12,7 +12,8 @@ export function valorCelda(valor, tipo) {
     return cantidad(valor)
   }
   if (tipo === 'FECHA') {
-    return fecha(valor)
+    const texto = String(valor)
+    return /^\d{4}-\d{2}-\d{2}/.test(texto) ? fecha(texto) : texto
   }
   if (tipo === 'ENTERO') {
     return Number(valor).toLocaleString('es-CO')
