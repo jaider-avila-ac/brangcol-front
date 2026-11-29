@@ -36,31 +36,31 @@ export function useAvanceProducto(producto, sesion) {
     total += Number(e.cantidad)
   }
 
-  const secciones = [{ id: 'datos', texto: 'Datos básicos', icono: 'bi-pencil', completo: true, detalle: nombreTipo(producto.tipo) + ' · se mide en ' + producto.unidadSimbolo }]
+  const secciones = [{ id: 'datos', texto: 'Datos básicos', icono: 'ph-identification-card', completo: true, detalle: nombreTipo(producto.tipo) + ' · se mide en ' + producto.unidadSimbolo }]
   if (producto.seVende) {
-    secciones.push({ id: 'cobro', texto: 'Cómo se cobra', icono: 'bi-tag', completo: cobroCompleto(producto, medida.data), detalle: detalleCobro(producto), efecto: 'Al vender se escribe el precio a mano' })
+    secciones.push({ id: 'cobro', texto: 'Cómo se cobra', icono: 'ph-tag', completo: cobroCompleto(producto, medida.data), detalle: detalleCobro(producto), efecto: 'Al vender se escribe el precio a mano' })
   }
   if (conReceta) {
     const cuantos = receta.data ? receta.data.componentes.length : 0
-    secciones.push({ id: 'receta', texto: tituloReceta(producto.tipo), icono: 'bi-diagram-3', completo: cuantos > 0, opcional: !RECETA_OBLIGATORIA.includes(producto.tipo), detalle: cuantos > 0 ? cuantos + ' productos' : RECETA_OBLIGATORIA.includes(producto.tipo) ? 'Falta' : 'Material que gasta', efecto: producto.tipo === 'FABRICADO' ? 'No se puede producir' : 'No se deja vender' })
+    secciones.push({ id: 'receta', texto: tituloReceta(producto.tipo), icono: 'ph-tree-structure', completo: cuantos > 0, opcional: !RECETA_OBLIGATORIA.includes(producto.tipo), detalle: cuantos > 0 ? cuantos + ' productos' : RECETA_OBLIGATORIA.includes(producto.tipo) ? 'Falta' : 'Material que gasta', efecto: producto.tipo === 'FABRICADO' ? 'No se puede producir' : 'No se deja vender' })
   }
   if (fisico) {
     const cuantas = producto.unidades.length
-    secciones.push({ id: 'presentaciones', texto: 'Presentaciones', icono: 'bi-box', completo: cuantas > 0, opcional: true, detalle: cuantas > 0 ? producto.unidades.map((u) => u.unidadNombre.toLowerCase()).join(', ') : 'Caja, rollo, bulto...' })
+    secciones.push({ id: 'presentaciones', texto: 'Presentaciones', icono: 'ph-package', completo: cuantas > 0, opcional: true, detalle: cuantas > 0 ? producto.unidades.map((u) => u.unidadNombre.toLowerCase()).join(', ') : 'Caja, rollo, bulto...' })
   }
   if (verBodega) {
-    secciones.push({ id: 'bodega', texto: 'Unidades en bodega', icono: 'bi-boxes', completo: total > 0, detalle: total.toLocaleString('es-CO') + ' ' + producto.unidadSimbolo, efecto: producto.seVende ? 'No se deja vender hasta que entren unidades' : 'No se puede gastar hasta que entren unidades' })
+    secciones.push({ id: 'bodega', texto: 'Unidades en bodega', icono: 'ph-warehouse', completo: total > 0, detalle: total.toLocaleString('es-CO') + ' ' + producto.unidadSimbolo, efecto: producto.seVende ? 'No se deja vender hasta que entren unidades' : 'No se puede gastar hasta que entren unidades' })
   }
   if (fisico) {
     const cuantos = proveedores.data ? proveedores.data.length : 0
-    secciones.push({ id: 'proveedores', texto: 'Proveedores', icono: 'bi-truck', completo: cuantos > 0, opcional: true, detalle: cuantos > 0 ? cuantos + ' proveedor' + (cuantos > 1 ? 'es' : '') : 'A quién se le compra' })
+    secciones.push({ id: 'proveedores', texto: 'Proveedores', icono: 'ph-truck', completo: cuantos > 0, opcional: true, detalle: cuantos > 0 ? cuantos + ' proveedor' + (cuantos > 1 ? 'es' : '') : 'A quién se le compra' })
   }
   const clasificado = [producto.categoria, producto.marca].filter(Boolean).map((r) => r.nombre)
-  secciones.push({ id: 'clasificacion', texto: 'Categoría y marca', icono: 'bi-tags', completo: clasificado.length > 0, opcional: true, detalle: clasificado.length > 0 ? clasificado.join(' · ') : 'Para agrupar y buscar' })
+  secciones.push({ id: 'clasificacion', texto: 'Categoría y marca', icono: 'ph-bookmark-simple', completo: clasificado.length > 0, opcional: true, detalle: clasificado.length > 0 ? clasificado.join(' · ') : 'Para agrupar y buscar' })
   const barras = producto.codigosBarras.length
-  secciones.push({ id: 'barras', texto: 'Códigos de barras', icono: 'bi-upc-scan', completo: barras > 0, opcional: true, detalle: barras > 0 ? producto.codigosBarras.join(', ') : 'Para vender con lector' })
+  secciones.push({ id: 'barras', texto: 'Códigos de barras', icono: 'ph-barcode', completo: barras > 0, opcional: true, detalle: barras > 0 ? producto.codigosBarras.join(', ') : 'Para vender con lector' })
   if (fisico && tienePermiso(sesion, 'compras:compra:consultar')) {
-    secciones.push({ id: 'compras', texto: 'Compras', icono: 'bi-cart3', completo: null, detalle: 'Historial' })
+    secciones.push({ id: 'compras', texto: 'Compras', icono: 'ph-clock-counter-clockwise', completo: null, detalle: 'Historial' })
   }
   return { secciones, medida: medida.data, receta: receta.data, proveedores: proveedores.data, existencias: verBodega ? total : null }
 }

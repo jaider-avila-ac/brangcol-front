@@ -69,14 +69,13 @@ function filaReceta(producto, receta) {
 // Ficha con el mismo formato para todo producto: lo que no aplica lo dice y lo que falta se puede completar
 export default function ResumenProducto({ producto, impuestos, avance, onCompletar }) {
   const { data: sesion } = useSesion()
-  const pendientes = avance.secciones.filter((s) => s.completo === false && !s.opcional)
-  const opcionales = avance.secciones.filter((s) => s.completo === false && s.opcional)
   const promedio = Number(producto.costoPromedio || 0)
   const precio = Number(producto.precioVenta || 0)
 
   const grupos = [
     {
       titulo: 'Datos básicos',
+      icono: 'ph-identification-card',
       filas: [
         ['Nombre', valor(producto.nombre)],
         ['Código interno', valor(producto.sku)],
@@ -87,11 +86,12 @@ export default function ResumenProducto({ producto, impuestos, avance, onComplet
         ['Estado', valor(producto.activo ? 'Activo' : 'Inactivo')],
       ],
     },
-    { titulo: 'Cómo se cobra', filas: filasCobro(producto, impuestos, avance.medida) },
+    { titulo: 'Cómo se cobra', icono: 'ph-tag', filas: filasCobro(producto, impuestos, avance.medida) },
   ]
   if (tienePermiso(sesion, 'ventas:costo:ver')) {
     grupos.push({
       titulo: 'Costo',
+      icono: 'ph-receipt',
       filas: [
         ['Costo promedio', promedio > 0 ? valor(pesos(promedio) + ' por ' + producto.unidadSimbolo) : VACIO],
         ['Último costo', producto.ultimoCosto > 0 ? valor(pesos(producto.ultimoCosto)) : VACIO],
@@ -99,10 +99,11 @@ export default function ResumenProducto({ producto, impuestos, avance, onComplet
       ],
     })
   }
-  grupos.push({ titulo: 'Inventario y compras', filas: filasInventario(producto, avance) })
-  grupos.push({ titulo: 'Lo que lleva', filas: [['Productos', filaReceta(producto, avance.receta)]] })
+  grupos.push({ titulo: 'Inventario y compras', icono: 'ph-warehouse', filas: filasInventario(producto, avance) })
+  grupos.push({ titulo: 'Lo que lleva', icono: 'ph-tree-structure', filas: [['Productos', filaReceta(producto, avance.receta)]] })
   grupos.push({
     titulo: 'Otros datos',
+    icono: 'ph-list-dashes',
     filas: [
       ['Categoría', producto.categoria ? valor(producto.categoria.nombre) : { ...VACIO, seccion: 'clasificacion' }],
       ['Marca', producto.marca ? valor(producto.marca.nombre) : { ...VACIO, seccion: 'clasificacion' }],
@@ -112,17 +113,19 @@ export default function ResumenProducto({ producto, impuestos, avance, onComplet
   })
 
   return (
-    <div className="mt-2 flex flex-col gap-3">
-      <Estado producto={producto} pendientes={pendientes} opcionales={opcionales} onCompletar={onCompletar} />
-      <div className="border border-borde bg-superficie">
+    <section className="flex flex-col gap-3">
+      <p className="text-xs tracking-wider text-suave uppercase">Ficha del producto</p>
+      <div className="grid grid-cols-1 gap-px border border-borde bg-borde md:grid-cols-2">
         {grupos.map((g) => (
-          <section key={g.titulo} className="border-b border-borde px-4 py-3 last:border-b-0">
-            <p className="mb-2 text-sm font-semibold">{g.titulo}</p>
-            <dl className="grid grid-cols-1 gap-x-6 gap-y-1.5 text-sm md:grid-cols-2">
+          <div key={g.titulo} className="flex flex-col gap-3 bg-superficie p-5">
+            <p className="flex items-center gap-2 text-sm font-semibold">
+              <i className={'ph-light text-lg text-marca ' + g.icono} /> {g.titulo}
+            </p>
+            <dl className="flex flex-col text-sm">
               {g.filas.map(([etiqueta, v]) => (
-                <div key={etiqueta} className="flex gap-3">
-                  <dt className="w-40 shrink-0 text-suave">{etiqueta}</dt>
-                  <dd className="min-w-0">
+                <div key={etiqueta} className="flex items-baseline justify-between gap-4 border-b border-dashed border-borde py-1.5 last:border-b-0">
+                  <dt className="shrink-0 text-suave">{etiqueta}</dt>
+                  <dd className="min-w-0 text-right">
                     <span className={v.falta ? 'font-medium text-marca' : v.suave ? 'text-suave' : ''}>{v.texto}</span>
                     {v.seccion && (
                       <button type="button" onClick={() => onCompletar(v.seccion)} className="ml-2 text-xs text-marca hover:underline">
@@ -133,39 +136,10 @@ export default function ResumenProducto({ producto, impuestos, avance, onComplet
                 </div>
               ))}
             </dl>
-          </section>
+          </div>
         ))}
+        {grupos.length % 2 === 1 && <div className="hidden bg-superficie md:block" />}
       </div>
-    </div>
-  )
-}
-
-// Arriba de la ficha: si ya se puede usar o que falta y que pasa mientras tanto
-function Estado({ producto, pendientes, opcionales, onCompletar }) {
-  const uso = producto.seVende ? 'vender' : 'usar'
-  return (
-    <section className={'flex flex-col gap-2 border-l-4 bg-superficie p-3 text-sm ' + (pendientes.length === 0 ? 'border-marca' : 'border-suave')}>
-      {pendientes.length === 0 ? (
-        <p className="font-medium">
-          <i className="bi bi-check-circle-fill text-marca" /> Listo para {uso}
-        </p>
-      ) : (
-        <>
-          <p className="font-medium">Falta para {uso}:</p>
-          <ul className="flex flex-col gap-1">
-            {pendientes.map((s) => (
-              <li key={s.id}>
-                <span className="font-medium">{s.texto}</span>
-                <span className="text-suave"> · mientras falte: {s.efecto}</span>
-                <button type="button" onClick={() => onCompletar(s.id)} className="ml-2 text-xs text-marca hover:underline">
-                  Completar
-                </button>
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
-      {opcionales.length > 0 && <p className="text-xs text-suave">Opcional sin llenar: {opcionales.map((s) => s.texto.toLowerCase()).join(', ')}. No afecta la venta.</p>}
     </section>
   )
 }

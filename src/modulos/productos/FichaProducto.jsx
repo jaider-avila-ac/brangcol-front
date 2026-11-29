@@ -27,23 +27,33 @@ export default function FichaProducto({ producto, impuestos }) {
   const creado = ubicacion.state && ubicacion.state.creado
 
   return (
-    <div className="flex max-w-5xl flex-col gap-3">
-      <Link to="/productos" className="text-sm text-marca hover:underline">
-        <i className="bi bi-arrow-left" /> Volver
-      </Link>
-      <p className="text-lg font-semibold">
-        {producto.nombre}
-        <span className="ml-2 text-sm font-normal text-suave">
-          {nombreTipo(producto.tipo)} · {producto.sku}
-          {!producto.activo && ' · inactivo'}
-        </span>
-      </p>
+    <div className="flex max-w-5xl flex-col gap-6">
+      <div className="flex flex-col gap-3">
+        <Link to="/productos" className="flex items-center gap-1 self-start text-sm text-suave hover:text-marca">
+          <i className="ph-light ph-arrow-left" /> Productos
+        </Link>
+        <div>
+          <h1 className="text-2xl font-semibold">{producto.nombre}</h1>
+          <p className="mt-1 text-sm text-suave">
+            {nombreTipo(producto.tipo)} · {producto.sku} · se mide en {producto.unidadSimbolo}
+            {!producto.activo && ' · inactivo'}
+          </p>
+        </div>
+      </div>
       {creado && !activa && <Alerta tipo="exito">Producto creado</Alerta>}
-      <TableroProducto secciones={secciones} activa={activa} onElegir={(id) => setParametros(id ? { ver: id } : {}, { replace: true })} />
+      <TableroProducto producto={producto} secciones={secciones} activa={activa} onElegir={(id) => setParametros(id ? { ver: id } : {}, { replace: true })} />
       {!activa && <ResumenProducto producto={producto} impuestos={impuestos} avance={avance} onCompletar={(id) => setParametros({ ver: id }, { replace: true })} />}
       {activa && (
-        <div className="mt-2 flex flex-col gap-3">
-          <p className="font-semibold">{secciones.find((s) => s.id === activa).texto}</p>
+        <div className="flex flex-col gap-3">
+          <div className="flex items-center justify-between">
+            <p className="flex items-center gap-2 text-lg font-semibold">
+              <i className={'ph-light text-2xl text-marca ' + secciones.find((s) => s.id === activa).icono} />
+              {secciones.find((s) => s.id === activa).texto}
+            </p>
+            <button type="button" onClick={() => setParametros({}, { replace: true })} className="flex items-center gap-1 text-sm text-suave hover:text-marca">
+              <i className="ph-light ph-x" /> Cerrar
+            </button>
+          </div>
           {PARTES_FORMULARIO.includes(activa) && <FormularioProductoCampos key={activa} producto={producto} impuestos={impuestos} seccion={activa} />}
           {activa === 'cobro' && <CobroProducto producto={producto} impuestos={impuestos} editable={gestiona} />}
           {activa === 'receta' && <EditorReceta producto={producto} editable={tienePermiso(sesion, 'productos:receta:gestionar')} />}
