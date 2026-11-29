@@ -1,3 +1,4 @@
+import Ayuda from '../../components/ui/Ayuda'
 import { useEffect } from 'react'
 import { useWatch } from 'react-hook-form'
 import { bodegasActivas, useBodegas } from '../inventario/useBodegas'
@@ -35,7 +36,9 @@ export default function ExistenciaInicial({ register, control, setValue, unidadB
   return (
     <section className="flex flex-col gap-3 border border-borde bg-superficie p-4">
       <div>
-        <p className="text-xs text-suave">Opcional</p>
+        <p className="flex items-center text-xs text-suave">
+          Opcional <Ayuda tema="yaTieneUnidades" />
+        </p>
       </div>
       <div className="flex">
         {[['TENIA', 'Ya las tenía', puedeCargar], ['COMPRA', 'Las compré', puedeComprar]].map(([valor, texto, permitido]) => (

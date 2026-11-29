@@ -1,3 +1,4 @@
+import Ayuda from '../../components/ui/Ayuda'
 import { useState } from 'react'
 
 // Se escribe o se lee con el lector y se agrega con Enter
@@ -14,7 +15,9 @@ export default function CodigosBarras({ valor, onCambiar, disabled }) {
 
   return (
     <div className="flex flex-col gap-1">
-      <span className="text-sm font-medium">Códigos de barras</span>
+      <span className="flex items-center text-sm font-medium">
+        Códigos de barras <Ayuda tema="codigosBarras" />
+      </span>
       <div className="flex flex-wrap items-center gap-2 border border-borde bg-superficie px-2 py-1.5">
         {valor.map((codigo) => (
           <span key={codigo} className="flex items-center gap-1 bg-superficie-alt px-2 py-1 text-xs">

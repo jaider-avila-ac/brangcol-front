@@ -172,7 +172,7 @@ export default function FormularioProductoCampos({ producto, impuestos, tipoInic
               error={errores.nombre && errores.nombre.message}
               registro={register('nombre', { validate: (v) => v.trim() !== '' || 'Escriba el nombre' })}
             />
-            <Selector id="unidad" etiqueta="Se mide en" opciones={opcionesUnidad} disabled={!editable} registro={register('unidad')} />
+            <Selector id="unidad" etiqueta={<span className="inline-flex items-center">Se mide en <Ayuda tema="seMideEn" /></span>} opciones={opcionesUnidad} disabled={!editable} registro={register('unidad')} />
             {unidadElegida && unidadElegida.permiteFraccion ? (
               <Casilla id="permiteFraccion" etiqueta="Permite decimales" ayuda={'Ej. 1,5 ' + unidadElegida.simbolo} disabled={!editable} registro={register('permiteFraccion')} />
             ) : (

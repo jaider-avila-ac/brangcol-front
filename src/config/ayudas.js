@@ -25,22 +25,48 @@ export const AYUDAS = {
       { subtitulo: 'Sin marcar', texto: 'No se cuenta cuántas hay. Para lo que se pide por encargo o lo que no vale la pena contar, como algo que solo se revisa cuando se acaba.' },
     ],
   },
+  seMideEn: {
+    titulo: 'Se mide en',
+    partes: [
+      { subtitulo: 'Qué es', texto: 'La unidad en que se cuenta el inventario y se gasta el producto. Ej. metro para una tela o un vinilo, kilo para el azúcar, unidad para una camisa.' },
+      { subtitulo: 'No es lo mismo que...', texto: 'Cómo se compra va en "Otras presentaciones" (Ej. rollo = 50 metros). Cómo se le cobra al cliente va en "Cobro por medida" (por unidad, por cm² o por tamaño).' },
+      { subtitulo: 'Ejemplo', texto: 'Vinilo de 120 cm: se mide en metro, se compra por rollo de 50 metros y se cobra por cm² al ancho del rollo.' },
+      { subtitulo: 'Permite decimales', texto: 'Márquelo si se puede usar o vender una parte. Ej. 0,50 m o 1,5 kg.' },
+    ],
+  },
+  codigosBarras: {
+    titulo: 'Códigos de barras',
+    partes: [
+      { subtitulo: 'Es opcional', texto: 'Si se deja vacío no pasa nada: el producto se busca por su nombre o su código interno.' },
+      { subtitulo: 'Para qué sirve', texto: 'Para vender con lector: al pasar el código el producto se agrega solo a la venta.' },
+      { subtitulo: 'Después', texto: 'Se puede agregar cuando quiera desde la ficha del producto. Un producto puede tener varios códigos.' },
+    ],
+  },
+  yaTieneUnidades: {
+    titulo: '¿Ya tiene unidades?',
+    partes: [
+      { subtitulo: 'Es opcional', texto: 'Crear el producto no exige inventario. Si lo deja vacío queda en 0 y las unidades entran luego con las compras.' },
+      { subtitulo: 'Ya las tenía', texto: 'Para lo que ya estaba en la bodega: cuántas hay y su costo. Se puede escribir en la unidad del producto o en una presentación. Ej. 3 en rollo (50 m) = 150 m.' },
+      { subtitulo: 'Las compré', texto: 'Al guardar se abre la compra para anotar proveedor, cantidad, costo y si fue de contado o a crédito.' },
+    ],
+  },
   presentaciones: {
     titulo: 'Otras presentaciones',
     partes: [
-      { subtitulo: 'Para qué sirven', texto: 'Para comprar o vender el mismo producto en otra cantidad. El inventario siempre se lleva en la unidad del producto.' },
-      { subtitulo: 'Ejemplos', texto: 'Caja de 12 que se vende por unidad. Bulto de 50 kg que se vende por kilo. Rollo de 100 m que se vende por metro.' },
-      { subtitulo: 'Qué se escribe aquí', texto: 'Solo qué trae cada presentación. Ej. 1 rollo = 50 metros. No es cuántos rollos se compraron.' },
-      { subtitulo: 'Cuántos se compraron', texto: 'Se escribe al registrar la compra (Ej. 3 rollos) o, al crear el producto, en el paso "¿Ya tiene unidades?".' },
-      { subtitulo: 'Se compra por...', texto: 'Marcada: al comprar se puede elegir esa presentación. Ej. comprar 3 rollos.' },
-      { subtitulo: 'Se vende por...', texto: 'Marcada: al vender se puede elegir esa presentación. Ej. vender un rollo completo. Si solo se vende por metros, déjela sin marcar.' },
+      { subtitulo: 'Qué se escribe aquí', texto: 'Solo qué trae cada presentación. Ej. 1 rollo = 50 metros, 1 caja = 12 unidades. No es cuántos se compraron: aquí se define el producto, no el inventario.' },
+      { subtitulo: 'Cuántos se compraron', texto: 'Se escribe al registrar la compra (Ej. 3 rollos). Al crear el producto también se puede en el paso opcional "¿Ya tiene unidades?".' },
+      { subtitulo: 'Se compra por...', texto: 'Marcada: en Compras y Órdenes de compra aparece esa presentación. Se escribe "3 rollos" con el precio por rollo de la factura y al inventario entran 150 m solos. Sin marcar: al comprar solo aparece la unidad del producto (Ej. metros).' },
+      { subtitulo: 'Se vende por...', texto: 'Marcada: en Ventas y Cotizaciones aparece esa presentación para venderla completa, con su precio si se le puso uno. Sin marcar: no aparece al vender, así nadie la vende completa por error.' },
+      { subtitulo: 'Ejemplo: se compra por rollo y se cobra por cm²', texto: 'Se compra por rollo ✓, Se vende por rollo ✗. Al proveedor se le registra por rollos; al cliente se le cobra por cm² con la calculadora y el rollo nunca aparece en la venta. En la ficha, el rollo sale como "Solo compra" con su costo.' },
     ],
   },
   cantidadVariable: {
-    titulo: 'Cantidad variable',
+    titulo: 'Cada uno trae distinto',
     partes: [
       { subtitulo: 'Cuándo marcarla', texto: 'Cuando cada empaque no trae siempre lo mismo. Ej. un rollo trae 50 m y otro 45,7 m; un bulto pesa 49,5 kg y otro 50,2 kg.' },
-      { subtitulo: 'Qué pasa al comprar', texto: 'Se escribe lo que trajo cada uno y al inventario entra esa cantidad, con su costo real.' },
+      { subtitulo: 'Qué pasa al comprar', texto: 'Al elegir esa presentación en la compra aparece "Trae ___": se escribe lo que trajo cada uno y al inventario entra esa cantidad, con su costo real.' },
+      { subtitulo: 'Distinto largo en la misma compra', texto: 'Se pone una línea por cada largo. Ej. 2 rollos de 50 m en una línea y 1 de 48 m en otra.' },
+      { subtitulo: 'Sin marcar', texto: 'Cada empaque trae siempre lo que dice la presentación y no se pregunta.' },
     ],
   },
   cobroMedida: {
@@ -49,6 +75,7 @@ export const AYUDAS = {
       { subtitulo: 'Por unidad', texto: 'Un precio fijo por cada unidad o presentación. Es lo más común.' },
       { subtitulo: 'Por cm²', texto: 'Se cobra por el área: ancho x largo x valor del cm². Ej. vidrios, telas, lonas, láminas.' },
       { subtitulo: 'Por tamaño', texto: 'Cada tamaño tiene su precio y no se multiplica. Ej. un espejo de 40 x 60 a un precio y uno de 60 x 60 a otro.' },
+      { subtitulo: 'Ejemplo completo: material en rollo', texto: 'Vinilo de 120 cm que viene en rollos de 50 m y se cobra por cm²: 1) Se mide en metro, con decimales. 2) Presentación rollo = 50 metros, se compra por rollo, no se vende por rollo. 3) Aquí: por cm², el valor del cm² y "Es un rollo" con ancho 120. 4) La compra se registra por rollos.' },
     ],
   },
   rollo: {
