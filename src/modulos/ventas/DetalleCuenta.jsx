@@ -11,6 +11,7 @@ import Dato from '../inventario/Dato'
 import { productosApi } from '../productos/api'
 import { efectoPago } from '../cartera/textos'
 import { cuentasApi } from './api'
+import { hoy } from './textos'
 import { numero, sumaPagos, totales } from './calculos'
 import { abrirImpresion } from './imprimir'
 import LineasVenta from './LineasVenta'
@@ -259,7 +260,7 @@ function VentanaPagoCuenta({ cuenta, onListo, onCerrar }) {
 function VentanaFacturar({ cuenta, onListo, onCerrar }) {
   const r = cuenta.resumen
   const [conVencimiento, setConVencimiento] = useState(false)
-  const [vencimiento, setVencimiento] = useState('')
+  const [vencimiento, setVencimiento] = useState(hoy())
   const guardar = useMutation({
     mutationFn: () => cuentasApi.facturar(r.codigo, conVencimiento && vencimiento ? vencimiento : null),
     onSuccess: onListo,

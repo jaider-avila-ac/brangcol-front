@@ -7,6 +7,7 @@ import Cargando from '../../components/ui/Cargando'
 import SelectorBodega from '../inventario/SelectorBodega'
 import BuscadorProveedor from '../productos/BuscadorProveedor'
 import SugerenciasReposicion from './SugerenciasReposicion'
+import { hoy } from '../ventas/textos'
 import { productosApi } from '../productos/api'
 import { comprasApi } from './api'
 import { totales } from './calculos'
@@ -49,7 +50,7 @@ function Formulario({ impuestos, anterior }) {
   const tipo = anterior ? anterior.tipo : parametros.get('tipo') === 'REPOSICION' ? 'REPOSICION' : 'COMPRA'
   const [proveedor, setProveedor] = useState(anterior && anterior.proveedorCodigo ? { codigo: anterior.proveedorCodigo, nombre: anterior.proveedor, documento: anterior.proveedorDocumento } : null)
   const [datos, setDatos] = useState({
-    entrega: anterior && anterior.entrega ? anterior.entrega : '',
+    entrega: anterior ? anterior.entrega || '' : hoy(),
     bodega: anterior ? anterior.bodegaCodigo || '' : '',
     condiciones: anterior ? anterior.condiciones || '' : '',
     observaciones: anterior ? anterior.observaciones || '' : '',

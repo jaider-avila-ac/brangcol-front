@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { hoy } from '../ventas/textos'
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import Alerta from '../../components/ui/Alerta'
 import Cargando from '../../components/ui/Cargando'
@@ -16,7 +17,7 @@ export default function MovimientosProducto({ item, unidad }) {
   const bodegas = useBodegas()
   const [bodega, setBodega] = useState('')
   const [desde, setDesde] = useState('')
-  const [hasta, setHasta] = useState('')
+  const [hasta, setHasta] = useState(hoy())
   const [pagina, setPagina] = useState(0)
   const filtro = { bodega, desde, hasta, pagina }
   const movimientos = useQuery({

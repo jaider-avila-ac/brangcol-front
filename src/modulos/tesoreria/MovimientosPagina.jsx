@@ -12,6 +12,7 @@ import { tienePermiso, useSesion } from '../auth/useSesion'
 import Anular from '../inventario/Anular'
 import { tesoreriaApi } from './api'
 import VentanaMovimiento from './VentanaMovimiento'
+import { hoy } from '../ventas/textos'
 
 const TIPO = { INGRESO: 'Otro ingreso', GASTO: 'Gasto', TRASLADO: 'Traslado' }
 const CLASE = 'border border-borde bg-superficie px-3 py-2 text-sm outline-none focus:border-marca'
@@ -20,7 +21,7 @@ const CLASE = 'border border-borde bg-superficie px-3 py-2 text-sm outline-none 
 export default function MovimientosPagina() {
   const { data: sesion } = useSesion()
   const consultas = useQueryClient()
-  const [filtro, setFiltro] = useState({ tipo: '', texto: '', desde: '', hasta: '' })
+  const [filtro, setFiltro] = useState({ tipo: '', texto: '', desde: '', hasta: hoy() })
   const [pagina, setPagina] = useState(0)
   const [nuevo, setNuevo] = useState(null)
   const [anulando, setAnulando] = useState(null)
