@@ -17,7 +17,7 @@ function detalleCobro(producto) {
   if (producto.formaCobro === 'AREA') {
     return 'Por medida'
   }
-  return Number(producto.precioVenta) > 0 ? pesos(producto.precioVenta) + ' sin IVA' : 'Sin precio'
+  return Number(producto.precioVenta) > 0 ? pesos(producto.precioVenta) + ' sin IVA' : 'Sin precio, se escribe al vender'
 }
 
 // Las partes de la ficha y si ya estan completas (completo null = solo consulta, sin check).
@@ -44,9 +44,9 @@ export function useAvanceProducto(producto, sesion) {
       texto: 'Cómo se cobra',
       icono: 'ph-tag',
       completo: cobroCompleto(producto, medida.data),
+      // El precio es solo de referencia: sin el se vende igual escribiendolo al vender
+      opcional: true,
       detalle: detalleCobro(producto),
-      efecto: 'Al vender se escribe el precio a mano',
-      bloquea: false,
     })
   }
   if (conReceta) {
