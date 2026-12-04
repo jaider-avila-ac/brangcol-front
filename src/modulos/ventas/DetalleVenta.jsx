@@ -6,6 +6,7 @@ import { fecha, pesos } from '../../config/formato'
 import { tienePermiso, useSesion } from '../auth/useSesion'
 import { empresaApi } from '../empresa/api'
 import Anular from '../../components/ui/Anular'
+import PagarFactura from '../cartera/PagarFactura'
 import Dato from '../../components/ui/Dato'
 import { ventasApi } from './api'
 import { abrirImpresion } from './imprimir'
@@ -112,9 +113,7 @@ export default function DetalleVenta() {
       {v.estado === 'EMITIDA' && (
         <div className="flex flex-wrap gap-2">
           {Number(v.saldo) > 0 && !v.consumidorFinal && tienePermiso(sesion, 'cartera:pago:registrar') && (
-            <Boton icono="bi-cash" onClick={() => navegar('/cartera/clientes/' + v.clienteCodigo + '?pagar=' + v.codigo)}>
-              Registrar pago
-            </Boton>
+            <PagarFactura cliente={v.clienteCodigo} factura={v.codigo} texto="Registrar pago" variante="primario" icono="bi-cash" />
           )}
           {tienePermiso(sesion, 'ventas:nota:gestionar') && (
             <>

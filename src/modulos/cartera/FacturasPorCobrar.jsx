@@ -1,21 +1,16 @@
-import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router'
-import Boton from '../../components/ui/Boton'
 import Seccion from '../../components/ui/Seccion'
 import { fecha, pesos } from '../../config/formato'
 import { tienePermiso, useSesion } from '../auth/useSesion'
 import { carteraApi } from './api'
 import { estadoFactura } from './textos'
-import { useDespuesDelPago } from './useDespuesDelPago'
-import VentanaPago from './VentanaPago'
+import PagarFactura from './PagarFactura'
 
 // Las facturas que el cliente debe: se paga una (Pagar) o un pago general que se reparte de la mas antigua a la mas nueva
 export default function FacturasPorCobrar({ cliente }) {
   const { data: sesion } = useSesion()
   const estado = useQuery({ queryKey: ['cartera', 'cliente', cliente], queryFn: () => carteraApi.estadoCuenta(cliente) })
-  const despuesDelPago = useDespuesDelPago(cliente)
-  const [pago, setPago] = useState(null)
   if (!estado.data) {
     return null
   }
@@ -29,9 +24,9 @@ export default function FacturasPorCobrar({ cliente }) {
   return (
     <Seccion titulo={'Facturas por pagar (' + pendientes.length + ')'} ayuda={'Debe ' + pesos(e.resumen.debe)} enlace={'/cartera/clientes/' + cliente} textoEnlace="Estado de cuenta">
       {cobra && pendientes.length > 1 && (
-        <Boton icono="bi-cash" className="self-start" onClick={() => setPago({ preferida: null })}>
-          Registrar pago
-        </Boton>
+        <div className="self-start">
+          <PagarFactura cliente={cliente} texto="Registrar pago" variante="primario" icono="bi-cash" />
+        </div>
       )}
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
@@ -41,7 +36,7 @@ export default function FacturasPorCobrar({ cliente }) {
               <th className="hidden md:table-cell">Vence</th>
               <th className="text-right">Debe</th>
               <th className="hidden sm:table-cell">Estado</th>
-              {cobra && <th />}
+              <th />
             </tr>
           </thead>
           <tbody>
@@ -56,30 +51,19 @@ export default function FacturasPorCobrar({ cliente }) {
                 <td className="hidden md:table-cell">{f.vencimiento ? fecha(f.vencimiento) : 'De contado'}</td>
                 <td className="text-right font-medium">{pesos(f.saldo)}</td>
                 <td className={'hidden sm:table-cell ' + (f.estado === 'VENCIDA' ? 'font-semibold text-acento' : '')}>{estadoFactura(f)}</td>
-                {cobra && (
-                  <td className="text-right">
-                    <Boton variante="secundario" onClick={() => setPago({ preferida: f.codigo })}>
-                      Pagar
-                    </Boton>
-                  </td>
-                )}
+                <td>
+                  <div className="flex justify-end gap-2">
+                    <Link to={'/ventas/' + f.codigo} className="inline-flex items-center gap-1 px-3 py-2 text-sm text-acento hover:underline">
+                      <i className="bi bi-eye" /> Ver
+                    </Link>
+                    {cobra && <PagarFactura cliente={cliente} factura={f.codigo} />}
+                  </div>
+                </td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      {pago && (
-        <VentanaPago
-          cliente={e.cliente}
-          facturas={e.facturas}
-          preferida={pago.preferida}
-          onListo={(datos) => {
-            setPago(null)
-            despuesDelPago(datos)
-          }}
-          onCerrar={() => setPago(null)}
-        />
-      )}
     </Seccion>
   )
 }
