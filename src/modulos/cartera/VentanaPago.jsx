@@ -13,15 +13,16 @@ import { carteraApi } from './api'
 import { CAMPO_COMPACTO } from '../../components/ui/estilosCampo'
 import { numero, redondear, repartir } from '../../config/calculo'
 
-// Ventana para recibir un pago del cliente: cuanto pagó, con qué medios y a qué facturas se aplica.
-// Si no se reparte a mano, se aplica a las más antiguas; lo que sobre queda como saldo a favor.
+// Ventana para recibir un pago del cliente, de tres formas:
+// - Una factura (preferida): el pago es solo para esa factura, total o parcial, nunca mas de lo que debe.
+// - General: se aplica a las mas antiguas o se elige cuanto a cada una; lo que sobre queda como saldo a favor.
+// - Anticipo: todo queda como saldo a favor.
 export default function VentanaPago({ cliente, facturas, anticipo, preferida, onListo, onCerrar }) {
   const pendientes = facturas.filter((f) => Number(f.saldo) > 0)
-  // Pago a una factura: llega con lo que debe esa factura, ya aplicado a ella
-  const elegida = preferida ? pendientes.find((f) => f.codigo === preferida) : null
-  const [pagos, setPagos] = useState(() => [{ ...nuevoPago('', false), valor: elegida ? String(Number(elegida.saldo)) : '' }])
-  const [aMano, setAMano] = useState(Boolean(preferida))
-  const [reparto, setReparto] = useState(() => (preferida ? { [preferida]: elegida ? String(Number(elegida.saldo)) : '' } : {}))
+  const unaFactura = preferida ? pendientes.find((f) => f.codigo === preferida) : null
+  const [pagos, setPagos] = useState(() => [{ ...nuevoPago('', false), valor: unaFactura ? String(Number(unaFactura.saldo)) : '' }])
+  const [aMano, setAMano] = useState(false)
+  const [reparto, setReparto] = useState({})
   const [observacion, setObservacion] = useState('')
   const valor = sumaPagos(pagos)
   let aplicado = 0
@@ -34,15 +35,18 @@ export default function VentanaPago({ cliente, facturas, anticipo, preferida, on
   for (const f of pendientes) {
     automaticoTotal += numero(automatico[f.codigo])
   }
-  const usado = anticipo ? 0 : aMano ? aplicado : redondear(automaticoTotal)
+  const usado = anticipo ? 0 : unaFactura ? valor : aMano ? aplicado : redondear(automaticoTotal)
   const aFavor = redondear(valor - usado)
   const excedida = pendientes.some((f) => numero(reparto[f.codigo]) > Number(f.saldo))
-  const error = aMano && (aplicado > valor || excedida)
+  const masQueLaFactura = unaFactura && valor > Number(unaFactura.saldo)
+  const error = masQueLaFactura || (aMano && (aplicado > valor || excedida))
 
   const registrar = useMutation({
     mutationFn: () => {
       const elegidas = []
-      if (!anticipo && aMano) {
+      if (unaFactura) {
+        elegidas.push({ factura: unaFactura.codigo, valor })
+      } else if (!anticipo && aMano) {
         for (const f of pendientes) {
           if (numero(reparto[f.codigo]) > 0) {
             elegidas.push({ factura: f.codigo, valor: numero(reparto[f.codigo]) })
@@ -55,15 +59,23 @@ export default function VentanaPago({ cliente, facturas, anticipo, preferida, on
   })
 
   return (
-    <Ventana titulo={(anticipo ? 'Anticipo de ' : 'Pago de ') + cliente.nombre} ancho="max-w-3xl" onCerrar={onCerrar}>
+    <Ventana
+      titulo={(anticipo ? 'Anticipo de ' : unaFactura ? 'Pago de la factura ' + unaFactura.numero + ' · ' : 'Pago de ') + cliente.nombre}
+      ancho={unaFactura ? 'max-w-xl' : 'max-w-3xl'}
+      onCerrar={onCerrar}
+    >
+      {unaFactura && (
+        <p className="text-sm text-tinta/55">
+          Debe <span className="font-semibold text-titulo">{pesos(unaFactura.saldo)}</span>. Puede pagarla completa o una parte.
+        </p>
+      )}
       <div className="flex flex-col gap-2">
         <p className="text-sm font-medium">¿Cuánto pagó y cómo?</p>
         <PagosVenta pagos={pagos} total={0} libre conCuenta onCambiar={setPagos} />
       </div>
 
-      {anticipo ? (
-        <p className="text-sm text-tinta/55">El anticipo queda como saldo a favor del cliente para usarlo en sus próximas facturas.</p>
-      ) : (
+      {anticipo && <p className="text-sm text-tinta/55">El anticipo queda como saldo a favor del cliente para usarlo en sus próximas facturas.</p>}
+      {!anticipo && !unaFactura && (
         <div className="flex flex-col gap-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="text-sm font-medium">¿A qué facturas se aplica?</p>
@@ -130,14 +142,23 @@ export default function VentanaPago({ cliente, facturas, anticipo, preferida, on
       <dl className="grid grid-cols-2 gap-y-1 border-t border-tinta/10 pt-3 text-sm sm:max-w-sm sm:self-end">
         <dt className="text-tinta/55">Pagó</dt>
         <dd className="text-right font-semibold">{pesos(valor)}</dd>
-        {!anticipo && (
+        {unaFactura ? (
           <>
-            <dt className="text-tinta/55">A facturas</dt>
-            <dd className="text-right">{pesos(usado)}</dd>
+            <dt className="text-tinta/55">Queda debiendo</dt>
+            <dd className="text-right">{pesos(Math.max(redondear(Number(unaFactura.saldo) - valor), 0))}</dd>
+          </>
+        ) : (
+          <>
+            {!anticipo && (
+              <>
+                <dt className="text-tinta/55">A facturas</dt>
+                <dd className="text-right">{pesos(usado)}</dd>
+              </>
+            )}
+            <dt className="text-tinta/55">Queda a favor</dt>
+            <dd className="text-right">{pesos(Math.max(aFavor, 0))}</dd>
           </>
         )}
-        <dt className="text-tinta/55">Queda a favor</dt>
-        <dd className="text-right">{pesos(Math.max(aFavor, 0))}</dd>
       </dl>
       {aMano && aplicado > valor && (
         <Alerta>
@@ -145,6 +166,7 @@ export default function VentanaPago({ cliente, facturas, anticipo, preferida, on
         </Alerta>
       )}
       {aMano && excedida && <Alerta>A una factura le aplicó más de lo que debe.</Alerta>}
+      {masQueLaFactura && <Alerta>Es más de lo que debe esta factura ({pesos(unaFactura.saldo)}). Para pagar varias use Registrar pago.</Alerta>}
       {registrar.isError && <Alerta>{registrar.error.message}</Alerta>}
 
       <div className="flex gap-2">
