@@ -2,7 +2,8 @@
   Unico archivo de colores del programa.
   Paleta: los 5 colores de BrangCol, tomados del manual de marca. No hay otros colores.
   Papeles: cada parte de la pantalla usa un papel, y cada papel apunta a uno de los 5 colores.
-  El modo oscuro (pagina 3 del manual: fondo azul, letras blancas) solo cambia a que color apunta cada papel.
+  El modo oscuro solo cambia a que color apunta cada papel. Sus fondos son grises neutros (mezcla de negro y blanco)
+  y no azul, porque el azul de fondo cansa la vista; la marca queda en el logo y en los acentos.
   Los tonos suaves (bordes, cebra) son estos mismos colores con transparencia, ej. border-tinta/10.
 */
 @theme static {
@@ -27,8 +28,8 @@
 :root[data-tema="oscuro"] {
   --color-tinta: var(--color-blanco);
   --color-titulo: var(--color-blanco);
-  --color-lienzo: var(--color-azul);
-  --color-fondo: color-mix(in srgb, var(--color-negro) 35%, var(--color-azul));
+  --color-lienzo: color-mix(in srgb, var(--color-blanco) 10%, var(--color-negro));
+  --color-fondo: color-mix(in srgb, var(--color-blanco) 6%, var(--color-negro));
   --color-marca: var(--color-negro);
   --color-acento: var(--color-turquesa);
   color-scheme: dark;
