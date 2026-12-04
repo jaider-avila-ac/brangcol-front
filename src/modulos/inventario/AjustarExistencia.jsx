@@ -27,7 +27,7 @@ const ORIGENES = [
   ['DEVOLUCION', 'Devolución de cliente'],
 ]
 
-const MOTIVO = { AGREGAR: 'Entrada de unidades', RETIRAR: 'Salida de unidades' }
+const MOTIVO = { AGREGAR: 'Entrada de unidades', RETIRAR: 'Salida de unidades', DEJAR: 'Ajuste por conteo' }
 
 const EJEMPLO_MOTIVO = { AGREGAR: 'Ya las tenía, regalo, sobrante', RETIRAR: 'Dañado, faltante, muestra', DEJAR: 'Error de conteo, robo' }
 
@@ -62,12 +62,14 @@ export default function AjustarExistencia({ item, onCerrar }) {
   const vaADevolucion = accion === 'AGREGAR' && origen === 'DEVOLUCION'
   const soloAjuste = !vaACompras && !vaADevolucion
 
+  // Dejar en lo contado es un ajuste por la diferencia (mismo permiso que agregar o retirar);
+  // el conteo completo de una bodega es otra funcion (inventario avanzado)
+  const diferencia = quedara - hay
+  const entra = accion === 'AGREGAR' || (accion === 'DEJAR' && diferencia > 0)
+
   const guardar = useMutation({
     mutationFn: () => {
-      if (accion === 'DEJAR') {
-        return inventarioApi.registrarConteo({ bodega: enBodega, observacion: motivo.trim() || null, lineas: [{ item, cantidad }] })
-      }
-      const linea = { item, sentido: accion === 'AGREGAR' ? 'ENTRADA' : 'SALIDA', cantidad }
+      const linea = { item, sentido: entra ? 'ENTRADA' : 'SALIDA', cantidad: accion === 'DEJAR' ? Math.abs(diferencia) : cantidad }
       if (accion === 'AGREGAR' && costo !== '') {
         linea.costo = numero(costo) / (unidad ? unidad[2] : 1)
       }
@@ -85,7 +87,7 @@ export default function AjustarExistencia({ item, onCerrar }) {
   if (!p) {
     return null
   }
-  const valido = soloAjuste && enBodega && (accion === 'DEJAR' ? valor !== '' && cantidad >= 0 : cantidad > 0) && quedara >= 0
+  const valido = soloAjuste && enBodega && (accion === 'DEJAR' ? valor !== '' && diferencia !== 0 : cantidad > 0) && quedara >= 0
 
   return (
     <Ventana titulo={'Ajustar existencia · ' + p.nombre} ancho="max-w-lg" onCerrar={onCerrar}>

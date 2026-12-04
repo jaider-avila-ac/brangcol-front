@@ -1,11 +1,15 @@
+import { tienePermiso, useSesion } from '../auth/useSesion'
 import { TIPOS, tipoVisible } from './tipos'
 
 export default function SelectorTipo({ valor, onCambiar, disabled }) {
+  const { data: sesion } = useSesion()
   const marcado = tipoVisible(valor)
+  // El tipo ya guardado siempre se ve, aunque hoy el plan no lo traiga
+  const tipos = TIPOS.filter((t) => !t.permiso || tienePermiso(sesion, t.permiso) || t.valor === marcado)
 
   return (
     <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
-      {TIPOS.map((tipo) => (
+      {tipos.map((tipo) => (
         <button
           key={tipo.valor}
           type="button"

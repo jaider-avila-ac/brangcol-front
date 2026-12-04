@@ -4,7 +4,7 @@ import { tienePermiso } from '../auth/useSesion'
 import { inventarioApi } from '../inventario/api'
 import { productosApi } from './api'
 import { tituloReceta } from './receta'
-import { CON_RECETA, RECETA_OBLIGATORIA, nombreTipo } from './tipos'
+import { CON_RECETA, FISICOS, RECETA_OBLIGATORIA, nombreTipo } from './tipos'
 import { textoExistencia } from '../../config/existencias'
 
 function cobroCompleto(producto, medida) {
@@ -26,11 +26,14 @@ function detalleCobro(producto) {
 // lo que no bloquea se recomienda y las opcionales no afectan la venta.
 export function useAvanceProducto(producto, sesion) {
   const fisico = producto.tipo !== 'SERVICIO' && producto.tipo !== 'COMPUESTO'
-  const conReceta = CON_RECETA.includes(producto.tipo)
+  // Receta opcional (servicio) solo si el plan trae recetas; combo y fabricado siempre la llevan
+  const conReceta = CON_RECETA.includes(producto.tipo) && (RECETA_OBLIGATORIA.includes(producto.tipo) || tienePermiso(sesion, 'productos:receta:gestionar'))
+  // Proveedores solo para lo que se compra y si el plan trae compras
+  const seCompra = FISICOS.includes(producto.tipo) && tienePermiso(sesion, 'compras:compra:consultar')
   const verBodega = producto.manejaInventario && tienePermiso(sesion, 'inventario:existencia:consultar')
   const medida = useQuery({ queryKey: ['medida', producto.codigo], queryFn: () => productosApi.medida(producto.codigo), enabled: producto.seVende && producto.formaCobro !== 'UNIDAD' })
   const receta = useQuery({ queryKey: ['receta', producto.codigo], queryFn: () => productosApi.receta(producto.codigo), enabled: conReceta })
-  const proveedores = useQuery({ queryKey: ['producto', producto.codigo, 'proveedores'], queryFn: () => productosApi.proveedores(producto.codigo), enabled: fisico })
+  const proveedores = useQuery({ queryKey: ['producto', producto.codigo, 'proveedores'], queryFn: () => productosApi.proveedores(producto.codigo), enabled: seCompra })
   const existencias = useQuery({ queryKey: ['existencias', 'bodegas', producto.codigo], queryFn: () => inventarioApi.porBodega(producto.codigo), enabled: verBodega })
 
   let total = 0
@@ -85,7 +88,7 @@ export function useAvanceProducto(producto, sesion) {
       bloquea: true,
     })
   }
-  if (fisico) {
+  if (seCompra) {
     const cuantos = proveedores.data ? proveedores.data.length : 0
     secciones.push({
       id: 'proveedores',
@@ -114,7 +117,7 @@ export function useAvanceProducto(producto, sesion) {
     opcional: true,
     detalle: barras > 0 ? producto.codigosBarras.join(', ') : 'Para vender con lector',
   })
-  if (fisico && tienePermiso(sesion, 'compras:compra:consultar')) {
+  if (seCompra) {
     secciones.push({ id: 'compras', texto: 'Compras', icono: 'ph-clock-counter-clockwise', completo: null, detalle: 'Historial' })
   }
   return { secciones, medida: medida.data, receta: receta.data, proveedores: proveedores.data, existencias: verBodega ? total : null }
