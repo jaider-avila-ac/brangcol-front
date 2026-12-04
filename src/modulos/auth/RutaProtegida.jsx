@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { Navigate, useLocation, useNavigate } from 'react-router'
 import Alerta from '../../components/ui/Alerta'
+import Precargador from '../../components/ui/Precargador'
 import { CLAVE_SESION, useSesion } from './useSesion'
 
 export default function RutaProtegida({ children }) {
@@ -22,8 +23,13 @@ export default function RutaProtegida({ children }) {
     return () => window.removeEventListener('sesion-vencida', alVencer)
   }, [consultas, navegar])
 
+  // Mientras se verifica la sesion, el mismo precargador a pantalla completa
   if (isPending) {
-    return null
+    return (
+      <div className="relative h-full bg-fondo">
+        <Precargador />
+      </div>
+    )
   }
   if (error && error.estado === 401) {
     return <Navigate to="/login" replace state={{ desde: ubicacion.pathname }} />
