@@ -7,12 +7,14 @@ export const ventasApi = {
       clase: filtro.clase || '',
       cliente: filtro.cliente || '',
       soloPendientes: Boolean(filtro.soloPendientes),
+      fecha: filtro.fecha || '',
       pagina: filtro.pagina || 0,
       tamano: filtro.tamano || 20,
     })
     return api.get('/ventas?' + parametros.toString())
   },
   obtener: (codigo) => api.get('/ventas/' + codigo),
+  delDia: (fecha, clase) => api.get('/ventas/del-dia?' + new URLSearchParams({ fecha, clase }).toString()),
   registrar: (datos) => api.post('/ventas', datos),
   anular: (codigo, motivo) => api.post('/ventas/' + codigo + '/anular', { motivo }),
   vendedores: () => api.get('/ventas/vendedores'),

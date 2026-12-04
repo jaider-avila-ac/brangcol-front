@@ -11,6 +11,7 @@ import { ventasApi } from './api'
 import { resolverPagos, sumaPagos, totales } from './calculos'
 import ClienteVenta from './ClienteVenta'
 import UltimaVenta from './UltimaVenta'
+import VentasDelDia from './VentasDelDia'
 import LineasVenta from './LineasVenta'
 import { pagoInicial } from './pagos'
 import PagosVenta from './PagosVenta'
@@ -134,6 +135,7 @@ function Mostrador({ caja }) {
           </Boton>
         </section>
       </div>
+      <VentasDelDia />
     </div>
   )
 }
