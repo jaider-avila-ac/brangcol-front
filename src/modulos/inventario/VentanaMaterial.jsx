@@ -77,7 +77,7 @@ export default function VentanaMaterial({ material: inicial, venta, onListo, onC
         !inicial && (
           <div className="flex flex-col gap-1 text-sm">
             <span className="font-medium">¿Qué material?</span>
-            <BuscadorProductoVenta onElegir={elegir} />
+            <BuscadorProductoVenta materiales onElegir={elegir} />
           </div>
         )
       ) : (

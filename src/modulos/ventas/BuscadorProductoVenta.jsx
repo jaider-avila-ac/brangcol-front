@@ -4,18 +4,19 @@ import { useDemora } from '../../components/ui/useDemora'
 import { pesos } from '../../config/formato'
 import { productosApi } from '../productos/api'
 
-function filtro(texto) {
-  return { texto, tamano: 8 }
+// Para vender salen solo los productos que se venden; para anotar material, los que llevan existencias
+function filtro(texto, materiales) {
+  return materiales ? { texto, tamano: 8, soloComponentes: true } : { texto, tamano: 8, soloVendibles: true }
 }
 
 // Busca por nombre, codigo o codigo de barras. Con Enter agrega el primero: asi funciona el lector
-const BuscadorProductoVenta = forwardRef(function BuscadorProductoVenta({ onElegir }, referencia) {
+const BuscadorProductoVenta = forwardRef(function BuscadorProductoVenta({ onElegir, materiales = false }, referencia) {
   const consultas = useQueryClient()
   const [texto, setTexto] = useState('')
   const busqueda = useDemora(texto.trim())
   const resultados = useQuery({
-    queryKey: ['productos', 'venta', busqueda],
-    queryFn: () => productosApi.buscar(filtro(busqueda)),
+    queryKey: ['productos', materiales ? 'material' : 'venta', busqueda],
+    queryFn: () => productosApi.buscar(filtro(busqueda, materiales)),
     enabled: busqueda.length >= 2,
   })
   const lista = resultados.data ? resultados.data.content.filter((p) => p.activo) : []
@@ -34,7 +35,7 @@ const BuscadorProductoVenta = forwardRef(function BuscadorProductoVenta({ onEleg
     if (escrito.length === 0) {
       return
     }
-    const datos = await consultas.fetchQuery({ queryKey: ['productos', 'venta', escrito], queryFn: () => productosApi.buscar(filtro(escrito)) })
+    const datos = await consultas.fetchQuery({ queryKey: ['productos', materiales ? 'material' : 'venta', escrito], queryFn: () => productosApi.buscar(filtro(escrito, materiales)) })
     const activos = datos.content.filter((p) => p.activo)
     const exacto = activos.find((p) => p.sku.toLowerCase() === escrito.toLowerCase())
     if (exacto || activos.length > 0) {

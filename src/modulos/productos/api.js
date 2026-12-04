@@ -8,6 +8,7 @@ export const productosApi = {
       categoria: filtro.categoria || '',
       bodega: filtro.bodega || '',
       soloComponentes: Boolean(filtro.soloComponentes),
+      soloVendibles: Boolean(filtro.soloVendibles),
       soloBajoMinimo: Boolean(filtro.soloBajoMinimo),
       incluirInactivos: Boolean(filtro.incluirInactivos),
       pagina: filtro.pagina || 0,

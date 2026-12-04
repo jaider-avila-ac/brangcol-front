@@ -61,7 +61,7 @@ export default function MaterialesLinea({ linea, onCambiar }) {
       {buscando ? (
         <div className="flex items-start gap-2">
           <div className="max-w-md flex-1">
-            <BuscadorProductoVenta onElegir={agregar} />
+            <BuscadorProductoVenta materiales onElegir={agregar} />
           </div>
           <button type="button" onClick={() => setBuscando(false)} className="px-2 py-2 text-sm text-tinta/55 hover:text-acento">
             Cancelar
