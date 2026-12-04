@@ -46,7 +46,7 @@ export default function MenuLateral({ contraido, abiertoMovil, onCerrarMovil }) 
             <span className="flex h-8 w-8 shrink-0 items-center justify-center bg-blanco/10 text-sm font-semibold text-turquesa">{nombre[0]}</span>
           )}
           <span className="min-w-0 leading-tight">
-            <span className="block text-[11px] tracking-wide text-blanco/45 uppercase">Empresa</span>
+            <span className="block text-xs text-blanco/45">Empresa</span>
             <span className="block truncate text-sm font-medium text-blanco" title={nombre}>
               {nombre}
             </span>

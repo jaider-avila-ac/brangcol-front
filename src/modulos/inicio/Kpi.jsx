@@ -6,7 +6,7 @@ export default function Kpi({ icono, titulo, valor, detalle }) {
         <i className={'bi ' + icono} />
       </span>
       <div className="min-w-0">
-        <p className="text-xs font-medium tracking-wide text-negro/55 uppercase">{titulo}</p>
+        <p className="text-sm text-negro/55">{titulo}</p>
         <p className="mt-1 truncate text-2xl font-semibold text-azul">{valor}</p>
         {detalle && <p className="mt-0.5 truncate text-xs text-negro/55">{detalle}</p>}
       </div>

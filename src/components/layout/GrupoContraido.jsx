@@ -40,7 +40,7 @@ export default function GrupoContraido({ grupo }) {
         <i className={'bi ' + grupo.icono} />
       </div>
       <div className="absolute top-0 left-full z-50 hidden min-w-52 border-l border-blanco/10 bg-azul py-1 shadow-xl group-hover:block">
-        <p className="px-4 py-2 text-xs font-semibold tracking-wide text-blanco/50 uppercase">{grupo.grupo}</p>
+        <p className="px-4 py-2 text-sm font-semibold text-blanco/60">{grupo.grupo}</p>
         {grupo.items.map((item) => (
           <NavLink key={item.ruta} to={item.ruta} className={() => claseItem(rutaActiva(pathname) === item.ruta)}>
             {item.texto}

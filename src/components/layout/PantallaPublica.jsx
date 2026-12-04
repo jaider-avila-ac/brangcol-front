@@ -7,7 +7,7 @@ export default function PantallaPublica({ titulo, subtitulo, children }) {
       <aside className="relative hidden w-[44%] flex-col justify-between overflow-hidden bg-azul p-12 lg:flex">
         <div className="flex flex-col gap-2">
           <Logo fondo="oscuro" className="h-14 w-auto self-start" />
-          <p className="pl-1 text-xs tracking-[0.25em] text-blanco/50 uppercase">Software control financiero</p>
+          <p className="pl-1 text-sm text-blanco/50">Software control financiero</p>
         </div>
         <div className="relative z-10 flex max-w-md flex-col gap-5">
           <p className="text-4xl leading-tight font-light text-blanco">
