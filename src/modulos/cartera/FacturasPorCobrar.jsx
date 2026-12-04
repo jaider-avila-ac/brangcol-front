@@ -10,7 +10,7 @@ import { estadoFactura } from './textos'
 import { useDespuesDelPago } from './useDespuesDelPago'
 import VentanaPago from './VentanaPago'
 
-// Las facturas que el cliente debe: se paga una (Pagar) o se abona en general a todas, de la mas antigua a la mas nueva
+// Las facturas que el cliente debe: se paga una (Pagar) o un pago general que se reparte de la mas antigua a la mas nueva
 export default function FacturasPorCobrar({ cliente }) {
   const { data: sesion } = useSesion()
   const estado = useQuery({ queryKey: ['cartera', 'cliente', cliente], queryFn: () => carteraApi.estadoCuenta(cliente) })
@@ -30,7 +30,7 @@ export default function FacturasPorCobrar({ cliente }) {
     <Seccion titulo={'Facturas por pagar (' + pendientes.length + ')'} ayuda={'Debe ' + pesos(e.resumen.debe)} enlace={'/cartera/clientes/' + cliente} textoEnlace="Estado de cuenta">
       {cobra && pendientes.length > 1 && (
         <Boton icono="bi-cash" className="self-start" onClick={() => setPago({ preferida: null })}>
-          Abonar a todas
+          Registrar pago
         </Boton>
       )}
       <div className="overflow-x-auto">
