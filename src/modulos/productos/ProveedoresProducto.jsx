@@ -35,16 +35,16 @@ export default function ProveedoresProducto({ producto, editable }) {
     return <Alerta>{proveedores.error.message}</Alerta>
   }
   const lista = proveedores.data
-  const clase = 'border border-borde bg-superficie px-3 py-2 text-sm outline-none focus:border-marca'
+  const clase = 'border border-azul/10 bg-blanco px-3 py-2 text-sm outline-none focus:border-morado'
 
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-sm text-suave">Se llena solo con cada compra. Así puede comparar cuánto le cobra cada proveedor por el mismo producto.</p>
+      <p className="text-sm text-negro/55">Se llena solo con cada compra. Así puede comparar cuánto le cobra cada proveedor por el mismo producto.</p>
       {(guardar.isError || quitar.isError) && <Alerta>{(guardar.error || quitar.error).message}</Alerta>}
 
-      <div className="overflow-x-auto border border-borde bg-superficie">
+      <div className="overflow-x-auto border border-azul/10 bg-blanco">
         <table className="w-full text-sm">
-          <thead className="bg-superficie-alt text-left text-suave">
+          <thead className="bg-azul/5 text-left text-negro/55">
             <tr>
               <th className="px-3 py-2 font-medium">Proveedor</th>
               <th className="hidden px-3 py-2 font-medium sm:table-cell">Su código</th>
@@ -53,10 +53,10 @@ export default function ProveedoresProducto({ producto, editable }) {
               <th />
             </tr>
           </thead>
-          <tbody className="divide-y divide-borde">
+          <tbody className="divide-y divide-azul/10">
             {lista.length === 0 && (
               <tr>
-                <td colSpan="5" className="px-3 py-6 text-center text-suave">
+                <td colSpan="5" className="px-3 py-6 text-center text-negro/55">
                   Todavía no se le ha comprado a ningún proveedor
                 </td>
               </tr>
@@ -66,16 +66,16 @@ export default function ProveedoresProducto({ producto, editable }) {
                 <td className="px-3 py-2">
                   <p>
                     {p.nombre}
-                    {indice === 0 && lista.length > 1 && p.ultimoCosto !== null && <span className="ml-2 text-xs font-semibold text-marca">el más barato</span>}
+                    {indice === 0 && lista.length > 1 && p.ultimoCosto !== null && <span className="ml-2 text-xs font-semibold text-morado">el más barato</span>}
                   </p>
-                  <p className="text-xs text-suave">{p.documento}</p>
+                  <p className="text-xs text-negro/55">{p.documento}</p>
                 </td>
                 <td className="hidden px-3 py-2 sm:table-cell">{p.codigoProveedor || '—'}</td>
                 <td className="px-3 py-2 text-right whitespace-nowrap">{p.ultimoCosto === null ? '—' : pesos(p.ultimoCosto)}</td>
                 <td className="hidden px-3 py-2 whitespace-nowrap md:table-cell">{fecha(p.fechaUltimoCosto)}</td>
                 <td className="px-3 py-2 text-right">
                   {editable && (
-                    <button type="button" onClick={() => quitar.mutate(p.tercero)} className="text-suave hover:text-marca" aria-label="Quitar" title="Quitar">
+                    <button type="button" onClick={() => quitar.mutate(p.tercero)} className="text-negro/55 hover:text-morado" aria-label="Quitar" title="Quitar">
                       <i className="bi bi-trash" />
                     </button>
                   )}
@@ -87,13 +87,13 @@ export default function ProveedoresProducto({ producto, editable }) {
       </div>
 
       {editable && (
-        <section className="flex flex-col gap-3 border border-borde bg-superficie p-4">
+        <section className="flex flex-col gap-3 border border-azul/10 bg-blanco p-4">
           <p className="font-semibold">Agregar proveedor</p>
           {nuevo ? (
             <div className="grid grid-cols-1 gap-3 md:grid-cols-4 md:items-end">
               <div className="md:col-span-2">
                 <p className="text-sm font-medium">{nuevo.nombre}</p>
-                <button type="button" onClick={() => setNuevo(null)} className="text-xs text-marca hover:underline">
+                <button type="button" onClick={() => setNuevo(null)} className="text-xs text-morado hover:underline">
                   Elegir otro
                 </button>
               </div>

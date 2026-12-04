@@ -13,10 +13,10 @@ export default function UnidadLinea({ item, unidadBase, valor, onCambiar }) {
   const presentaciones = producto.data ? producto.data.unidades : []
 
   if (presentaciones.length === 0) {
-    return <span className="text-xs text-suave">{unidadBase}</span>
+    return <span className="text-xs text-negro/55">{unidadBase}</span>
   }
   return (
-    <select value={valor || ''} onChange={(e) => onCambiar(e.target.value, factorDe(presentaciones, e.target.value))} className="border border-borde bg-superficie px-1 py-1.5 text-xs">
+    <select value={valor || ''} onChange={(e) => onCambiar(e.target.value, factorDe(presentaciones, e.target.value))} className="border border-azul/10 bg-blanco px-1 py-1.5 text-xs">
       <option value="">{unidadBase}</option>
       {presentaciones.map((u) => (
         <option key={u.unidad} value={u.unidad}>

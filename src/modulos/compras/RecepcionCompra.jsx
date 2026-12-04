@@ -9,7 +9,7 @@ import SelectorBodega from '../inventario/SelectorBodega'
 import { hoy } from '../ventas/textos'
 import { comprasApi } from './api'
 
-const CLASE = 'border border-borde bg-superficie px-2 py-1.5 text-sm outline-none focus:border-marca'
+const CLASE = 'border border-azul/10 bg-blanco px-2 py-1.5 text-sm outline-none focus:border-morado'
 
 // La mercancia de la compra que llego a la bodega: recibir lo pendiente (todo o por partes) y ver lo recibido
 export default function RecepcionCompra({ compra, bodegaInicial, puedeRecibir, onListo }) {
@@ -29,11 +29,11 @@ export default function RecepcionCompra({ compra, bodegaInicial, puedeRecibir, o
     return null
   }
   return (
-    <section className="flex flex-col gap-3 border border-borde bg-superficie p-4">
+    <section className="flex flex-col gap-3 border border-azul/10 bg-blanco p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <p className="font-semibold">Mercancía recibida</p>
-          {faltan && <p className="text-sm font-semibold text-marca">Falta mercancía por llegar: aún no está en el inventario.</p>}
+          {faltan && <p className="text-sm font-semibold text-morado">Falta mercancía por llegar: aún no está en el inventario.</p>}
         </div>
         {faltan && puedeRecibir && (
           <Boton icono="bi-box-arrow-in-down" onClick={() => setAbierta(true)}>
@@ -42,19 +42,19 @@ export default function RecepcionCompra({ compra, bodegaInicial, puedeRecibir, o
         )}
       </div>
       {compra.recepciones.length > 0 && (
-        <ul className="divide-y divide-borde text-sm">
+        <ul className="divide-y divide-azul/10 text-sm">
           {compra.recepciones.map((r) => (
-            <li key={r.codigo} className={'flex flex-wrap justify-between gap-3 py-2 ' + (r.estado === 'ANULADA' ? 'text-suave' : '')}>
+            <li key={r.codigo} className={'flex flex-wrap justify-between gap-3 py-2 ' + (r.estado === 'ANULADA' ? 'text-negro/55' : '')}>
               <span>
                 <span className="font-medium">{r.numero}</span> · {fecha(r.fecha)} · {r.bodega}
-                <span className="block text-xs text-suave">
+                <span className="block text-xs text-negro/55">
                   {r.detalle}
                   {r.recibidoPor ? ' · Recibió ' + r.recibidoPor : ''}
                   {r.estado === 'ANULADA' ? ' · Anulada: ' + (r.motivoAnulacion || '') : ''}
                 </span>
               </span>
               {r.estado === 'ACTIVA' && puedeRecibir && compra.estado === 'CONFIRMADA' && compra.devoluciones.length === 0 && (
-                <button type="button" onClick={() => setAnulando(r)} className="text-xs text-marca hover:underline">
+                <button type="button" onClick={() => setAnulando(r)} className="text-xs text-morado hover:underline">
                   Anular
                 </button>
               )}
@@ -99,7 +99,7 @@ function VentanaRecibir({ compra, pendientes, bodegaInicial, onListo, onCerrar }
 
   return (
     <Ventana titulo={'Recibir mercancía de la compra ' + compra.numero} onCerrar={onCerrar}>
-      <p className="text-sm text-suave">Escriba lo que llegó. Lo que no llegue queda pendiente para otra recepción.</p>
+      <p className="text-sm text-negro/55">Escriba lo que llegó. Lo que no llegue queda pendiente para otra recepción.</p>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <SelectorBodega id="bodega-recepcion" etiqueta="Llegó a la bodega" valor={bodega} onCambiar={setBodega} />
         <label className="flex flex-col gap-1 text-sm font-medium">
@@ -108,19 +108,19 @@ function VentanaRecibir({ compra, pendientes, bodegaInicial, onListo, onCerrar }
         </label>
       </div>
       <table className="w-full text-sm">
-        <thead className="text-left text-xs text-suave">
+        <thead className="text-left text-xs text-negro/55">
           <tr>
             <th className="pb-1 font-medium">Producto</th>
             <th className="pb-1 text-right font-medium">Falta</th>
             <th className="pb-1 text-right font-medium">Llegó</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-borde">
+        <tbody className="divide-y divide-azul/10">
           {pendientes.map((l) => (
             <tr key={l.orden}>
               <td className="py-2">{l.descripcion}</td>
               <td className="py-2 text-right whitespace-nowrap">
-                {cantidad(Number(l.cantidad) - Number(l.recibida))} <span className="text-xs text-suave">{l.unidad.toLowerCase()}</span>
+                {cantidad(Number(l.cantidad) - Number(l.recibida))} <span className="text-xs text-negro/55">{l.unidad.toLowerCase()}</span>
               </td>
               <td className="py-1.5 text-right">
                 <input type="number" min="0" step="any" value={cantidades[l.orden] || ''} onChange={(e) => setCantidades({ ...cantidades, [l.orden]: e.target.value })} className={CLASE + ' w-24 text-right'} />

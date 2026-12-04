@@ -13,11 +13,11 @@ export default function Ventana({ titulo, ancho = 'max-w-2xl', onCerrar, childre
   }, [onCerrar])
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/40 px-4 py-10" role="dialog" aria-modal="true">
-      <div className={'flex w-full flex-col border border-borde bg-superficie shadow-xl ' + ancho}>
-        <div className="flex items-center justify-between border-b border-borde px-4 py-3">
+    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-azul/40 px-4 py-10" role="dialog" aria-modal="true">
+      <div className={'flex w-full flex-col border border-azul/10 bg-blanco shadow-xl ' + ancho}>
+        <div className="flex items-center justify-between border-b border-azul/10 px-4 py-3">
           <p className="font-semibold">{titulo}</p>
-          <button type="button" onClick={onCerrar} className="px-1 text-suave hover:text-texto" aria-label="Cerrar">
+          <button type="button" onClick={onCerrar} className="px-1 text-negro/55 hover:text-negro" aria-label="Cerrar">
             <i className="bi bi-x-lg" />
           </button>
         </div>

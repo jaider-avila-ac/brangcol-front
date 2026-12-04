@@ -11,7 +11,7 @@ import CamposCobro from './CamposCobro'
 import { cobroAPeticion, cobroInicial } from './cobro'
 import { aPeticion, tarifaDe, valoresIniciales } from './valoresProducto'
 
-const CAMPO = 'border border-borde bg-superficie px-2 py-1.5 text-sm outline-none focus:border-marca'
+const CAMPO = 'border border-azul/10 bg-blanco px-2 py-1.5 text-sm outline-none focus:border-morado'
 
 // Como se cobra el producto al venderlo o cotizarlo, con su precio e impuesto
 export default function CobroProducto({ producto, impuestos, editable, onGuardado }) {
@@ -97,7 +97,7 @@ function Formulario({ producto, impuestos, inicial, editable, onGuardado, unidad
         costoUnidad={inicial.costoUnidad}
         editable={editable}
       >
-        <section className="grid grid-cols-1 gap-4 border border-borde bg-superficie p-4 md:grid-cols-3">
+        <section className="grid grid-cols-1 gap-4 border border-azul/10 bg-blanco p-4 md:grid-cols-3">
           {porUnidad && (
             <label className="flex flex-col gap-1 text-sm font-medium">
               Precio por {unidadNombre}
@@ -116,13 +116,13 @@ function Formulario({ producto, impuestos, inicial, editable, onGuardado, unidad
             </select>
           </label>
           {porUnidad && (
-            <label className={'flex items-end gap-2 pb-2 text-sm ' + (precio.impuesto === '' ? 'text-suave' : '')}>
+            <label className={'flex items-end gap-2 pb-2 text-sm ' + (precio.impuesto === '' ? 'text-negro/55' : '')}>
               <input
                 type="checkbox"
                 checked={precio.incluyeImpuesto}
                 onChange={(e) => cambiarPrecio({ incluyeImpuesto: e.target.checked })}
                 disabled={!editable || precio.impuesto === ''}
-                className="accent-marca"
+                className="accent-morado"
               />
               El precio ya incluye el impuesto
             </label>
@@ -131,15 +131,15 @@ function Formulario({ producto, impuestos, inicial, editable, onGuardado, unidad
             <label className="flex flex-col gap-1 text-sm font-medium">
               Precio mínimo (opcional)
               <CampoDinero value={precio.precioMinimo} onChange={(e) => cambiarPrecio({ precioMinimo: e.target.value })} disabled={!editable} placeholder="Sin mínimo" className={CAMPO} />
-              <span className="text-xs font-normal text-suave">
+              <span className="text-xs font-normal text-negro/55">
                 {precio.precioMinimo !== '' && Number(precio.precioMinimo) > Number(precio.precio || 0) ? 'Es mayor que el precio de referencia' : 'Por debajo solo vende quien tiene permiso'}
               </span>
             </label>
           )}
           {porUnidad && tarifa > 0 && (
-            <p className="text-sm text-suave md:col-span-3">
+            <p className="text-sm text-negro/55 md:col-span-3">
               {precio.incluyeImpuesto ? 'Sin impuesto: ' : 'Al cliente: '}
-              <strong className="text-texto">{pesos(precio.incluyeImpuesto ? sinImpuesto : alCliente)}</strong>
+              <strong className="text-negro">{pesos(precio.incluyeImpuesto ? sinImpuesto : alCliente)}</strong>
             </p>
           )}
         </section>

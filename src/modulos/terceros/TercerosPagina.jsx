@@ -49,39 +49,39 @@ export default function TercerosPagina() {
 
       <div className="mb-4 flex flex-col gap-3 lg:flex-row lg:items-center">
         <div className="relative flex-1">
-          <i className="bi bi-search absolute top-1/2 left-3 -translate-y-1/2 text-suave" />
+          <i className="bi bi-search absolute top-1/2 left-3 -translate-y-1/2 text-negro/55" />
           <input
             value={texto}
             onChange={(evento) => cambiar(() => setTexto(evento.target.value))}
             placeholder="Buscar por nombre, documento o teléfono"
-            className="w-full border border-borde bg-superficie py-2 pr-3 pl-9 text-sm outline-none focus:border-marca"
+            className="w-full border border-azul/10 bg-blanco py-2 pr-3 pl-9 text-sm outline-none focus:border-morado"
           />
         </div>
-        <div className="flex border border-borde bg-superficie">
+        <div className="flex border border-azul/10 bg-blanco">
           {ROLES.map((opcion) => (
             <button
               key={opcion.valor}
               type="button"
               onClick={() => cambiar(() => setRol(opcion.valor))}
-              className={'px-3 py-2 text-sm ' + (rol === opcion.valor ? 'bg-marca text-sobre-marca' : 'text-texto hover:bg-superficie-alt')}
+              className={'px-3 py-2 text-sm ' + (rol === opcion.valor ? 'bg-azul text-blanco' : 'text-negro hover:bg-azul/5')}
             >
               {opcion.texto}
             </button>
           ))}
         </div>
         <label className="flex items-center gap-2 text-sm">
-          <input type="checkbox" checked={soloDeben} onChange={(evento) => cambiar(() => setSoloDeben(evento.target.checked))} className="h-4 w-4 accent-marca" />
+          <input type="checkbox" checked={soloDeben} onChange={(evento) => cambiar(() => setSoloDeben(evento.target.checked))} className="h-4 w-4 accent-morado" />
           Solo los que deben
         </label>
         <div className="flex gap-2">
           {tienePermiso(sesion, 'terceros:tercero:importar') && (
-            <Link to="/terceros/importar" className="flex items-center gap-2 border border-borde bg-superficie px-3 py-2 text-sm hover:bg-superficie-alt">
+            <Link to="/terceros/importar" className="flex items-center gap-2 border border-azul/10 bg-blanco px-3 py-2 text-sm hover:bg-azul/5">
               <i className="bi bi-upload" />
               Importar
             </Link>
           )}
           {tienePermiso(sesion, 'terceros:tercero:crear') && (
-            <Link to="/terceros/nuevo" className="flex items-center gap-2 bg-marca px-3 py-2 text-sm text-sobre-marca hover:bg-marca-hover">
+            <Link to="/terceros/nuevo" className="flex items-center gap-2 bg-azul px-3 py-2 text-sm text-blanco hover:bg-morado">
               <i className="bi bi-plus-lg" />
               Nuevo
             </Link>
@@ -94,9 +94,9 @@ export default function TercerosPagina() {
         <Cargando />
       ) : (
         <div className="flex flex-col gap-3">
-          <div className="overflow-x-auto border border-borde bg-superficie">
+          <div className="overflow-x-auto border border-azul/10 bg-blanco">
             <table className="w-full text-sm">
-              <thead className="bg-superficie-alt text-left text-suave">
+              <thead className="bg-azul/5 text-left text-negro/55">
                 <tr>
                   <th className="px-3 py-2 font-medium">Nombre</th>
                   <th className="hidden px-3 py-2 font-medium md:table-cell">Teléfono</th>
@@ -105,19 +105,19 @@ export default function TercerosPagina() {
                   <th className="hidden px-3 py-2 text-right font-medium whitespace-nowrap md:table-cell">Saldo a favor</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-borde">
+              <tbody className="divide-y divide-azul/10">
                 {terceros.data.content.length === 0 && (
                   <tr>
-                    <td colSpan="5" className="px-3 py-8 text-center text-suave">
+                    <td colSpan="5" className="px-3 py-8 text-center text-negro/55">
                       No se encontraron clientes ni proveedores
                     </td>
                   </tr>
                 )}
                 {terceros.data.content.map((tercero) => (
-                  <tr key={tercero.codigo} onClick={() => navegar('/terceros/' + tercero.codigo)} className="cursor-pointer hover:bg-superficie-alt">
+                  <tr key={tercero.codigo} onClick={() => navegar('/terceros/' + tercero.codigo)} className="cursor-pointer hover:bg-azul/5">
                     <td className="px-3 py-2.5">
                       <p className="font-medium">{tercero.nombre}</p>
-                      <p className="text-xs text-suave">{tercero.documento || 'Sin documento'}</p>
+                      <p className="text-xs text-negro/55">{tercero.documento || 'Sin documento'}</p>
                     </td>
                     <td className="hidden px-3 py-2.5 md:table-cell">{tercero.telefono || "—"}</td>
                     <td className="hidden px-3 py-2.5 sm:table-cell">{tipo(tercero)}</td>

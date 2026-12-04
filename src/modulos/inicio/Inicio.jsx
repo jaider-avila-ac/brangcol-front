@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import { Isotipo } from '../../components/marca/Logo'
 import { tienePermiso, useSesion } from '../auth/useSesion'
 import Tablero from './Tablero'
 
@@ -17,20 +18,27 @@ export default function Inicio() {
   const conTablero = tienePermiso(sesion, 'reportes:general:consultar')
 
   return (
-    <div className="flex flex-col gap-4">
-      <section className="flex flex-wrap items-center justify-between gap-3 border border-borde bg-superficie px-4 py-3">
-        <div>
-          <h2 className="text-lg font-semibold text-texto">Hola, {sesion.persona.nombres}</h2>
-          <p className="text-sm text-suave">¿Qué quiere hacer hoy?</p>
+    <div className="flex flex-col gap-5">
+      <section className="relative flex flex-wrap items-center justify-between gap-5 overflow-hidden bg-azul px-6 py-6">
+        <div className="relative z-10">
+          <h2 className="text-2xl font-light text-blanco">
+            Hola, <span className="font-semibold">{sesion.persona.nombres}</span>
+          </h2>
+          <p className="mt-1 text-sm text-blanco/60">¿Qué quiere hacer hoy?</p>
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="relative z-10 flex flex-wrap gap-2">
           {accesos.map((acceso) => (
-            <Link key={acceso.ruta} to={acceso.ruta} className="flex items-center gap-2 border border-borde px-3 py-2 text-sm text-texto hover:border-marca hover:text-marca">
-              <i className={'bi text-marca ' + acceso.icono} />
+            <Link
+              key={acceso.ruta}
+              to={acceso.ruta}
+              className="group flex items-center gap-2 border border-blanco/15 px-3.5 py-2 text-sm text-blanco hover:border-turquesa hover:bg-blanco hover:text-azul"
+            >
+              <i className={'bi text-turquesa group-hover:text-morado ' + acceso.icono} />
               {acceso.texto}
             </Link>
           ))}
         </div>
+        <Isotipo fondo="oscuro" className="pointer-events-none absolute -top-10 right-1/3 h-48 w-auto opacity-[0.05]" />
       </section>
       {conTablero && <Tablero />}
     </div>

@@ -27,9 +27,9 @@ export default function MisSesiones() {
   const error = sesiones.error || cerrarUna.error || cerrarOtras.error
 
   return (
-    <section className="border border-borde bg-superficie p-4">
+    <section className="border border-azul/10 bg-blanco p-4">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <h2 className="font-semibold text-marca">Sesiones abiertas</h2>
+        <h2 className="font-semibold text-morado">Sesiones abiertas</h2>
         {hayOtras && (
           <Boton variante="secundario" icono="bi-box-arrow-right" cargando={cerrarOtras.isPending} onClick={() => cerrarOtras.mutate()}>
             Cerrar las demás
@@ -40,16 +40,16 @@ export default function MisSesiones() {
       {sesiones.isPending ? (
         <Cargando />
       ) : (
-        <ul className="divide-y divide-borde border border-borde">
+        <ul className="divide-y divide-azul/10 border border-azul/10">
           {lista.map((sesion) => (
             <li key={sesion.codigo} className="flex flex-wrap items-center gap-3 px-3 py-2.5 text-sm">
-              <i className="bi bi-laptop text-xl text-suave" />
+              <i className="bi bi-laptop text-xl text-negro/55" />
               <div className="min-w-0 flex-1">
                 <p className="font-medium">
                   {dispositivo(sesion.dispositivo)}
-                  {sesion.actual && <span className="ml-2 bg-marca px-1.5 py-0.5 text-xs text-sobre-marca">Esta sesión</span>}
+                  {sesion.actual && <span className="ml-2 bg-azul px-1.5 py-0.5 text-xs text-blanco">Esta sesión</span>}
                 </p>
-                <p className="text-xs text-suave">
+                <p className="text-xs text-negro/55">
                   {sesion.empresa} · IP {sesion.ip} · última actividad {FECHA.format(new Date(sesion.ultimaActividad))}
                 </p>
               </div>

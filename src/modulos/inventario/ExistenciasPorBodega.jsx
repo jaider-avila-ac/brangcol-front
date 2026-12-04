@@ -14,26 +14,26 @@ export default function ExistenciasPorBodega({ item, unidad }) {
     total += Number(e.cantidad)
   }
   return (
-    <div className="overflow-x-auto border border-borde bg-superficie">
+    <div className="overflow-x-auto border border-azul/10 bg-blanco">
       <table className="w-full text-sm">
-        <thead className="bg-superficie-alt text-left text-suave">
+        <thead className="bg-azul/5 text-left text-negro/55">
           <tr>
             <th className="px-3 py-2 font-medium">Bodega</th>
             <th className="px-3 py-2 text-right font-medium">Hay</th>
             <th className="px-3 py-2 text-right font-medium">Avisar desde</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-borde">
+        <tbody className="divide-y divide-azul/10">
           {existencias.data.map((e) => {
             const porAcabarse = e.minimo !== null && Number(e.cantidad) <= Number(e.minimo)
             return (
               <tr key={e.bodega}>
                 <td className="px-3 py-2">{e.nombre}</td>
-                <td className={'px-3 py-2 text-right whitespace-nowrap ' + (porAcabarse ? 'font-semibold text-marca' : '')}>
+                <td className={'px-3 py-2 text-right whitespace-nowrap ' + (porAcabarse ? 'font-semibold text-morado' : '')}>
                   {porAcabarse && <i className="bi bi-exclamation-circle mr-1" />}
                   {cantidad(e.cantidad)} {unidad}
                 </td>
-                <td className="px-3 py-2 text-right text-suave">{e.minimo === null ? '—' : cantidad(e.minimo)}</td>
+                <td className="px-3 py-2 text-right text-negro/55">{e.minimo === null ? '—' : cantidad(e.minimo)}</td>
               </tr>
             )
           })}

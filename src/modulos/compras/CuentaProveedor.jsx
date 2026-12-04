@@ -27,19 +27,19 @@ export default function CuentaProveedor() {
 
   return (
     <div className="flex max-w-5xl flex-col gap-4">
-      <Link to="/compras?ver=por-pagar" className="text-sm text-marca hover:underline">
+      <Link to="/compras?ver=por-pagar" className="text-sm text-morado hover:underline">
         <i className="bi bi-arrow-left" /> Volver
       </Link>
       <p className="text-lg font-semibold">
         {c.nombre}
-        <span className="ml-2 text-sm font-normal text-suave">
+        <span className="ml-2 text-sm font-normal text-negro/55">
           Debe {pesos(total)}
           {Number(c.saldoFavor) > 0 && ' · a favor ' + pesos(c.saldoFavor)}
         </span>
       </p>
-      <div className="overflow-x-auto border border-borde bg-superficie">
+      <div className="overflow-x-auto border border-azul/10 bg-blanco">
         <table className="w-full text-sm">
-          <thead className="bg-superficie-alt text-left text-suave">
+          <thead className="bg-azul/5 text-left text-negro/55">
             <tr>
               <th className="px-3 py-2 font-medium">Compra</th>
               <th className="px-3 py-2 font-medium">Vence</th>
@@ -47,10 +47,10 @@ export default function CuentaProveedor() {
               <th className="px-3 py-2 text-right font-medium">Debe</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-borde">
+          <tbody className="divide-y divide-azul/10">
             {c.pendientes.length === 0 && (
               <tr>
-                <td colSpan={4} className="px-3 py-6 text-center text-suave">
+                <td colSpan={4} className="px-3 py-6 text-center text-negro/55">
                   No hay compras pendientes con este proveedor
                 </td>
               </tr>
@@ -58,10 +58,10 @@ export default function CuentaProveedor() {
             {c.pendientes.map((p) => (
               <tr key={p.codigo}>
                 <td className="px-3 py-2">
-                  <Link to={'/compras/' + p.codigo} className="font-medium text-marca hover:underline">
+                  <Link to={'/compras/' + p.codigo} className="font-medium text-morado hover:underline">
                     {p.numero}
                   </Link>
-                  <span className="ml-2 text-xs text-suave">{p.facturaProveedor}</span>
+                  <span className="ml-2 text-xs text-negro/55">{p.facturaProveedor}</span>
                 </td>
                 <td className="px-3 py-2">{fecha(p.vencimiento || p.fecha)}</td>
                 <td className="px-3 py-2 text-right">{pesos(p.total)}</td>

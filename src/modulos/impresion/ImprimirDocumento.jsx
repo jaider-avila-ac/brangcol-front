@@ -86,7 +86,7 @@ export default function ImprimirDocumento() {
   const clasePapel = formato === 'TIRILLA' ? 'tirilla' : formato === 'MEDIA_CARTA' ? 'media' : 'carta'
 
   return (
-    <div className="min-h-full bg-[#e4e8ee] py-6 print:bg-white print:py-0">
+    <div className="min-h-full bg-azul/10 py-6 print:bg-blanco print:py-0">
       <style>{PAGINAS[formato]}</style>
       <div className="mx-auto mb-4 flex max-w-3xl flex-wrap items-center justify-center gap-2 px-4 print:hidden">
         {FORMATOS.filter((f) => f.id !== 'TIRILLA' || (tipo !== 'reporte' && tipo !== 'estado-cuenta' && tipo !== 'orden')).map((f) => (
@@ -94,7 +94,7 @@ export default function ImprimirDocumento() {
             key={f.id}
             type="button"
             onClick={() => setParametros({ ...Object.fromEntries(parametros), formato: f.id, auto: '' })}
-            className={'border px-3 py-1.5 text-sm ' + (f.id === formato ? 'border-[#1f3d6e] bg-[#1f3d6e] text-white' : 'border-[#cfd6e1] bg-white text-[#1e2531]')}
+            className={'border px-3 py-1.5 text-sm ' + (f.id === formato ? 'border-azul bg-azul text-blanco' : 'border-azul/20 bg-blanco text-negro')}
           >
             {f.texto}
           </button>
@@ -103,12 +103,12 @@ export default function ImprimirDocumento() {
           <button
             type="button"
             onClick={() => setParametros({ ...Object.fromEntries(parametros), total: conTotal(documento.data, parametros) ? 'no' : 'si', auto: '' })}
-            className="border border-[#cfd6e1] bg-white px-3 py-1.5 text-sm text-[#1e2531]"
+            className="border border-azul/20 bg-blanco px-3 py-1.5 text-sm text-negro"
           >
             {conTotal(documento.data, parametros) ? 'Ocultar el total' : 'Mostrar el total'}
           </button>
         )}
-        <button type="button" onClick={() => window.print()} className="flex items-center gap-2 bg-[#1f3d6e] px-4 py-1.5 text-sm font-medium text-white">
+        <button type="button" onClick={() => window.print()} className="flex items-center gap-2 bg-azul px-4 py-1.5 text-sm font-medium text-blanco">
           <i className="bi bi-printer" /> Imprimir o guardar PDF
         </button>
       </div>

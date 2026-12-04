@@ -60,12 +60,12 @@ function Formulario({ bodegaInicial }) {
 
   return (
     <div className="flex max-w-4xl flex-col gap-4">
-      <Link to="/inventario?ver=movimientos" className="text-sm text-marca hover:underline">
+      <Link to="/inventario?ver=movimientos" className="text-sm text-morado hover:underline">
         <i className="bi bi-arrow-left" /> Volver
       </Link>
       {guardar.isError && <Alerta>{guardar.error.message}</Alerta>}
 
-      <section className="flex flex-col gap-3 border border-borde bg-superficie p-4">
+      <section className="flex flex-col gap-3 border border-azul/10 bg-blanco p-4">
         <p className="font-semibold">¿Qué va a registrar?</p>
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
           {Object.keys(CLASES).map((c) => (
@@ -73,26 +73,26 @@ function Formulario({ bodegaInicial }) {
               key={c}
               type="button"
               onClick={() => cambiarClase(c)}
-              className={'border px-3 py-2 text-left text-sm ' + (clase === c ? 'border-marca bg-marca text-sobre-marca' : 'border-borde hover:bg-superficie-alt')}
+              className={'border px-3 py-2 text-left text-sm ' + (clase === c ? 'border-morado bg-azul text-blanco' : 'border-azul/10 hover:bg-azul/5')}
             >
               {CLASES[c]}
             </button>
           ))}
         </div>
-        <p className="text-sm text-suave">{AYUDAS[clase]}</p>
+        <p className="text-sm text-negro/55">{AYUDAS[clase]}</p>
       </section>
 
-      <section className="grid grid-cols-1 gap-4 border border-borde bg-superficie p-4 md:grid-cols-2">
+      <section className="grid grid-cols-1 gap-4 border border-azul/10 bg-blanco p-4 md:grid-cols-2">
         <SelectorBodega id="bodega" etiqueta="Bodega" valor={bodega} onCambiar={(b) => { setBodega(b); setLineas([]) }} />
         <div className="flex flex-col gap-1">
           <label htmlFor="motivo" className="text-sm font-medium">
             Motivo
           </label>
-          <input id="motivo" value={motivo} onChange={(e) => setMotivo(e.target.value)} maxLength={300} placeholder="Ej. Hojas dañadas por humedad" className="border border-borde bg-superficie px-3 py-2 text-sm outline-none focus:border-marca" />
+          <input id="motivo" value={motivo} onChange={(e) => setMotivo(e.target.value)} maxLength={300} placeholder="Ej. Hojas dañadas por humedad" className="border border-azul/10 bg-blanco px-3 py-2 text-sm outline-none focus:border-morado" />
         </div>
       </section>
 
-      <section className="border border-borde bg-superficie p-4">
+      <section className="border border-azul/10 bg-blanco p-4">
         <LineasInventario lineas={lineas} onCambiar={setLineas} bodega={bodega} conSentido={!fijo} conCosto={clase !== 'CONSUMO_INTERNO'} sentidoFijo={fijo} />
       </section>
 

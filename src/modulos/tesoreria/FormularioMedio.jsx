@@ -25,11 +25,11 @@ export default function FormularioMedio({ medio, onListo }) {
     },
   })
   const cambiar = (campo, valor) => setDatos({ ...datos, [campo]: valor })
-  const clase = 'border border-borde bg-superficie px-3 py-2 text-sm outline-none focus:border-marca'
+  const clase = 'border border-azul/10 bg-blanco px-3 py-2 text-sm outline-none focus:border-morado'
   const cuentas = (cajas.data || []).filter((c) => c.activa && c.tipo !== 'CAJA_POS')
 
   return (
-    <section className="flex flex-col gap-3 border border-borde bg-superficie p-4">
+    <section className="flex flex-col gap-3 border border-azul/10 bg-blanco p-4">
       <p className="font-semibold">{medio ? 'Editar ' + medio.nombre : 'Nuevo medio de pago'}</p>
       {guardar.isError && <Alerta>{guardar.error.message}</Alerta>}
       <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
@@ -68,12 +68,12 @@ export default function FormularioMedio({ medio, onListo }) {
       </div>
       <div className="flex flex-wrap gap-4 text-sm">
         <label className="flex items-center gap-2">
-          <input type="checkbox" checked={datos.requiereReferencia} onChange={(e) => cambiar('requiereReferencia', e.target.checked)} className="accent-marca" />
+          <input type="checkbox" checked={datos.requiereReferencia} onChange={(e) => cambiar('requiereReferencia', e.target.checked)} className="accent-morado" />
           Pedir número de referencia al cobrar
         </label>
         {medio && (
           <label className="flex items-center gap-2">
-            <input type="checkbox" checked={datos.activo} onChange={(e) => cambiar('activo', e.target.checked)} className="accent-marca" />
+            <input type="checkbox" checked={datos.activo} onChange={(e) => cambiar('activo', e.target.checked)} className="accent-morado" />
             Activo
           </label>
         )}

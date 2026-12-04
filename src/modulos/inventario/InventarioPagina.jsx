@@ -26,7 +26,7 @@ export default function InventarioPagina() {
     <>
       <Titulo>
         Registre lo que entra, sale, se traslada o se produce. Cuánto hay de cada producto se ve en{' '}
-        <Link to="/productos" className="text-marca hover:underline">
+        <Link to="/productos" className="text-morado hover:underline">
           Productos y servicios
         </Link>
         .

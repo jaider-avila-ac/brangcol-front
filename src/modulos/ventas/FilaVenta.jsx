@@ -7,7 +7,7 @@ import MaterialesLinea from './MaterialesLinea'
 import MedidaLinea from './MedidaLinea'
 import { unidadesMenores } from '../productos/unidadesMaterial'
 
-const CLASE = 'border border-borde bg-superficie px-2 py-1.5 text-sm outline-none focus:border-marca'
+const CLASE = 'border border-azul/10 bg-blanco px-2 py-1.5 text-sm outline-none focus:border-morado'
 
 // Una linea de la venta: cantidad en la presentacion elegida, precio sin IVA y descuento; quien vende los puede cambiar
 export default function FilaVenta({ linea, impuestos, onCambiar, onQuitar }) {
@@ -31,7 +31,7 @@ export default function FilaVenta({ linea, impuestos, onCambiar, onQuitar }) {
                     tarifa: elegido ? Number(elegido.tarifa) : 0,
                   })
                 }}
-                className="border border-borde bg-superficie px-1 py-1 text-xs"
+                className="border border-azul/10 bg-blanco px-1 py-1 text-xs"
               >
                 <option value="">Sin IVA</option>
                 {impuestos.map((i) => (
@@ -44,7 +44,7 @@ export default function FilaVenta({ linea, impuestos, onCambiar, onQuitar }) {
           ) : (
             <>
               <p>{linea.nombre}</p>
-              <p className="text-xs text-suave">{linea.tarifa > 0 ? 'IVA ' + linea.tarifa + ' %' : 'Sin IVA'}</p>
+              <p className="text-xs text-negro/55">{linea.tarifa > 0 ? 'IVA ' + linea.tarifa + ' %' : 'Sin IVA'}</p>
             </>
           )}
         </td>
@@ -55,7 +55,7 @@ export default function FilaVenta({ linea, impuestos, onCambiar, onQuitar }) {
               <select
                 value={linea.en ? 'en:' + linea.en : linea.presentacion}
                 onChange={(e) => onCambiar(cambiarPresentacion(linea, e.target.value))}
-                className="border border-borde bg-superficie px-1 py-1.5 text-xs"
+                className="border border-azul/10 bg-blanco px-1 py-1.5 text-xs"
               >
                 <option value="">{linea.unidad}</option>
                 {(linea.presentaciones || []).map((p) => (
@@ -70,10 +70,10 @@ export default function FilaVenta({ linea, impuestos, onCambiar, onQuitar }) {
                 ))}
               </select>
             ) : (
-              !linea.libre && <span className="text-xs text-suave">{linea.medida ? 'pieza' : linea.unidad}</span>
+              !linea.libre && <span className="text-xs text-negro/55">{linea.medida ? 'pieza' : linea.unidad}</span>
             )}
           </div>
-          {linea.maximo !== undefined && <p className="mt-1 text-xs text-suave">Faltan por facturar {linea.maximo}</p>}
+          {linea.maximo !== undefined && <p className="mt-1 text-xs text-negro/55">Faltan por facturar {linea.maximo}</p>}
         </td>
         <td className="py-2 pr-3">
           <CampoDinero
@@ -87,7 +87,7 @@ export default function FilaVenta({ linea, impuestos, onCambiar, onQuitar }) {
             }
             className={CLASE + ' w-28'}
           />
-          {linea.en && <p className="mt-1 text-xs text-suave">Precio por {linea.unidad}</p>}
+          {linea.en && <p className="mt-1 text-xs text-negro/55">Precio por {linea.unidad}</p>}
           <AvisoPrecio linea={linea} />
         </td>
         <td className="py-2 pr-3">
@@ -95,7 +95,7 @@ export default function FilaVenta({ linea, impuestos, onCambiar, onQuitar }) {
         </td>
         <td className="py-2 pr-3 text-right whitespace-nowrap">{pesos(valores.total)}</td>
         <td className="py-2 text-right">
-          <button type="button" onClick={onQuitar} className="px-1 text-suave hover:text-marca" aria-label="Quitar">
+          <button type="button" onClick={onQuitar} className="px-1 text-negro/55 hover:text-morado" aria-label="Quitar">
             <i className="bi bi-trash" />
           </button>
         </td>

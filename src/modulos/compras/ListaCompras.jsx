@@ -28,19 +28,19 @@ export default function ListaCompras() {
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center gap-3">
         <div className="relative min-w-64 flex-1">
-          <i className="bi bi-search absolute top-1/2 left-3 -translate-y-1/2 text-suave" />
-          <input value={texto} onChange={(e) => { setTexto(e.target.value); setPagina(0) }} placeholder="Buscar por proveedor, número o factura" className="w-full border border-borde bg-superficie py-2 pr-3 pl-9 text-sm outline-none focus:border-marca" />
+          <i className="bi bi-search absolute top-1/2 left-3 -translate-y-1/2 text-negro/55" />
+          <input value={texto} onChange={(e) => { setTexto(e.target.value); setPagina(0) }} placeholder="Buscar por proveedor, número o factura" className="w-full border border-azul/10 bg-blanco py-2 pr-3 pl-9 text-sm outline-none focus:border-morado" />
         </div>
         <label className="flex items-center gap-2 text-sm">
-          <input type="checkbox" checked={soloPendientes} onChange={(e) => { setSoloPendientes(e.target.checked); setPagina(0) }} className="accent-marca" />
+          <input type="checkbox" checked={soloPendientes} onChange={(e) => { setSoloPendientes(e.target.checked); setPagina(0) }} className="accent-morado" />
           Solo las que se deben
         </label>
         <label className="flex items-center gap-2 text-sm">
-          <input type="checkbox" checked={porRecibir} onChange={(e) => { setPorRecibir(e.target.checked); setPagina(0) }} className="accent-marca" />
+          <input type="checkbox" checked={porRecibir} onChange={(e) => { setPorRecibir(e.target.checked); setPagina(0) }} className="accent-morado" />
           Solo las que faltan por llegar
         </label>
         {tienePermiso(sesion, 'compras:compra:gestionar') && (
-          <button type="button" onClick={() => navegar('/compras/nueva')} className="inline-flex items-center gap-2 bg-marca px-4 py-2 text-sm font-medium text-sobre-marca hover:bg-marca-hover">
+          <button type="button" onClick={() => navegar('/compras/nueva')} className="inline-flex items-center gap-2 bg-azul px-4 py-2 text-sm font-medium text-blanco hover:bg-morado">
             <i className="bi bi-plus-lg" /> Nueva compra
           </button>
         )}
@@ -49,9 +49,9 @@ export default function ListaCompras() {
       {compras.isError && <Alerta>{compras.error.message}</Alerta>}
       {compras.data && (
         <>
-          <div className="overflow-x-auto border border-borde bg-superficie">
+          <div className="overflow-x-auto border border-azul/10 bg-blanco">
             <table className="w-full text-sm">
-              <thead className="bg-superficie-alt text-left text-suave">
+              <thead className="bg-azul/5 text-left text-negro/55">
                 <tr>
                   <th className="px-3 py-2 font-medium">Compra</th>
                   <th className="px-3 py-2 font-medium">Proveedor</th>
@@ -62,24 +62,24 @@ export default function ListaCompras() {
                   <th className="px-3 py-2 text-right font-medium">Debe</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-borde">
+              <tbody className="divide-y divide-azul/10">
                 {compras.data.content.length === 0 && (
                   <tr>
-                    <td colSpan={7} className="px-3 py-6 text-center text-suave">
+                    <td colSpan={7} className="px-3 py-6 text-center text-negro/55">
                       No hay compras registradas
                     </td>
                   </tr>
                 )}
                 {compras.data.content.map((c) => (
-                  <tr key={c.codigo} onClick={() => navegar('/compras/' + c.codigo)} className={'cursor-pointer hover:bg-superficie-alt ' + (c.estado === 'ANULADA' ? 'text-suave' : '')}>
+                  <tr key={c.codigo} onClick={() => navegar('/compras/' + c.codigo)} className={'cursor-pointer hover:bg-azul/5 ' + (c.estado === 'ANULADA' ? 'text-negro/55' : '')}>
                     <td className="px-3 py-2">
                       <p className="font-medium">{c.numero}</p>
-                      <p className="text-xs text-suave">{c.facturaProveedor ? 'Factura ' + c.facturaProveedor : 'Sin factura'}</p>
+                      <p className="text-xs text-negro/55">{c.facturaProveedor ? 'Factura ' + c.facturaProveedor : 'Sin factura'}</p>
                     </td>
                     <td className="px-3 py-2">{c.proveedor}</td>
                     <td className="hidden px-3 py-2 md:table-cell">{fecha(c.fecha)}</td>
                     <td className="hidden px-3 py-2 sm:table-cell">{estadoCompra(c)}</td>
-                    <td className={'hidden px-3 py-2 lg:table-cell ' + (c.estado === 'CONFIRMADA' && (c.estadoRecepcion === 'PENDIENTE' || c.estadoRecepcion === 'PARCIAL') ? 'font-semibold text-marca' : 'text-suave')}>
+                    <td className={'hidden px-3 py-2 lg:table-cell ' + (c.estado === 'CONFIRMADA' && (c.estadoRecepcion === 'PENDIENTE' || c.estadoRecepcion === 'PARCIAL') ? 'font-semibold text-morado' : 'text-negro/55')}>
                       {c.estado === 'CONFIRMADA' ? ESTADO_RECEPCION[c.estadoRecepcion] : '—'}
                     </td>
                     <td className="px-3 py-2 text-right">{pesos(c.total)}</td>

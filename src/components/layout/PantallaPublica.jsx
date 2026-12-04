@@ -1,28 +1,35 @@
+import Logo, { Isotipo } from '../marca/Logo'
+
+// Pantallas sin sesion (entrar, recuperar clave): la marca a la izquierda y el formulario limpio a la derecha
 export default function PantallaPublica({ titulo, subtitulo, children }) {
   return (
-    <div className="flex min-h-full bg-fondo">
-      <div className="hidden w-[42%] flex-col justify-between bg-lateral p-10 text-sobre-lateral lg:flex">
-        <div className="flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center bg-lateral-activo text-xl font-black text-sobre-marca">B</span>
-          <span className="text-2xl font-bold tracking-wide">BrangCol</span>
+    <div className="flex min-h-full bg-blanco">
+      <aside className="relative hidden w-[44%] flex-col justify-between overflow-hidden bg-azul p-12 lg:flex">
+        <div className="flex flex-col gap-2">
+          <Logo fondo="oscuro" className="h-14 w-auto self-start" />
+          <p className="pl-1 text-xs tracking-[0.25em] text-blanco/50 uppercase">Software control financiero</p>
         </div>
-        <div className="flex flex-col gap-4">
-          <p className="text-3xl leading-tight font-semibold">Las ventas de su negocio, fáciles de llevar.</p>
-          <div className="h-1 w-16 bg-lateral-activo" />
-          <p className="text-lateral-suave">Venda, cobre y revise su inventario desde cualquier equipo.</p>
+        <div className="relative z-10 flex max-w-md flex-col gap-5">
+          <p className="text-4xl leading-tight font-light text-blanco">
+            Las cuentas de su negocio, <span className="font-semibold text-turquesa">claras y en orden.</span>
+          </p>
+          <div className="h-0.5 w-14 bg-turquesa" />
+          <p className="text-base text-blanco/60">Venda, cobre, compre y revise su inventario desde cualquier equipo.</p>
         </div>
-        <p className="text-xs text-lateral-suave">BrandingCol</p>
-      </div>
+        <p className="relative z-10 text-xs tracking-wide text-blanco/40">BrandingCol · Publicidad y Desarrollo UX/UI</p>
+        <Isotipo fondo="oscuro" className="pointer-events-none absolute -right-24 -bottom-24 h-[26rem] w-auto opacity-[0.06]" />
+      </aside>
 
-      <div className="flex flex-1 items-center justify-center p-4">
-        <div className="w-full max-w-md border border-borde bg-superficie">
-          <div className="bg-marca px-6 py-5 text-sobre-marca">
-            <h1 className="text-xl font-semibold">{titulo}</h1>
-            {subtitulo && <p className="text-sm">{subtitulo}</p>}
+      <main className="flex flex-1 items-center justify-center px-6 py-10">
+        <div className="flex w-full max-w-sm flex-col gap-8">
+          <Logo className="h-11 w-auto self-start lg:hidden" />
+          <div className="flex flex-col gap-1.5">
+            <h1 className="text-3xl font-semibold text-azul">{titulo}</h1>
+            {subtitulo && <p className="text-sm text-negro/55">{subtitulo}</p>}
           </div>
-          <div className="flex flex-col gap-4 p-6">{children}</div>
+          <div className="flex flex-col gap-4">{children}</div>
         </div>
-      </div>
+      </main>
     </div>
   )
 }

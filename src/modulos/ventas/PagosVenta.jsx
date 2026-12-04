@@ -6,7 +6,7 @@ import { tesoreriaApi } from '../tesoreria/api'
 import { numero, redondear, resolverPagos, sumaPagos } from './calculos'
 import { nuevoPago } from './pagos'
 
-const CLASE = 'border border-borde bg-superficie px-2 py-1.5 text-sm outline-none focus:border-marca'
+const CLASE = 'border border-azul/10 bg-blanco px-2 py-1.5 text-sm outline-none focus:border-morado'
 
 // Como paga el cliente: uno o varios medios. El primero completa lo que falta.
 // Libre: el valor lo pone quien registra (recibos de caja), sin total que cuadrar.
@@ -81,28 +81,28 @@ export default function PagosVenta({ pagos, total, exacto, libre, conCuenta, con
               </select>
             )}
             {pagos.length > 1 && (
-              <button type="button" onClick={() => onCambiar(pagos.filter((x) => x.clave !== p.clave))} className="px-1 text-suave hover:text-marca" aria-label="Quitar">
+              <button type="button" onClick={() => onCambiar(pagos.filter((x) => x.clave !== p.clave))} className="px-1 text-negro/55 hover:text-morado" aria-label="Quitar">
                 <i className="bi bi-x-lg" />
               </button>
             )}
           </div>
         )
       })}
-      <button type="button" onClick={agregar} className="self-start text-xs text-marca hover:underline">
+      <button type="button" onClick={agregar} className="self-start text-xs text-morado hover:underline">
         <i className="bi bi-plus-lg" /> Pagar con otro medio también
       </button>
-      {!exacto && !libre && suma > total && <p className="text-xs font-semibold text-marca">El abono no puede ser mayor que el total</p>}
+      {!exacto && !libre && suma > total && <p className="text-xs font-semibold text-morado">El abono no puede ser mayor que el total</p>}
       {conCambio && efectivo > 0 && (
-        <div className="flex flex-wrap items-center gap-3 border-t border-borde pt-2">
+        <div className="flex flex-wrap items-center gap-3 border-t border-azul/10 pt-2">
           <label className="flex items-center gap-2 text-sm">
             Con cuánto paga
             <CampoDinero value={recibido} onChange={(e) => onRecibido(e.target.value)} className={CLASE + ' w-32'} />
           </label>
-          {numero(recibido) > 0 && <p className={'text-sm font-semibold ' + (cambio < 0 ? 'text-marca' : '')}>{cambio < 0 ? 'Faltan ' + pesos(-cambio) : 'Cambio: ' + pesos(cambio)}</p>}
+          {numero(recibido) > 0 && <p className={'text-sm font-semibold ' + (cambio < 0 ? 'text-morado' : '')}>{cambio < 0 ? 'Faltan ' + pesos(-cambio) : 'Cambio: ' + pesos(cambio)}</p>}
         </div>
       )}
       {exacto && Math.abs(suma - total) >= 0.01 && (
-        <p className="text-xs font-semibold text-marca">
+        <p className="text-xs font-semibold text-morado">
           Los pagos suman {pesos(suma)} y el total es {pesos(total)}
         </p>
       )}

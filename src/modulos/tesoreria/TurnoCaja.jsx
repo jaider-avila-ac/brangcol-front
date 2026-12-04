@@ -61,7 +61,7 @@ function TarjetaCaja({ caja, onAbierto, onCerrar }) {
   const abrir = useMutation({ mutationFn: () => tesoreriaApi.abrirTurno(caja.caja, Number(base || 0)), onSuccess: onAbierto })
 
   return (
-    <section className="flex flex-col gap-3 border border-borde bg-superficie p-4">
+    <section className="flex flex-col gap-3 border border-azul/10 bg-blanco p-4">
       <p className="font-semibold">{caja.nombre}</p>
       {abrir.isError && <Alerta>{abrir.error.message}</Alerta>}
       {!caja.turno && (
@@ -75,7 +75,7 @@ function TarjetaCaja({ caja, onAbierto, onCerrar }) {
               value={base}
               onChange={(e) => setBase(e.target.value)}
               placeholder="0"
-              className="w-40 border border-borde bg-superficie px-3 py-2 text-sm outline-none focus:border-marca"
+              className="w-40 border border-azul/10 bg-blanco px-3 py-2 text-sm outline-none focus:border-morado"
             />
           </div>
           <Boton icono="bi-unlock" cargando={abrir.isPending} onClick={() => abrir.mutate()}>
@@ -94,7 +94,7 @@ function TarjetaCaja({ caja, onAbierto, onCerrar }) {
         </div>
       )}
       {caja.turno && !caja.esMio && (
-        <p className="text-sm text-suave">
+        <p className="text-sm text-negro/55">
           Abierta por {caja.cajero} desde {fechaHora(caja.abiertoEn)}
         </p>
       )}

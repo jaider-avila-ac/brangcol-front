@@ -37,7 +37,7 @@ export default function CuentasPagina() {
           value={texto}
           onChange={(e) => setTexto(e.target.value)}
           placeholder="Buscar por cliente o número"
-          className="w-full max-w-sm border border-borde bg-superficie px-3 py-2 text-sm outline-none focus:border-marca"
+          className="w-full max-w-sm border border-azul/10 bg-blanco px-3 py-2 text-sm outline-none focus:border-morado"
         />
         <Boton icono="bi-plus-lg" onClick={() => setAbriendo(true)}>
           Abrir cuenta
@@ -49,11 +49,11 @@ export default function CuentasPagina() {
       ) : cuentas.isError ? (
         <Alerta>{cuentas.error.message}</Alerta>
       ) : cuentas.data.length === 0 ? (
-        <p className="py-6 text-center text-sm text-suave">No hay cuentas {ESTADOS.find((e) => e.id === estado).texto.toLowerCase()}</p>
+        <p className="py-6 text-center text-sm text-negro/55">No hay cuentas {ESTADOS.find((e) => e.id === estado).texto.toLowerCase()}</p>
       ) : (
-        <div className="overflow-x-auto border border-borde bg-superficie">
+        <div className="overflow-x-auto border border-azul/10 bg-blanco">
           <table className="w-full text-sm">
-            <thead className="bg-superficie-alt text-left text-suave">
+            <thead className="bg-azul/5 text-left text-negro/55">
               <tr>
                 <th className="px-3 py-2 font-medium">Cuenta</th>
                 <th className="px-3 py-2 font-medium">Cliente</th>
@@ -63,14 +63,14 @@ export default function CuentasPagina() {
                 <th className="px-3 py-2 text-right font-medium">Falta</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-borde">
+            <tbody className="divide-y divide-azul/10">
               {cuentas.data.map((c) => (
                 <tr key={c.codigo}>
                   <td className="px-3 py-2">
-                    <Link to={'/cuentas/' + c.codigo} className="text-marca hover:underline">
+                    <Link to={'/cuentas/' + c.codigo} className="text-morado hover:underline">
                       {c.numero}
                     </Link>
-                    <p className="text-xs text-suave">{fecha(c.fecha)}</p>
+                    <p className="text-xs text-negro/55">{fecha(c.fecha)}</p>
                   </td>
                   <td className="px-3 py-2">{c.cliente}</td>
                   <td className="hidden px-3 py-2 text-right sm:table-cell">{c.trabajos}</td>
@@ -97,7 +97,7 @@ function VentanaAbrir({ onCerrar }) {
   })
   return (
     <Ventana titulo="Abrir cuenta" ancho="max-w-lg" onCerrar={onCerrar}>
-      <p className="text-sm text-suave">Si el cliente ya tiene una cuenta abierta, se abre esa.</p>
+      <p className="text-sm text-negro/55">Si el cliente ya tiene una cuenta abierta, se abre esa.</p>
       {abrir.isError && <Alerta>{abrir.error.message}</Alerta>}
       <ClienteVenta cliente={cliente} ayuda="Busque el cliente por nombre o documento." onCambiar={setCliente} />
       <div className="flex gap-2">

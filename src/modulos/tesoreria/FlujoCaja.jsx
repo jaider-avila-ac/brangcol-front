@@ -7,7 +7,7 @@ import { pesos } from '../../config/formato'
 import { hoy } from '../ventas/textos'
 import { tesoreriaApi } from './api'
 
-const CLASE = 'border border-borde bg-superficie px-3 py-2 text-sm outline-none focus:border-marca'
+const CLASE = 'border border-azul/10 bg-blanco px-3 py-2 text-sm outline-none focus:border-morado'
 
 function inicioMes() {
   return hoy().substring(0, 8) + '01'
@@ -42,11 +42,11 @@ export default function FlujoCaja() {
     <div className="flex max-w-6xl flex-col gap-4">
       <Titulo descripcion="El dinero que entró y salió en el periodo. Los traslados entre cajas y bancos no cuentan." />
       <div className="flex flex-wrap items-end gap-3">
-        <label className="flex flex-col gap-1 text-xs text-suave">
+        <label className="flex flex-col gap-1 text-xs text-negro/55">
           Desde
           <input type="date" value={rango.desde} max={rango.hasta} onChange={(e) => setRango({ ...rango, desde: e.target.value })} className={CLASE} />
         </label>
-        <label className="flex flex-col gap-1 text-xs text-suave">
+        <label className="flex flex-col gap-1 text-xs text-negro/55">
           Hasta
           <input type="date" value={rango.hasta} max={hoy()} onChange={(e) => setRango({ ...rango, hasta: e.target.value })} className={CLASE} />
         </label>
@@ -74,13 +74,13 @@ function Resultado({ flujo: f, cajas }) {
       </section>
 
       <section className="grid grid-cols-1 gap-3 md:grid-cols-2">
-        <div className="flex flex-col gap-2 border border-borde bg-superficie p-4">
+        <div className="flex flex-col gap-2 border border-azul/10 bg-blanco p-4">
           <p className="font-semibold">Ventas del periodo</p>
           <Fila texto="Facturado" valor={r.facturado} />
           <Fila texto="Cobrado (contado, abonos y anticipos)" valor={r.cobrado} />
           <Fila texto="Por cobrar hoy (todas las facturas)" valor={r.porCobrar} fuerte />
         </div>
-        <div className="flex flex-col gap-2 border border-borde bg-superficie p-4">
+        <div className="flex flex-col gap-2 border border-azul/10 bg-blanco p-4">
           <p className="font-semibold">Compras y gastos del periodo</p>
           <Fila texto="Comprado" valor={r.comprado} />
           <Fila texto="Pagado (proveedores y gastos)" valor={r.pagado} />
@@ -94,15 +94,15 @@ function Resultado({ flujo: f, cajas }) {
       </section>
 
       {cajas.length > 0 && (
-        <section className="flex flex-col gap-2 border border-borde bg-superficie p-4">
+        <section className="flex flex-col gap-2 border border-azul/10 bg-blanco p-4">
           <p className="font-semibold">Dinero hoy en cada caja y banco</p>
-          <ul className="divide-y divide-borde text-sm">
+          <ul className="divide-y divide-azul/10 text-sm">
             {cajas
               .filter((c) => c.activa)
               .map((c) => (
                 <li key={c.codigo} className="flex justify-between gap-3 py-2">
                   <span>{c.nombre}</span>
-                  <span className={Number(c.saldo) < 0 ? 'font-semibold text-marca' : ''}>{pesos(c.saldo)}</span>
+                  <span className={Number(c.saldo) < 0 ? 'font-semibold text-morado' : ''}>{pesos(c.saldo)}</span>
                 </li>
               ))}
           </ul>
@@ -114,22 +114,22 @@ function Resultado({ flujo: f, cajas }) {
 
 function Bloque({ titulo, grupos, maximo, total, oscuro }) {
   return (
-    <div className="flex flex-col gap-3 border border-borde bg-superficie p-4">
+    <div className="flex flex-col gap-3 border border-azul/10 bg-blanco p-4">
       <div className="flex justify-between">
         <p className="font-semibold">{titulo}</p>
         <p className="font-semibold">{pesos(total)}</p>
       </div>
-      {grupos.length === 0 && <p className="text-sm text-suave">Nada en este periodo</p>}
+      {grupos.length === 0 && <p className="text-sm text-negro/55">Nada en este periodo</p>}
       {grupos.map((g) => (
         <div key={g.categoria} className="flex flex-col gap-1">
           <div className="flex justify-between text-sm">
             <span className="font-medium">{g.categoria}</span>
             <span>{pesos(g.total)}</span>
           </div>
-          <div className="h-2 bg-superficie-alt">
-            <div className={'h-2 ' + (oscuro ? 'bg-marca' : 'bg-lateral-activo')} style={{ width: Math.max((g.total / maximo) * 100, 1) + '%' }} />
+          <div className="h-2 bg-azul/5">
+            <div className={'h-2 ' + (oscuro ? 'bg-azul' : 'bg-morado')} style={{ width: Math.max((g.total / maximo) * 100, 1) + '%' }} />
           </div>
-          <ul className="flex flex-col gap-0.5 pl-3 text-xs text-suave">
+          <ul className="flex flex-col gap-0.5 pl-3 text-xs text-negro/55">
             {g.conceptos.map((c) => (
               <li key={c.concepto} className="flex justify-between">
                 <span>{c.concepto}</span>
@@ -145,9 +145,9 @@ function Bloque({ titulo, grupos, maximo, total, oscuro }) {
 
 function Cifra({ etiqueta, valor, signo, fuerte }) {
   return (
-    <div className="border border-borde bg-superficie px-4 py-3">
-      <p className="text-xs text-suave">{etiqueta}</p>
-      <p className={'text-xl ' + (fuerte ? 'font-semibold text-marca' : 'font-medium')}>
+    <div className="border border-azul/10 bg-blanco px-4 py-3">
+      <p className="text-xs text-negro/55">{etiqueta}</p>
+      <p className={'text-xl ' + (fuerte ? 'font-semibold text-morado' : 'font-medium')}>
         {signo && Number(valor) > 0 ? signo + ' ' : ''}
         {pesos(valor)}
       </p>
@@ -157,8 +157,8 @@ function Cifra({ etiqueta, valor, signo, fuerte }) {
 
 function Fila({ texto, valor, fuerte }) {
   return (
-    <div className={'flex justify-between text-sm ' + (fuerte ? 'border-t border-borde pt-2 font-semibold' : '')}>
-      <span className={fuerte ? '' : 'text-suave'}>{texto}</span>
+    <div className={'flex justify-between text-sm ' + (fuerte ? 'border-t border-azul/10 pt-2 font-semibold' : '')}>
+      <span className={fuerte ? '' : 'text-negro/55'}>{texto}</span>
       <span>{pesos(valor)}</span>
     </div>
   )

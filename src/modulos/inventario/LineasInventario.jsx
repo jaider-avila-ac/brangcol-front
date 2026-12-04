@@ -41,7 +41,7 @@ export default function LineasInventario({ lineas, onCambiar, bodega, conSentido
     onCambiar(lineas.filter((_, i) => i !== indice))
   }
 
-  const clase = 'w-full border border-borde bg-superficie px-2 py-1.5 text-sm outline-none focus:border-marca'
+  const clase = 'w-full border border-azul/10 bg-blanco px-2 py-1.5 text-sm outline-none focus:border-morado'
 
   return (
     <div className="flex flex-col gap-3">
@@ -49,7 +49,7 @@ export default function LineasInventario({ lineas, onCambiar, bodega, conSentido
       {lineas.length > 0 && (
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="text-left text-suave">
+            <thead className="text-left text-negro/55">
               <tr>
                 <th className="py-2 pr-3 font-medium">Producto</th>
                 {conSentido && <th className="py-2 pr-3 font-medium">Entra o sale</th>}
@@ -58,12 +58,12 @@ export default function LineasInventario({ lineas, onCambiar, bodega, conSentido
                 <th />
               </tr>
             </thead>
-            <tbody className="divide-y divide-borde">
+            <tbody className="divide-y divide-azul/10">
               {lineas.map((l, indice) => (
                 <tr key={l.item}>
                   <td className="py-2 pr-3">
                     <p>{l.nombre}</p>
-                    <p className="text-xs text-suave">
+                    <p className="text-xs text-negro/55">
                       Tiene {cantidad(l.disponible)} {l.unidad}
                     </p>
                   </td>
@@ -93,12 +93,12 @@ export default function LineasInventario({ lineas, onCambiar, bodega, conSentido
                       {l.sentido === 'ENTRADA' ? (
                         <CampoDinero value={l.costo} onChange={(e) => cambiar(indice, 'costo', e.target.value)} placeholder="Costo actual" className={clase + ' w-32'} />
                       ) : (
-                        <span className="text-xs text-suave">Al costo actual</span>
+                        <span className="text-xs text-negro/55">Al costo actual</span>
                       )}
                     </td>
                   )}
                   <td className="py-2 text-right">
-                    <button type="button" onClick={() => quitar(indice)} className="text-suave hover:text-marca" aria-label="Quitar">
+                    <button type="button" onClick={() => quitar(indice)} className="text-negro/55 hover:text-morado" aria-label="Quitar">
                       <i className="bi bi-trash" />
                     </button>
                   </td>

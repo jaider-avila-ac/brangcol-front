@@ -9,7 +9,7 @@ import { tesoreriaApi } from '../tesoreria/api'
 import { numero } from '../ventas/calculos'
 import { carteraApi } from './api'
 
-const CLASE = 'border border-borde bg-superficie px-3 py-2 text-sm outline-none focus:border-marca'
+const CLASE = 'border border-azul/10 bg-blanco px-3 py-2 text-sm outline-none focus:border-morado'
 
 // Usar el saldo a favor en una factura o devolvérselo al cliente (sale de una caja o banco)
 export default function VentanaSaldoFavor({ cliente, saldo, facturas, devolver, onListo, onCerrar }) {
@@ -37,7 +37,7 @@ export default function VentanaSaldoFavor({ cliente, saldo, facturas, devolver, 
 
   return (
     <Ventana titulo={devolver ? 'Devolver saldo a favor' : 'Usar saldo a favor'} ancho="max-w-lg" onCerrar={onCerrar}>
-      <p className="text-sm text-suave">
+      <p className="text-sm text-negro/55">
         {cliente.nombre} tiene {pesos(saldo)} a favor.
       </p>
       {!devolver && (
@@ -87,7 +87,7 @@ export default function VentanaSaldoFavor({ cliente, saldo, facturas, devolver, 
       <label className="flex flex-col gap-1 text-sm font-medium">
         Valor
         <CampoDinero value={valor} onChange={(e) => setValor(e.target.value)} className={CLASE} />
-        <span className="text-xs font-normal text-suave">Máximo {pesos(maximo)}</span>
+        <span className="text-xs font-normal text-negro/55">Máximo {pesos(maximo)}</span>
       </label>
       {guardar.isError && <Alerta>{guardar.error.message}</Alerta>}
       <div className="flex gap-2">

@@ -54,7 +54,7 @@ function Formulario({ empresa, puedeEditar }) {
 
       <LogoEmpresa puedeEditar={puedeEditar} />
 
-      <section className="grid grid-cols-1 gap-4 border border-borde bg-superficie p-4 md:grid-cols-2">
+      <section className="grid grid-cols-1 gap-4 border border-azul/10 bg-blanco p-4 md:grid-cols-2">
         <Dato etiqueta={empresa.tipoDocumento} valor={documento} />
         <Dato etiqueta="Estado" valor={empresa.estado === 'ACTIVA' ? 'Activa' : empresa.estado} />
         <Campo
@@ -126,8 +126,8 @@ function Formulario({ empresa, puedeEditar }) {
 function Dato({ etiqueta, valor }) {
   return (
     <div className="flex flex-col gap-1">
-      <span className="text-sm font-medium text-texto">{etiqueta}</span>
-      <span className="border border-borde bg-fondo px-3 py-2 text-sm">{valor}</span>
+      <span className="text-sm font-medium text-negro">{etiqueta}</span>
+      <span className="border border-azul/10 bg-azul/3 px-3 py-2 text-sm">{valor}</span>
     </div>
   )
 }

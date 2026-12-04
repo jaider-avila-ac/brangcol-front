@@ -30,15 +30,15 @@ export default function ConteoCierre({ turno, onCerrado, onCancelar }) {
   }
 
   return (
-    <section className="flex flex-col gap-4 border border-borde bg-superficie p-4">
+    <section className="flex flex-col gap-4 border border-azul/10 bg-blanco p-4">
       <div>
         <p className="font-semibold">Cuente el efectivo de la caja</p>
-        <p className="text-sm text-suave">Anote cuántos billetes y monedas hay de cada valor, incluida la base con la que abrió.</p>
+        <p className="text-sm text-negro/55">Anote cuántos billetes y monedas hay de cada valor, incluida la base con la que abrió.</p>
       </div>
       {cerrar.isError && <Alerta>{cerrar.error.message}</Alerta>}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
         {DENOMINACIONES.map((d) => (
-          <label key={d} className="flex items-center justify-between gap-2 border border-borde px-3 py-2 text-sm">
+          <label key={d} className="flex items-center justify-between gap-2 border border-azul/10 px-3 py-2 text-sm">
             <span className="font-medium">{pesos(d)}</span>
             <input
               type="number"
@@ -47,7 +47,7 @@ export default function ConteoCierre({ turno, onCerrado, onCancelar }) {
               value={cantidades[d] || ''}
               onChange={(e) => setCantidades({ ...cantidades, [d]: e.target.value })}
               placeholder="0"
-              className="w-20 border border-borde bg-superficie px-2 py-1 text-right outline-none focus:border-marca"
+              className="w-20 border border-azul/10 bg-blanco px-2 py-1 text-right outline-none focus:border-morado"
             />
           </label>
         ))}
@@ -55,7 +55,7 @@ export default function ConteoCierre({ turno, onCerrado, onCancelar }) {
       <p className="text-lg">
         Total contado: <strong>{pesos(total)}</strong>
       </p>
-      <input value={observacion} onChange={(e) => setObservacion(e.target.value)} maxLength={300} placeholder="Nota (opcional)" className="border border-borde bg-superficie px-3 py-2 text-sm outline-none focus:border-marca" />
+      <input value={observacion} onChange={(e) => setObservacion(e.target.value)} maxLength={300} placeholder="Nota (opcional)" className="border border-azul/10 bg-blanco px-3 py-2 text-sm outline-none focus:border-morado" />
       <div className="flex flex-wrap gap-2">
         <Boton icono="bi-lock" cargando={cerrar.isPending} onClick={() => cerrar.mutate()}>
           Cerrar turno

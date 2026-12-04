@@ -2,7 +2,7 @@ import CampoDinero from '../../components/ui/CampoDinero'
 import { pesos } from '../../config/formato'
 import { costoBase, margen } from './calculos'
 
-const CLASE = 'w-28 border border-borde bg-superficie px-2 py-1.5 text-sm outline-none focus:border-marca'
+const CLASE = 'w-28 border border-azul/10 bg-blanco px-2 py-1.5 text-sm outline-none focus:border-morado'
 
 function textoMargen(valor) {
   return valor === null ? '—' : Math.round(valor) + ' %'
@@ -19,7 +19,7 @@ export default function PreciosVentaCompra({ lineas, editable, onCambiar }) {
   return (
     <div className="overflow-x-auto">
       <table className="w-full text-sm">
-        <thead className="text-left text-suave">
+        <thead className="text-left text-negro/55">
           <tr>
             <th className="py-2 pr-3 font-medium">Producto</th>
             <th className="py-2 pr-3 text-right font-medium">Costo nuevo</th>
@@ -29,14 +29,14 @@ export default function PreciosVentaCompra({ lineas, editable, onCambiar }) {
             {editable && <th className="py-2 text-right font-medium">Ganaría</th>}
           </tr>
         </thead>
-        <tbody className="divide-y divide-borde">
+        <tbody className="divide-y divide-azul/10">
           {lineas.map((l, indice) => {
             const costo = costoBase(l)
             return (
               <tr key={l.clave}>
                 <td className="py-2 pr-3">{l.nombre}</td>
                 <td className="py-2 pr-3 text-right">
-                  {pesos(costo)} <span className="text-xs text-suave">/ {l.unidad}</span>
+                  {pesos(costo)} <span className="text-xs text-negro/55">/ {l.unidad}</span>
                 </td>
                 <td className="py-2 pr-3 text-right">{pesos(l.precioVenta)}</td>
                 <td className="py-2 pr-3 text-right">{textoMargen(margen(l.precioVenta, costo))}</td>

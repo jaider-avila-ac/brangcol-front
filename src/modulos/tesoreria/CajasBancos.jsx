@@ -39,8 +39,8 @@ export default function CajasBancos({ editable }) {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-suave">
-          Dinero en cajas y bancos: <strong className="text-texto">{pesos(total)}</strong>
+        <p className="text-sm text-negro/55">
+          Dinero en cajas y bancos: <strong className="text-negro">{pesos(total)}</strong>
         </p>
         {editable && !editando && (
           <Boton icono="bi-plus-lg" onClick={() => setEditando('nueva')}>
@@ -49,21 +49,21 @@ export default function CajasBancos({ editable }) {
         )}
       </div>
       {editando && <FormularioCaja key={editando === 'nueva' ? 'nueva' : editando.codigo} caja={editando === 'nueva' ? null : editando} onListo={() => setEditando(null)} />}
-      <div className="overflow-x-auto border border-borde bg-superficie">
+      <div className="overflow-x-auto border border-azul/10 bg-blanco">
         <table className="w-full text-sm">
-          <thead className="bg-superficie-alt text-left text-suave">
+          <thead className="bg-azul/5 text-left text-negro/55">
             <tr>
               <th className="px-3 py-2 font-medium">Nombre</th>
               <th className="hidden px-3 py-2 font-medium md:table-cell">Detalle</th>
               <th className="px-3 py-2 text-right font-medium">Saldo</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-borde">
+          <tbody className="divide-y divide-azul/10">
             {cajas.data.map((c) => (
-              <tr key={c.codigo} onClick={() => editable && setEditando(c)} className={(editable ? 'cursor-pointer hover:bg-superficie-alt ' : '') + (c.activa ? '' : 'text-suave')}>
+              <tr key={c.codigo} onClick={() => editable && setEditando(c)} className={(editable ? 'cursor-pointer hover:bg-azul/5 ' : '') + (c.activa ? '' : 'text-negro/55')}>
                 <td className="px-3 py-2">
                   <p className="font-medium">{c.nombre}</p>
-                  <p className="text-xs text-suave">
+                  <p className="text-xs text-negro/55">
                     {TIPOS_CAJA[c.tipo]}
                     {c.turnoAbierto && ' · turno abierto'}
                     {!c.activa && ' · inactiva'}

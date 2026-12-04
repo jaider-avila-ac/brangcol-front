@@ -19,16 +19,16 @@ export default function ListaRecibos() {
   return (
     <div className="flex flex-col gap-4">
       <div className="relative max-w-xl">
-        <i className="bi bi-search absolute top-1/2 left-3 -translate-y-1/2 text-suave" />
-        <input value={texto} onChange={(e) => { setTexto(e.target.value); setPagina(0) }} placeholder="Buscar por número o cliente" className="w-full border border-borde bg-superficie py-2 pr-3 pl-9 text-sm outline-none focus:border-marca" />
+        <i className="bi bi-search absolute top-1/2 left-3 -translate-y-1/2 text-negro/55" />
+        <input value={texto} onChange={(e) => { setTexto(e.target.value); setPagina(0) }} placeholder="Buscar por número o cliente" className="w-full border border-azul/10 bg-blanco py-2 pr-3 pl-9 text-sm outline-none focus:border-morado" />
       </div>
       {recibos.isPending && <Cargando />}
       {recibos.isError && <Alerta>{recibos.error.message}</Alerta>}
       {recibos.data && (
         <>
-          <div className="overflow-x-auto border border-borde bg-superficie">
+          <div className="overflow-x-auto border border-azul/10 bg-blanco">
             <table className="w-full text-sm">
-              <thead className="bg-superficie-alt text-left text-suave">
+              <thead className="bg-azul/5 text-left text-negro/55">
                 <tr>
                   <th className="px-3 py-2 font-medium">Recibo</th>
                   <th className="px-3 py-2 font-medium">Cliente</th>
@@ -37,19 +37,19 @@ export default function ListaRecibos() {
                   <th className="hidden px-3 py-2 font-medium sm:table-cell">Estado</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-borde">
+              <tbody className="divide-y divide-azul/10">
                 {recibos.data.content.length === 0 && (
                   <tr>
-                    <td colSpan={5} className="px-3 py-6 text-center text-suave">
+                    <td colSpan={5} className="px-3 py-6 text-center text-negro/55">
                       No hay recibos
                     </td>
                   </tr>
                 )}
                 {recibos.data.content.map((r) => (
-                  <tr key={r.codigo} onClick={() => navegar('/cartera/recibos/' + r.codigo)} className={'cursor-pointer hover:bg-superficie-alt ' + (r.estado === 'ANULADO' ? 'text-suave' : '')}>
+                  <tr key={r.codigo} onClick={() => navegar('/cartera/recibos/' + r.codigo)} className={'cursor-pointer hover:bg-azul/5 ' + (r.estado === 'ANULADO' ? 'text-negro/55' : '')}>
                     <td className="px-3 py-2">
                       <p className="font-medium">{r.numero}</p>
-                      <p className="text-xs text-suave">{TIPO_RECIBO[r.tipo]}</p>
+                      <p className="text-xs text-negro/55">{TIPO_RECIBO[r.tipo]}</p>
                     </td>
                     <td className="px-3 py-2">{r.cliente}</td>
                     <td className="hidden px-3 py-2 md:table-cell">{fecha(r.fecha)}</td>

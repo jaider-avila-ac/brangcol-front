@@ -27,21 +27,21 @@ export default function Invitaciones({ puedeGestionar }) {
       {puedeGestionar && <FormularioInvitacion onCreada={alCrear} />}
       {creada && <EnlaceInvitacion invitacion={creada} onCerrar={() => setCreada(null)} />}
 
-      <section className="border border-borde bg-superficie p-4">
-        <h2 className="mb-3 font-semibold text-marca">Invitaciones pendientes</h2>
+      <section className="border border-azul/10 bg-blanco p-4">
+        <h2 className="mb-3 font-semibold text-morado">Invitaciones pendientes</h2>
         {(pendientes.error || revocar.error) && <Alerta>{(pendientes.error || revocar.error).message}</Alerta>}
         {pendientes.isPending ? (
           <Cargando />
         ) : pendientes.data.length === 0 ? (
-          <p className="text-sm text-suave">No hay invitaciones pendientes.</p>
+          <p className="text-sm text-negro/55">No hay invitaciones pendientes.</p>
         ) : (
-          <ul className="divide-y divide-borde border border-borde">
+          <ul className="divide-y divide-azul/10 border border-azul/10">
             {pendientes.data.map((invitacion) => (
               <li key={invitacion.codigo} className="flex flex-wrap items-center gap-3 px-3 py-2.5 text-sm">
-                <i className="bi bi-envelope text-lg text-suave" />
+                <i className="bi bi-envelope text-lg text-negro/55" />
                 <div className="min-w-0 flex-1">
                   <p className="font-medium break-all">{invitacion.correo}</p>
-                  <p className="text-xs text-suave">
+                  <p className="text-xs text-negro/55">
                     {invitacion.rol} · vence el {FECHA.format(new Date(invitacion.venceEn))}
                   </p>
                 </div>
@@ -50,7 +50,7 @@ export default function Invitaciones({ puedeGestionar }) {
                     type="button"
                     disabled={revocar.isPending}
                     onClick={() => revocar.mutate(invitacion.codigo)}
-                    className="border border-borde px-2 py-1 text-xs hover:bg-superficie-alt"
+                    className="border border-azul/10 px-2 py-1 text-xs hover:bg-azul/5"
                   >
                     Anular
                   </button>

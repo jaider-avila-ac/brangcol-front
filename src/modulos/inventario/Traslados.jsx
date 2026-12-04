@@ -34,15 +34,15 @@ export default function Traslados() {
       {traslada && !variasBodegas && <Alerta tipo="info">Para hacer traslados primero cree otra bodega en la pestaña Bodegas.</Alerta>}
       {traslada && variasBodegas && (
         <div className="flex justify-end">
-          <Link to="/inventario/traslados/nuevo" className="flex items-center gap-2 bg-marca px-3 py-2 text-sm text-sobre-marca hover:bg-marca-hover">
+          <Link to="/inventario/traslados/nuevo" className="flex items-center gap-2 bg-azul px-3 py-2 text-sm text-blanco hover:bg-morado">
             <i className="bi bi-plus-lg" />
             Nuevo traslado
           </Link>
         </div>
       )}
-      <div className="overflow-x-auto border border-borde bg-superficie">
+      <div className="overflow-x-auto border border-azul/10 bg-blanco">
         <table className="w-full text-sm">
-          <thead className="bg-superficie-alt text-left text-suave">
+          <thead className="bg-azul/5 text-left text-negro/55">
             <tr>
               <th className="px-3 py-2 font-medium">Número</th>
               <th className="px-3 py-2 font-medium">De → a</th>
@@ -50,21 +50,21 @@ export default function Traslados() {
               <th className="hidden px-3 py-2 font-medium sm:table-cell">Enviado</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-borde">
+          <tbody className="divide-y divide-azul/10">
             {traslados.data.content.length === 0 && (
               <tr>
-                <td colSpan="4" className="px-3 py-8 text-center text-suave">
+                <td colSpan="4" className="px-3 py-8 text-center text-negro/55">
                   Todavía no hay traslados
                 </td>
               </tr>
             )}
             {traslados.data.content.map((t) => (
-              <tr key={t.codigo} onClick={() => navegar('/inventario/traslados/' + t.codigo)} className={'cursor-pointer hover:bg-superficie-alt ' + (t.estado === 'ANULADO' ? 'text-suave' : '')}>
+              <tr key={t.codigo} onClick={() => navegar('/inventario/traslados/' + t.codigo)} className={'cursor-pointer hover:bg-azul/5 ' + (t.estado === 'ANULADO' ? 'text-negro/55' : '')}>
                 <td className="px-3 py-2 font-medium whitespace-nowrap">{t.numero}</td>
                 <td className="px-3 py-2">
-                  {t.origen} <i className="bi bi-arrow-right text-suave" /> {t.destino}
+                  {t.origen} <i className="bi bi-arrow-right text-negro/55" /> {t.destino}
                 </td>
-                <td className={'px-3 py-2 ' + (t.estado === 'ENVIADO' ? 'font-semibold text-marca' : '')}>{ESTADOS[t.estado]}</td>
+                <td className={'px-3 py-2 ' + (t.estado === 'ENVIADO' ? 'font-semibold text-morado' : '')}>{ESTADOS[t.estado]}</td>
                 <td className="hidden px-3 py-2 whitespace-nowrap sm:table-cell">{fecha(t.enviadoEn)}</td>
               </tr>
             ))}

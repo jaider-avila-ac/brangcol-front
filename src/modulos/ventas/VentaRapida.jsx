@@ -30,10 +30,10 @@ export default function VentaRapida() {
   const miTurno = cajas.data.find((c) => c.turno && c.esMio)
   if (!miTurno) {
     return (
-      <div className="flex max-w-xl flex-col items-start gap-3 border border-borde bg-superficie p-6">
+      <div className="flex max-w-xl flex-col items-start gap-3 border border-azul/10 bg-blanco p-6">
         <p className="font-semibold">Abra su turno de caja para vender</p>
-        <p className="text-sm text-suave">El efectivo de cada venta queda en la caja de su turno. Al cerrar el turno se cuenta el dinero.</p>
-        <Link to="/turno" className="inline-flex items-center gap-2 bg-marca px-4 py-2 text-sm font-medium text-sobre-marca hover:bg-marca-hover">
+        <p className="text-sm text-negro/55">El efectivo de cada venta queda en la caja de su turno. Al cerrar el turno se cuenta el dinero.</p>
+        <Link to="/turno" className="inline-flex items-center gap-2 bg-azul px-4 py-2 text-sm font-medium text-blanco hover:bg-morado">
           <i className="bi bi-cash-coin" /> Abrir turno
         </Link>
       </div>
@@ -108,9 +108,9 @@ function Mostrador({ caja }) {
   if (vendida) {
     const formato = documentos.data ? documentos.data.impresionVentaRapida : 'TIRILLA'
     return (
-      <div className="flex max-w-xl flex-col gap-4 border border-borde bg-superficie p-6">
-        <p className="text-sm text-suave">Venta {vendida.venta.numero} registrada</p>
-        <p className="text-3xl font-semibold text-marca">{pesos(vendida.venta.total)}</p>
+      <div className="flex max-w-xl flex-col gap-4 border border-azul/10 bg-blanco p-6">
+        <p className="text-sm text-negro/55">Venta {vendida.venta.numero} registrada</p>
+        <p className="text-3xl font-semibold text-morado">{pesos(vendida.venta.total)}</p>
         {vendida.cambio > 0 && <p className="text-xl font-semibold">Cambio: {pesos(vendida.cambio)}</p>}
         <div className="flex flex-wrap gap-2">
           <Boton icono="bi-printer" onClick={() => abrirImpresion('venta', vendida.venta.codigo, formato)}>
@@ -119,7 +119,7 @@ function Mostrador({ caja }) {
           <Boton variante="secundario" icono="bi-plus-lg" onClick={nueva} autoFocus>
             Nueva venta (F9)
           </Boton>
-          <Link to={'/ventas/' + vendida.venta.codigo} className="inline-flex items-center px-2 text-sm text-marca hover:underline">
+          <Link to={'/ventas/' + vendida.venta.codigo} className="inline-flex items-center px-2 text-sm text-morado hover:underline">
             Ver la venta
           </Link>
         </div>
@@ -129,16 +129,16 @@ function Mostrador({ caja }) {
 
   return (
     <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
-      <section className="flex flex-col gap-3 border border-borde bg-superficie p-4 xl:col-span-2">
+      <section className="flex flex-col gap-3 border border-azul/10 bg-blanco p-4 xl:col-span-2">
         <div className="flex items-center justify-between">
           <p className="font-semibold">Productos</p>
-          <p className="text-xs text-suave">
+          <p className="text-xs text-negro/55">
             <i className="bi bi-cash-coin" /> {caja}
           </p>
         </div>
         <LineasVenta ref={buscador} lineas={lineas} impuestos={impuestos.data || []} onCambiar={setLineas} />
       </section>
-      <section className="flex flex-col gap-4 self-start border border-borde bg-superficie p-4">
+      <section className="flex flex-col gap-4 self-start border border-azul/10 bg-blanco p-4">
         <div className="flex flex-col gap-2">
           <p className="font-semibold">Cliente</p>
           <ClienteVenta cliente={cliente} credito={false} onCambiar={setCliente} />

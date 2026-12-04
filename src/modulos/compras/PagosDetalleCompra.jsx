@@ -6,14 +6,14 @@ export default function PagosDetalleCompra({ pagos, devoluciones }) {
     return null
   }
   return (
-    <section className="flex flex-col gap-2 border border-borde bg-superficie p-4">
+    <section className="flex flex-col gap-2 border border-azul/10 bg-blanco p-4">
       <p className="font-semibold">Pagos y devoluciones</p>
-      <ul className="divide-y divide-borde text-sm">
+      <ul className="divide-y divide-azul/10 text-sm">
         {pagos.map((p, indice) => (
           <li key={'p' + indice} className="flex justify-between gap-3 py-2">
             <span>
               {p.origen === 'EGRESO' ? 'Pago ' + p.numero + ' desde ' + p.cuenta + ' (' + p.medio + ')' : 'Descontado del saldo a favor'}
-              <span className="ml-2 text-xs text-suave">{fecha(p.fecha)}</span>
+              <span className="ml-2 text-xs text-negro/55">{fecha(p.fecha)}</span>
             </span>
             <span>{pesos(p.valor)}</span>
           </li>
@@ -22,7 +22,7 @@ export default function PagosDetalleCompra({ pagos, devoluciones }) {
           <li key={d.codigo} className="flex justify-between gap-3 py-2">
             <span>
               Devolución: {d.motivo}
-              <span className="ml-2 text-xs text-suave">{fecha(d.fecha)}</span>
+              <span className="ml-2 text-xs text-negro/55">{fecha(d.fecha)}</span>
             </span>
             <span>{pesos(d.total)}</span>
           </li>

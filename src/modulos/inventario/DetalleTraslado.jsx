@@ -34,11 +34,11 @@ export default function DetalleTraslado() {
   const enCamino = t.estado === 'ENVIADO'
   return (
     <div className="flex max-w-4xl flex-col gap-4">
-      <Link to="/inventario?ver=traslados" className="text-sm text-marca hover:underline">
+      <Link to="/inventario?ver=traslados" className="text-sm text-morado hover:underline">
         <i className="bi bi-arrow-left" /> Volver
       </Link>
 
-      <section className="grid grid-cols-2 gap-4 border border-borde bg-superficie p-4 md:grid-cols-4">
+      <section className="grid grid-cols-2 gap-4 border border-azul/10 bg-blanco p-4 md:grid-cols-4">
         <Dato etiqueta="Número" valor={t.numero} />
         <Dato etiqueta="Estado" valor={ESTADOS[t.estado]} />
         <Dato etiqueta="Sale de" valor={t.origen} />
@@ -55,23 +55,23 @@ export default function DetalleTraslado() {
       {enCamino && gestiona ? (
         <RecibirTraslado lineas={t.lineas} cargando={recibir.isPending} error={recibir.error} onRecibir={(lineas) => recibir.mutate(lineas)} />
       ) : (
-        <div className="overflow-x-auto border border-borde bg-superficie">
+        <div className="overflow-x-auto border border-azul/10 bg-blanco">
           <table className="w-full text-sm">
-            <thead className="bg-superficie-alt text-left text-suave">
+            <thead className="bg-azul/5 text-left text-negro/55">
               <tr>
                 <th className="px-3 py-2 font-medium">Producto</th>
                 <th className="px-3 py-2 text-right font-medium">Enviado</th>
                 <th className="px-3 py-2 text-right font-medium">Recibido</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-borde">
+            <tbody className="divide-y divide-azul/10">
               {t.lineas.map((l) => (
                 <tr key={l.item}>
                   <td className="px-3 py-2">{l.nombre}</td>
                   <td className="px-3 py-2 text-right whitespace-nowrap">
                     {cantidad(l.cantidad)} {l.unidad}
                   </td>
-                  <td className={'px-3 py-2 text-right whitespace-nowrap ' + (l.recibida !== null && Number(l.recibida) < Number(l.cantidad) ? 'font-semibold text-marca' : '')}>
+                  <td className={'px-3 py-2 text-right whitespace-nowrap ' + (l.recibida !== null && Number(l.recibida) < Number(l.cantidad) ? 'font-semibold text-morado' : '')}>
                     {l.recibida === null ? '—' : cantidad(l.recibida) + ' ' + l.unidad}
                   </td>
                 </tr>

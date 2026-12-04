@@ -54,10 +54,10 @@ export default function DetalleCuenta() {
 
   return (
     <div className="flex max-w-5xl flex-col gap-4">
-      <Link to="/cuentas" className="text-sm text-marca hover:underline">
+      <Link to="/cuentas" className="text-sm text-morado hover:underline">
         <i className="bi bi-arrow-left" /> Volver
       </Link>
-      <section className="grid grid-cols-2 gap-3 border border-borde bg-superficie p-4 md:grid-cols-4">
+      <section className="grid grid-cols-2 gap-3 border border-azul/10 bg-blanco p-4 md:grid-cols-4">
         <Dato etiqueta="Cuenta de cobro" valor={r.numero} />
         <Dato etiqueta="Cliente" valor={r.cliente} />
         <Dato etiqueta="Abierta el" valor={fecha(r.fecha)} />
@@ -67,8 +67,8 @@ export default function DetalleCuenta() {
         <Dato etiqueta="Falta" valor={pesos(r.falta)} />
         {r.factura && (
           <div>
-            <p className="text-xs text-suave">Factura</p>
-            <Link to={'/ventas/' + r.factura} className="text-sm font-medium text-marca hover:underline">
+            <p className="text-xs text-negro/55">Factura</p>
+            <Link to={'/ventas/' + r.factura} className="text-sm font-medium text-morado hover:underline">
               {r.facturaNumero}
             </Link>
           </div>
@@ -88,9 +88,9 @@ export default function DetalleCuenta() {
         </div>
       )}
 
-      <section className="overflow-x-auto border border-borde bg-superficie">
+      <section className="overflow-x-auto border border-azul/10 bg-blanco">
         <table className="w-full text-sm">
-          <thead className="bg-superficie-alt text-left text-suave">
+          <thead className="bg-azul/5 text-left text-negro/55">
             <tr>
               <th className="px-3 py-2 font-medium">Fecha</th>
               <th className="px-3 py-2 font-medium">Trabajo</th>
@@ -99,10 +99,10 @@ export default function DetalleCuenta() {
               {abierta && <th className="px-3 py-2" />}
             </tr>
           </thead>
-          <tbody className="divide-y divide-borde">
+          <tbody className="divide-y divide-azul/10">
             {c.trabajos.length === 0 && (
               <tr>
-                <td colSpan={5} className="px-3 py-6 text-center text-suave">
+                <td colSpan={5} className="px-3 py-6 text-center text-negro/55">
                   Todavía no hay trabajos
                 </td>
               </tr>
@@ -113,11 +113,11 @@ export default function DetalleCuenta() {
                 <td className="px-3 py-2">
                   {l.descripcion}
                   {l.medida && l.medida.materiales.length > 0 && (
-                    <p className="text-xs text-suave">Gasta {l.medida.materiales.map((m) => cantidad(m.cantidad) + ' ' + m.unidad.toLowerCase() + ' de ' + m.nombre).join(', ')}</p>
+                    <p className="text-xs text-negro/55">Gasta {l.medida.materiales.map((m) => cantidad(m.cantidad) + ' ' + m.unidad.toLowerCase() + ' de ' + m.nombre).join(', ')}</p>
                   )}
                 </td>
                 <td className="px-3 py-2 text-right whitespace-nowrap">
-                  {cantidad(l.cantidad)} <span className="text-xs text-suave">{l.medida && l.medida.alto ? 'pieza' : l.unidad.toLowerCase()}</span>
+                  {cantidad(l.cantidad)} <span className="text-xs text-negro/55">{l.medida && l.medida.alto ? 'pieza' : l.unidad.toLowerCase()}</span>
                 </td>
                 <td className="px-3 py-2 text-right">{pesos(l.total)}</td>
                 {abierta && (
@@ -126,7 +126,7 @@ export default function DetalleCuenta() {
                       type="button"
                       onClick={() => quitar.mutate(l.orden)}
                       disabled={quitar.isPending}
-                      className="px-1 text-suave hover:text-marca"
+                      className="px-1 text-negro/55 hover:text-morado"
                       aria-label="Quitar trabajo"
                       title="Quitar trabajo (el material vuelve al inventario)"
                     >
@@ -141,17 +141,17 @@ export default function DetalleCuenta() {
       </section>
 
       {c.abonos.length > 0 && (
-        <section className="flex flex-col gap-2 border border-borde bg-superficie p-4 text-sm">
+        <section className="flex flex-col gap-2 border border-azul/10 bg-blanco p-4 text-sm">
           <p className="font-semibold">Pagos</p>
           {c.abonos.map((a) => (
-            <div key={a.codigo} className={'flex justify-between gap-3 ' + (a.estado !== 'ACTIVO' ? 'text-suave line-through' : '')}>
+            <div key={a.codigo} className={'flex justify-between gap-3 ' + (a.estado !== 'ACTIVO' ? 'text-negro/55 line-through' : '')}>
               <span>
                 {fecha(a.fecha)} ·{' '}
-                <Link to={'/cartera/recibos/' + a.codigo} className="text-marca hover:underline">
+                <Link to={'/cartera/recibos/' + a.codigo} className="text-morado hover:underline">
                   {a.numero}
                 </Link>{' '}
-                <span className="text-suave">{a.medios}</span>
-                {efectoPago(a.saldoDespues) && <span className="block text-xs text-suave">{efectoPago(a.saldoDespues)}</span>}
+                <span className="text-negro/55">{a.medios}</span>
+                {efectoPago(a.saldoDespues) && <span className="block text-xs text-negro/55">{efectoPago(a.saldoDespues)}</span>}
               </span>
               <span>{pesos(a.valor)}</span>
             </div>
@@ -205,7 +205,7 @@ function VentanaTrabajo({ codigo, onListo, onCerrar }) {
   const suma = totales(lineas)
   return (
     <Ventana titulo="Agregar trabajo" ancho="max-w-5xl" onCerrar={onCerrar}>
-      <p className="text-sm text-suave">El material sale del inventario al guardar. Si luego se quita el trabajo, vuelve.</p>
+      <p className="text-sm text-negro/55">El material sale del inventario al guardar. Si luego se quita el trabajo, vuelve.</p>
       {guardar.isError && <Alerta>{guardar.error.message}</Alerta>}
       <LineasVenta lineas={lineas} impuestos={impuestos.data || []} onCambiar={setLineas} />
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -237,7 +237,7 @@ function VentanaPagoCuenta({ cuenta, onListo, onCerrar }) {
   })
   return (
     <Ventana titulo={'Pago de ' + cuenta.resumen.cliente} ancho="max-w-3xl" onCerrar={onCerrar}>
-      <p className="text-sm text-suave">Falta {pesos(cuenta.resumen.falta)}. El pago queda a favor del cliente y se descuenta al pasar la cuenta a factura.</p>
+      <p className="text-sm text-negro/55">Falta {pesos(cuenta.resumen.falta)}. El pago queda a favor del cliente y se descuenta al pasar la cuenta a factura.</p>
       {guardar.isError && <Alerta>{guardar.error.message}</Alerta>}
       <PagosVenta pagos={pagos} total={0} libre conCuenta onCambiar={setPagos} />
       {numero(valor) > 0 && (
@@ -273,14 +273,14 @@ function VentanaFacturar({ cuenta, onListo, onCerrar }) {
         <Fila texto="Pagos que se descuentan" valor={'−' + pesos(Math.min(Number(r.abonado), Number(r.total)))} />
         <Fila texto="Queda debiendo" valor={pesos(r.falta)} fuerte />
       </div>
-      <p className="text-xs text-suave">Se emite la factura con la fecha de hoy y los mismos trabajos. La cuenta queda cerrada.</p>
+      <p className="text-xs text-negro/55">Se emite la factura con la fecha de hoy y los mismos trabajos. La cuenta queda cerrada.</p>
       {conVencimiento ? (
         <label className="flex flex-col gap-1 text-sm font-medium">
           Vence el
-          <input type="date" value={vencimiento} onChange={(e) => setVencimiento(e.target.value)} className="border border-borde bg-superficie px-3 py-2 text-sm" />
+          <input type="date" value={vencimiento} onChange={(e) => setVencimiento(e.target.value)} className="border border-azul/10 bg-blanco px-3 py-2 text-sm" />
         </label>
       ) : (
-        <button type="button" onClick={() => setConVencimiento(true)} className="self-start text-xs text-marca hover:underline">
+        <button type="button" onClick={() => setConVencimiento(true)} className="self-start text-xs text-morado hover:underline">
           Elegir otra fecha de vencimiento
         </button>
       )}

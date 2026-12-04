@@ -11,7 +11,7 @@ import PagosVenta from '../ventas/PagosVenta'
 import { pagosAPeticion } from '../ventas/peticion'
 import { carteraApi } from './api'
 
-const CLASE = 'border border-borde bg-superficie px-2 py-1.5 text-sm outline-none focus:border-marca'
+const CLASE = 'border border-azul/10 bg-blanco px-2 py-1.5 text-sm outline-none focus:border-morado'
 
 // Reparte el valor entre las facturas en orden (las mas antiguas primero)
 function repartir(valor, facturas) {
@@ -72,13 +72,13 @@ export default function VentanaPago({ cliente, facturas, anticipo, preferida, on
       </div>
 
       {anticipo ? (
-        <p className="text-sm text-suave">El anticipo queda como saldo a favor del cliente para usarlo en sus próximas facturas.</p>
+        <p className="text-sm text-negro/55">El anticipo queda como saldo a favor del cliente para usarlo en sus próximas facturas.</p>
       ) : (
         <div className="flex flex-col gap-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="text-sm font-medium">¿A qué facturas se aplica?</p>
-            <div className="flex border border-borde text-xs">
-              <button type="button" onClick={() => setAMano(false)} className={'px-3 py-1.5 ' + (!aMano ? 'bg-marca text-sobre-marca' : '')}>
+            <div className="flex border border-azul/10 text-xs">
+              <button type="button" onClick={() => setAMano(false)} className={'px-3 py-1.5 ' + (!aMano ? 'bg-azul text-blanco' : '')}>
                 A las más antiguas
               </button>
               <button
@@ -87,18 +87,18 @@ export default function VentanaPago({ cliente, facturas, anticipo, preferida, on
                   setAMano(true)
                   setReparto(repartir(valor, pendientes))
                 }}
-                className={'px-3 py-1.5 ' + (aMano ? 'bg-marca text-sobre-marca' : '')}
+                className={'px-3 py-1.5 ' + (aMano ? 'bg-azul text-blanco' : '')}
               >
                 Elegir cuánto a cada una
               </button>
             </div>
           </div>
           {pendientes.length === 0 ? (
-            <p className="text-sm text-suave">El cliente no tiene facturas por cobrar: el pago queda como saldo a favor.</p>
+            <p className="text-sm text-negro/55">El cliente no tiene facturas por cobrar: el pago queda como saldo a favor.</p>
           ) : (
-            <div className="overflow-x-auto border border-borde">
+            <div className="overflow-x-auto border border-azul/10">
               <table className="w-full text-sm">
-                <thead className="bg-superficie-alt text-left text-xs text-suave">
+                <thead className="bg-azul/5 text-left text-xs text-negro/55">
                   <tr>
                     <th className="px-3 py-2 font-medium">Factura</th>
                     <th className="hidden px-3 py-2 font-medium sm:table-cell">Vence</th>
@@ -106,7 +106,7 @@ export default function VentanaPago({ cliente, facturas, anticipo, preferida, on
                     <th className="px-3 py-2 text-right font-medium">Se aplica</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-borde">
+                <tbody className="divide-y divide-azul/10">
                   {pendientes.map((f) => (
                     <tr key={f.codigo}>
                       <td className="px-3 py-2">{f.numero}</td>
@@ -117,10 +117,10 @@ export default function VentanaPago({ cliente, facturas, anticipo, preferida, on
                           <CampoDinero
                             value={reparto[f.codigo] || ''}
                             onChange={(e) => setReparto({ ...reparto, [f.codigo]: e.target.value })}
-                            className={CLASE + ' w-32 text-right ' + (numero(reparto[f.codigo]) > Number(f.saldo) ? 'border-marca' : '')}
+                            className={CLASE + ' w-32 text-right ' + (numero(reparto[f.codigo]) > Number(f.saldo) ? 'border-morado' : '')}
                           />
                         ) : (
-                          <span className="text-suave">{numero(automatico[f.codigo]) > 0 ? pesos(automatico[f.codigo]) : '—'}</span>
+                          <span className="text-negro/55">{numero(automatico[f.codigo]) > 0 ? pesos(automatico[f.codigo]) : '—'}</span>
                         )}
                       </td>
                     </tr>
@@ -137,16 +137,16 @@ export default function VentanaPago({ cliente, facturas, anticipo, preferida, on
         <input value={observacion} onChange={(e) => setObservacion(e.target.value)} maxLength={300} placeholder="Opcional" className={CLASE + ' px-3 py-2'} />
       </label>
 
-      <dl className="grid grid-cols-2 gap-y-1 border-t border-borde pt-3 text-sm sm:max-w-sm sm:self-end">
-        <dt className="text-suave">Pagó</dt>
+      <dl className="grid grid-cols-2 gap-y-1 border-t border-azul/10 pt-3 text-sm sm:max-w-sm sm:self-end">
+        <dt className="text-negro/55">Pagó</dt>
         <dd className="text-right font-semibold">{pesos(valor)}</dd>
         {!anticipo && (
           <>
-            <dt className="text-suave">A facturas</dt>
+            <dt className="text-negro/55">A facturas</dt>
             <dd className="text-right">{pesos(usado)}</dd>
           </>
         )}
-        <dt className="text-suave">Queda a favor</dt>
+        <dt className="text-negro/55">Queda a favor</dt>
         <dd className="text-right">{pesos(Math.max(aFavor, 0))}</dd>
       </dl>
       {aMano && aplicado > valor && (

@@ -22,19 +22,19 @@ export default function RecibirTraslado({ lineas, cargando, error, onRecibir }) 
   }
 
   return (
-    <section className="flex flex-col gap-3 border border-borde bg-superficie p-4">
+    <section className="flex flex-col gap-3 border border-azul/10 bg-blanco p-4">
       <p className="font-semibold">¿Llegó todo?</p>
-      <p className="text-sm text-suave">Si llegó menos de lo enviado, corrija la cantidad antes de confirmar.</p>
+      <p className="text-sm text-negro/55">Si llegó menos de lo enviado, corrija la cantidad antes de confirmar.</p>
       {error && <Alerta>{error.message}</Alerta>}
       <table className="w-full text-sm">
-        <thead className="text-left text-suave">
+        <thead className="text-left text-negro/55">
           <tr>
             <th className="py-2 pr-3 font-medium">Producto</th>
             <th className="py-2 pr-3 text-right font-medium">Enviado</th>
             <th className="py-2 font-medium">Llegó</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-borde">
+        <tbody className="divide-y divide-azul/10">
           {lineas.map((l) => (
             <tr key={l.item}>
               <td className="py-2 pr-3">{l.nombre}</td>
@@ -48,7 +48,7 @@ export default function RecibirTraslado({ lineas, cargando, error, onRecibir }) 
                   step="any"
                   value={recibidas[l.item]}
                   onChange={(e) => setRecibidas({ ...recibidas, [l.item]: e.target.value })}
-                  className="w-28 border border-borde bg-superficie px-2 py-1.5 text-sm outline-none focus:border-marca"
+                  className="w-28 border border-azul/10 bg-blanco px-2 py-1.5 text-sm outline-none focus:border-morado"
                 />
               </td>
             </tr>

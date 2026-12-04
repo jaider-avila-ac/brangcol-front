@@ -65,7 +65,7 @@ export default function Login() {
                 error={formState.errors.contrasena && formState.errors.contrasena.message}
                 registro={register('contrasena', { required: 'Escriba su contraseña' })}
               />
-              <Boton type="submit" cargando={enviando} icono="bi-box-arrow-in-right" className="mt-2 w-full">
+              <Boton type="submit" cargando={enviando} icono="bi-box-arrow-in-right" className="mt-2 w-full py-3">
                 Entrar
               </Boton>
             </form>
@@ -77,21 +77,21 @@ export default function Login() {
 function ElegirEmpresa({ empresas, enviando, onElegir, onVolver }) {
   return (
     <div className="flex flex-col gap-3">
-      <p className="text-sm text-suave">Usted pertenece a varias empresas. Elija con cuál quiere entrar.</p>
-      <ul className="flex flex-col border border-borde">
+      <p className="text-sm text-negro/55">Usted pertenece a varias empresas. Elija con cuál quiere entrar.</p>
+      <ul className="flex flex-col border border-azul/10">
         {empresas.map((empresa) => (
-          <li key={empresa.codigo} className="border-b border-borde last:border-b-0">
+          <li key={empresa.codigo} className="border-b border-azul/10 last:border-b-0">
             <button
               type="button"
               disabled={enviando}
               onClick={() => onElegir(empresa.codigo)}
-              className="flex w-full items-center justify-between px-3 py-2.5 text-left hover:bg-superficie-alt"
+              className="flex w-full items-center justify-between px-3 py-2.5 text-left hover:bg-azul/5"
             >
               <span>
                 <span className="block text-sm font-medium">{empresa.razonSocial}</span>
-                <span className="block text-xs text-suave">{empresa.rol}</span>
+                <span className="block text-xs text-negro/55">{empresa.rol}</span>
               </span>
-              <i className="bi bi-chevron-right text-suave" />
+              <i className="bi bi-chevron-right text-negro/55" />
             </button>
           </li>
         ))}

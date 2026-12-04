@@ -7,11 +7,11 @@ function grupoActivo(grupo, ruta) {
 }
 
 function claseEnlace(isActive) {
-  const base = 'flex items-center gap-3 px-3 py-2.5 text-sm '
+  const base = 'relative flex items-center gap-3 px-3 py-2.5 text-sm '
   if (isActive) {
-    return base + 'bg-lateral-activo font-semibold text-sobre-marca'
+    return base + 'bg-blanco/10 font-medium text-blanco before:absolute before:inset-y-1.5 before:left-0 before:w-0.5 before:bg-turquesa'
   }
-  return base + 'text-sobre-lateral hover:bg-lateral-hover'
+  return base + 'text-blanco/65 hover:bg-blanco/5 hover:text-blanco'
 }
 
 export default function GrupoMenu({ grupo, onNavegar }) {
@@ -36,14 +36,14 @@ export default function GrupoMenu({ grupo, onNavegar }) {
       <button
         type="button"
         onClick={() => setAbierto(!abierto)}
-        className={'flex w-full items-center gap-3 px-3 py-2.5 text-sm hover:bg-lateral-hover ' + (activo ? 'font-semibold text-sobre-lateral' : 'text-sobre-lateral')}
+        className={'flex w-full items-center gap-3 px-3 py-2.5 text-sm hover:bg-blanco/5 hover:text-blanco ' + (activo ? 'font-medium text-blanco' : 'text-blanco/65')}
       >
-        <i className={'bi ' + (abierto ? 'bi-folder2-open' : 'bi-folder2') + ' text-base'} />
+        <i className={'bi ' + grupo.icono + ' text-base'} />
         <span className="flex-1 text-left">{grupo.grupo}</span>
-        <i className={'bi bi-chevron-down text-xs text-lateral-suave transition-transform ' + (abierto ? 'rotate-180' : '')} />
+        <i className={'bi bi-chevron-down text-xs text-blanco/50 transition-transform ' + (abierto ? 'rotate-180' : '')} />
       </button>
       {abierto && (
-        <div className="ml-4.5 border-l border-lateral-linea pl-2">
+        <div className="ml-4.5 border-l border-blanco/10 pl-2">
           {grupo.items.map((item) => (
             <NavLink key={item.ruta} to={item.ruta} onClick={onNavegar} className={() => claseEnlace(rutaActiva(pathname) === item.ruta)}>
               {item.texto}

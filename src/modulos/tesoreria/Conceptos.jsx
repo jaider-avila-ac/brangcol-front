@@ -24,13 +24,13 @@ export default function Conceptos({ editable }) {
 
   function fila(c, sangria) {
     return (
-      <li key={c.codigo} onClick={() => editable && !c.sistema && setEditando(c)} className={'flex items-center gap-3 px-3 py-2 text-sm ' + (sangria ? 'pl-8 ' : '') + (editable && !c.sistema ? 'cursor-pointer hover:bg-superficie-alt ' : '') + (c.activo ? '' : 'text-suave')}>
+      <li key={c.codigo} onClick={() => editable && !c.sistema && setEditando(c)} className={'flex items-center gap-3 px-3 py-2 text-sm ' + (sangria ? 'pl-8 ' : '') + (editable && !c.sistema ? 'cursor-pointer hover:bg-azul/5 ' : '') + (c.activo ? '' : 'text-negro/55')}>
         <span className={'flex-1 ' + (c.esAgrupador ? 'font-semibold' : '')}>
           {c.nombre}
-          {c.sistema && <span className="ml-2 text-xs text-suave">del sistema</span>}
+          {c.sistema && <span className="ml-2 text-xs text-negro/55">del sistema</span>}
           {!c.activo && <span className="ml-2 text-xs">(inactivo)</span>}
         </span>
-        {!c.esAgrupador && <span className="text-xs text-suave">{c.cuentaContable ? c.cuentaContable + ' · ' + c.cuentaContableNombre : 'Sin cuenta'}</span>}
+        {!c.esAgrupador && <span className="text-xs text-negro/55">{c.cuentaContable ? c.cuentaContable + ' · ' + c.cuentaContableNombre : 'Sin cuenta'}</span>}
       </li>
     )
   }
@@ -40,7 +40,7 @@ export default function Conceptos({ editable }) {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex">
           {[['EGRESO', 'Gastos'], ['INGRESO', 'Ingresos']].map(([valor, texto]) => (
-            <button key={valor} type="button" onClick={() => { setTipo(valor); setEditando(null) }} className={'border px-4 py-2 text-sm ' + (tipo === valor ? 'border-marca bg-marca text-sobre-marca' : 'border-borde bg-superficie hover:bg-superficie-alt')}>
+            <button key={valor} type="button" onClick={() => { setTipo(valor); setEditando(null) }} className={'border px-4 py-2 text-sm ' + (tipo === valor ? 'border-morado bg-azul text-blanco' : 'border-azul/10 bg-blanco hover:bg-azul/5')}>
               {texto}
             </button>
           ))}
@@ -54,10 +54,10 @@ export default function Conceptos({ editable }) {
       {editando && (
         <FormularioConcepto key={editando === 'nuevo' ? 'nuevo-' + tipo : editando.codigo} concepto={editando === 'nuevo' ? null : editando} tipo={tipo} categorias={categorias.filter((c) => c.activo)} onListo={() => setEditando(null)} />
       )}
-      <ul className="divide-y divide-borde border border-borde bg-superficie">
+      <ul className="divide-y divide-azul/10 border border-azul/10 bg-blanco">
         {categorias.map((cat) => (
           <li key={cat.codigo}>
-            <ul className="divide-y divide-borde">
+            <ul className="divide-y divide-azul/10">
               {fila(cat, false)}
               {delTipo.filter((c) => c.padre === cat.codigo).map((c) => fila(c, true))}
             </ul>

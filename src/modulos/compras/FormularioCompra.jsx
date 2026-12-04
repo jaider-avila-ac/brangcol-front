@@ -45,10 +45,10 @@ export default function FormularioCompra() {
 
 function Seccion({ titulo, ayuda, children }) {
   return (
-    <section className="flex flex-col gap-3 border border-borde bg-superficie p-4">
+    <section className="flex flex-col gap-3 border border-azul/10 bg-blanco p-4">
       <div>
         <p className="font-semibold">{titulo}</p>
-        {ayuda && <p className="text-xs text-suave">{ayuda}</p>}
+        {ayuda && <p className="text-xs text-negro/55">{ayuda}</p>}
       </div>
       {children}
     </section>
@@ -127,7 +127,7 @@ function Formulario({ bodegaInicial, impuestos, orden }) {
 
   return (
     <div className="flex max-w-5xl flex-col gap-4">
-      <Link to="/compras" className="text-sm text-marca hover:underline">
+      <Link to="/compras" className="text-sm text-morado hover:underline">
         <i className="bi bi-arrow-left" /> Volver
       </Link>
       {errorInicial && <Alerta>{errorInicial.message}</Alerta>}
@@ -136,7 +136,7 @@ function Formulario({ bodegaInicial, impuestos, orden }) {
       <Seccion titulo="Proveedor">
         <ProveedorCompra proveedor={datos.proveedor} credito={credito} onCambiar={(p) => setDatos({ ...datos, proveedor: p })} />
         {orden && (
-          <p className="text-xs text-suave">{orden.proveedor ? 'La orden dice ' + orden.proveedor + '; si compró a otro, cámbielo.' : 'La orden no tiene proveedor: elija a quién le compró.'}</p>
+          <p className="text-xs text-negro/55">{orden.proveedor ? 'La orden dice ' + orden.proveedor + '; si compró a otro, cámbielo.' : 'La orden no tiene proveedor: elija a quién le compró.'}</p>
         )}
       </Seccion>
 
@@ -174,7 +174,7 @@ function Formulario({ bodegaInicial, impuestos, orden }) {
               value={pago.abono}
               onChange={(e) => setPago({ ...pago, abono: e.target.value })}
               placeholder="0"
-              className="border border-borde bg-superficie px-3 py-2 text-sm outline-none focus:border-marca"
+              className="border border-azul/10 bg-blanco px-3 py-2 text-sm outline-none focus:border-morado"
             />
           </label>
         )}
@@ -188,7 +188,7 @@ function Formulario({ bodegaInicial, impuestos, orden }) {
           onChange={(e) => setDatos({ ...datos, observaciones: e.target.value })}
           maxLength={1000}
           rows={2}
-          className="border border-borde bg-superficie px-3 py-2 text-sm outline-none focus:border-marca"
+          className="border border-azul/10 bg-blanco px-3 py-2 text-sm outline-none focus:border-morado"
         />
       </Seccion>
 

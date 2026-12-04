@@ -7,7 +7,7 @@ import { pesos } from '../../config/formato'
 import { comprasApi } from './api'
 import SalidaDinero from './SalidaDinero'
 
-const CLASE = 'border border-borde bg-superficie px-3 py-2 text-sm outline-none focus:border-marca'
+const CLASE = 'border border-azul/10 bg-blanco px-3 py-2 text-sm outline-none focus:border-morado'
 
 // Reparte el valor entre las compras, la que vence primero recibe primero
 function repartir(valor, pendientes) {
@@ -63,7 +63,7 @@ export default function FormularioPagoProveedor({ proveedor, onListo }) {
   }
 
   return (
-    <section className="flex flex-col gap-3 border border-borde bg-superficie p-4">
+    <section className="flex flex-col gap-3 border border-azul/10 bg-blanco p-4">
       <p className="font-semibold">Registrar pago</p>
       {hecho && (
         <p className="text-sm">
@@ -81,7 +81,7 @@ export default function FormularioPagoProveedor({ proveedor, onListo }) {
             type="button"
             disabled={!es && proveedor.pendientes.length === 0}
             onClick={() => setAnticipo(es)}
-            className={'border px-4 py-2 text-sm disabled:text-suave ' + (anticipo === es ? 'border-marca bg-marca text-sobre-marca' : 'border-borde bg-superficie hover:bg-superficie-alt')}
+            className={'border px-4 py-2 text-sm disabled:text-negro/55 ' + (anticipo === es ? 'border-morado bg-azul text-blanco' : 'border-azul/10 bg-blanco hover:bg-azul/5')}
           >
             {texto}
           </button>
@@ -93,19 +93,19 @@ export default function FormularioPagoProveedor({ proveedor, onListo }) {
       </label>
       {!anticipo && proveedor.pendientes.length > 0 && (
         <div className="flex flex-col gap-2">
-          <p className="text-sm text-suave">Cuánto va a cada compra (se reparte solo, la que vence primero recibe primero):</p>
+          <p className="text-sm text-negro/55">Cuánto va a cada compra (se reparte solo, la que vence primero recibe primero):</p>
           {proveedor.pendientes.map((p) => (
             <label key={p.codigo} className="flex items-center justify-between gap-3 text-sm">
               <span>
-                {p.numero} <span className="text-xs text-suave">debe {pesos(p.saldo)}</span>
+                {p.numero} <span className="text-xs text-negro/55">debe {pesos(p.saldo)}</span>
               </span>
               <CampoDinero value={abonos[p.codigo] || ''} onChange={(e) => setAbonos({ ...abonos, [p.codigo]: e.target.value })} className={CLASE + ' w-36'} />
             </label>
           ))}
-          {sobrante > 0 && <p className="text-xs text-suave">Sobran {pesos(sobrante)}: quedan como saldo a favor con el proveedor.</p>}
+          {sobrante > 0 && <p className="text-xs text-negro/55">Sobran {pesos(sobrante)}: quedan como saldo a favor con el proveedor.</p>}
         </div>
       )}
-      {anticipo && <p className="text-sm text-suave">El anticipo queda como saldo a favor y se usa en las próximas compras.</p>}
+      {anticipo && <p className="text-sm text-negro/55">El anticipo queda como saldo a favor y se usa en las próximas compras.</p>}
       <SalidaDinero valor={salida} onCambiar={setSalida} />
       <div>
         <Boton icono="bi-check-lg" cargando={pagar.isPending} disabled={!(Number(valor) > 0) || sobrante < 0} onClick={() => pagar.mutate()}>

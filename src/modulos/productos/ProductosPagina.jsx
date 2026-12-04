@@ -37,7 +37,7 @@ export default function ProductosPagina() {
   const veExistencias = tienePermiso(sesion, 'inventario:existencia:consultar')
   const bodegas = useBodegas(veExistencias)
   const opcionesBodega = bodegasActivas(bodegas.data)
-  const claseFiltro = 'border border-borde bg-superficie px-3 py-2 text-sm outline-none focus:border-marca'
+  const claseFiltro = 'border border-azul/10 bg-blanco px-3 py-2 text-sm outline-none focus:border-morado'
 
   function filtrar(cambio) {
     cambio()
@@ -51,12 +51,12 @@ export default function ProductosPagina() {
 
       <div className="mb-4 flex flex-col gap-3 lg:flex-row lg:items-center">
         <div className="relative flex-1">
-          <i className="bi bi-search absolute top-1/2 left-3 -translate-y-1/2 text-suave" />
+          <i className="bi bi-search absolute top-1/2 left-3 -translate-y-1/2 text-negro/55" />
           <input
             value={texto}
             onChange={(evento) => filtrar(() => setTexto(evento.target.value))}
             placeholder="Buscar por nombre, código o código de barras"
-            className="w-full border border-borde bg-superficie py-2 pr-3 pl-9 text-sm outline-none focus:border-marca"
+            className="w-full border border-azul/10 bg-blanco py-2 pr-3 pl-9 text-sm outline-none focus:border-morado"
           />
         </div>
         <select value={tipo} onChange={(evento) => filtrar(() => setTipo(evento.target.value))} className={claseFiltro}>
@@ -87,12 +87,12 @@ export default function ProductosPagina() {
         )}
         {veExistencias && (
           <label className="flex items-center gap-2 text-sm">
-            <input type="checkbox" checked={soloBajoMinimo} onChange={(evento) => filtrar(() => setSoloBajoMinimo(evento.target.checked))} className="accent-marca" />
+            <input type="checkbox" checked={soloBajoMinimo} onChange={(evento) => filtrar(() => setSoloBajoMinimo(evento.target.checked))} className="accent-morado" />
             Por acabarse
           </label>
         )}
         {puedeGestionar && (
-          <Link to="/productos/nuevo" className="flex items-center justify-center gap-2 bg-marca px-3 py-2 text-sm text-sobre-marca hover:bg-marca-hover">
+          <Link to="/productos/nuevo" className="flex items-center justify-center gap-2 bg-azul px-3 py-2 text-sm text-blanco hover:bg-morado">
             <i className="bi bi-plus-lg" />
             Nuevo
           </Link>
@@ -104,9 +104,9 @@ export default function ProductosPagina() {
         <Cargando />
       ) : (
         <div className="flex flex-col gap-3">
-          <div className="overflow-x-auto border border-borde bg-superficie">
+          <div className="overflow-x-auto border border-azul/10 bg-blanco">
             <table className="w-full text-sm">
-              <thead className="bg-superficie-alt text-left text-suave">
+              <thead className="bg-azul/5 text-left text-negro/55">
                 <tr>
                   <th className="px-3 py-2 font-medium">Nombre</th>
                   <th className="hidden px-3 py-2 font-medium lg:table-cell">Lleva o gasta</th>
@@ -114,10 +114,10 @@ export default function ProductosPagina() {
                   <th className="hidden px-3 py-2 text-right font-medium whitespace-nowrap sm:table-cell">Precio</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-borde">
+              <tbody className="divide-y divide-azul/10">
                 {productos.data.content.length === 0 && (
                   <tr>
-                    <td colSpan="4" className="px-3 py-8 text-center text-suave">
+                    <td colSpan="4" className="px-3 py-8 text-center text-negro/55">
                       No hay productos con esos filtros
                     </td>
                   </tr>

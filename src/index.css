@@ -1,42 +1,10 @@
 @import "tailwindcss";
+@import "./colores.css";
 
-/*
-  Los colores base salen de src/config/paleta.json (modo claro y oscuro).
-  Aqui solo se derivan tonos solidos a partir de ellos; para cambiar los colores
-  del programa se edita unicamente paleta.json.
-*/
+/* Los colores estan en colores.css (solo 5). Aqui: letra, sin bordes redondeados y transiciones suaves. */
 @theme {
   --radius-*: initial;
-  --font-sans: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
-
-  --color-marca: var(--p-marca);
-  --color-marca-hover: color-mix(in srgb, var(--p-marca) 82%, #000000);
-  --color-sobre-marca: var(--p-sobre-marca);
-
-  --color-lateral: var(--p-lateral);
-  --color-lateral-hover: color-mix(in srgb, var(--p-lateral) 86%, #ffffff);
-  --color-lateral-linea: color-mix(in srgb, var(--p-lateral) 78%, #ffffff);
-  --color-sobre-lateral: var(--p-sobre-lateral);
-  --color-lateral-suave: color-mix(in srgb, var(--p-sobre-lateral) 62%, var(--p-lateral));
-  --color-lateral-activo: color-mix(in srgb, var(--p-marca) 78%, #ffffff);
-
-  --color-fondo: var(--p-fondo);
-  --color-superficie: var(--p-superficie);
-  --color-superficie-alt: color-mix(in srgb, var(--p-superficie) 94%, var(--p-texto));
-  --color-borde: color-mix(in srgb, var(--p-superficie) 85%, var(--p-texto));
-  --color-texto: var(--p-texto);
-  --color-suave: color-mix(in srgb, var(--p-texto) 60%, var(--p-superficie));
-}
-
-/* Colores de las graficas (validados para daltonismo y contraste); el oscuro tiene sus propios tonos */
-:root {
-  --grafica-1: #2a5298;
-  --grafica-2: #7ba3e6;
-}
-
-:root[data-tema="oscuro"] {
-  --grafica-1: #6f9be3;
-  --grafica-2: #3a68bd;
+  --font-sans: "Outfit", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
 }
 
 @layer base {
@@ -53,25 +21,49 @@
   }
 
   body {
-    background-color: var(--color-fondo);
-    color: var(--color-texto);
+    background-color: color-mix(in srgb, var(--color-azul) 3%, var(--color-blanco));
+    color: var(--color-negro);
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
   }
 
   input,
   select,
   textarea {
-    color: var(--color-texto);
+    color: var(--color-negro);
+    background-color: var(--color-blanco);
+  }
+
+  ::selection {
+    background-color: var(--color-turquesa);
+    color: var(--color-azul);
+  }
+
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  summary {
+    transition-property: color, background-color, border-color, opacity, transform, box-shadow;
+    transition-duration: 150ms;
+    transition-timing-function: ease-out;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-morado);
+    outline-offset: 1px;
   }
 }
 
 @layer components {
   .barra-lateral {
     scrollbar-width: thin;
-    scrollbar-color: var(--color-lateral-linea) var(--color-lateral);
+    scrollbar-color: color-mix(in srgb, var(--color-blanco) 15%, transparent) transparent;
   }
 
   main {
     scrollbar-width: thin;
-    scrollbar-color: var(--color-borde) var(--color-fondo);
+    scrollbar-color: color-mix(in srgb, var(--color-azul) 15%, transparent) transparent;
   }
 }

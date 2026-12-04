@@ -9,9 +9,9 @@ function textoLleva(p) {
     return <span>{p.componentes}</span>
   }
   if (p.tipo === 'SERVICIO') {
-    return <span className="text-suave">No gasta insumos</span>
+    return <span className="text-negro/55">No gasta insumos</span>
   }
-  return <span className="font-semibold text-marca">Falta indicar lo que {p.tipo === 'FABRICADO' ? 'gasta' : 'lleva'}</span>
+  return <span className="font-semibold text-morado">Falta indicar lo que {p.tipo === 'FABRICADO' ? 'gasta' : 'lleva'}</span>
 }
 
 export default function FilaProducto({ producto: p, veExistencias, onAbrir }) {
@@ -19,20 +19,20 @@ export default function FilaProducto({ producto: p, veExistencias, onAbrir }) {
   const lleva = textoLleva(p)
 
   return (
-    <tr onClick={onAbrir} className={'cursor-pointer hover:bg-superficie-alt ' + (p.activo ? '' : 'text-suave')}>
+    <tr onClick={onAbrir} className={'cursor-pointer hover:bg-azul/5 ' + (p.activo ? '' : 'text-negro/55')}>
       <td className="px-3 py-2">
         <p className="font-medium">{p.nombre}</p>
-        <p className="text-xs text-suave">
+        <p className="text-xs text-negro/55">
           {nombreTipo(p.tipo)} · {p.sku}
           {!p.activo && ' · inactivo'}
         </p>
         {lleva && <p className="mt-0.5 text-xs lg:hidden">{lleva}</p>}
       </td>
-      <td className="hidden max-w-md px-3 py-2 lg:table-cell">{lleva || <span className="text-suave">—</span>}</td>
+      <td className="hidden max-w-md px-3 py-2 lg:table-cell">{lleva || <span className="text-negro/55">—</span>}</td>
       {veExistencias && (
-        <td className={'px-3 py-2 text-right whitespace-nowrap ' + (porAcabarse ? 'font-semibold text-marca' : '')}>
+        <td className={'px-3 py-2 text-right whitespace-nowrap ' + (porAcabarse ? 'font-semibold text-morado' : '')}>
           {p.existencia === null ? (
-            <span className="text-xs text-suave">{p.tipo === 'SIMPLE' ? 'No controla' : '—'}</span>
+            <span className="text-xs text-negro/55">{p.tipo === 'SIMPLE' ? 'No controla' : '—'}</span>
           ) : (
             <>
               {porAcabarse && <i className="bi bi-exclamation-circle mr-1" />}

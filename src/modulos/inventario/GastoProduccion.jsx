@@ -27,11 +27,11 @@ export default function GastoProduccion({ item, cantidad }) {
     costo += Number(c.cantidad) * (1 + Number(c.merma) / 100) * Number(c.costoUnitario) * cantidad
   }
   return (
-    <section className="flex flex-col gap-2 border border-borde bg-superficie p-4">
+    <section className="flex flex-col gap-2 border border-azul/10 bg-blanco p-4">
       <p className="font-semibold">Se va a gastar</p>
       <ul className="text-sm">
         {receta.data.componentes.map((c) => (
-          <li key={c.item} className="flex justify-between border-b border-borde py-1.5 last:border-0">
+          <li key={c.item} className="flex justify-between border-b border-azul/10 py-1.5 last:border-0">
             <span>{c.nombre}</span>
             <span>
               {formatoCantidad(Number(c.cantidad) * (1 + Number(c.merma) / 100) * cantidad)} {c.unidad}
@@ -39,8 +39,8 @@ export default function GastoProduccion({ item, cantidad }) {
           </li>
         ))}
       </ul>
-      <p className="text-sm text-suave">
-        Costo de esta producción: <strong className="text-texto">{pesos(costo)}</strong>
+      <p className="text-sm text-negro/55">
+        Costo de esta producción: <strong className="text-negro">{pesos(costo)}</strong>
       </p>
     </section>
   )

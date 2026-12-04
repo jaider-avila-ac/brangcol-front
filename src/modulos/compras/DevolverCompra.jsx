@@ -5,7 +5,7 @@ import Boton from '../../components/ui/Boton'
 import { cantidad } from '../../config/formato'
 import { comprasApi } from './api'
 
-const CLASE = 'border border-borde bg-superficie px-2 py-1.5 text-sm outline-none focus:border-marca'
+const CLASE = 'border border-azul/10 bg-blanco px-2 py-1.5 text-sm outline-none focus:border-morado'
 
 // Devolver mercancia al proveedor: sale del inventario y baja lo que se le debe (lo que sobre queda a favor)
 export default function DevolverCompra({ compra, onListo }) {
@@ -45,17 +45,17 @@ export default function DevolverCompra({ compra, onListo }) {
     )
   }
   return (
-    <section className="flex flex-col gap-3 border border-borde bg-superficie p-4">
+    <section className="flex flex-col gap-3 border border-azul/10 bg-blanco p-4">
       <p className="font-semibold">Devolver al proveedor</p>
-      <p className="text-sm text-suave">La mercancía sale del inventario al costo de esta compra y su valor baja lo que se le debe; si ya estaba pagada, queda como saldo a favor con el proveedor.</p>
+      <p className="text-sm text-negro/55">La mercancía sale del inventario al costo de esta compra y su valor baja lo que se le debe; si ya estaba pagada, queda como saldo a favor con el proveedor.</p>
       {devolver.isError && <Alerta>{devolver.error.message}</Alerta>}
       <table className="w-full text-sm">
-        <tbody className="divide-y divide-borde">
+        <tbody className="divide-y divide-azul/10">
           {productos.map((l) => (
             <tr key={l.orden}>
               <td className="py-2 pr-3">
                 <p>{l.descripcion}</p>
-                <p className="text-xs text-suave">
+                <p className="text-xs text-negro/55">
                   Puede devolver hasta {cantidad(Number(l.recibida) - Number(l.devuelta))} {l.unidad.toLowerCase()} (lo recibido)
                 </p>
               </td>

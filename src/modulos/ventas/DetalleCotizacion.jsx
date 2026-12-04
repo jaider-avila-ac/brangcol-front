@@ -39,10 +39,10 @@ export default function DetalleCotizacion() {
 
   return (
     <div className="flex max-w-5xl flex-col gap-4">
-      <Link to="/cotizaciones" className="text-sm text-marca hover:underline">
+      <Link to="/cotizaciones" className="text-sm text-morado hover:underline">
         <i className="bi bi-arrow-left" /> Volver
       </Link>
-      <section className="grid grid-cols-2 gap-4 border border-borde bg-superficie p-4 md:grid-cols-4">
+      <section className="grid grid-cols-2 gap-4 border border-azul/10 bg-blanco p-4 md:grid-cols-4">
         <Dato etiqueta="Cotización" valor={c.numero + (c.revision > 1 ? ' (versión ' + c.revision + ')' : '')} />
         <Dato etiqueta="Cliente" valor={c.cliente + (c.clienteDocumento ? ' · ' + c.clienteDocumento : '')} />
         <Dato etiqueta="Fecha" valor={fecha(c.fecha)} />
@@ -61,16 +61,16 @@ export default function DetalleCotizacion() {
       </div>
 
       {c.facturas.length > 0 && (
-        <section className="flex flex-col gap-2 border border-borde bg-superficie p-4">
+        <section className="flex flex-col gap-2 border border-azul/10 bg-blanco p-4">
           <p className="font-semibold">Facturas de esta cotización</p>
-          <ul className="divide-y divide-borde text-sm">
+          <ul className="divide-y divide-azul/10 text-sm">
             {c.facturas.map((f) => (
               <li key={f.codigo} className="flex justify-between gap-3 py-2">
-                <Link to={'/ventas/' + f.codigo} className="text-marca hover:underline">
+                <Link to={'/ventas/' + f.codigo} className="text-morado hover:underline">
                   {f.numero} · {fecha(f.fecha)}
                 </Link>
                 <span>
-                  {pesos(f.total)} <span className="ml-2 text-xs text-suave">{estadoVenta(f)}</span>
+                  {pesos(f.total)} <span className="ml-2 text-xs text-negro/55">{estadoVenta(f)}</span>
                 </span>
               </li>
             ))}

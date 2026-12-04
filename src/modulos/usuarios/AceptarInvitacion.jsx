@@ -51,7 +51,7 @@ function Formulario({ token, invitacion }) {
     return (
       <>
         <Alerta tipo="exito">Listo. Ya puede entrar a {invitacion.empresa} con su correo y contraseña.</Alerta>
-        <Link to="/login" className="bg-marca px-4 py-2 text-center text-sm text-sobre-marca hover:bg-marca-hover">
+        <Link to="/login" className="bg-azul px-4 py-2 text-center text-sm text-blanco hover:bg-morado">
           Iniciar sesión
         </Link>
       </>

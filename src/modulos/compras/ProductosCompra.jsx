@@ -33,11 +33,11 @@ export default function ProductosCompra({ lineas, proveedor, onCambiar }) {
     <div className="flex flex-col gap-3">
       {error && <Alerta>{error.message}</Alerta>}
       <BuscadorProductoCompra excluir={lineas.filter((l) => !l.variable).map((l) => l.item)} onElegir={agregar} />
-      {cargando && <p className="text-sm text-suave">Agregando...</p>}
+      {cargando && <p className="text-sm text-negro/55">Agregando...</p>}
       {lineas.length > 0 && (
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="text-left text-suave">
+            <thead className="text-left text-negro/55">
               <tr>
                 <th className="py-2 pr-3 font-medium">Producto</th>
                 <th className="py-2 pr-3 font-medium">Cantidad</th>
@@ -47,7 +47,7 @@ export default function ProductosCompra({ lineas, proveedor, onCambiar }) {
                 <th />
               </tr>
             </thead>
-            <tbody className="divide-y divide-borde">
+            <tbody className="divide-y divide-azul/10">
               {lineas.map((l, indice) => (
                 <FilaProductoCompra key={l.clave} linea={l} onCambiar={(linea) => cambiar(indice, linea)} onQuitar={() => onCambiar(lineas.filter((_, i) => i !== indice))} />
               ))}

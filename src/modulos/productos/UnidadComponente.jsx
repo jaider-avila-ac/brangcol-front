@@ -8,7 +8,7 @@ export default function UnidadComponente({ fila, editable, onCambiar }) {
   const datos = producto.data
 
   if (!datos || datos.unidades.length === 0 || !editable) {
-    return <span className="text-xs text-suave">{fila.unidad}</span>
+    return <span className="text-xs text-negro/55">{fila.unidad}</span>
   }
 
   function elegir(valor) {
@@ -25,7 +25,7 @@ export default function UnidadComponente({ fila, editable, onCambiar }) {
   }
 
   return (
-    <select value={fila.presentacion || ''} onChange={(e) => elegir(e.target.value)} className="border border-borde bg-superficie px-1 py-1 text-xs">
+    <select value={fila.presentacion || ''} onChange={(e) => elegir(e.target.value)} className="border border-azul/10 bg-blanco px-1 py-1 text-xs">
       <option value="">{datos.unidadSimbolo}</option>
       {datos.unidades.map((u) => (
         <option key={u.unidad} value={u.unidad}>

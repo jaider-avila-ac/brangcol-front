@@ -27,21 +27,21 @@ export default function MediosPago({ editable }) {
         </div>
       )}
       {editando && <FormularioMedio key={editando === 'nuevo' ? 'nuevo' : editando.codigo} medio={editando === 'nuevo' ? null : editando} onListo={() => setEditando(null)} />}
-      <div className="overflow-x-auto border border-borde bg-superficie">
+      <div className="overflow-x-auto border border-azul/10 bg-blanco">
         <table className="w-full text-sm">
-          <thead className="bg-superficie-alt text-left text-suave">
+          <thead className="bg-azul/5 text-left text-negro/55">
             <tr>
               <th className="px-3 py-2 font-medium">Nombre</th>
               <th className="hidden px-3 py-2 font-medium sm:table-cell">Tipo</th>
               <th className="px-3 py-2 font-medium">El dinero llega a</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-borde">
+          <tbody className="divide-y divide-azul/10">
             {medios.data.map((m) => (
-              <tr key={m.codigo} onClick={() => editable && setEditando(m)} className={(editable ? 'cursor-pointer hover:bg-superficie-alt ' : '') + (m.activo ? '' : 'text-suave')}>
+              <tr key={m.codigo} onClick={() => editable && setEditando(m)} className={(editable ? 'cursor-pointer hover:bg-azul/5 ' : '') + (m.activo ? '' : 'text-negro/55')}>
                 <td className="px-3 py-2">
                   <p className="font-medium">{m.nombre}</p>
-                  <p className="text-xs text-suave">
+                  <p className="text-xs text-negro/55">
                     {m.requiereReferencia ? 'Pide número de referencia' : 'Sin referencia'}
                     {!m.activo && ' · inactivo'}
                   </p>

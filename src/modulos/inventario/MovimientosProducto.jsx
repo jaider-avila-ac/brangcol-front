@@ -25,7 +25,7 @@ export default function MovimientosProducto({ item, unidad }) {
     queryFn: () => inventarioApi.kardex(item, filtro),
     placeholderData: keepPreviousData,
   })
-  const clase = 'border border-borde bg-superficie px-3 py-2 text-sm outline-none focus:border-marca'
+  const clase = 'border border-azul/10 bg-blanco px-3 py-2 text-sm outline-none focus:border-morado'
 
   return (
     <div className="flex flex-col gap-4">
@@ -50,7 +50,7 @@ export default function MovimientosProducto({ item, unidad }) {
         </label>
       </div>
 
-      {!bodega && tienePermiso(sesion, 'inventario:ajuste:gestionar') && <p className="text-xs text-suave">Elija una bodega para definir desde qué cantidad avisar que se está acabando.</p>}
+      {!bodega && tienePermiso(sesion, 'inventario:ajuste:gestionar') && <p className="text-xs text-negro/55">Elija una bodega para definir desde qué cantidad avisar que se está acabando.</p>}
       {bodega && tienePermiso(sesion, 'inventario:ajuste:gestionar') && <Minimo key={bodega} bodega={bodega} item={item} />}
 
       {movimientos.isError && <Alerta>{movimientos.error.message}</Alerta>}
@@ -58,9 +58,9 @@ export default function MovimientosProducto({ item, unidad }) {
         <Cargando />
       ) : (
         <div className="flex flex-col gap-3">
-          <div className="overflow-x-auto border border-borde bg-superficie">
+          <div className="overflow-x-auto border border-azul/10 bg-blanco">
             <table className="w-full text-sm">
-              <thead className="bg-superficie-alt text-left text-suave">
+              <thead className="bg-azul/5 text-left text-negro/55">
                 <tr>
                   <th className="px-3 py-2 font-medium">Fecha</th>
                   <th className="px-3 py-2 font-medium">Movimiento</th>
@@ -71,10 +71,10 @@ export default function MovimientosProducto({ item, unidad }) {
                   <th className="hidden px-3 py-2 text-right font-medium md:table-cell">Costo</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-borde">
+              <tbody className="divide-y divide-azul/10">
                 {movimientos.data.content.length === 0 && (
                   <tr>
-                    <td colSpan="7" className="px-3 py-8 text-center text-suave">
+                    <td colSpan="7" className="px-3 py-8 text-center text-negro/55">
                       Este producto todavía no tiene movimientos
                     </td>
                   </tr>
@@ -84,7 +84,7 @@ export default function MovimientosProducto({ item, unidad }) {
                     <td className="px-3 py-2 whitespace-nowrap">{fechaHora(m.fecha)}</td>
                     <td className="px-3 py-2">
                       <p>{m.tipoNombre}</p>
-                      <p className="text-xs text-suave">{m.documento}</p>
+                      <p className="text-xs text-negro/55">{m.documento}</p>
                     </td>
                     <td className="hidden px-3 py-2 lg:table-cell">{m.bodega}</td>
                     <td className="px-3 py-2 text-right">{m.entrada === null ? '' : cantidad(m.entrada)}</td>

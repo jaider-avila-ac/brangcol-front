@@ -14,7 +14,7 @@ import Seccion from '../ventas/Seccion'
 import { carteraApi } from './api'
 import { CONCEPTOS_CREDITO, CONCEPTOS_DEBITO } from './textos'
 
-const CLASE = 'border border-borde bg-superficie px-2 py-1.5 text-sm outline-none focus:border-marca'
+const CLASE = 'border border-azul/10 bg-blanco px-2 py-1.5 text-sm outline-none focus:border-morado'
 
 // Nota credito (baja lo que debe el cliente o devuelve productos) o debito (sube lo que debe)
 export default function FormularioNota() {
@@ -80,7 +80,7 @@ function Formulario({ venta, tipo, impuestos }) {
 
   return (
     <div className="flex max-w-4xl flex-col gap-4">
-      <Link to={'/ventas/' + venta.codigo} className="text-sm text-marca hover:underline">
+      <Link to={'/ventas/' + venta.codigo} className="text-sm text-morado hover:underline">
         <i className="bi bi-arrow-left" /> Volver a {venta.numero}
       </Link>
       <Alerta tipo="info">
@@ -111,7 +111,7 @@ function Formulario({ venta, tipo, impuestos }) {
       {porLineas ? (
         <Seccion titulo="¿Qué se devuelve o se anula?" ayuda="Escriba la cantidad de cada producto, en la misma unidad en que se vendió.">
           <table className="w-full text-sm">
-            <thead className="text-left text-xs text-suave">
+            <thead className="text-left text-xs text-negro/55">
               <tr>
                 <th className="pb-1 font-medium">Producto o servicio</th>
                 <th className="pb-1 text-right font-medium">Vendido</th>
@@ -119,12 +119,12 @@ function Formulario({ venta, tipo, impuestos }) {
                 <th className="pb-1 text-right font-medium">Cantidad</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-borde">
+            <tbody className="divide-y divide-azul/10">
               {venta.lineas.map((l) => (
                 <tr key={l.orden}>
                   <td className="py-2">{l.descripcion}</td>
                   <td className="py-2 text-right">
-                    {cantidad(l.cantidad)} <span className="text-xs text-suave">{l.unidad.toLowerCase()}</span>
+                    {cantidad(l.cantidad)} <span className="text-xs text-negro/55">{l.unidad.toLowerCase()}</span>
                   </td>
                   <td className="py-2 text-right">{pesos(l.total)}</td>
                   <td className="py-1.5 text-right">

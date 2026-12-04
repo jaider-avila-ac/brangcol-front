@@ -26,9 +26,9 @@ export default function Sedes({ puedeEditar }) {
       )}
       {editando && <FormularioSede sede={editando.nueva ? null : editando} onCerrar={() => setEditando(null)} />}
 
-      <div className="overflow-x-auto border border-borde bg-superficie">
+      <div className="overflow-x-auto border border-azul/10 bg-blanco">
         <table className="w-full text-sm">
-          <thead className="bg-superficie-alt text-left text-suave">
+          <thead className="bg-azul/5 text-left text-negro/55">
             <tr>
               <th className="px-3 py-2 font-medium">Nombre</th>
               <th className="px-3 py-2 font-medium">Dirección</th>
@@ -37,19 +37,19 @@ export default function Sedes({ puedeEditar }) {
               {puedeEditar && <th className="px-3 py-2" />}
             </tr>
           </thead>
-          <tbody className="divide-y divide-borde">
+          <tbody className="divide-y divide-azul/10">
             {sedes.data.map((sede) => (
               <tr key={sede.codigo}>
                 <td className="px-3 py-2">
                   {sede.nombre}
-                  {sede.esPrincipal && <span className="ml-2 bg-marca px-1.5 py-0.5 text-xs text-sobre-marca">Principal</span>}
+                  {sede.esPrincipal && <span className="ml-2 bg-azul px-1.5 py-0.5 text-xs text-blanco">Principal</span>}
                 </td>
                 <td className="px-3 py-2">{sede.direccion}</td>
                 <td className="px-3 py-2">{sede.municipio.nombre}</td>
                 <td className="px-3 py-2">{sede.activa ? 'Activa' : 'Inactiva'}</td>
                 {puedeEditar && (
                   <td className="px-3 py-2 text-right">
-                    <button type="button" onClick={() => setEditando(sede)} className="text-marca hover:underline">
+                    <button type="button" onClick={() => setEditando(sede)} className="text-morado hover:underline">
                       Editar
                     </button>
                   </td>

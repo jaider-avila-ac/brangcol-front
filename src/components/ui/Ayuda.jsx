@@ -18,7 +18,7 @@ export default function Ayuda({ tema }) {
           e.stopPropagation()
           setAbierta(true)
         }}
-        className="inline-flex items-center px-1 text-suave hover:text-marca"
+        className="inline-flex items-center px-1 text-negro/55 hover:text-morado"
         aria-label={'Ayuda: ' + ayuda.titulo}
         title="Ver ayuda"
       >
@@ -41,14 +41,14 @@ function PanelAyuda({ ayuda, onCerrar }) {
   }, [onCerrar])
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-black/30" onClick={onCerrar} role="dialog" aria-modal="true">
-      <aside className="flex h-full w-full max-w-sm flex-col border-l border-borde bg-superficie shadow-xl" onClick={(e) => e.stopPropagation()}>
-        <div className="flex items-center justify-between border-b border-borde px-4 py-3">
+    <div className="fixed inset-0 z-50 flex justify-end bg-azul/30" onClick={onCerrar} role="dialog" aria-modal="true">
+      <aside className="flex h-full w-full max-w-sm flex-col border-l border-azul/10 bg-blanco shadow-xl" onClick={(e) => e.stopPropagation()}>
+        <div className="flex items-center justify-between border-b border-azul/10 px-4 py-3">
           <p className="flex items-center gap-2 font-semibold">
-            <i className="bi bi-info-circle text-marca" />
+            <i className="bi bi-info-circle text-morado" />
             {ayuda.titulo}
           </p>
-          <button type="button" onClick={onCerrar} className="px-1 text-suave hover:text-texto" aria-label="Cerrar">
+          <button type="button" onClick={onCerrar} className="px-1 text-negro/55 hover:text-negro" aria-label="Cerrar">
             <i className="bi bi-x-lg" />
           </button>
         </div>

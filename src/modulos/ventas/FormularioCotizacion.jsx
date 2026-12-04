@@ -16,7 +16,7 @@ import Seccion from './Seccion'
 import SelectorVendedor from './SelectorVendedor'
 import TotalesVenta from './TotalesVenta'
 
-const CLASE = 'border border-borde bg-superficie px-3 py-2 text-sm outline-none focus:border-marca'
+const CLASE = 'border border-azul/10 bg-blanco px-3 py-2 text-sm outline-none focus:border-morado'
 
 // Nueva cotizacion o correccion de una ya emitida (la version anterior queda guardada)
 export default function FormularioCotizacion() {
@@ -95,7 +95,7 @@ function Formulario({ impuestos, anterior }) {
 
   return (
     <div className="flex max-w-5xl flex-col gap-4">
-      <Link to={anterior ? '/cotizaciones/' + anterior.codigo : '/cotizaciones'} className="text-sm text-marca hover:underline">
+      <Link to={anterior ? '/cotizaciones/' + anterior.codigo : '/cotizaciones'} className="text-sm text-morado hover:underline">
         <i className="bi bi-arrow-left" /> Volver
       </Link>
       {anterior && <Alerta tipo="info">Corrige la cotización {anterior.numero}. Conserva su número y la versión anterior queda guardada.</Alerta>}

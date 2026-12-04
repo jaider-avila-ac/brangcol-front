@@ -13,7 +13,7 @@ export default function LogoEmpresa({ puedeEditar }) {
   })
 
   return (
-    <section className="flex flex-col gap-2 border border-borde bg-superficie p-4">
+    <section className="flex flex-col gap-2 border border-azul/10 bg-blanco p-4">
       <p className="font-semibold">Logo</p>
       {subir.isError && <Alerta>{subir.error.message}</Alerta>}
       <SubirImagen

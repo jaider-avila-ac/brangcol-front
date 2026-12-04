@@ -43,24 +43,24 @@ function Formulario({ origenInicial }) {
 
   return (
     <div className="flex max-w-4xl flex-col gap-4">
-      <Link to="/inventario?ver=traslados" className="text-sm text-marca hover:underline">
+      <Link to="/inventario?ver=traslados" className="text-sm text-morado hover:underline">
         <i className="bi bi-arrow-left" /> Volver
       </Link>
-      <p className="text-sm text-suave">Los productos salen de la primera bodega ahora y entran a la segunda cuando alguien confirme que llegaron.</p>
+      <p className="text-sm text-negro/55">Los productos salen de la primera bodega ahora y entran a la segunda cuando alguien confirme que llegaron.</p>
       {guardar.isError && <Alerta>{guardar.error.message}</Alerta>}
 
-      <section className="grid grid-cols-1 gap-4 border border-borde bg-superficie p-4 md:grid-cols-2">
+      <section className="grid grid-cols-1 gap-4 border border-azul/10 bg-blanco p-4 md:grid-cols-2">
         <SelectorBodega id="origen" etiqueta="Sale de" valor={origen} onCambiar={(b) => { setOrigen(b); setLineas([]) }} />
         <SelectorBodega id="destino" etiqueta="Llega a" valor={destino} onCambiar={setDestino} excluir={origen} />
         <div className="flex flex-col gap-1 md:col-span-2">
           <label htmlFor="observacion" className="text-sm font-medium">
             Nota (opcional)
           </label>
-          <input id="observacion" value={observacion} onChange={(e) => setObservacion(e.target.value)} maxLength={300} className="border border-borde bg-superficie px-3 py-2 text-sm outline-none focus:border-marca" />
+          <input id="observacion" value={observacion} onChange={(e) => setObservacion(e.target.value)} maxLength={300} className="border border-azul/10 bg-blanco px-3 py-2 text-sm outline-none focus:border-morado" />
         </div>
       </section>
 
-      <section className="border border-borde bg-superficie p-4">
+      <section className="border border-azul/10 bg-blanco p-4">
         <LineasInventario lineas={lineas} onCambiar={setLineas} bodega={origen} sentidoFijo="SALIDA" />
       </section>
 

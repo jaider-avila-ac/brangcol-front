@@ -26,7 +26,7 @@ export default function CategoriasMarcas() {
   return (
     <div className="flex flex-col gap-4">
       <Titulo>Ordene sus productos por categoría y marca</Titulo>
-      <Link to="/productos" className="text-sm text-marca hover:underline">
+      <Link to="/productos" className="text-sm text-morado hover:underline">
         <i className="bi bi-arrow-left" /> Volver a productos
       </Link>
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">

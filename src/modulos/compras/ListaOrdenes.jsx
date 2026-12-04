@@ -28,19 +28,19 @@ export default function ListaOrdenes() {
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center gap-3">
         <div className="relative min-w-64 flex-1">
-          <i className="bi bi-search absolute top-1/2 left-3 -translate-y-1/2 text-suave" />
-          <input value={texto} onChange={(e) => { setTexto(e.target.value); setPagina(0) }} placeholder="Buscar por número o proveedor" className="w-full border border-borde bg-superficie py-2 pr-3 pl-9 text-sm outline-none focus:border-marca" />
+          <i className="bi bi-search absolute top-1/2 left-3 -translate-y-1/2 text-negro/55" />
+          <input value={texto} onChange={(e) => { setTexto(e.target.value); setPagina(0) }} placeholder="Buscar por número o proveedor" className="w-full border border-azul/10 bg-blanco py-2 pr-3 pl-9 text-sm outline-none focus:border-morado" />
         </div>
         <label className="flex items-center gap-2 text-sm">
-          <input type="checkbox" checked={soloPendientes} onChange={(e) => { setSoloPendientes(e.target.checked); setPagina(0) }} className="accent-marca" />
+          <input type="checkbox" checked={soloPendientes} onChange={(e) => { setSoloPendientes(e.target.checked); setPagina(0) }} className="accent-morado" />
           Solo las que faltan por comprar
         </label>
         {tienePermiso(sesion, 'compras:compra:gestionar') && (
           <>
-          <button type="button" onClick={() => navegar('/compras/ordenes/nueva')} className="inline-flex items-center gap-2 bg-marca px-4 py-2 text-sm font-medium text-sobre-marca hover:bg-marca-hover">
+          <button type="button" onClick={() => navegar('/compras/ordenes/nueva')} className="inline-flex items-center gap-2 bg-azul px-4 py-2 text-sm font-medium text-blanco hover:bg-morado">
             <i className="bi bi-plus-lg" /> Nueva orden
           </button>
-          <button type="button" onClick={() => navegar('/compras/ordenes/nueva?tipo=REPOSICION')} className="inline-flex items-center gap-2 border border-borde bg-superficie px-4 py-2 text-sm font-medium hover:bg-superficie-alt">
+          <button type="button" onClick={() => navegar('/compras/ordenes/nueva?tipo=REPOSICION')} className="inline-flex items-center gap-2 border border-azul/10 bg-blanco px-4 py-2 text-sm font-medium hover:bg-azul/5">
             <i className="bi bi-arrow-repeat" /> Reposición
           </button>
           </>
@@ -50,9 +50,9 @@ export default function ListaOrdenes() {
       {ordenes.isError && <Alerta>{ordenes.error.message}</Alerta>}
       {ordenes.data && (
         <>
-          <div className="overflow-x-auto border border-borde bg-superficie">
+          <div className="overflow-x-auto border border-azul/10 bg-blanco">
             <table className="w-full text-sm">
-              <thead className="bg-superficie-alt text-left text-suave">
+              <thead className="bg-azul/5 text-left text-negro/55">
                 <tr>
                   <th className="px-3 py-2 font-medium">Orden</th>
                   <th className="px-3 py-2 font-medium">Proveedor</th>
@@ -62,20 +62,20 @@ export default function ListaOrdenes() {
                   <th className="px-3 py-2 text-right font-medium">Total</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-borde">
+              <tbody className="divide-y divide-azul/10">
                 {ordenes.data.content.length === 0 && (
                   <tr>
-                    <td colSpan={6} className="px-3 py-6 text-center text-suave">
+                    <td colSpan={6} className="px-3 py-6 text-center text-negro/55">
                       No hay órdenes de compra
                     </td>
                   </tr>
                 )}
                 {ordenes.data.content.map((o) => (
-                  <tr key={o.codigo} onClick={() => navegar('/compras/ordenes/' + o.codigo)} className={'cursor-pointer hover:bg-superficie-alt ' + (o.estado === 'ANULADA' ? 'text-suave' : '')}>
+                  <tr key={o.codigo} onClick={() => navegar('/compras/ordenes/' + o.codigo)} className={'cursor-pointer hover:bg-azul/5 ' + (o.estado === 'ANULADA' ? 'text-negro/55' : '')}>
                     <td className="px-3 py-2 font-medium">{o.numero}</td>
                     <td className="px-3 py-2">
-                      {o.proveedor || <span className="text-suave">Sin proveedor</span>}
-                      {o.tipo === 'REPOSICION' && <span className="block text-xs text-suave">Reposición</span>}
+                      {o.proveedor || <span className="text-negro/55">Sin proveedor</span>}
+                      {o.tipo === 'REPOSICION' && <span className="block text-xs text-negro/55">Reposición</span>}
                     </td>
                     <td className="hidden px-3 py-2 md:table-cell">{fecha(o.fecha)}</td>
                     <td className="hidden px-3 py-2 md:table-cell">{o.entrega ? fecha(o.entrega) : '—'}</td>

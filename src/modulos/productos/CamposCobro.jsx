@@ -2,7 +2,7 @@ import CampoDinero from '../../components/ui/CampoDinero'
 import Ayuda from '../../components/ui/Ayuda'
 import { pesos } from '../../config/formato'
 
-const CAMPO = 'border border-borde bg-superficie px-2 py-1.5 text-sm outline-none focus:border-marca'
+const CAMPO = 'border border-azul/10 bg-blanco px-2 py-1.5 text-sm outline-none focus:border-morado'
 
 // Solo lo que se mide en largo o area se puede cobrar por medida (ancho x largo)
 const MEDIBLES = ['LONGITUD', 'AREA']
@@ -34,8 +34,8 @@ function CostoCm2({ unidad, costoUnidad, anchoFijo, valor }) {
   const texto = costo.toLocaleString('es-CO', { maximumFractionDigits: 3 })
   return (
     <p className="text-sm">
-      Costo del cm²: <span className="font-semibold">$ {texto}</span> <span className="text-xs text-suave">({detalle})</span>
-      {valor > 0 && <span className="block text-xs text-suave">Se vende a {(valor / costo).toLocaleString('es-CO', { maximumFractionDigits: 1 })} veces el costo</span>}
+      Costo del cm²: <span className="font-semibold">$ {texto}</span> <span className="text-xs text-negro/55">({detalle})</span>
+      {valor > 0 && <span className="block text-xs text-negro/55">Se vende a {(valor / costo).toLocaleString('es-CO', { maximumFractionDigits: 1 })} veces el costo</span>}
     </p>
   )
 }
@@ -51,7 +51,7 @@ export default function CamposCobro({ datos, onCambiar, unidad, unidadNombre, ma
   return (
     <div className="flex flex-col gap-4">
       {medible && (
-        <section className="flex flex-col gap-3 border border-borde bg-superficie p-4">
+        <section className="flex flex-col gap-3 border border-azul/10 bg-blanco p-4">
           <p className="flex items-center font-semibold">
             ¿Cómo se cobra? <Ayuda tema="cobroMedida" />
           </p>
@@ -62,10 +62,10 @@ export default function CamposCobro({ datos, onCambiar, unidad, unidadNombre, ma
                 type="button"
                 disabled={!editable}
                 onClick={() => cambiar({ formaCobro: f.valor })}
-                className={'flex flex-col gap-1 border p-3 text-left ' + (datos.formaCobro === f.valor ? 'border-marca' : 'border-borde hover:bg-superficie-alt')}
+                className={'flex flex-col gap-1 border p-3 text-left ' + (datos.formaCobro === f.valor ? 'border-morado' : 'border-azul/10 hover:bg-azul/5')}
               >
                 <span className="text-sm font-medium">{f.texto}</span>
-                <span className="text-xs text-suave">{f.ayuda}</span>
+                <span className="text-xs text-negro/55">{f.ayuda}</span>
               </button>
             ))}
           </div>
@@ -73,16 +73,16 @@ export default function CamposCobro({ datos, onCambiar, unidad, unidadNombre, ma
       )}
 
       {medible && datos.formaCobro === 'AREA' && (
-        <section className="flex flex-col gap-4 border border-borde bg-superficie p-4">
+        <section className="flex flex-col gap-4 border border-azul/10 bg-blanco p-4">
           <label className="flex max-w-xs flex-col gap-1 text-sm font-medium">
             Valor del cm²
             <CampoDinero value={datos.valorCm2} onChange={(e) => cambiar({ valorCm2: e.target.value })} disabled={!editable} placeholder="Ej. 2" className={CAMPO} />
-            <span className="text-xs font-normal text-suave">Se puede cambiar al cotizar</span>
+            <span className="text-xs font-normal text-negro/55">Se puede cambiar al cotizar</span>
           </label>
           <label className="flex max-w-xs flex-col gap-1 text-sm font-medium">
             Valor mínimo del cm² (opcional)
             <CampoDinero value={datos.valorCm2Minimo} onChange={(e) => cambiar({ valorCm2Minimo: e.target.value })} disabled={!editable} placeholder="Sin mínimo" className={CAMPO} />
-            <span className="text-xs font-normal text-suave">Por debajo solo vende quien tiene permiso</span>
+            <span className="text-xs font-normal text-negro/55">Por debajo solo vende quien tiene permiso</span>
           </label>
           <CostoCm2 unidad={unidad} costoUnidad={costoUnidad} anchoFijo={Number(datos.anchoFijo)} valor={Number(datos.valorCm2)} />
 
@@ -101,21 +101,21 @@ export default function CamposCobro({ datos, onCambiar, unidad, unidadNombre, ma
                 placeholder="Opcional. Ej. 120"
                 className={CAMPO}
               />
-              <span className="text-xs font-normal text-suave">Rollo, lámina o tela: se cobra todo el ancho y al vender se pide el largo.</span>
+              <span className="text-xs font-normal text-negro/55">Rollo, lámina o tela: se cobra todo el ancho y al vender se pide el largo.</span>
             </label>
           ) : (
-            <p className="flex items-center text-xs text-suave">
+            <p className="flex items-center text-xs text-negro/55">
               ¿Se cobra a un ancho fijo? El producto debe medirse en metros de largo. <Ayuda tema="anchoFijo" />
             </p>
           )}
 
           <div className="flex flex-col gap-1">
             <label className="flex items-center gap-2 text-sm">
-              <input type="checkbox" checked={datos.usaFactores} onChange={(e) => cambiar({ usaFactores: e.target.checked })} disabled={!editable} className="accent-marca" />
+              <input type="checkbox" checked={datos.usaFactores} onChange={(e) => cambiar({ usaFactores: e.target.checked })} disabled={!editable} className="accent-morado" />
               Usar factores de precio <Ayuda tema="factoresPrecio" />
             </label>
             {datos.usaFactores && (
-              <label className="flex max-w-xs flex-col gap-1 pl-6 text-xs text-suave">
+              <label className="flex max-w-xs flex-col gap-1 pl-6 text-xs text-negro/55">
                 <input value={datos.factoresPrecio} onChange={(e) => cambiar({ factoresPrecio: e.target.value })} disabled={!editable} placeholder="2, 3, 4" className={CAMPO} />
                 Separados por coma. Al cotizar se ofrece la base por cada uno.
               </label>

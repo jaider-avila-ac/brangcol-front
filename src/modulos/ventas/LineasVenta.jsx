@@ -44,18 +44,18 @@ const LineasVenta = forwardRef(function LineasVenta({ lineas, impuestos, onCambi
           <div className="flex-1">
             <BuscadorProductoVenta ref={referencia} onElegir={agregar} />
           </div>
-          <button type="button" onClick={() => onCambiar([...lineas, lineaLibre()])} className="flex items-center justify-center gap-2 border border-borde bg-superficie px-3 py-2 text-sm hover:bg-superficie-alt">
+          <button type="button" onClick={() => onCambiar([...lineas, lineaLibre()])} className="flex items-center justify-center gap-2 border border-azul/10 bg-blanco px-3 py-2 text-sm hover:bg-azul/5">
             <i className="bi bi-plus-lg" /> Otro servicio
           </button>
         </div>
       )}
       {error && <Alerta>{error.message}</Alerta>}
       {lineas.length === 0 ? (
-        <p className="py-6 text-center text-sm text-suave">Todavía no hay productos</p>
+        <p className="py-6 text-center text-sm text-negro/55">Todavía no hay productos</p>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="text-left text-xs text-suave">
+            <thead className="text-left text-xs text-negro/55">
               <tr>
                 <th className="pb-1 font-medium">Producto o servicio</th>
                 <th className="pb-1 font-medium">Cantidad</th>
@@ -65,7 +65,7 @@ const LineasVenta = forwardRef(function LineasVenta({ lineas, impuestos, onCambi
                 <th />
               </tr>
             </thead>
-            <tbody className="divide-y divide-borde">
+            <tbody className="divide-y divide-azul/10">
               {lineas.map((l) => (
                 <FilaVenta key={l.clave} linea={l} impuestos={impuestos} onCambiar={cambiar} onQuitar={() => quitar(l.clave)} />
               ))}

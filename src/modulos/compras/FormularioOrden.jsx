@@ -15,14 +15,14 @@ import { nuevaLinea } from './lineaCompra'
 import ProductosCompra from './ProductosCompra'
 import TotalesCompra from './TotalesCompra'
 
-const CLASE = 'border border-borde bg-superficie px-3 py-2 text-sm outline-none focus:border-marca'
+const CLASE = 'border border-azul/10 bg-blanco px-3 py-2 text-sm outline-none focus:border-morado'
 
 function Seccion({ titulo, ayuda, children }) {
   return (
-    <section className="flex flex-col gap-3 border border-borde bg-superficie p-4">
+    <section className="flex flex-col gap-3 border border-azul/10 bg-blanco p-4">
       <div>
         <p className="font-semibold">{titulo}</p>
-        {ayuda && <p className="text-xs text-suave">{ayuda}</p>}
+        {ayuda && <p className="text-xs text-negro/55">{ayuda}</p>}
       </div>
       {children}
     </section>
@@ -108,7 +108,7 @@ function Formulario({ impuestos, anterior }) {
 
   return (
     <div className="flex max-w-5xl flex-col gap-4">
-      <Link to={anterior ? '/compras/ordenes/' + anterior.codigo : '/compras?ver=ordenes'} className="text-sm text-marca hover:underline">
+      <Link to={anterior ? '/compras/ordenes/' + anterior.codigo : '/compras?ver=ordenes'} className="text-sm text-morado hover:underline">
         <i className="bi bi-arrow-left" /> Volver
       </Link>
       {anterior && <Alerta tipo="info">Corrige la orden {anterior.numero}. Conserva su número.</Alerta>}
@@ -117,19 +117,19 @@ function Formulario({ impuestos, anterior }) {
 
       <Seccion titulo="Proveedor">
         {proveedor ? (
-          <div className="flex items-center justify-between gap-3 border border-borde px-3 py-2">
+          <div className="flex items-center justify-between gap-3 border border-azul/10 px-3 py-2">
             <div>
               <p className="text-sm font-medium">{proveedor.nombre}</p>
-              {proveedor.documento && <p className="text-xs text-suave">{proveedor.documento}</p>}
+              {proveedor.documento && <p className="text-xs text-negro/55">{proveedor.documento}</p>}
             </div>
-            <button type="button" onClick={() => setProveedor(null)} className="text-xs text-marca hover:underline">
+            <button type="button" onClick={() => setProveedor(null)} className="text-xs text-morado hover:underline">
               Quitar
             </button>
           </div>
         ) : (
           <div className="flex flex-col gap-1">
             <BuscadorProveedor excluir={[]} onElegir={setProveedor} />
-            <p className="text-xs text-suave">Opcional: se puede elegir al comprar</p>
+            <p className="text-xs text-negro/55">Opcional: se puede elegir al comprar</p>
           </div>
         )}
       </Seccion>

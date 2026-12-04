@@ -13,7 +13,7 @@ export default function CondicionesProveedor({ register, editable }) {
   const opcionesBanco = (bancos.data || []).map((banco) => ({ valor: banco, texto: banco }))
 
   return (
-    <div className="border-t border-borde pt-4">
+    <div className="border-t border-azul/10 pt-4">
       <p className="mb-3 text-sm font-semibold">Como proveedor</p>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
         <Campo id="proveedor-plazo" etiqueta="Plazo que nos da (días)" type="number" min="0" max="365" disabled={!editable} registro={register('proveedor.plazoDias')} />

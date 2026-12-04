@@ -27,14 +27,14 @@ export default function TablaReceta({ filas, onCambiar, editable, excluir, rinde
       {editable && (
         <label className="flex flex-wrap items-center gap-2 text-sm">
           Las cantidades de abajo son para
-          <input type="number" min="1" step="1" value={rinde} onChange={(e) => onRinde(e.target.value)} className="w-24 border border-borde bg-superficie px-2 py-1" />
+          <input type="number" min="1" step="1" value={rinde} onChange={(e) => onRinde(e.target.value)} className="w-24 border border-azul/10 bg-blanco px-2 py-1" />
           unidades
-          <span className="text-xs text-suave">(ej. 100 hojas para 100 sobres)</span>
+          <span className="text-xs text-negro/55">(ej. 100 hojas para 100 sobres)</span>
         </label>
       )}
       {filas.length > 0 && (
         <table className="w-full text-sm">
-          <thead className="text-left text-suave">
+          <thead className="text-left text-negro/55">
             <tr>
               <th className="py-1 font-medium">Lleva</th>
               <th className="w-48 py-1 font-medium">Cantidad</th>
@@ -47,23 +47,23 @@ export default function TablaReceta({ filas, onCambiar, editable, excluir, rinde
               <th className="w-8" />
             </tr>
           </thead>
-          <tbody className="divide-y divide-borde">
+          <tbody className="divide-y divide-azul/10">
             {filas.map((f, indice) => (
               <tr key={f.item}>
                 <td className="py-1.5">{f.nombre}</td>
                 <td className="py-1.5">
                   <div className="flex items-center gap-1">
-                    <input type="number" step="any" min="0" disabled={!editable} value={f.cantidad} onChange={(e) => cambiar(indice, 'cantidad', e.target.value)} className="w-20 border border-borde bg-superficie px-2 py-1" />
+                    <input type="number" step="any" min="0" disabled={!editable} value={f.cantidad} onChange={(e) => cambiar(indice, 'cantidad', e.target.value)} className="w-20 border border-azul/10 bg-blanco px-2 py-1" />
                     <UnidadComponente fila={f} editable={editable} onCambiar={(cambios) => onCambiar(filas.map((fila, i) => (i === indice ? { ...fila, ...cambios } : fila)))} />
                   </div>
                 </td>
                 <td className="py-1.5">
-                  <input type="number" step="any" min="0" max="100" disabled={!editable} value={f.merma} onChange={(e) => cambiar(indice, 'merma', e.target.value)} className="w-16 border border-borde bg-superficie px-2 py-1" />
+                  <input type="number" step="any" min="0" max="100" disabled={!editable} value={f.merma} onChange={(e) => cambiar(indice, 'merma', e.target.value)} className="w-16 border border-azul/10 bg-blanco px-2 py-1" />
                 </td>
                 <td className="hidden py-1.5 text-right sm:table-cell">{pesos(costoFila(f))}</td>
                 <td className="py-1.5 text-right">
                   {editable && (
-                    <button type="button" onClick={() => onCambiar(filas.filter((_, i) => i !== indice))} className="text-suave hover:text-texto" aria-label="Quitar">
+                    <button type="button" onClick={() => onCambiar(filas.filter((_, i) => i !== indice))} className="text-negro/55 hover:text-negro" aria-label="Quitar">
                       <i className="bi bi-trash" />
                     </button>
                   )}

@@ -12,11 +12,11 @@ export default function TableroProducto({ producto, secciones, activa, onElegir 
 
   return (
     <div className="flex flex-col gap-6">
-      <section className="border border-borde bg-superficie">
+      <section className="border border-azul/10 bg-blanco">
         <div className="flex flex-wrap items-center justify-between gap-4 px-5 pt-5 pb-4">
           <div>
             {bloqueos.length === 0 ? (
-              <p className="flex items-center gap-2 font-medium text-marca">
+              <p className="flex items-center gap-2 font-medium text-morado">
                 <i className="ph-fill ph-check-circle text-xl" /> Ya se puede {uso}
               </p>
             ) : (
@@ -24,7 +24,7 @@ export default function TableroProducto({ producto, secciones, activa, onElegir 
                 <i className="ph-light ph-warning-circle text-xl" /> Todavía no se puede {uso}
               </p>
             )}
-            <p className="mt-1 text-sm text-suave">
+            <p className="mt-1 text-sm text-negro/55">
               Lo principal: {listas} de {necesarias.length} completos
             </p>
           </div>
@@ -34,9 +34,9 @@ export default function TableroProducto({ producto, secciones, activa, onElegir 
                 <p className="text-sm">
                   {siguiente.bloquea ? 'Falta' : 'Recomendado'}: <span className="font-semibold">{siguiente.texto}</span>
                 </p>
-                <p className="text-xs text-suave">Mientras falte: {siguiente.efecto}</p>
+                <p className="text-xs text-negro/55">Mientras falte: {siguiente.efecto}</p>
               </div>
-              <button type="button" onClick={() => onElegir(siguiente.id)} className="flex items-center gap-2 bg-marca px-4 py-2 text-sm text-sobre-marca hover:bg-marca-hover">
+              <button type="button" onClick={() => onElegir(siguiente.id)} className="flex items-center gap-2 bg-azul px-4 py-2 text-sm text-blanco hover:bg-morado">
                 Completar <i className="ph-light ph-arrow-right" />
               </button>
             </div>
@@ -44,7 +44,7 @@ export default function TableroProducto({ producto, secciones, activa, onElegir 
         </div>
         <div className="flex gap-1 px-5 pb-5">
           {necesarias.map((s) => (
-            <span key={s.id} title={s.texto} className={'h-1 flex-1 ' + (s.completo ? 'bg-marca' : 'bg-borde')} />
+            <span key={s.id} title={s.texto} className={'h-1 flex-1 ' + (s.completo ? 'bg-azul' : 'bg-azul/10')} />
           ))}
         </div>
       </section>
@@ -70,7 +70,7 @@ export default function TableroProducto({ producto, secciones, activa, onElegir 
       {historial.length > 0 && (
         <div className="flex flex-wrap gap-5 text-sm">
           {historial.map((s) => (
-            <button key={s.id} type="button" onClick={() => elegir(s.id)} className={'flex items-center gap-2 hover:text-marca ' + (activa === s.id ? 'text-marca' : 'text-suave')}>
+            <button key={s.id} type="button" onClick={() => elegir(s.id)} className={'flex items-center gap-2 hover:text-morado ' + (activa === s.id ? 'text-morado' : 'text-negro/55')}>
               <i className={'ph-light text-lg ' + s.icono} /> {s.texto}
             </button>
           ))}
@@ -83,7 +83,7 @@ export default function TableroProducto({ producto, secciones, activa, onElegir 
 function Grupo({ titulo, ayuda, children }) {
   return (
     <section className="flex flex-col gap-3">
-      <p className="text-xs tracking-wider text-suave uppercase">
+      <p className="text-xs tracking-wider text-negro/55 uppercase">
         {titulo}
         {ayuda && <span className="ml-2 tracking-normal normal-case">· {ayuda}</span>}
       </p>
@@ -100,17 +100,17 @@ function Tarjeta({ seccion, activa, onElegir, compacta }) {
       type="button"
       onClick={() => onElegir(s.id)}
       className={
-        'group flex items-start gap-3 border-t-2 border-r border-b border-l bg-superficie text-left transition-colors ' +
+        'group flex items-start gap-3 border-t-2 border-r border-b border-l bg-blanco text-left transition-colors ' +
         (compacta ? 'p-3 ' : 'p-4 ') +
-        (activa ? 'border-t-marca border-r-borde border-b-borde border-l-borde' : 'border-t-transparent border-r-borde border-b-borde border-l-borde hover:border-t-marca')
+        (activa ? 'border-t-morado border-r-azul/10 border-b-azul/10 border-l-azul/10' : 'border-t-transparent border-r-azul/10 border-b-azul/10 border-l-azul/10 hover:border-t-morado')
       }
     >
-      <i className={'ph-light shrink-0 ' + s.icono + (compacta ? ' text-xl ' : ' text-2xl ') + (s.completo ? 'text-marca' : 'text-suave')} />
+      <i className={'ph-light shrink-0 ' + s.icono + (compacta ? ' text-xl ' : ' text-2xl ') + (s.completo ? 'text-morado' : 'text-negro/55')} />
       <span className="flex min-w-0 flex-1 flex-col">
         <span className={compacta ? 'text-sm' : 'font-medium'}>{s.texto}</span>
-        <span className={'truncate text-xs ' + (!s.completo && s.bloquea ? 'text-marca' : 'text-suave')}>{!s.completo && s.bloquea ? 'Falta · ' + s.efecto.toLowerCase() : s.detalle}</span>
+        <span className={'truncate text-xs ' + (!s.completo && s.bloquea ? 'text-morado' : 'text-negro/55')}>{!s.completo && s.bloquea ? 'Falta · ' + s.efecto.toLowerCase() : s.detalle}</span>
       </span>
-      <i className={'shrink-0 ' + (s.completo ? 'ph-fill ph-check-circle text-lg text-marca' : 'ph-light ph-circle text-lg text-borde group-hover:text-suave')} />
+      <i className={'shrink-0 ' + (s.completo ? 'ph-fill ph-check-circle text-lg text-morado' : 'ph-light ph-circle text-lg text-azul/25 group-hover:text-morado')} />
     </button>
   )
 }

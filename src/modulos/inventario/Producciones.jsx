@@ -30,15 +30,15 @@ export default function Producciones() {
     <div className="flex flex-col gap-3">
       {produce && (
         <div className="flex justify-end">
-          <Link to="/inventario/produccion/nueva" className="flex items-center gap-2 bg-marca px-3 py-2 text-sm text-sobre-marca hover:bg-marca-hover">
+          <Link to="/inventario/produccion/nueva" className="flex items-center gap-2 bg-azul px-3 py-2 text-sm text-blanco hover:bg-morado">
             <i className="bi bi-plus-lg" />
             Producir
           </Link>
         </div>
       )}
-      <div className="overflow-x-auto border border-borde bg-superficie">
+      <div className="overflow-x-auto border border-azul/10 bg-blanco">
         <table className="w-full text-sm">
-          <thead className="bg-superficie-alt text-left text-suave">
+          <thead className="bg-azul/5 text-left text-negro/55">
             <tr>
               <th className="px-3 py-2 font-medium">Número</th>
               <th className="px-3 py-2 font-medium">Producto</th>
@@ -46,16 +46,16 @@ export default function Producciones() {
               <th className="hidden px-3 py-2 font-medium sm:table-cell">Fecha</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-borde">
+          <tbody className="divide-y divide-azul/10">
             {producciones.data.content.length === 0 && (
               <tr>
-                <td colSpan="4" className="px-3 py-8 text-center text-suave">
+                <td colSpan="4" className="px-3 py-8 text-center text-negro/55">
                   Todavía no se ha producido nada
                 </td>
               </tr>
             )}
             {producciones.data.content.map((p) => (
-              <tr key={p.codigo} onClick={() => navegar('/inventario/produccion/' + p.codigo)} className={'cursor-pointer hover:bg-superficie-alt ' + (p.estado === 'ANULADA' ? 'text-suave line-through' : '')}>
+              <tr key={p.codigo} onClick={() => navegar('/inventario/produccion/' + p.codigo)} className={'cursor-pointer hover:bg-azul/5 ' + (p.estado === 'ANULADA' ? 'text-negro/55 line-through' : '')}>
                 <td className="px-3 py-2 font-medium whitespace-nowrap">{p.numero}</td>
                 <td className="px-3 py-2">
                   {p.nombre}

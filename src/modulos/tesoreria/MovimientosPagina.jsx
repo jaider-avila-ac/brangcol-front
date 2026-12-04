@@ -15,7 +15,7 @@ import VentanaMovimiento from './VentanaMovimiento'
 import { hoy } from '../ventas/textos'
 
 const TIPO = { INGRESO: 'Otro ingreso', GASTO: 'Gasto', TRASLADO: 'Traslado' }
-const CLASE = 'border border-borde bg-superficie px-3 py-2 text-sm outline-none focus:border-marca'
+const CLASE = 'border border-azul/10 bg-blanco px-3 py-2 text-sm outline-none focus:border-morado'
 
 // Gastos, otros ingresos y traslados entre cajas y bancos
 export default function MovimientosPagina() {
@@ -73,7 +73,7 @@ export default function MovimientosPagina() {
 
       <div className="flex flex-wrap items-end gap-3">
         <div className="relative min-w-64 flex-1">
-          <i className="bi bi-search absolute top-1/2 left-3 -translate-y-1/2 text-suave" />
+          <i className="bi bi-search absolute top-1/2 left-3 -translate-y-1/2 text-negro/55" />
           <input value={filtro.texto} onChange={(e) => cambiar('texto', e.target.value)} placeholder="Buscar por número, concepto, descripción o tercero" className={CLASE + ' w-full pl-9'} />
         </div>
         <select value={filtro.tipo} onChange={(e) => cambiar('tipo', e.target.value)} className={CLASE}>
@@ -82,11 +82,11 @@ export default function MovimientosPagina() {
           <option value="INGRESO">Otros ingresos</option>
           <option value="TRASLADO">Traslados</option>
         </select>
-        <label className="flex flex-col gap-1 text-xs text-suave">
+        <label className="flex flex-col gap-1 text-xs text-negro/55">
           Desde
           <input type="date" value={filtro.desde} onChange={(e) => cambiar('desde', e.target.value)} className={CLASE} />
         </label>
-        <label className="flex flex-col gap-1 text-xs text-suave">
+        <label className="flex flex-col gap-1 text-xs text-negro/55">
           Hasta
           <input type="date" value={filtro.hasta} onChange={(e) => cambiar('hasta', e.target.value)} className={CLASE} />
         </label>
@@ -96,9 +96,9 @@ export default function MovimientosPagina() {
       {movimientos.isError && <Alerta>{movimientos.error.message}</Alerta>}
       {movimientos.data && (
         <>
-          <div className="overflow-x-auto border border-borde bg-superficie">
+          <div className="overflow-x-auto border border-azul/10 bg-blanco">
             <table className="w-full text-sm">
-              <thead className="bg-superficie-alt text-left text-suave">
+              <thead className="bg-azul/5 text-left text-negro/55">
                 <tr>
                   <th className="px-3 py-2 font-medium">Número</th>
                   <th className="px-3 py-2 font-medium">Concepto</th>
@@ -108,23 +108,23 @@ export default function MovimientosPagina() {
                   <th className="px-3 py-2" />
                 </tr>
               </thead>
-              <tbody className="divide-y divide-borde">
+              <tbody className="divide-y divide-azul/10">
                 {movimientos.data.content.length === 0 && (
                   <tr>
-                    <td colSpan={6} className="px-3 py-6 text-center text-suave">
+                    <td colSpan={6} className="px-3 py-6 text-center text-negro/55">
                       No hay movimientos
                     </td>
                   </tr>
                 )}
                 {movimientos.data.content.map((m) => (
-                  <tr key={m.tipo + m.codigo} className={m.estado === 'ANULADO' ? 'text-suave' : ''}>
+                  <tr key={m.tipo + m.codigo} className={m.estado === 'ANULADO' ? 'text-negro/55' : ''}>
                     <td className="px-3 py-2">
                       <p className="font-medium">{m.numero}</p>
-                      <p className="text-xs text-suave">{TIPO[m.tipo]}</p>
+                      <p className="text-xs text-negro/55">{TIPO[m.tipo]}</p>
                     </td>
                     <td className="px-3 py-2">
                       <p>{m.tipo === 'TRASLADO' ? m.cuenta : m.concepto}</p>
-                      <p className="text-xs text-suave">
+                      <p className="text-xs text-negro/55">
                         {[m.descripcion, m.tercero].filter(Boolean).join(' · ')}
                         {m.estado === 'ANULADO' && ' · Anulado: ' + (m.motivoAnulacion || '')}
                       </p>
@@ -137,7 +137,7 @@ export default function MovimientosPagina() {
                     </td>
                     <td className="px-3 py-2 text-right">
                       {m.estado === 'ACTIVO' && tienePermiso(sesion, m.tipo === 'GASTO' ? 'tesoreria:egreso:gestionar' : m.tipo === 'INGRESO' ? 'tesoreria:ingreso:gestionar' : 'tesoreria:traslado:gestionar') && (
-                        <button type="button" onClick={() => setAnulando(m)} className="text-xs text-marca hover:underline">
+                        <button type="button" onClick={() => setAnulando(m)} className="text-xs text-morado hover:underline">
                           Anular
                         </button>
                       )}

@@ -11,7 +11,7 @@ export default function ResultadoCierre({ turno }) {
     mensaje = 'Faltan ' + pesos(-diferencia)
   }
   return (
-    <section className="flex flex-col gap-3 border border-borde bg-superficie p-4">
+    <section className="flex flex-col gap-3 border border-azul/10 bg-blanco p-4">
       <p className="text-lg font-semibold">
         <i className={'bi mr-2 ' + (diferencia === 0 ? 'bi-check-circle' : 'bi-exclamation-circle')} />
         {mensaje}
@@ -28,7 +28,7 @@ export default function ResultadoCierre({ turno }) {
 function Cifra({ etiqueta, valor }) {
   return (
     <div>
-      <p className="text-xs text-suave">{etiqueta}</p>
+      <p className="text-xs text-negro/55">{etiqueta}</p>
       <p className="font-semibold">{valor}</p>
     </div>
   )

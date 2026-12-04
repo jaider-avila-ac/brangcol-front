@@ -1,4 +1,5 @@
 import { RUTA_API } from '../../api/cliente'
+import Logo, { Isotipo } from '../marca/Logo'
 import { menu } from '../../config/menu'
 import { tienePermiso, useSesion } from '../../modulos/auth/useSesion'
 import GrupoContraido from './GrupoContraido'
@@ -28,25 +29,28 @@ export default function MenuLateral({ contraido, abiertoMovil, onCerrarMovil }) 
       {abiertoMovil && <button type="button" aria-label="Cerrar menú" className="fixed inset-0 z-30 md:hidden" onClick={onCerrarMovil} />}
       <aside
         className={
-          'fixed inset-y-0 left-0 z-40 flex w-64 shrink-0 flex-col bg-lateral text-sobre-lateral shadow-xl transition-all duration-200 ' +
-          'md:static md:translate-x-0 md:shadow-none ' +
-          ancho +
-          ' ' +
-          posicion
+          'fixed inset-y-0 left-0 z-40 flex w-64 shrink-0 flex-col bg-azul text-blanco shadow-xl transition-all duration-200 ' + 'md:static md:translate-x-0 md:shadow-none ' + ancho + ' ' + posicion
         }
       >
-        <div className="flex h-16 shrink-0 items-center gap-3 border-b border-lateral-linea px-4">
-          {logo ? (
-            <img src={RUTA_API + '/archivos/' + logo} alt="Logo" className="h-8 w-8 shrink-0 bg-superficie object-contain" />
-          ) : (
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center bg-lateral-activo text-lg font-black text-sobre-marca">{nombre[0]}</span>
-          )}
-          <span className={'truncate text-base font-bold tracking-wide ' + (contraido ? 'md:hidden' : '')} title={nombre}>
-            {nombre}
-          </span>
-          <button type="button" onClick={onCerrarMovil} className="ml-auto p-1 hover:bg-lateral-hover md:hidden" aria-label="Cerrar menú">
+        <div className={'flex h-16 shrink-0 items-center gap-3 border-b border-blanco/10 ' + (contraido ? 'px-4 md:justify-center md:px-0' : 'px-5')}>
+          <Logo fondo="oscuro" className={'h-7 w-auto ' + (contraido ? 'md:hidden' : '')} />
+          {contraido && <Isotipo fondo="oscuro" className="hidden h-8 w-auto md:block" />}
+          <button type="button" onClick={onCerrarMovil} className="ml-auto p-1 text-blanco/65 hover:bg-blanco/10 hover:text-blanco md:hidden" aria-label="Cerrar menú">
             <i className="bi bi-x-lg" />
           </button>
+        </div>
+        <div className={'flex shrink-0 items-center gap-3 border-b border-blanco/10 px-5 py-3 ' + (contraido ? 'md:hidden' : '')}>
+          {logo ? (
+            <img src={RUTA_API + '/archivos/' + logo} alt="Logo" className="h-8 w-8 shrink-0 bg-blanco object-contain" />
+          ) : (
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center bg-blanco/10 text-sm font-semibold text-turquesa">{nombre[0]}</span>
+          )}
+          <span className="min-w-0 leading-tight">
+            <span className="block text-[11px] tracking-wide text-blanco/45 uppercase">Empresa</span>
+            <span className="block truncate text-sm font-medium text-blanco" title={nombre}>
+              {nombre}
+            </span>
+          </span>
         </div>
 
         <nav className={'barra-lateral flex-1 py-2 ' + (contraido ? 'md:overflow-visible' : 'overflow-y-auto')}>

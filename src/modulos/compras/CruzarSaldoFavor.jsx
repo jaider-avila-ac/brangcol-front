@@ -25,16 +25,16 @@ export default function CruzarSaldoFavor({ compra, onListo }) {
   const maximo = Math.min(disponible, Number(compra.saldo))
 
   return (
-    <section className="flex flex-col gap-3 border border-borde bg-superficie p-4">
+    <section className="flex flex-col gap-3 border border-azul/10 bg-blanco p-4">
       <p className="font-semibold">Usar saldo a favor</p>
-      <p className="text-sm text-suave">Tiene {pesos(disponible)} a favor con este proveedor.</p>
+      <p className="text-sm text-negro/55">Tiene {pesos(disponible)} a favor con este proveedor.</p>
       {cruzar.isError && <Alerta>{cruzar.error.message}</Alerta>}
       <div className="flex flex-wrap items-center gap-2">
         <CampoDinero
           value={valor}
           onChange={(e) => setValor(e.target.value)}
           placeholder={String(maximo)}
-          className="w-40 border border-borde bg-superficie px-3 py-2 text-sm outline-none focus:border-marca"
+          className="w-40 border border-azul/10 bg-blanco px-3 py-2 text-sm outline-none focus:border-morado"
         />
         <Boton variante="secundario" onClick={() => setValor(String(maximo))}>
           Todo

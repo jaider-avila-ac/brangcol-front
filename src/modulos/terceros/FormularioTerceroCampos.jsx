@@ -63,10 +63,10 @@ export default function FormularioTerceroCampos({ tercero }) {
   return (
     <form onSubmit={handleSubmit((valores) => guardar.mutate(valores))} noValidate className="flex max-w-5xl flex-col gap-4">
       <div className="flex items-center gap-3">
-        <Link to="/terceros" className="text-sm text-marca hover:underline">
+        <Link to="/terceros" className="text-sm text-morado hover:underline">
           <i className="bi bi-arrow-left" /> Volver
         </Link>
-        {tercero && !tercero.activo && <span className="border border-borde px-2 py-0.5 text-xs text-suave">Inactivo</span>}
+        {tercero && !tercero.activo && <span className="border border-azul/10 px-2 py-0.5 text-xs text-negro/55">Inactivo</span>}
       </div>
 
       {guardar.isError && <Alerta>{guardar.error.message}</Alerta>}
@@ -88,14 +88,14 @@ export default function FormularioTerceroCampos({ tercero }) {
         </div>
       )}
 
-      <section className="flex flex-col gap-4 border border-borde bg-superficie p-4">
+      <section className="flex flex-col gap-4 border border-azul/10 bg-blanco p-4">
         <div className="flex gap-6 text-sm">
           <label className="flex items-center gap-2">
-            <input type="radio" value="NATURAL" disabled={!editable} {...register('tipoPersona')} className="accent-marca" />
+            <input type="radio" value="NATURAL" disabled={!editable} {...register('tipoPersona')} className="accent-morado" />
             Persona
           </label>
           <label className="flex items-center gap-2">
-            <input type="radio" value="JURIDICA" disabled={!editable} {...register('tipoPersona')} className="accent-marca" />
+            <input type="radio" value="JURIDICA" disabled={!editable} {...register('tipoPersona')} className="accent-morado" />
             Empresa
           </label>
         </div>
@@ -178,7 +178,7 @@ export default function FormularioTerceroCampos({ tercero }) {
         </div>
       </section>
 
-      <section className="flex flex-col gap-4 border border-borde bg-superficie p-4">
+      <section className="flex flex-col gap-4 border border-azul/10 bg-blanco p-4">
         <div className="flex flex-wrap gap-6">
           <Casilla
             id="esCliente"
@@ -199,11 +199,11 @@ export default function FormularioTerceroCampos({ tercero }) {
         {esProveedor && <CondicionesProveedor register={register} editable={editable} />}
       </section>
 
-      <section className="border border-borde bg-superficie p-4">
+      <section className="border border-azul/10 bg-blanco p-4">
         <label htmlFor="notas" className="text-sm font-medium">
           Notas
         </label>
-        <textarea id="notas" rows="3" disabled={!editable} {...register('notas')} className="mt-1 w-full border border-borde bg-superficie px-3 py-2 text-sm outline-none focus:border-marca" />
+        <textarea id="notas" rows="3" disabled={!editable} {...register('notas')} className="mt-1 w-full border border-azul/10 bg-blanco px-3 py-2 text-sm outline-none focus:border-morado" />
       </section>
 
       {editable && (
@@ -224,8 +224,8 @@ export default function FormularioTerceroCampos({ tercero }) {
 
 function Resumen({ titulo, valor }) {
   return (
-    <div className="border border-borde bg-superficie px-4 py-3">
-      <p className="text-sm text-suave">{titulo}</p>
+    <div className="border border-azul/10 bg-blanco px-4 py-3">
+      <p className="text-sm text-negro/55">{titulo}</p>
       <p className="text-lg font-semibold">{valor}</p>
     </div>
   )

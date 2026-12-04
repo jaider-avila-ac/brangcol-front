@@ -12,11 +12,11 @@ export default function CuentasCompra({ cuentas }) {
     credito += Number(c.credito)
   }
   return (
-    <section className="flex flex-col gap-2 border border-borde bg-superficie p-4">
+    <section className="flex flex-col gap-2 border border-azul/10 bg-blanco p-4">
       <p className="font-semibold">Cuentas contables</p>
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
-          <thead className="text-left text-suave">
+          <thead className="text-left text-negro/55">
             <tr>
               <th className="py-2 pr-3 font-medium">Cuenta</th>
               <th className="py-2 pr-3 font-medium">Para qué</th>
@@ -24,20 +24,20 @@ export default function CuentasCompra({ cuentas }) {
               <th className="py-2 text-right font-medium">Haber</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-borde">
+          <tbody className="divide-y divide-azul/10">
             {cuentas.map((c, indice) => (
               <tr key={indice}>
                 <td className="py-2 pr-3">
-                  {c.cuenta} <span className="text-suave">{c.nombre}</span>
+                  {c.cuenta} <span className="text-negro/55">{c.nombre}</span>
                 </td>
-                <td className="py-2 pr-3 text-suave">{c.detalle}</td>
+                <td className="py-2 pr-3 text-negro/55">{c.detalle}</td>
                 <td className="py-2 pr-3 text-right">{Number(c.debito) > 0 ? pesos(c.debito) : ''}</td>
                 <td className="py-2 text-right">{Number(c.credito) > 0 ? pesos(c.credito) : ''}</td>
               </tr>
             ))}
           </tbody>
           <tfoot>
-            <tr className="border-t border-borde font-semibold">
+            <tr className="border-t border-azul/10 font-semibold">
               <td className="py-2 pr-3" colSpan={2}>
                 Sumas
               </td>

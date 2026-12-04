@@ -44,7 +44,7 @@ function Formulario({ bodegaInicial, fabricados }) {
   if (fabricados.length === 0) {
     return (
       <div className="flex max-w-3xl flex-col gap-4">
-        <Link to="/inventario?ver=produccion" className="text-sm text-marca hover:underline">
+        <Link to="/inventario?ver=produccion" className="text-sm text-morado hover:underline">
           <i className="bi bi-arrow-left" /> Volver
         </Link>
         <Alerta tipo="info">
@@ -54,15 +54,15 @@ function Formulario({ bodegaInicial, fabricados }) {
     )
   }
 
-  const clase = 'border border-borde bg-superficie px-3 py-2 text-sm outline-none focus:border-marca'
+  const clase = 'border border-azul/10 bg-blanco px-3 py-2 text-sm outline-none focus:border-morado'
   return (
     <div className="flex max-w-3xl flex-col gap-4">
-      <Link to="/inventario?ver=produccion" className="text-sm text-marca hover:underline">
+      <Link to="/inventario?ver=produccion" className="text-sm text-morado hover:underline">
         <i className="bi bi-arrow-left" /> Volver
       </Link>
       {guardar.isError && <Alerta>{guardar.error.message}</Alerta>}
 
-      <section className="grid grid-cols-1 gap-4 border border-borde bg-superficie p-4 md:grid-cols-2">
+      <section className="grid grid-cols-1 gap-4 border border-azul/10 bg-blanco p-4 md:grid-cols-2">
         <div className="flex flex-col gap-1">
           <label htmlFor="item" className="text-sm font-medium">
             ¿Qué produjo?

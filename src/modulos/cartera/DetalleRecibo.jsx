@@ -37,10 +37,10 @@ export default function DetalleRecibo() {
 
   return (
     <div className="flex max-w-4xl flex-col gap-4">
-      <Link to={'/cartera/clientes/' + r.clienteCodigo} className="text-sm text-marca hover:underline">
+      <Link to={'/cartera/clientes/' + r.clienteCodigo} className="text-sm text-morado hover:underline">
         <i className="bi bi-arrow-left" /> {r.cliente}
       </Link>
-      <section className="grid grid-cols-2 gap-4 border border-borde bg-superficie p-4 md:grid-cols-4">
+      <section className="grid grid-cols-2 gap-4 border border-azul/10 bg-blanco p-4 md:grid-cols-4">
         <Dato etiqueta={TIPO_RECIBO[r.tipo]} valor={r.numero} />
         <Dato etiqueta="Cliente" valor={r.cliente} />
         <Dato etiqueta="Fecha" valor={fecha(r.fecha)} />
@@ -53,14 +53,14 @@ export default function DetalleRecibo() {
         {r.motivoAnulacion && <Dato etiqueta="Motivo de la anulación" valor={r.motivoAnulacion} />}
       </section>
 
-      <section className="flex flex-col gap-2 border border-borde bg-superficie p-4">
+      <section className="flex flex-col gap-2 border border-azul/10 bg-blanco p-4">
         <p className="font-semibold">Cómo pagó</p>
-        <ul className="divide-y divide-borde text-sm">
+        <ul className="divide-y divide-azul/10 text-sm">
           {r.medios.map((m, indice) => (
             <li key={indice} className="flex justify-between gap-3 py-2">
               <span>
                 {m.medio} a {m.cuenta}
-                {m.referencia && <span className="ml-2 text-xs text-suave">ref. {m.referencia}</span>}
+                {m.referencia && <span className="ml-2 text-xs text-negro/55">ref. {m.referencia}</span>}
               </span>
               <span>{pesos(m.valor)}</span>
             </li>
@@ -69,17 +69,17 @@ export default function DetalleRecibo() {
       </section>
 
       {r.facturas.length > 0 && (
-        <section className="flex flex-col gap-2 border border-borde bg-superficie p-4">
+        <section className="flex flex-col gap-2 border border-azul/10 bg-blanco p-4">
           <p className="font-semibold">Facturas que pagó</p>
-          <ul className="divide-y divide-borde text-sm">
+          <ul className="divide-y divide-azul/10 text-sm">
             {r.facturas.map((f) => (
               <li key={f.factura} className="flex justify-between gap-3 py-2">
-                <Link to={'/ventas/' + f.factura} className="text-marca hover:underline">
+                <Link to={'/ventas/' + f.factura} className="text-morado hover:underline">
                   {f.numero}
                 </Link>
                 <span className="text-right">
                   {pesos(f.valor)}
-                  {efectoPago(f.saldoDespues) && <span className="block text-xs text-suave">{efectoPago(f.saldoDespues)}</span>}
+                  {efectoPago(f.saldoDespues) && <span className="block text-xs text-negro/55">{efectoPago(f.saldoDespues)}</span>}
                 </span>
               </li>
             ))}

@@ -63,7 +63,7 @@ export default function FormularioProductoCampos({ producto, impuestos, tipoInic
   return (
     <div className="flex max-w-5xl flex-col gap-4">
       {nuevo && (
-        <Link to="/productos" className="text-sm text-marca hover:underline">
+        <Link to="/productos" className="text-sm text-morado hover:underline">
           <i className="bi bi-arrow-left" /> Volver
         </Link>
       )}
@@ -72,7 +72,7 @@ export default function FormularioProductoCampos({ producto, impuestos, tipoInic
         {nuevo && (
           <div>
             <p className="text-lg font-semibold">Nuevo producto</p>
-            <p className="text-sm text-suave">Solo lo básico. Precio, presentaciones y lo demás se completan después en su ficha.</p>
+            <p className="text-sm text-negro/55">Solo lo básico. Precio, presentaciones y lo demás se completan después en su ficha.</p>
           </div>
         )}
         {guardar.isError && <Alerta>{guardar.error.message}</Alerta>}
@@ -81,20 +81,20 @@ export default function FormularioProductoCampos({ producto, impuestos, tipoInic
         {!nuevo && seccion === 'datos' && producto.manejaInventario && <CostosProducto producto={producto} />}
 
         {ver('datos') && (
-          <section className="flex flex-col gap-3 border border-borde bg-superficie p-4">
+          <section className="flex flex-col gap-3 border border-azul/10 bg-blanco p-4">
             <p className="flex items-center font-semibold">
               ¿Qué es? <Ayuda tema="tipoProducto" />
             </p>
             <Controller name="tipo" control={control} render={({ field }) => <SelectorTipo valor={field.value} onCambiar={field.onChange} disabled={!editable} />} />
             {FISICOS.includes(tipo) && (
               <label className="flex items-center gap-2 text-sm">
-                <input type="checkbox" checked={tipo === 'SIMPLE'} disabled={!editable} onChange={(e) => setValue('tipo', e.target.checked ? 'SIMPLE' : 'INSUMO')} className="accent-marca" />
+                <input type="checkbox" checked={tipo === 'SIMPLE'} disabled={!editable} onChange={(e) => setValue('tipo', e.target.checked ? 'SIMPLE' : 'INSUMO')} className="accent-morado" />
                 Se vende <Ayuda tema="seVende" />
               </label>
             )}
             {tipo === 'SIMPLE' && (
               <label className="flex items-center gap-2 text-sm">
-                <input type="checkbox" disabled={!editable} {...register('manejaInventario')} className="accent-marca" />
+                <input type="checkbox" disabled={!editable} {...register('manejaInventario')} className="accent-morado" />
                 Lleva existencias <Ayuda tema="existencias" />
               </label>
             )}
@@ -102,7 +102,7 @@ export default function FormularioProductoCampos({ producto, impuestos, tipoInic
         )}
 
         {ver('datos') && (
-          <section className="grid grid-cols-1 gap-4 border border-borde bg-superficie p-4 md:grid-cols-2">
+          <section className="grid grid-cols-1 gap-4 border border-azul/10 bg-blanco p-4 md:grid-cols-2">
             <Campo
               id="nombre"
               etiqueta="Nombre"
@@ -129,13 +129,13 @@ export default function FormularioProductoCampos({ producto, impuestos, tipoInic
         )}
 
         {ver('presentaciones') && (
-          <section className="border border-borde bg-superficie p-4">
+          <section className="border border-azul/10 bg-blanco p-4">
             <UnidadesAlternas control={control} register={register} unidadBase={unidad} editable={editable} />
           </section>
         )}
 
         {ver('clasificacion') && (
-          <section className="grid grid-cols-1 gap-4 border border-borde bg-superficie p-4 md:grid-cols-2">
+          <section className="grid grid-cols-1 gap-4 border border-azul/10 bg-blanco p-4 md:grid-cols-2">
             <Selector id="categoria" etiqueta="Categoría" vacio="Sin categoría" opciones={opcionesCategoria} disabled={!editable} registro={register('categoria')} />
             <Selector id="marca" etiqueta="Marca" vacio="Sin marca" opciones={opcionesMarca} disabled={!editable} registro={register('marca')} />
             {conDescripcion ? (
@@ -148,12 +148,12 @@ export default function FormularioProductoCampos({ producto, impuestos, tipoInic
                   rows="2"
                   disabled={!editable}
                   {...register('descripcion')}
-                  className="mt-1 w-full border border-borde bg-superficie px-3 py-2 text-sm outline-none focus:border-marca"
+                  className="mt-1 w-full border border-azul/10 bg-blanco px-3 py-2 text-sm outline-none focus:border-morado"
                 />
               </div>
             ) : (
               editable && (
-                <button type="button" onClick={() => setConDescripcion(true)} className="justify-self-start text-xs text-marca hover:underline md:col-span-2">
+                <button type="button" onClick={() => setConDescripcion(true)} className="justify-self-start text-xs text-morado hover:underline md:col-span-2">
                   <i className="bi bi-plus-lg" /> Descripción
                 </button>
               )
@@ -162,7 +162,7 @@ export default function FormularioProductoCampos({ producto, impuestos, tipoInic
         )}
 
         {ver('barras') && (
-          <section className="border border-borde bg-superficie p-4">
+          <section className="border border-azul/10 bg-blanco p-4">
             <div className="flex flex-col gap-4">
               <Controller
                 name="codigosBarras"

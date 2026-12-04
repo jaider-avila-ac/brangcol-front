@@ -16,9 +16,9 @@ export default function ComprasProducto({ producto }) {
     return <Alerta>{compras.error.message}</Alerta>
   }
   return (
-    <div className="overflow-x-auto border border-borde bg-superficie">
+    <div className="overflow-x-auto border border-azul/10 bg-blanco">
       <table className="w-full text-sm">
-        <thead className="bg-superficie-alt text-left text-suave">
+        <thead className="bg-azul/5 text-left text-negro/55">
           <tr>
             <th className="px-3 py-2 font-medium">Fecha</th>
             <th className="px-3 py-2 font-medium">Proveedor</th>
@@ -27,24 +27,24 @@ export default function ComprasProducto({ producto }) {
             <th className="hidden px-3 py-2 text-right font-medium sm:table-cell">Por {producto.unidadSimbolo}</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-borde">
+        <tbody className="divide-y divide-azul/10">
           {compras.data.length === 0 && (
             <tr>
-              <td colSpan={5} className="px-3 py-6 text-center text-suave">
+              <td colSpan={5} className="px-3 py-6 text-center text-negro/55">
                 Todavía no se ha comprado este producto
               </td>
             </tr>
           )}
           {compras.data.map((c, indice) => (
-            <tr key={c.compra + indice} className={c.estado === 'ANULADA' ? 'text-suave line-through' : ''}>
+            <tr key={c.compra + indice} className={c.estado === 'ANULADA' ? 'text-negro/55 line-through' : ''}>
               <td className="px-3 py-2">
-                <Link to={'/compras/' + c.compra} className="text-marca hover:underline">
+                <Link to={'/compras/' + c.compra} className="text-morado hover:underline">
                   {fecha(c.fecha)}
                 </Link>
               </td>
               <td className="px-3 py-2">{c.proveedor}</td>
               <td className="px-3 py-2 text-right">
-                {cantidad(c.cantidad)} <span className="text-xs text-suave">{c.unidad.toLowerCase()}</span>
+                {cantidad(c.cantidad)} <span className="text-xs text-negro/55">{c.unidad.toLowerCase()}</span>
               </td>
               <td className="px-3 py-2 text-right">{pesos(c.costoUnidad)}</td>
               <td className="hidden px-3 py-2 text-right sm:table-cell">{pesos(c.costoBase)}</td>

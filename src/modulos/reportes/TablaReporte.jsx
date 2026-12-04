@@ -3,9 +3,9 @@ import { esNumero, valorCelda } from './valor'
 // Tabla de un informe con su fila de totales
 export default function TablaReporte({ tabla }) {
   return (
-    <div className="overflow-x-auto border border-borde bg-superficie">
+    <div className="overflow-x-auto border border-azul/10 bg-blanco">
       <table className="w-full text-sm">
-        <thead className="bg-superficie-alt text-left text-suave">
+        <thead className="bg-azul/5 text-left text-negro/55">
           <tr>
             {tabla.columnas.map((c) => (
               <th key={c.clave} className={'px-3 py-2 font-medium whitespace-nowrap ' + (esNumero(c.tipo) ? 'text-right' : '')}>
@@ -14,10 +14,10 @@ export default function TablaReporte({ tabla }) {
             ))}
           </tr>
         </thead>
-        <tbody className="divide-y divide-borde">
+        <tbody className="divide-y divide-azul/10">
           {tabla.filas.length === 0 && (
             <tr>
-              <td colSpan={tabla.columnas.length} className="px-3 py-6 text-center text-suave">
+              <td colSpan={tabla.columnas.length} className="px-3 py-6 text-center text-negro/55">
                 No hay datos en este periodo
               </td>
             </tr>
@@ -33,7 +33,7 @@ export default function TablaReporte({ tabla }) {
           ))}
         </tbody>
         {tabla.totales && tabla.filas.length > 0 && (
-          <tfoot className="bg-superficie-alt font-semibold">
+          <tfoot className="bg-azul/5 font-semibold">
             <tr>
               {tabla.columnas.map((c, indice) => (
                 <td key={c.clave} className={'px-3 py-2 ' + (esNumero(c.tipo) ? 'text-right whitespace-nowrap' : '')}>

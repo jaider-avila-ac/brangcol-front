@@ -20,10 +20,10 @@ export default function DetalleTurno() {
   const { turno: t, movimientos, arqueo } = turno.data
   return (
     <div className="flex max-w-4xl flex-col gap-4">
-      <Link to="/cajas?ver=turnos" className="text-sm text-marca hover:underline">
+      <Link to="/cajas?ver=turnos" className="text-sm text-morado hover:underline">
         <i className="bi bi-arrow-left" /> Volver
       </Link>
-      <section className="grid grid-cols-2 gap-4 border border-borde bg-superficie p-4 md:grid-cols-4">
+      <section className="grid grid-cols-2 gap-4 border border-azul/10 bg-blanco p-4 md:grid-cols-4">
         <Dato etiqueta="Caja" valor={t.cajaNombre} />
         <Dato etiqueta="Cajero" valor={t.cajero} />
         <Dato etiqueta="Abierto" valor={fechaHora(t.abiertoEn)} />
@@ -37,9 +37,9 @@ export default function DetalleTurno() {
       </section>
       {t.estado === 'CERRADO' && <ResultadoCierre turno={t} />}
 
-      <div className="overflow-x-auto border border-borde bg-superficie">
+      <div className="overflow-x-auto border border-azul/10 bg-blanco">
         <table className="w-full text-sm">
-          <thead className="bg-superficie-alt text-left text-suave">
+          <thead className="bg-azul/5 text-left text-negro/55">
             <tr>
               <th className="px-3 py-2 font-medium">Hora</th>
               <th className="px-3 py-2 font-medium">Concepto</th>
@@ -48,10 +48,10 @@ export default function DetalleTurno() {
               <th className="px-3 py-2 text-right font-medium">Salió</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-borde">
+          <tbody className="divide-y divide-azul/10">
             {movimientos.length === 0 && (
               <tr>
-                <td colSpan="5" className="px-3 py-6 text-center text-suave">
+                <td colSpan="5" className="px-3 py-6 text-center text-negro/55">
                   No hubo movimientos de dinero en este turno
                 </td>
               </tr>
@@ -62,7 +62,7 @@ export default function DetalleTurno() {
                 <td className="px-3 py-2">{m.concepto}</td>
                 <td className="px-3 py-2">
                   {m.medio}
-                  {m.referencia && <span className="ml-1 text-xs text-suave">{m.referencia}</span>}
+                  {m.referencia && <span className="ml-1 text-xs text-negro/55">{m.referencia}</span>}
                 </td>
                 <td className="px-3 py-2 text-right">{m.sentido === 'ENTRADA' ? pesos(m.valor) : ''}</td>
                 <td className="px-3 py-2 text-right">{m.sentido === 'SALIDA' ? pesos(m.valor) : ''}</td>
@@ -73,13 +73,13 @@ export default function DetalleTurno() {
       </div>
 
       {arqueo.length > 0 && (
-        <section className="flex flex-col gap-2 border border-borde bg-superficie p-4">
+        <section className="flex flex-col gap-2 border border-azul/10 bg-blanco p-4">
           <p className="font-semibold">Conteo del cierre</p>
           <ul className="grid max-w-md grid-cols-[auto_auto_1fr] gap-x-4 gap-y-1 text-sm">
             {arqueo.map((b) => (
               <li key={b.denominacion} className="contents">
                 <span>{pesos(b.denominacion)}</span>
-                <span className="text-suave">x {b.cantidad}</span>
+                <span className="text-negro/55">x {b.cantidad}</span>
                 <span className="text-right">{pesos(b.denominacion * b.cantidad)}</span>
               </li>
             ))}
@@ -93,7 +93,7 @@ export default function DetalleTurno() {
 function Dato({ etiqueta, valor }) {
   return (
     <div>
-      <p className="text-xs text-suave">{etiqueta}</p>
+      <p className="text-xs text-negro/55">{etiqueta}</p>
       <p className="text-sm font-medium">{valor}</p>
     </div>
   )

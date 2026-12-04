@@ -19,11 +19,11 @@ export default function SinExistencias({ producto, impuestos, onListo }) {
   })
 
   return (
-    <section className="flex flex-col gap-2 border-t border-borde pt-3">
+    <section className="flex flex-col gap-2 border-t border-azul/10 pt-3">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm">
           ¿Nunca está en bodega?
-          <span className="block text-xs text-suave">Si se manda a hacer por pedido, no lleva existencias y se vende sin revisar cuánto hay.</span>
+          <span className="block text-xs text-negro/55">Si se manda a hacer por pedido, no lleva existencias y se vende sin revisar cuánto hay.</span>
         </p>
         <Boton variante="secundario" cargando={cambiar.isPending} onClick={() => cambiar.mutate()}>
           No lleva existencias

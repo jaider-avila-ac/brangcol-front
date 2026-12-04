@@ -13,13 +13,13 @@ export default function BarrasVerticales({ puntos, series, formato, alto = 180, 
   }
   const limite = tope(maximo)
   const guias = [limite, limite / 2, 0]
-  const colores = ['var(--grafica-1)', 'var(--grafica-2)']
+  const colores = ['var(--color-azul)', 'var(--color-morado)']
   const varias = series.length > 1
 
   return (
     <div className="flex flex-col gap-2">
       {varias && (
-        <div className="flex flex-wrap gap-4 text-xs text-suave">
+        <div className="flex flex-wrap gap-4 text-xs text-negro/55">
           {series.map((s, i) => (
             <span key={s.nombre} className="flex items-center gap-1.5">
               <span className="inline-block h-2.5 w-2.5" style={{ background: colores[i] }} />
@@ -29,7 +29,7 @@ export default function BarrasVerticales({ puntos, series, formato, alto = 180, 
         </div>
       )}
       <div className="flex gap-2">
-        <div className="flex flex-col justify-between text-right text-[10px] text-suave" style={{ height: alto }}>
+        <div className="flex flex-col justify-between text-right text-[10px] text-negro/55" style={{ height: alto }}>
           {guias.map((g) => (
             <span key={g} className="leading-none">
               {corto(g)}
@@ -40,7 +40,7 @@ export default function BarrasVerticales({ puntos, series, formato, alto = 180, 
           <div className="relative flex items-end" style={{ height: alto }} role="img" aria-label={series.map((s) => s.nombre).join(' y ')}>
             <div className="pointer-events-none absolute inset-0 flex flex-col justify-between" aria-hidden="true">
               {guias.map((g) => (
-                <div key={g} className={'border-t ' + (g === 0 ? 'border-suave' : 'border-borde')} />
+                <div key={g} className={'border-t ' + (g === 0 ? 'border-negro/55' : 'border-azul/10')} />
               ))}
             </div>
             {puntos.map((p, i) => (
@@ -62,7 +62,7 @@ export default function BarrasVerticales({ puntos, series, formato, alto = 180, 
                   />
                 ))}
                 {activo === i && (
-                  <div className="pointer-events-none absolute bottom-full z-10 mb-1 border border-borde bg-superficie px-2 py-1 text-xs whitespace-nowrap shadow-md">
+                  <div className="pointer-events-none absolute bottom-full z-10 mb-1 border border-azul/10 bg-blanco px-2 py-1 text-xs whitespace-nowrap shadow-md">
                     <p className="font-semibold">{p.etiqueta}</p>
                     {p.valores.map((v, s) => (
                       <p key={s} className="flex items-center gap-1.5">
@@ -76,7 +76,7 @@ export default function BarrasVerticales({ puntos, series, formato, alto = 180, 
               </div>
             ))}
           </div>
-          <div className="mt-1 flex text-[10px] text-suave">
+          <div className="mt-1 flex text-[10px] text-negro/55">
             {puntos.map((p) => (
               <span key={p.clave} className="flex-1 truncate text-center">
                 {p.etiqueta}

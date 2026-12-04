@@ -28,15 +28,15 @@ export default function FormularioConcepto({ concepto, tipo, categorias, onListo
     },
   })
   const cambiar = (campo, valor) => setDatos({ ...datos, [campo]: valor })
-  const clase = 'border border-borde bg-superficie px-3 py-2 text-sm outline-none focus:border-marca'
+  const clase = 'border border-azul/10 bg-blanco px-3 py-2 text-sm outline-none focus:border-morado'
 
   return (
-    <section className="flex flex-col gap-3 border border-borde bg-superficie p-4">
+    <section className="flex flex-col gap-3 border border-azul/10 bg-blanco p-4">
       <p className="font-semibold">{concepto ? 'Editar ' + concepto.nombre : tipo === 'INGRESO' ? 'Nuevo ingreso' : 'Nuevo gasto'}</p>
       {guardar.isError && <Alerta>{guardar.error.message}</Alerta>}
       {!concepto && (
         <label className="flex items-center gap-2 text-sm">
-          <input type="checkbox" checked={datos.esAgrupador} onChange={(e) => cambiar('esAgrupador', e.target.checked)} className="accent-marca" />
+          <input type="checkbox" checked={datos.esAgrupador} onChange={(e) => cambiar('esAgrupador', e.target.checked)} className="accent-morado" />
           Es una categoría para agrupar otros conceptos (ej. Servicios públicos)
         </label>
       )}
@@ -74,7 +74,7 @@ export default function FormularioConcepto({ concepto, tipo, categorias, onListo
       </div>
       {concepto && (
         <label className="flex items-center gap-2 text-sm">
-          <input type="checkbox" checked={datos.activo} onChange={(e) => cambiar('activo', e.target.checked)} className="accent-marca" />
+          <input type="checkbox" checked={datos.activo} onChange={(e) => cambiar('activo', e.target.checked)} className="accent-morado" />
           Activo
         </label>
       )}

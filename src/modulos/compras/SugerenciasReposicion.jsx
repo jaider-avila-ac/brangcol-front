@@ -7,7 +7,7 @@ import { cantidad, pesos } from '../../config/formato'
 import { comprasApi } from './api'
 import { nuevaLinea } from './lineaCompra'
 
-const CAMPO = 'border border-borde bg-superficie px-2 py-1 text-sm outline-none focus:border-marca'
+const CAMPO = 'border border-azul/10 bg-blanco px-2 py-1 text-sm outline-none focus:border-morado'
 
 // Lo que esta en el minimo o por debajo: se elige cuanto pedir de cada uno (sugerido hasta el maximo)
 export default function SugerenciasReposicion({ proveedor, yaEstan, onAgregar }) {
@@ -26,7 +26,7 @@ export default function SugerenciasReposicion({ proveedor, yaEstan, onAgregar })
   const lista = sugerencias.data.filter((s) => !yaEstan.includes(s.item))
   if (lista.length === 0) {
     return (
-      <p className="text-sm text-suave">
+      <p className="text-sm text-negro/55">
         {sugerencias.data.length === 0 ? 'No hay productos en el mínimo. Los mínimos se fijan en Inventario.' : 'Todo lo que se está agotando ya está en la orden.'}
       </p>
     )
@@ -58,7 +58,7 @@ export default function SugerenciasReposicion({ proveedor, yaEstan, onAgregar })
       {error && <Alerta>{error.message}</Alerta>}
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
-          <thead className="text-left text-xs text-suave">
+          <thead className="text-left text-xs text-negro/55">
             <tr>
               <th className="px-2 pb-1 font-medium">Producto</th>
               <th className="px-2 pb-1 text-right font-medium">Hay</th>
@@ -67,15 +67,15 @@ export default function SugerenciasReposicion({ proveedor, yaEstan, onAgregar })
               <th className="px-2 pb-1 text-right font-medium">Pedir</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-borde">
+          <tbody className="divide-y divide-azul/10">
             {lista.map((s) => (
               <tr key={s.item}>
                 <td className="px-2 py-1.5">{s.nombre}</td>
-                <td className={'px-2 py-1.5 text-right ' + (Number(s.existencia) <= 0 ? 'font-semibold text-marca' : '')}>
+                <td className={'px-2 py-1.5 text-right ' + (Number(s.existencia) <= 0 ? 'font-semibold text-morado' : '')}>
                   {cantidad(s.existencia)} {s.unidad}
                 </td>
                 <td className="px-2 py-1.5 text-right">{cantidad(s.minimo)}</td>
-                <td className="hidden px-2 py-1.5 text-suave sm:table-cell">
+                <td className="hidden px-2 py-1.5 text-negro/55 sm:table-cell">
                   {s.proveedorNombre || '—'}
                   {Number(s.ultimoCosto) > 0 && (
                     <span className="block text-xs">
@@ -91,7 +91,7 @@ export default function SugerenciasReposicion({ proveedor, yaEstan, onAgregar })
           </tbody>
         </table>
       </div>
-      <p className="text-xs text-suave">Se sugiere lo que falta para llegar al máximo (o al doble del mínimo). Con 0 no se agrega.</p>
+      <p className="text-xs text-negro/55">Se sugiere lo que falta para llegar al máximo (o al doble del mínimo). Con 0 no se agrega.</p>
       <div>
         <Boton variante="secundario" icono="bi-plus-lg" onClick={agregar} cargando={agregando}>
           Agregar a la orden

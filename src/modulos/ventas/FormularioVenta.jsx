@@ -19,7 +19,7 @@ import Seccion from './Seccion'
 import SelectorVendedor from './SelectorVendedor'
 import TotalesVenta from './TotalesVenta'
 
-const CLASE = 'border border-borde bg-superficie px-3 py-2 text-sm outline-none focus:border-marca'
+const CLASE = 'border border-azul/10 bg-blanco px-3 py-2 text-sm outline-none focus:border-morado'
 
 export default function FormularioVenta() {
   const [parametros] = useSearchParams()
@@ -104,7 +104,7 @@ function Formulario({ bodegaInicial, impuestos, cotizacion }) {
 
   return (
     <div className="flex max-w-5xl flex-col gap-4">
-      <Link to={cotizacion ? '/cotizaciones/' + cotizacion.codigo : '/ventas'} className="text-sm text-marca hover:underline">
+      <Link to={cotizacion ? '/cotizaciones/' + cotizacion.codigo : '/ventas'} className="text-sm text-morado hover:underline">
         <i className="bi bi-arrow-left" /> Volver
       </Link>
       {cotizacion && <Alerta tipo="info">Se factura la cotización {cotizacion.numero}. Puede facturar solo una parte y cambiar los precios.</Alerta>}
@@ -126,7 +126,7 @@ function Formulario({ bodegaInicial, impuestos, cotizacion }) {
             <label className="flex flex-col gap-1 text-sm font-medium">
               Vence
               <input type="date" value={datos.vencimiento} onChange={(e) => setDatos({ ...datos, vencimiento: e.target.value })} className={CLASE} />
-              <span className="text-xs font-normal text-suave">Vacío: según el plazo del cliente</span>
+              <span className="text-xs font-normal text-negro/55">Vacío: según el plazo del cliente</span>
             </label>
           )}
           <SelectorBodega id="bodega-venta" etiqueta="Sale de la bodega" valor={datos.bodega} onCambiar={(b) => setDatos({ ...datos, bodega: b })} />

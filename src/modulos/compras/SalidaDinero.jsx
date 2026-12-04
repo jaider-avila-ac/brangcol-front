@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import { pesos } from '../../config/formato'
 import { tesoreriaApi } from '../tesoreria/api'
 
-const CLASE = 'border border-borde bg-superficie px-3 py-2 text-sm outline-none focus:border-marca'
+const CLASE = 'border border-azul/10 bg-blanco px-3 py-2 text-sm outline-none focus:border-morado'
 
 // Medio sugerido: efectivo para las cajas; para un banco, el medio que llega a ese banco
 function medioSugerido(cuenta, medios) {
@@ -52,7 +52,7 @@ export default function SalidaDinero({ valor, onCambiar }) {
             </option>
           ))}
         </select>
-        {cuenta && cuenta.tipo === 'CAJA_POS' && !cuenta.turnoAbierto && <span className="text-xs font-semibold text-marca">Esta caja no tiene un turno abierto</span>}
+        {cuenta && cuenta.tipo === 'CAJA_POS' && !cuenta.turnoAbierto && <span className="text-xs font-semibold text-morado">Esta caja no tiene un turno abierto</span>}
       </label>
       <label className="flex flex-col gap-1 text-sm font-medium">
         Medio de pago

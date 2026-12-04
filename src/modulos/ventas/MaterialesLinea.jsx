@@ -5,7 +5,7 @@ import { unidadesDe } from '../productos/unidadesMaterial'
 import BuscadorProductoVenta from './BuscadorProductoVenta'
 import { nuevaClave } from './lineaVenta'
 
-const CAMPO = 'border border-borde bg-superficie px-2 py-1 text-sm outline-none focus:border-marca'
+const CAMPO = 'border border-azul/10 bg-blanco px-2 py-1 text-sm outline-none focus:border-morado'
 
 function opciones(m) {
   return unidadesDe(m.unidad, m.unidadNombre)
@@ -43,7 +43,7 @@ export default function MaterialesLinea({ linea, onCambiar }) {
     <div className="flex flex-col gap-2">
       {materiales.map((m) => (
         <div key={m.clave} className="flex flex-wrap items-center gap-2 text-sm">
-          <span className="text-suave">Gastó</span>
+          <span className="text-negro/55">Gastó</span>
           <input type="number" min="0" step="any" value={m.cantidad} onChange={(e) => cambiar(m.clave, { cantidad: e.target.value })} className={CAMPO + ' w-24'} />
           <select value={m.en} onChange={(e) => cambiar(m.clave, { en: e.target.value })} className={CAMPO}>
             {opciones(m).map(([valor, texto]) => (
@@ -53,23 +53,23 @@ export default function MaterialesLinea({ linea, onCambiar }) {
             ))}
           </select>
           <span>de {m.nombre}</span>
-          <button type="button" onClick={() => onCambiar({ ...linea, materiales: materiales.filter((x) => x.clave !== m.clave) })} className="px-1 text-suave hover:text-marca" aria-label="Quitar material">
+          <button type="button" onClick={() => onCambiar({ ...linea, materiales: materiales.filter((x) => x.clave !== m.clave) })} className="px-1 text-negro/55 hover:text-morado" aria-label="Quitar material">
             <i className="bi bi-x-lg" />
           </button>
         </div>
       ))}
-      {error && <p className="text-xs text-marca">{error}</p>}
+      {error && <p className="text-xs text-morado">{error}</p>}
       {buscando ? (
         <div className="flex items-start gap-2">
           <div className="max-w-md flex-1">
             <BuscadorProductoVenta onElegir={agregar} />
           </div>
-          <button type="button" onClick={() => setBuscando(false)} className="px-2 py-2 text-sm text-suave hover:text-marca">
+          <button type="button" onClick={() => setBuscando(false)} className="px-2 py-2 text-sm text-negro/55 hover:text-morado">
             Cancelar
           </button>
         </div>
       ) : (
-        <button type="button" onClick={() => setBuscando(true)} className="self-start text-xs text-marca hover:underline">
+        <button type="button" onClick={() => setBuscando(true)} className="self-start text-xs text-morado hover:underline">
           <i className="bi bi-plus-lg" /> Material usado
         </button>
       )}

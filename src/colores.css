@@ -1,0 +1,13 @@
+/*
+  Los 5 colores de BrangCol, tomados del manual de marca.
+  Son los unicos colores del programa: para cambiar uno se edita solo este archivo.
+  Los tonos suaves (bordes, fondos) son estos mismos colores con transparencia, ej. bg-azul/5.
+*/
+@theme static {
+  --color-*: initial;
+  --color-azul: #000051;
+  --color-morado: #7f00ff;
+  --color-turquesa: #00f5d4;
+  --color-blanco: #ffffff;
+  --color-negro: #000000;
+}

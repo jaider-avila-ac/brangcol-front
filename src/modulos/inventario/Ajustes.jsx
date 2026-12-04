@@ -30,19 +30,19 @@ export default function Ajustes() {
     <div className="flex flex-col gap-3">
       {ajusta && (
         <div className="flex flex-wrap justify-end gap-2">
-          <Link to="/inventario/ajustes/nuevo?clase=INICIAL" className="flex items-center gap-2 border border-borde bg-superficie px-3 py-2 text-sm hover:bg-superficie-alt">
+          <Link to="/inventario/ajustes/nuevo?clase=INICIAL" className="flex items-center gap-2 border border-azul/10 bg-blanco px-3 py-2 text-sm hover:bg-azul/5">
             <i className="bi bi-box-arrow-in-down" />
             Inventario inicial
           </Link>
-          <Link to="/inventario/ajustes/nuevo" className="flex items-center gap-2 bg-marca px-3 py-2 text-sm text-sobre-marca hover:bg-marca-hover">
+          <Link to="/inventario/ajustes/nuevo" className="flex items-center gap-2 bg-azul px-3 py-2 text-sm text-blanco hover:bg-morado">
             <i className="bi bi-plus-lg" />
             Entrada o salida
           </Link>
         </div>
       )}
-      <div className="overflow-x-auto border border-borde bg-superficie">
+      <div className="overflow-x-auto border border-azul/10 bg-blanco">
         <table className="w-full text-sm">
-          <thead className="bg-superficie-alt text-left text-suave">
+          <thead className="bg-azul/5 text-left text-negro/55">
             <tr>
               <th className="px-3 py-2 font-medium">Número</th>
               <th className="px-3 py-2 font-medium">Qué fue</th>
@@ -51,16 +51,16 @@ export default function Ajustes() {
               <th className="px-3 py-2 font-medium">Fecha</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-borde">
+          <tbody className="divide-y divide-azul/10">
             {ajustes.data.content.length === 0 && (
               <tr>
-                <td colSpan="5" className="px-3 py-8 text-center text-suave">
+                <td colSpan="5" className="px-3 py-8 text-center text-negro/55">
                   Todavía no hay entradas ni salidas
                 </td>
               </tr>
             )}
             {ajustes.data.content.map((a) => (
-              <tr key={a.codigo} onClick={() => navegar('/inventario/ajustes/' + a.codigo)} className={'cursor-pointer hover:bg-superficie-alt ' + (a.estado === 'ANULADO' ? 'text-suave line-through' : '')}>
+              <tr key={a.codigo} onClick={() => navegar('/inventario/ajustes/' + a.codigo)} className={'cursor-pointer hover:bg-azul/5 ' + (a.estado === 'ANULADO' ? 'text-negro/55 line-through' : '')}>
                 <td className="px-3 py-2 font-medium whitespace-nowrap">{a.numero}</td>
                 <td className="px-3 py-2">
                   {CLASES[a.clase]}

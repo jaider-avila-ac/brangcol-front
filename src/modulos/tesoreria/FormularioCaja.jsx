@@ -32,10 +32,10 @@ export default function FormularioCaja({ caja, onListo }) {
     },
   })
   const cambiar = (campo, valor) => setDatos({ ...datos, [campo]: valor })
-  const clase = 'border border-borde bg-superficie px-3 py-2 text-sm outline-none focus:border-marca'
+  const clase = 'border border-azul/10 bg-blanco px-3 py-2 text-sm outline-none focus:border-morado'
 
   return (
-    <section className="flex flex-col gap-3 border border-borde bg-superficie p-4">
+    <section className="flex flex-col gap-3 border border-azul/10 bg-blanco p-4">
       <p className="font-semibold">{caja ? 'Editar ' + caja.nombre : 'Nueva caja o cuenta'}</p>
       {guardar.isError && <Alerta>{guardar.error.message}</Alerta>}
       {!caja && (
@@ -45,7 +45,7 @@ export default function FormularioCaja({ caja, onListo }) {
               key={t}
               type="button"
               onClick={() => cambiar('tipo', t)}
-              className={'border px-3 py-2 text-left text-sm ' + (datos.tipo === t ? 'border-marca bg-marca text-sobre-marca' : 'border-borde hover:bg-superficie-alt')}
+              className={'border px-3 py-2 text-left text-sm ' + (datos.tipo === t ? 'border-morado bg-azul text-blanco' : 'border-azul/10 hover:bg-azul/5')}
             >
               {TIPOS_CAJA[t]}
             </button>
@@ -97,7 +97,7 @@ export default function FormularioCaja({ caja, onListo }) {
       </div>
       {caja && (
         <label className="flex items-center gap-2 text-sm">
-          <input type="checkbox" checked={datos.activa} onChange={(e) => cambiar('activa', e.target.checked)} className="accent-marca" />
+          <input type="checkbox" checked={datos.activa} onChange={(e) => cambiar('activa', e.target.checked)} className="accent-morado" />
           Activa
         </label>
       )}

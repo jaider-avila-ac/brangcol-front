@@ -8,7 +8,7 @@ export default function CostosProducto({ producto }) {
   const margen = precio > 0 && promedio > 0 ? ((precio - promedio) / precio) * 100 : null
 
   return (
-    <section className="flex flex-col gap-4 border border-borde bg-superficie p-4">
+    <section className="flex flex-col gap-4 border border-azul/10 bg-blanco p-4">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
       <Cifra etiqueta={'Costo promedio por ' + producto.unidadSimbolo} valor={promedio > 0 ? pesos(promedio) : 'Sin costo aún'} />
       <Cifra etiqueta="Último costo de compra" valor={ultimo === null || ultimo === 0 ? 'Sin compras aún' : pesos(ultimo)} />
@@ -43,7 +43,7 @@ function Presentaciones({ producto, promedio, precio }) {
   return (
     <div className="overflow-x-auto">
       <table className="w-full text-sm">
-        <thead className="text-left text-xs text-suave">
+        <thead className="text-left text-xs text-negro/55">
           <tr>
             <th className="pb-1 font-medium">Presentación</th>
             <th className="pb-1 text-right font-medium">Contiene</th>
@@ -52,7 +52,7 @@ function Presentaciones({ producto, promedio, precio }) {
             <th className="pb-1 text-right font-medium">Gana</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-borde">
+        <tbody className="divide-y divide-azul/10">
           {filas.map((f) => {
             const costo = promedio * f.factor
             return (
@@ -60,8 +60,8 @@ function Presentaciones({ producto, promedio, precio }) {
                 <td className="py-1.5">{f.nombre}</td>
                 <td className="py-1.5 text-right">{f.factor === 1 ? '—' : f.factor.toLocaleString('es-CO') + ' ' + producto.unidadSimbolo}</td>
                 <td className="py-1.5 text-right">{pesos(costo)}</td>
-                <td className="py-1.5 text-right">{f.precio === null ? <span className="text-suave">Solo compra</span> : pesos(f.precio)}</td>
-                <td className={'py-1.5 text-right ' + (f.precio !== null && f.precio < costo ? 'font-semibold text-marca' : '')}>
+                <td className="py-1.5 text-right">{f.precio === null ? <span className="text-negro/55">Solo compra</span> : pesos(f.precio)}</td>
+                <td className={'py-1.5 text-right ' + (f.precio !== null && f.precio < costo ? 'font-semibold text-morado' : '')}>
                   {f.precio === null || f.precio <= 0 ? '—' : pesos(f.precio - costo) + ' (' + Math.round(((f.precio - costo) / f.precio) * 100) + ' %)'}
                 </td>
               </tr>
@@ -76,9 +76,9 @@ function Presentaciones({ producto, promedio, precio }) {
 function Cifra({ etiqueta, valor, ayuda }) {
   return (
     <div>
-      <p className="text-xs text-suave">{etiqueta}</p>
+      <p className="text-xs text-negro/55">{etiqueta}</p>
       <p className="text-lg font-semibold">{valor}</p>
-      {ayuda && <p className="text-xs font-semibold text-marca">{ayuda}</p>}
+      {ayuda && <p className="text-xs font-semibold text-morado">{ayuda}</p>}
     </div>
   )
 }

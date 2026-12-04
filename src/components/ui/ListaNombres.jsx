@@ -18,7 +18,7 @@ export default function ListaNombres({ titulo, items, editable, error, guardando
   }
 
   return (
-    <section className="flex flex-col gap-3 border border-borde bg-superficie p-4">
+    <section className="flex flex-col gap-3 border border-azul/10 bg-blanco p-4">
       <h2 className="font-semibold">{titulo}</h2>
       {error && <Alerta>{error.message}</Alerta>}
       {editable && (
@@ -29,17 +29,17 @@ export default function ListaNombres({ titulo, items, editable, error, guardando
             onBlur={(e) => setNuevo(catalogo(e.target.value))}
             placeholder="Nombre"
             maxLength={80}
-            className="flex-1 border border-borde bg-superficie px-3 py-2 text-sm outline-none focus:border-marca"
+            className="flex-1 border border-azul/10 bg-blanco px-3 py-2 text-sm outline-none focus:border-morado"
           />
           <Boton type="submit" icono="bi-plus-lg" cargando={guardando}>
             Agregar
           </Boton>
         </form>
       )}
-      <ul className="divide-y divide-borde border border-borde">
-        {items.length === 0 && <li className="px-3 py-3 text-sm text-suave">Todavía no hay registros</li>}
+      <ul className="divide-y divide-azul/10 border border-azul/10">
+        {items.length === 0 && <li className="px-3 py-3 text-sm text-negro/55">Todavía no hay registros</li>}
         {items.map((item) => (
-          <li key={item.codigo} className={'flex items-center gap-2 px-3 py-2 text-sm ' + (item.activa ? '' : 'text-suave')}>
+          <li key={item.codigo} className={'flex items-center gap-2 px-3 py-2 text-sm ' + (item.activa ? '' : 'text-negro/55')}>
             {editando === item.codigo ? (
               <>
                 <input
@@ -48,7 +48,7 @@ export default function ListaNombres({ titulo, items, editable, error, guardando
                   onBlur={(e) => setTexto(catalogo(e.target.value))}
                   maxLength={80}
                   autoFocus
-                  className="flex-1 border border-borde bg-superficie px-2 py-1"
+                  className="flex-1 border border-azul/10 bg-blanco px-2 py-1"
                 />
                 <button
                   type="button"
@@ -56,11 +56,11 @@ export default function ListaNombres({ titulo, items, editable, error, guardando
                     onActualizar(item.codigo, { nombre: texto, activa: item.activa })
                     setEditando(null)
                   }}
-                  className="text-marca"
+                  className="text-morado"
                 >
                   Guardar
                 </button>
-                <button type="button" onClick={() => setEditando(null)} className="text-suave">
+                <button type="button" onClick={() => setEditando(null)} className="text-negro/55">
                   Cancelar
                 </button>
               </>
@@ -68,7 +68,7 @@ export default function ListaNombres({ titulo, items, editable, error, guardando
               <>
                 <span className="flex-1">
                   {item.nombre}
-                  {detalle && <span className="ml-2 text-xs text-suave">{detalle(item)}</span>}
+                  {detalle && <span className="ml-2 text-xs text-negro/55">{detalle(item)}</span>}
                   {!item.activa && <span className="ml-2 text-xs">(inactiva)</span>}
                 </span>
                 {editable && (
@@ -79,11 +79,11 @@ export default function ListaNombres({ titulo, items, editable, error, guardando
                         setEditando(item.codigo)
                         setTexto(item.nombre)
                       }}
-                      className="text-marca hover:underline"
+                      className="text-morado hover:underline"
                     >
                       Renombrar
                     </button>
-                    <button type="button" onClick={() => onActualizar(item.codigo, { nombre: item.nombre, activa: !item.activa })} className="text-suave hover:text-texto">
+                    <button type="button" onClick={() => onActualizar(item.codigo, { nombre: item.nombre, activa: !item.activa })} className="text-negro/55 hover:text-negro">
                       {item.activa ? 'Desactivar' : 'Activar'}
                     </button>
                   </>

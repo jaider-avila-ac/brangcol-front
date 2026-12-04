@@ -28,20 +28,20 @@ export default function VentasPagina() {
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center gap-3">
         <div className="relative min-w-64 flex-1">
-          <i className="bi bi-search absolute top-1/2 left-3 -translate-y-1/2 text-suave" />
-          <input value={texto} onChange={(e) => { setTexto(e.target.value); setPagina(0) }} placeholder="Buscar por número, cliente o documento" className="w-full border border-borde bg-superficie py-2 pr-3 pl-9 text-sm outline-none focus:border-marca" />
+          <i className="bi bi-search absolute top-1/2 left-3 -translate-y-1/2 text-negro/55" />
+          <input value={texto} onChange={(e) => { setTexto(e.target.value); setPagina(0) }} placeholder="Buscar por número, cliente o documento" className="w-full border border-azul/10 bg-blanco py-2 pr-3 pl-9 text-sm outline-none focus:border-morado" />
         </div>
-        <select value={clase} onChange={(e) => { setClase(e.target.value); setPagina(0) }} className="border border-borde bg-superficie px-3 py-2 text-sm">
+        <select value={clase} onChange={(e) => { setClase(e.target.value); setPagina(0) }} className="border border-azul/10 bg-blanco px-3 py-2 text-sm">
           <option value="">Facturas y ventas rápidas</option>
           <option value="FACTURA">Solo facturas</option>
           <option value="COMPROBANTE_POS">Solo ventas rápidas</option>
         </select>
         <label className="flex items-center gap-2 text-sm">
-          <input type="checkbox" checked={soloPendientes} onChange={(e) => { setSoloPendientes(e.target.checked); setPagina(0) }} className="accent-marca" />
+          <input type="checkbox" checked={soloPendientes} onChange={(e) => { setSoloPendientes(e.target.checked); setPagina(0) }} className="accent-morado" />
           Solo las que deben
         </label>
         {tienePermiso(sesion, 'ventas:factura:emitir') && (
-          <button type="button" onClick={() => navegar('/ventas/nueva')} className="inline-flex items-center gap-2 bg-marca px-4 py-2 text-sm font-medium text-sobre-marca hover:bg-marca-hover">
+          <button type="button" onClick={() => navegar('/ventas/nueva')} className="inline-flex items-center gap-2 bg-azul px-4 py-2 text-sm font-medium text-blanco hover:bg-morado">
             <i className="bi bi-plus-lg" /> Nueva factura
           </button>
         )}
@@ -50,9 +50,9 @@ export default function VentasPagina() {
       {ventas.isError && <Alerta>{ventas.error.message}</Alerta>}
       {ventas.data && (
         <>
-          <div className="overflow-x-auto border border-borde bg-superficie">
+          <div className="overflow-x-auto border border-azul/10 bg-blanco">
             <table className="w-full text-sm">
-              <thead className="bg-superficie-alt text-left text-suave">
+              <thead className="bg-azul/5 text-left text-negro/55">
                 <tr>
                   <th className="px-3 py-2 font-medium">Número</th>
                   <th className="px-3 py-2 font-medium">Cliente</th>
@@ -63,19 +63,19 @@ export default function VentasPagina() {
                   <th className="px-3 py-2 text-right font-medium">Debe</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-borde">
+              <tbody className="divide-y divide-azul/10">
                 {ventas.data.content.length === 0 && (
                   <tr>
-                    <td colSpan={7} className="px-3 py-6 text-center text-suave">
+                    <td colSpan={7} className="px-3 py-6 text-center text-negro/55">
                       No hay ventas registradas
                     </td>
                   </tr>
                 )}
                 {ventas.data.content.map((v) => (
-                  <tr key={v.codigo} onClick={() => navegar('/ventas/' + v.codigo)} className={'cursor-pointer hover:bg-superficie-alt ' + (v.estado === 'ANULADA' ? 'text-suave' : '')}>
+                  <tr key={v.codigo} onClick={() => navegar('/ventas/' + v.codigo)} className={'cursor-pointer hover:bg-azul/5 ' + (v.estado === 'ANULADA' ? 'text-negro/55' : '')}>
                     <td className="px-3 py-2">
                       <p className="font-medium">{v.numero}</p>
-                      <p className="text-xs text-suave">{CLASE[v.clase]}</p>
+                      <p className="text-xs text-negro/55">{CLASE[v.clase]}</p>
                     </td>
                     <td className="px-3 py-2">{v.cliente}</td>
                     <td className="hidden px-3 py-2 md:table-cell">{fecha(v.fecha)}</td>

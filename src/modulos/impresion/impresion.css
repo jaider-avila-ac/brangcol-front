@@ -1,11 +1,11 @@
-/* Documentos impresos: colores fijos (siempre en claro), medidas en milimetros y sin bordes redondeados */
+/* Documentos impresos: los colores de colores.css, medidas en milimetros y sin bordes redondeados */
 .doc {
-  --doc-azul: #1f3d6e;
-  --doc-azul-claro: #e8eef7;
-  --doc-texto: #1e2531;
-  --doc-suave: #5b6576;
-  --doc-linea: #cfd6e1;
-  background: #ffffff;
+  --doc-azul: var(--color-azul);
+  --doc-azul-claro: color-mix(in srgb, var(--color-azul) 7%, var(--color-blanco));
+  --doc-texto: var(--color-negro);
+  --doc-suave: color-mix(in srgb, var(--color-negro) 60%, var(--color-blanco));
+  --doc-linea: color-mix(in srgb, var(--color-azul) 18%, var(--color-blanco));
+  background: var(--color-blanco);
   color: var(--doc-texto);
   font-family: "Segoe UI", system-ui, Arial, sans-serif;
   box-sizing: border-box;
@@ -198,7 +198,7 @@
 /* Clasico: encabezado de tabla azul */
 .doc.clasico .doc-lineas th {
   background: var(--doc-azul);
-  color: #ffffff;
+  color: var(--color-blanco);
 }
 
 .doc.clasico .doc-mensaje {
@@ -208,7 +208,7 @@
 /* Franja: banda azul arriba con el titulo */
 .doc.franja .doc-franja {
   background: var(--doc-azul);
-  color: #ffffff;
+  color: var(--color-blanco);
   padding: 2.5mm 4mm;
   display: flex;
   justify-content: space-between;
@@ -291,8 +291,8 @@
 
 @media screen {
   .doc-papel {
-    background: #ffffff;
-    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
+    background: var(--color-blanco);
+    box-shadow: 0 1px 6px color-mix(in srgb, var(--color-azul) 25%, transparent);
     margin: 0 auto;
   }
 
@@ -318,7 +318,7 @@
 
 @media print {
   body {
-    background: #ffffff !important;
+    background: var(--color-blanco) !important;
   }
 
   .doc-papel > .doc {
@@ -332,7 +332,7 @@
 
 .doc-aviso {
   margin: 0;
-  border: 1px solid #1e3a5f;
+  border: 1px solid var(--color-azul);
   padding: 4px 8px;
   text-align: center;
   font-weight: 600;

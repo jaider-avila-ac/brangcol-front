@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import Boton from '../../components/ui/Boton'
 import { tesoreriaApi } from '../tesoreria/api'
 
-const CLASE = 'w-full border border-borde bg-superficie px-2 py-1.5 text-sm outline-none focus:border-marca'
+const CLASE = 'w-full border border-azul/10 bg-blanco px-2 py-1.5 text-sm outline-none focus:border-morado'
 
 let siguienteClave = 1
 
@@ -27,7 +27,7 @@ export default function GastosCompra({ gastos, impuestos, onCambiar }) {
       {gastos.length > 0 && (
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="text-left text-suave">
+            <thead className="text-left text-negro/55">
               <tr>
                 <th className="py-2 pr-3 font-medium">Concepto</th>
                 <th className="py-2 pr-3 font-medium">Detalle</th>
@@ -36,7 +36,7 @@ export default function GastosCompra({ gastos, impuestos, onCambiar }) {
                 <th />
               </tr>
             </thead>
-            <tbody className="divide-y divide-borde">
+            <tbody className="divide-y divide-azul/10">
               {gastos.map((g, indice) => (
                 <tr key={g.clave}>
                   <td className="py-2 pr-3">
@@ -66,7 +66,7 @@ export default function GastosCompra({ gastos, impuestos, onCambiar }) {
                     </select>
                   </td>
                   <td className="py-2 text-right">
-                    <button type="button" onClick={() => onCambiar(gastos.filter((_, i) => i !== indice))} className="text-suave hover:text-marca" aria-label="Quitar">
+                    <button type="button" onClick={() => onCambiar(gastos.filter((_, i) => i !== indice))} className="text-negro/55 hover:text-morado" aria-label="Quitar">
                       <i className="bi bi-trash" />
                     </button>
                   </td>

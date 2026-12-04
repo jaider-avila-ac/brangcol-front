@@ -30,7 +30,7 @@ export default function CajasPagina() {
           <>
             {' '}
             Para abrir o cerrar su turno vaya a{' '}
-            <Link to="/turno" className="text-marca hover:underline">
+            <Link to="/turno" className="text-morado hover:underline">
               Turno de caja
             </Link>
             .

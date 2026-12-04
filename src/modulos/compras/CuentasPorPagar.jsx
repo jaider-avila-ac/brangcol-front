@@ -25,18 +25,18 @@ export default function CuentasPorPagar() {
 
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-sm text-suave">
-        Debe en total <span className="font-semibold text-texto">{pesos(total)}</span>
+      <p className="text-sm text-negro/55">
+        Debe en total <span className="font-semibold text-negro">{pesos(total)}</span>
         {vencido > 0 && (
           <>
-            , de los cuales <span className="font-semibold text-texto">{pesos(vencido)}</span> ya vencieron
+            , de los cuales <span className="font-semibold text-negro">{pesos(vencido)}</span> ya vencieron
           </>
         )}
         .
       </p>
-      <div className="overflow-x-auto border border-borde bg-superficie">
+      <div className="overflow-x-auto border border-azul/10 bg-blanco">
         <table className="w-full text-sm">
-          <thead className="bg-superficie-alt text-left text-suave">
+          <thead className="bg-azul/5 text-left text-negro/55">
             <tr>
               <th className="px-3 py-2 font-medium">Proveedor</th>
               <th className="hidden px-3 py-2 text-right font-medium sm:table-cell">Al día</th>
@@ -45,16 +45,16 @@ export default function CuentasPorPagar() {
               <th className="hidden px-3 py-2 text-right font-medium md:table-cell">A favor</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-borde">
+          <tbody className="divide-y divide-azul/10">
             {deudas.data.length === 0 && (
               <tr>
-                <td colSpan={5} className="px-3 py-6 text-center text-suave">
+                <td colSpan={5} className="px-3 py-6 text-center text-negro/55">
                   No le debe nada a ningún proveedor
                 </td>
               </tr>
             )}
             {deudas.data.map((d) => (
-              <tr key={d.codigo} onClick={() => navegar('/compras/proveedores/' + d.codigo)} className="cursor-pointer hover:bg-superficie-alt">
+              <tr key={d.codigo} onClick={() => navegar('/compras/proveedores/' + d.codigo)} className="cursor-pointer hover:bg-azul/5">
                 <td className="px-3 py-2 font-medium">{d.nombre}</td>
                 <td className="hidden px-3 py-2 text-right sm:table-cell">{pesos(d.vigente)}</td>
                 <td className="px-3 py-2 text-right">{Number(d.vencido) > 0 ? pesos(d.vencido) : '—'}</td>
