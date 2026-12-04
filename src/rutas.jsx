@@ -21,6 +21,7 @@ import DetalleTraslado from './modulos/inventario/DetalleTraslado'
 import FormularioAjuste from './modulos/inventario/FormularioAjuste'
 import FormularioTraslado from './modulos/inventario/FormularioTraslado'
 import InventarioPagina from './modulos/inventario/InventarioPagina'
+import ExistenciasPagina from './modulos/inventario/ExistenciasPagina'
 import MaterialPagina from './modulos/inventario/MaterialPagina'
 import CuentasPagina from './modulos/ventas/CuentasPagina'
 import DetalleCuenta from './modulos/ventas/DetalleCuenta'
@@ -64,6 +65,7 @@ const construidas = [
   { path: 'productos/categorias', element: <CategoriasMarcas /> },
   { path: 'productos/:codigo', element: <FormularioProducto /> },
   { path: 'inventario', element: <InventarioPagina /> },
+  { path: 'inventario/existencias', element: <ExistenciasPagina /> },
   { path: 'inventario/material', element: <MaterialPagina /> },
   { path: 'inventario/ajustes/nuevo', element: <FormularioAjuste /> },
   { path: 'inventario/ajustes/:codigo', element: <DetalleAjuste /> },

@@ -5,6 +5,7 @@ import { inventarioApi } from '../inventario/api'
 import { productosApi } from './api'
 import { tituloReceta } from './receta'
 import { CON_RECETA, RECETA_OBLIGATORIA, nombreTipo } from './tipos'
+import { textoExistencia } from '../../config/existencias'
 
 function cobroCompleto(producto, medida) {
   if (producto.formaCobro === 'AREA') {
@@ -79,7 +80,7 @@ export function useAvanceProducto(producto, sesion) {
       texto: 'Unidades en bodega',
       icono: 'ph-warehouse',
       completo: total > 0,
-      detalle: (producto.permiteFraccion && total > 0 ? 'Quedan aprox. ' : '') + total.toLocaleString('es-CO') + ' ' + producto.unidadSimbolo,
+      detalle: textoExistencia(total, producto.unidadSimbolo, producto.permiteFraccion && total > 0),
       efecto: producto.seVende ? 'No se deja vender hasta que entren unidades' : 'No se puede gastar hasta que entren unidades',
       bloquea: true,
     })

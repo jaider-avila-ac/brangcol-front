@@ -1,17 +1,20 @@
 import { bodegasActivas, useBodegas } from './useBodegas'
 import { CAMPO } from '../../components/ui/estilosCampo'
 
-export default function SelectorBodega({ id, etiqueta, valor, onCambiar, excluir }) {
+// todas: permite elegir todas las bodegas a la vez (valor vacio)
+export default function SelectorBodega({ id, etiqueta, valor, onCambiar, excluir, todas }) {
   const bodegas = useBodegas()
   const opciones = bodegasActivas(bodegas.data).filter((b) => b.valor !== excluir)
 
   return (
     <div className="flex flex-col gap-1">
-      <label htmlFor={id} className="text-sm font-medium">
-        {etiqueta}
-      </label>
+      {etiqueta && (
+        <label htmlFor={id} className="text-sm font-medium">
+          {etiqueta}
+        </label>
+      )}
       <select id={id} value={valor} onChange={(evento) => onCambiar(evento.target.value)} className={CAMPO}>
-        <option value="">Elija una bodega</option>
+        <option value="">{todas ? 'Todas las bodegas' : 'Elija una bodega'}</option>
         {opciones.map((b) => (
           <option key={b.valor} value={b.valor}>
             {b.texto}

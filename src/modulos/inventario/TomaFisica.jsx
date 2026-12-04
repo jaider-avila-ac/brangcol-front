@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { Link } from 'react-router'
 import Alerta from '../../components/ui/Alerta'
 import Boton from '../../components/ui/Boton'
@@ -10,6 +10,7 @@ import SelectorBodega from './SelectorBodega'
 import UnidadLinea from './UnidadLinea'
 import { useBodegas } from './useBodegas'
 import { CAMPO, CAMPO_COMPACTO } from '../../components/ui/estilosCampo'
+import { useExistencias } from './useExistencias'
 
 export default function TomaFisica() {
   const bodegas = useBodegas()
@@ -29,12 +30,7 @@ function Conteo({ bodegaInicial }) {
   const [unidadesContadas, setUnidadesContadas] = useState({})
   const busqueda = useDemora(texto)
   const filtro = { texto: busqueda, bodega, tamano: 200 }
-  const existencias = useQuery({
-    queryKey: ['existencias', 'conteo', filtro],
-    queryFn: () => inventarioApi.existencias(filtro),
-    placeholderData: keepPreviousData,
-    enabled: Boolean(bodega),
-  })
+  const existencias = useExistencias(filtro, Boolean(bodega))
   const anotados = Object.keys(contados).filter((item) => contados[item] !== '')
   const aplicar = useMutation({
     mutationFn: () =>

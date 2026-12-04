@@ -1,6 +1,7 @@
 import { cantidad, pesos } from '../../config/formato'
 import { tienePermiso, useSesion } from '../auth/useSesion'
 import { CON_RECETA, RECETA_OBLIGATORIA, nombreTipo } from './tipos'
+import { textoExistencia } from '../../config/existencias'
 
 const NO_APLICA = { texto: 'No aplica', suave: true }
 const VACIO = { texto: '—', suave: true }
@@ -51,12 +52,12 @@ function filasInventario(producto, avance) {
   const fisico = producto.tipo !== 'SERVICIO' && producto.tipo !== 'COMPUESTO'
   let bodega = NO_APLICA
   if (producto.manejaInventario && avance.existencias !== null) {
-    bodega = avance.existencias > 0 ? valor(cantidad(avance.existencias) + ' ' + producto.unidadSimbolo) : { texto: 'Sin unidades', falta: true, seccion: 'bodega' }
+    bodega = avance.existencias > 0 ? valor(textoExistencia(avance.existencias, producto.unidadSimbolo, producto.permiteFraccion)) : { texto: 'Sin unidades', falta: true, seccion: 'bodega' }
   }
   const presentaciones = producto.unidades.map((u) => '1 ' + u.unidadNombre.toLowerCase() + ' = ' + cantidad(u.factor) + ' ' + producto.unidadSimbolo)
   const proveedores = (avance.proveedores || []).map((p) => p.nombre)
   return [
-    [producto.permiteFraccion ? 'Quedan aprox.' : 'Unidades en bodega', bodega],
+    ['Hay', bodega],
     ['Presentaciones', fisico ? (presentaciones.length > 0 ? valor(presentaciones.join(' · ')) : { ...VACIO, seccion: 'presentaciones' }) : NO_APLICA],
     ['Proveedores', fisico ? (proveedores.length > 0 ? valor(proveedores.join(', ')) : { ...VACIO, seccion: 'proveedores' }) : NO_APLICA],
   ]

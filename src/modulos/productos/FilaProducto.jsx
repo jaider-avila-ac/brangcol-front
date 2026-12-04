@@ -1,5 +1,6 @@
-import { cantidad, pesos } from '../../config/formato'
+import { pesos } from '../../config/formato'
 import { CON_RECETA, nombreTipo } from './tipos'
+import { porAcabarse, textoExistencia } from '../../config/existencias'
 
 function textoLleva(p) {
   if (!CON_RECETA.includes(p.tipo)) {
@@ -15,7 +16,7 @@ function textoLleva(p) {
 }
 
 export default function FilaProducto({ producto: p, veExistencias, onAbrir }) {
-  const porAcabarse = p.minimo !== null && p.existencia !== null && Number(p.existencia) <= Number(p.minimo)
+  const acabandose = porAcabarse(p.existencia, p.minimo)
   const lleva = textoLleva(p)
 
   return (
@@ -30,13 +31,13 @@ export default function FilaProducto({ producto: p, veExistencias, onAbrir }) {
       </td>
       <td className="hidden max-w-md lg:table-cell">{lleva || <span className="text-tinta/55">—</span>}</td>
       {veExistencias && (
-        <td className={'px-3 py-2 text-right whitespace-nowrap ' + (porAcabarse ? 'font-semibold text-acento' : '')}>
+        <td className={'px-3 py-2 text-right whitespace-nowrap ' + (acabandose ? 'font-semibold text-acento' : '')}>
           {p.existencia === null ? (
             <span className="text-xs text-tinta/55">{p.tipo === 'SIMPLE' ? 'No controla' : '—'}</span>
           ) : (
             <>
-              {porAcabarse && <i className="bi bi-exclamation-circle mr-1" />}
-              {cantidad(p.existencia)} {p.unidad}
+              {acabandose && <i className="bi bi-exclamation-circle mr-1" />}
+              {textoExistencia(p.existencia, p.unidad, p.permiteFraccion)}
             </>
           )}
         </td>

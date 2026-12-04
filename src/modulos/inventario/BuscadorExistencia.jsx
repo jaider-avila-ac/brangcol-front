@@ -1,18 +1,13 @@
 import { useState } from 'react'
-import { useQuery } from '@tanstack/react-query'
 import { useDemora } from '../../components/ui/useDemora'
 import { cantidad } from '../../config/formato'
-import { inventarioApi } from './api'
+import { useExistencias } from './useExistencias'
 
 // Busca productos con existencias y muestra cuanto hay en la bodega elegida
 export default function BuscadorExistencia({ bodega, excluir, onElegir }) {
   const [texto, setTexto] = useState('')
   const busqueda = useDemora(texto.trim())
-  const resultados = useQuery({
-    queryKey: ['existencias', 'buscador', bodega, busqueda],
-    queryFn: () => inventarioApi.existencias({ texto: busqueda, bodega, tamano: 8 }),
-    enabled: busqueda.length >= 2,
-  })
+  const resultados = useExistencias({ texto: busqueda, bodega, tamano: 8 }, busqueda.length >= 2)
   const lista = resultados.data ? resultados.data.content.filter((e) => !excluir.includes(e.item)) : []
 
   return (

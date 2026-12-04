@@ -33,6 +33,7 @@ export const menu = [
     grupo: 'Inventario',
     icono: 'bi-boxes',
     items: [
+      { ruta: '/inventario/existencias', texto: 'Existencias', icono: 'bi-boxes', permiso: 'inventario:existencia:consultar' },
       { ruta: '/inventario', texto: 'Movimientos', icono: 'bi-arrow-left-right', permiso: 'inventario:existencia:consultar' },
       { ruta: '/inventario/material', texto: 'Material usado', icono: 'bi-scissors', permiso: 'inventario:existencia:consultar' },
       { ruta: '/compras', texto: 'Compras', icono: 'bi-cart3', permiso: 'compras:compra:consultar' },
