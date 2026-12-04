@@ -29,7 +29,9 @@ const ORIGENES = [
 
 const MOTIVO = { AGREGAR: 'Entrada de unidades', RETIRAR: 'Salida de unidades' }
 
-// Controlar lo que hay de un producto en una bodega: agregar, retirar o dejar en lo que se contó.
+const EJEMPLO_MOTIVO = { AGREGAR: 'Ya las tenía, regalo, sobrante', RETIRAR: 'Dañado, faltante, muestra', DEJAR: 'Error de conteo, robo' }
+
+// Controlar lo que hay de un producto en una bodega: agregar, retirar o dejar en lo que se conto.
 // Al agregar se aclara de donde vinieron: compra (va a Compras), ya las tenia o devolucion.
 export default function AjustarExistencia({ item, onCerrar }) {
   const consultas = useQueryClient()
@@ -55,7 +57,7 @@ export default function AjustarExistencia({ item, onCerrar }) {
   const hay = fila ? Number(fila.cantidad) : 0
   const quedara = accion === 'AGREGAR' ? hay + cantidad : accion === 'RETIRAR' ? hay - cantidad : cantidad
 
-  // Lo que entró por compra o devolución no se registra como ajuste: se hace en su pantalla
+  // Lo que entro por compra o devolucion no se registra como ajuste: se hace en su pantalla
   const vaACompras = accion === 'AGREGAR' && origen === 'COMPRA'
   const vaADevolucion = accion === 'AGREGAR' && origen === 'DEVOLUCION'
   const soloAjuste = !vaACompras && !vaADevolucion
@@ -119,12 +121,28 @@ export default function AjustarExistencia({ item, onCerrar }) {
       {vaACompras ? (
         <div className="flex flex-col gap-3 text-sm">
           <p className="text-tinta/55">Registra la compra para guardar el proveedor, el costo y de qué caja o banco salió el dinero.</p>
-          <Boton icono="bi-cart" onClick={() => { onCerrar(); navegar('/compras/nueva?producto=' + item) }}>Ir a Compras</Boton>
+          <Boton
+            icono="bi-cart"
+            onClick={() => {
+              onCerrar()
+              navegar('/compras/nueva?producto=' + item)
+            }}
+          >
+            Ir a Compras
+          </Boton>
         </div>
       ) : vaADevolucion ? (
         <div className="flex flex-col gap-3 text-sm">
           <p className="text-tinta/55">La devolución de un cliente se registra desde la factura con una nota crédito.</p>
-          <Boton icono="bi-receipt" onClick={() => { onCerrar(); navegar('/ventas') }}>Ir a Facturas</Boton>
+          <Boton
+            icono="bi-receipt"
+            onClick={() => {
+              onCerrar()
+              navegar('/ventas')
+            }}
+          >
+            Ir a Facturas
+          </Boton>
         </div>
       ) : (
         <>
@@ -152,21 +170,12 @@ export default function AjustarExistencia({ item, onCerrar }) {
               <CampoDinero value={costo} onChange={(e) => setCosto(e.target.value)} placeholder="Si no lo sabe, se usa el costo promedio" className={CAMPO} />
             </label>
           )}
-          {accion !== 'DEJAR' ? (
-            <input
-              value={motivo}
-              onChange={(e) => setMotivo(e.target.value)}
-              maxLength={300}
-              placeholder={'Motivo (opcional). Ej. ' + (accion === 'AGREGAR' ? 'Ya las tenía, regalo, sobrante' : 'Dañado, faltante, muestra')}
-              className={CAMPO}
-            />
-          ) : (
-            <input value={motivo} onChange={(e) => setMotivo(e.target.value)} maxLength={300} placeholder="Motivo (opcional). Ej. daño, robo, error de conteo" className={CAMPO} />
-          )}
+          <input value={motivo} onChange={(e) => setMotivo(e.target.value)} maxLength={300} placeholder={'Motivo (opcional). Ej. ' + EJEMPLO_MOTIVO[accion]} className={CAMPO} />
 
           {accion === 'DEJAR' && valor !== '' && quedara < hay && (
             <p className="text-sm text-tinta/55">
-              Faltan {textoExistencia(hay - quedara, p.unidadSimbolo, p.permiteFraccion)}: quedan como ajuste por la diferencia. Si es pérdida normal anótala en Merma; si es daño o error, en Desperdicio.
+              Faltan {textoExistencia(hay - quedara, p.unidadSimbolo, p.permiteFraccion)} y quedarán como ajuste. Si fue merma o desperdicio, mejor anótelo en Material usado en lugar de este ajuste,
+              para que cuente como pérdida.
             </p>
           )}
           {valor !== '' && (
