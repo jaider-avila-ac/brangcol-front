@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link } from 'react-router'
 import Alerta from '../../components/ui/Alerta'
@@ -10,7 +10,7 @@ import { tesoreriaApi } from '../tesoreria/api'
 import { ventasApi } from './api'
 import { resolverPagos, sumaPagos, totales } from './calculos'
 import ClienteVenta from './ClienteVenta'
-import { abrirImpresion } from './imprimir'
+import UltimaVenta from './UltimaVenta'
 import LineasVenta from './LineasVenta'
 import { pagoInicial } from './pagos'
 import PagosVenta from './PagosVenta'
@@ -51,7 +51,7 @@ function Mostrador({ caja }) {
   const [cliente, setCliente] = useState(null)
   const [pagos, setPagos] = useState(() => [pagoInicial()])
   const [recibido, setRecibido] = useState('')
-  const [vendida, setVendida] = useState(null)
+  const [ultima, setUltima] = useState(null)
   const suma = totales(lineas)
   const resueltos = resolverPagos(pagos, suma.total)
   const cuadra = Math.abs(sumaPagos(resueltos) - suma.total) < 0.01
@@ -69,20 +69,20 @@ function Mostrador({ caja }) {
       consultas.invalidateQueries({ queryKey: ['ventas'] })
       consultas.invalidateQueries({ queryKey: ['productos'] })
       consultas.invalidateQueries({ queryKey: ['existencias'] })
-      setVendida({ venta, cambio: numero(recibido) > 0 ? numero(recibido) - efectivoDe(resueltos, consultas) : 0 })
+      setUltima({ venta, cambio: numero(recibido) > 0 ? numero(recibido) - efectivoDe(resueltos, consultas) : 0 })
+      limpiar()
     },
   })
   const puedeCobrar = lineas.length > 0 && cuadra && !sinCantidad && !vender.isPending
 
-  const nueva = useCallback(() => {
+  // Despues de cobrar el mostrador queda vacio y listo para la siguiente venta
+  function limpiar() {
     setLineas([])
     setCliente(null)
     setPagos([pagoInicial(consultas.getQueryData(['medios']))])
     setRecibido('')
-    setVendida(null)
-    vender.reset()
     setTimeout(() => buscador.current && buscador.current.focus(), 0)
-  }, [consultas, vender])
+  }
 
   useEffect(() => {
     function teclas(evento) {
@@ -94,65 +94,46 @@ function Mostrador({ caja }) {
       }
       if (evento.key === 'F9') {
         evento.preventDefault()
-        if (vendida) {
-          nueva()
-        } else if (puedeCobrar) {
+        if (puedeCobrar) {
           vender.mutate()
         }
       }
     }
     window.addEventListener('keydown', teclas)
     return () => window.removeEventListener('keydown', teclas)
-  }, [puedeCobrar, vender, vendida, nueva])
+  }, [puedeCobrar, vender])
 
-  if (vendida) {
-    const formato = documentos.data ? documentos.data.impresionVentaRapida : 'TIRILLA'
-    return (
-      <div className="flex max-w-xl flex-col gap-4 border border-tinta/10 bg-lienzo p-6">
-        <p className="text-sm text-tinta/55">Venta {vendida.venta.numero} registrada</p>
-        <p className="text-3xl font-semibold text-acento">{pesos(vendida.venta.total)}</p>
-        {vendida.cambio > 0 && <p className="text-xl font-semibold">Cambio: {pesos(vendida.cambio)}</p>}
-        <div className="flex flex-wrap gap-2">
-          <Boton icono="bi-printer" onClick={() => abrirImpresion('venta', vendida.venta.codigo, formato)}>
-            Imprimir
-          </Boton>
-          <Boton variante="secundario" icono="bi-plus-lg" onClick={nueva} autoFocus>
-            Nueva venta (F9)
-          </Boton>
-          <Link to={'/ventas/' + vendida.venta.codigo} className="inline-flex items-center px-2 text-sm text-acento hover:underline">
-            Ver la venta
-          </Link>
-        </div>
-      </div>
-    )
-  }
+  const formato = documentos.data ? documentos.data.impresionVentaRapida : 'TIRILLA'
 
   return (
-    <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
-      <section className="flex flex-col gap-3 caja xl:col-span-2">
-        <div className="flex items-center justify-between">
-          <p className="font-semibold">Productos</p>
-          <p className="text-xs text-tinta/55">
-            <i className="bi bi-cash-coin" /> {caja}
-          </p>
-        </div>
-        <LineasVenta ref={buscador} lineas={lineas} impuestos={impuestos.data || []} onCambiar={setLineas} />
-      </section>
-      <section className="flex flex-col gap-4 self-start caja">
-        <div className="flex flex-col gap-2">
-          <p className="font-semibold">Cliente</p>
-          <ClienteVenta cliente={cliente} credito={false} onCambiar={setCliente} />
-        </div>
-        <TotalesVenta suma={suma} grande />
-        <div className="flex flex-col gap-2">
-          <p className="font-semibold">Pago</p>
-          <PagosVenta pagos={pagos} total={suma.total} exacto conCambio recibido={recibido} onRecibido={setRecibido} onCambiar={setPagos} />
-        </div>
-        {vender.isError && <Alerta>{vender.error.message}</Alerta>}
-        <Boton icono="bi-check-lg" className="py-3 text-base" cargando={vender.isPending} disabled={!puedeCobrar} onClick={() => vender.mutate()}>
-          Cobrar {pesos(suma.total)} (F9)
-        </Boton>
-      </section>
+    <div className="flex flex-col gap-4">
+      {ultima && <UltimaVenta venta={ultima.venta} cambio={ultima.cambio} formato={formato} onCerrar={() => setUltima(null)} />}
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
+        <section className="flex flex-col gap-3 caja xl:col-span-2">
+          <div className="flex items-center justify-between">
+            <p className="font-semibold">Productos</p>
+            <p className="text-xs text-tinta/55">
+              <i className="bi bi-cash-coin" /> {caja}
+            </p>
+          </div>
+          <LineasVenta ref={buscador} lineas={lineas} impuestos={impuestos.data || []} onCambiar={setLineas} />
+        </section>
+        <section className="flex flex-col gap-4 self-start caja">
+          <div className="flex flex-col gap-2">
+            <p className="font-semibold">Cliente</p>
+            <ClienteVenta cliente={cliente} credito={false} onCambiar={setCliente} />
+          </div>
+          <TotalesVenta suma={suma} grande />
+          <div className="flex flex-col gap-2">
+            <p className="font-semibold">Pago</p>
+            <PagosVenta pagos={pagos} total={suma.total} exacto conCambio recibido={recibido} onRecibido={setRecibido} onCambiar={setPagos} />
+          </div>
+          {vender.isError && <Alerta>{vender.error.message}</Alerta>}
+          <Boton icono="bi-check-lg" className="py-3 text-base" cargando={vender.isPending} disabled={!puedeCobrar} onClick={() => vender.mutate()}>
+            Cobrar {pesos(suma.total)} (F9)
+          </Boton>
+        </section>
+      </div>
     </div>
   )
 }
