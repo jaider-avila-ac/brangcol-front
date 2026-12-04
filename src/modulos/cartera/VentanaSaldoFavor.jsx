@@ -36,7 +36,7 @@ export default function VentanaSaldoFavor({ cliente, saldo, facturas, devolver, 
 
   return (
     <Ventana titulo={devolver ? 'Devolver saldo a favor' : 'Usar saldo a favor'} ancho="max-w-lg" onCerrar={onCerrar}>
-      <p className="text-sm text-negro/55">
+      <p className="text-sm text-tinta/55">
         {cliente.nombre} tiene {pesos(saldo)} a favor.
       </p>
       {!devolver && (
@@ -86,7 +86,7 @@ export default function VentanaSaldoFavor({ cliente, saldo, facturas, devolver, 
       <label className="flex flex-col gap-1 text-sm font-medium">
         Valor
         <CampoDinero value={valor} onChange={(e) => setValor(e.target.value)} className={CAMPO} />
-        <span className="text-xs font-normal text-negro/55">Máximo {pesos(maximo)}</span>
+        <span className="text-xs font-normal text-tinta/55">Máximo {pesos(maximo)}</span>
       </label>
       {guardar.isError && <Alerta>{guardar.error.message}</Alerta>}
       <div className="flex gap-2">

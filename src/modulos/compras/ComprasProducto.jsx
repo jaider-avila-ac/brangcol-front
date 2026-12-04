@@ -16,7 +16,7 @@ export default function ComprasProducto({ producto }) {
     return <Alerta>{compras.error.message}</Alerta>
   }
   return (
-    <div className="overflow-x-auto border border-azul/10 bg-blanco">
+    <div className="overflow-x-auto border border-tinta/10 bg-lienzo">
       <table className="w-full text-sm">
         <thead>
           <tr>
@@ -27,24 +27,24 @@ export default function ComprasProducto({ producto }) {
             <th className="hidden text-right sm:table-cell">Por {producto.unidadSimbolo}</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-azul/10">
+        <tbody className="divide-y divide-tinta/10">
           {compras.data.length === 0 && (
             <tr>
-              <td colSpan={5} className="px-3 py-6 text-center text-negro/55">
+              <td colSpan={5} className="px-3 py-6 text-center text-tinta/55">
                 Todavía no se ha comprado este producto
               </td>
             </tr>
           )}
           {compras.data.map((c, indice) => (
-            <tr key={c.compra + indice} className={c.estado === 'ANULADA' ? 'text-negro/55 line-through' : ''}>
+            <tr key={c.compra + indice} className={c.estado === 'ANULADA' ? 'text-tinta/55 line-through' : ''}>
               <td>
-                <Link to={'/compras/' + c.compra} className="text-morado hover:underline">
+                <Link to={'/compras/' + c.compra} className="text-acento hover:underline">
                   {fecha(c.fecha)}
                 </Link>
               </td>
               <td>{c.proveedor}</td>
               <td className="text-right">
-                {cantidad(c.cantidad)} <span className="text-xs text-negro/55">{c.unidad.toLowerCase()}</span>
+                {cantidad(c.cantidad)} <span className="text-xs text-tinta/55">{c.unidad.toLowerCase()}</span>
               </td>
               <td className="text-right">{pesos(c.costoUnidad)}</td>
               <td className="hidden text-right sm:table-cell">{pesos(c.costoBase)}</td>

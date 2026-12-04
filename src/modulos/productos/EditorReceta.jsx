@@ -32,7 +32,7 @@ function Contenido({ producto, receta, editable, consultas }) {
     <section className="flex flex-col gap-3 caja">
       <div>
         <p className="font-semibold">{tituloReceta(producto.tipo)}</p>
-        <p className="text-xs text-negro/55">{ayudaReceta(producto.tipo)}</p>
+        <p className="text-xs text-tinta/55">{ayudaReceta(producto.tipo)}</p>
       </div>
       {guardar.isError && <Alerta>{guardar.error.message}</Alerta>}
       {guardar.isSuccess && <Alerta tipo="exito">Receta guardada.</Alerta>}
@@ -41,7 +41,7 @@ function Contenido({ producto, receta, editable, consultas }) {
       )}
       <TablaReceta filas={filas} onCambiar={setFilas} editable={editable} excluir={producto.codigo} rinde={rinde} onRinde={setRinde} />
       {editable && (
-        <div className="border-t border-azul/10 pt-3">
+        <div className="border-t border-tinta/10 pt-3">
           <Boton icono="bi-check-lg" cargando={guardar.isPending} disabled={filas.length === 0} onClick={() => guardar.mutate()}>
             Guardar receta
           </Boton>

@@ -18,7 +18,7 @@ export default function Anular({ texto, ayuda, cargando, error, onAnular }) {
   return (
     <section className="flex flex-col gap-3 caja">
       <p className="font-semibold">{texto}</p>
-      {ayuda && <p className="text-sm text-negro/55">{ayuda}</p>}
+      {ayuda && <p className="text-sm text-tinta/55">{ayuda}</p>}
       {error && <Alerta>{error.message}</Alerta>}
       <input value={motivo} onChange={(e) => setMotivo(e.target.value)} maxLength={300} placeholder="¿Por qué se anula?" autoFocus className={CAMPO} />
       <div className="flex gap-2">

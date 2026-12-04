@@ -77,21 +77,21 @@ export default function Login() {
 function ElegirEmpresa({ empresas, enviando, onElegir, onVolver }) {
   return (
     <div className="flex flex-col gap-3">
-      <p className="text-sm text-negro/55">Usted pertenece a varias empresas. Elija con cuál quiere entrar.</p>
-      <ul className="flex flex-col border border-azul/10">
+      <p className="text-sm text-tinta/55">Usted pertenece a varias empresas. Elija con cuál quiere entrar.</p>
+      <ul className="flex flex-col border border-tinta/10">
         {empresas.map((empresa) => (
-          <li key={empresa.codigo} className="border-b border-azul/10 last:border-b-0">
+          <li key={empresa.codigo} className="border-b border-tinta/10 last:border-b-0">
             <button
               type="button"
               disabled={enviando}
               onClick={() => onElegir(empresa.codigo)}
-              className="flex w-full items-center justify-between px-3 py-2.5 text-left hover:bg-azul/5"
+              className="flex w-full items-center justify-between px-3 py-2.5 text-left hover:bg-tinta/5"
             >
               <span>
                 <span className="block text-sm font-medium">{empresa.razonSocial}</span>
-                <span className="block text-xs text-negro/55">{empresa.rol}</span>
+                <span className="block text-xs text-tinta/55">{empresa.rol}</span>
               </span>
-              <i className="bi bi-chevron-right text-negro/55" />
+              <i className="bi bi-chevron-right text-tinta/55" />
             </button>
           </li>
         ))}

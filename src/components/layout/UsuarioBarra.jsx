@@ -15,15 +15,15 @@ export default function UsuarioBarra() {
   }
 
   return (
-    <Link to="/mi-cuenta" title="Mi cuenta" className="flex items-center gap-3 px-1 py-1 hover:bg-azul/5">
+    <Link to="/mi-cuenta" title="Mi cuenta" className="flex items-center gap-3 px-1 py-1 hover:bg-tinta/5">
       {sesion.foto ? (
         <img src={RUTA_API + '/archivos/' + sesion.foto} alt="Foto" className="h-9 w-9 object-cover" />
       ) : (
-        <span className="flex h-9 w-9 items-center justify-center bg-azul text-sm font-bold text-blanco">{iniciales(sesion.persona)}</span>
+        <span className="flex h-9 w-9 items-center justify-center bg-marca text-sm font-bold text-blanco">{iniciales(sesion.persona)}</span>
       )}
       <span className="hidden leading-tight lg:block">
-        <span className="block max-w-44 truncate text-sm font-semibold text-negro">{[sesion.persona.nombres, sesion.persona.apellidos].filter(Boolean).join(' ')}</span>
-        <span className="block max-w-44 truncate text-xs text-negro/55">{sesion.rol.nombre}</span>
+        <span className="block max-w-44 truncate text-sm font-semibold text-tinta">{[sesion.persona.nombres, sesion.persona.apellidos].filter(Boolean).join(' ')}</span>
+        <span className="block max-w-44 truncate text-xs text-tinta/55">{sesion.rol.nombre}</span>
       </span>
     </Link>
   )

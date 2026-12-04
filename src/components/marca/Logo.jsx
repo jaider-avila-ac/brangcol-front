@@ -5,7 +5,7 @@ function PartesIsotipo({ fondo }) {
   return (
     <>
       <path d={B} className="fill-morado" />
-      <path d={LLAVE} className={fondo === 'oscuro' ? 'fill-blanco' : 'fill-azul'} />
+      <path d={LLAVE} className={fondo === 'oscuro' ? 'fill-blanco' : 'fill-titulo'} />
       <path d={ASTERISCO} className="fill-turquesa" />
     </>
   )
@@ -25,7 +25,7 @@ export default function Logo({ fondo = 'claro', conLema = false, className = 'h-
   return (
     <svg viewBox={conLema ? CAJA_LOGO : CAJA_LOGO_SIN_LEMA} className={className} role="img" aria-label="BrangCol">
       <PartesIsotipo fondo={fondo} />
-      <path d={BRANG} className={fondo === 'oscuro' ? 'fill-blanco' : 'fill-azul'} />
+      <path d={BRANG} className={fondo === 'oscuro' ? 'fill-blanco' : 'fill-titulo'} />
       <path d={COL} className="fill-morado" />
       {conLema && <path d={LEMA} className="fill-morado" />}
     </svg>

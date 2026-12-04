@@ -47,7 +47,7 @@ export default function FormularioCaja({ caja, onListo }) {
               key={t}
               type="button"
               onClick={() => cambiar('tipo', t)}
-              className={'border px-3 py-2 text-left text-sm ' + (datos.tipo === t ? 'border-morado bg-azul text-blanco' : 'border-azul/10 hover:bg-azul/5')}
+              className={'border px-3 py-2 text-left text-sm ' + (datos.tipo === t ? 'border-acento bg-marca text-blanco' : 'border-tinta/10 hover:bg-tinta/5')}
             >
               {TIPOS_CAJA[t]}
             </button>
@@ -99,7 +99,7 @@ export default function FormularioCaja({ caja, onListo }) {
       </div>
       {caja && (
         <label className="flex items-center gap-2 text-sm">
-          <input type="checkbox" checked={datos.activa} onChange={(e) => cambiar('activa', e.target.checked)} className="accent-morado" />
+          <input type="checkbox" checked={datos.activa} onChange={(e) => cambiar('activa', e.target.checked)} className="accent-acento" />
           Activa
         </label>
       )}

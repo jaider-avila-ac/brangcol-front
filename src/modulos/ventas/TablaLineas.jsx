@@ -4,7 +4,7 @@ import { cantidad, pesos } from '../../config/formato'
 // extra: lo que se muestra debajo de cada linea (el estado de su material en una venta)
 export default function TablaLineas({ lineas, conFacturada, extra }) {
   return (
-    <section className="overflow-x-auto border border-azul/10 bg-blanco">
+    <section className="overflow-x-auto border border-tinta/10 bg-lienzo">
       <table className="w-full text-sm">
         <thead>
           <tr>
@@ -17,18 +17,18 @@ export default function TablaLineas({ lineas, conFacturada, extra }) {
             <th className="text-right">Total</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-azul/10">
+        <tbody className="divide-y divide-tinta/10">
           {lineas.map((l) => (
             <tr key={l.orden}>
               <td>
                 {l.descripcion}
                 {!extra && l.medida && l.medida.materiales.length > 0 && (
-                  <p className="text-xs text-negro/55">Gasta {l.medida.materiales.map((m) => cantidad(m.cantidad) + ' ' + m.unidad.toLowerCase() + ' de ' + m.nombre).join(', ')}</p>
+                  <p className="text-xs text-tinta/55">Gasta {l.medida.materiales.map((m) => cantidad(m.cantidad) + ' ' + m.unidad.toLowerCase() + ' de ' + m.nombre).join(', ')}</p>
                 )}
                 {extra && extra(l)}
               </td>
               <td className="text-right whitespace-nowrap">
-                {cantidad(l.cantidad)} <span className="text-xs text-negro/55">{l.medida && l.medida.alto ? 'pieza' : l.unidad.toLowerCase()}</span>
+                {cantidad(l.cantidad)} <span className="text-xs text-tinta/55">{l.medida && l.medida.alto ? 'pieza' : l.unidad.toLowerCase()}</span>
               </td>
               <td className="hidden text-right sm:table-cell">{pesos(l.precio)}</td>
               <td className="hidden text-right md:table-cell">{Number(l.descuentoPorcentaje) > 0 ? Number(l.descuentoPorcentaje) + ' %' : '—'}</td>

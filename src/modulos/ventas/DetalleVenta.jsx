@@ -46,7 +46,7 @@ export default function DetalleVenta() {
 
   return (
     <div className="flex max-w-5xl flex-col gap-4">
-      <Link to="/ventas" className="text-sm text-morado hover:underline">
+      <Link to="/ventas" className="text-sm text-acento hover:underline">
         <i className="bi bi-arrow-left" /> Volver
       </Link>
       <section className="grid grid-cols-2 gap-4 caja md:grid-cols-4">
@@ -60,8 +60,8 @@ export default function DetalleVenta() {
         <Dato etiqueta="Debe" valor={pesos(v.saldo)} />
         {v.cotizacion && (
           <div>
-            <p className="text-xs text-negro/55">Cotización</p>
-            <Link to={'/cotizaciones/' + v.cotizacion} className="text-sm font-medium text-morado hover:underline">
+            <p className="text-xs text-tinta/55">Cotización</p>
+            <Link to={'/cotizaciones/' + v.cotizacion} className="text-sm font-medium text-acento hover:underline">
               {v.cotizacionNumero}
             </Link>
           </div>
@@ -78,12 +78,12 @@ export default function DetalleVenta() {
       {v.pagos.length > 0 && (
         <section className="flex flex-col gap-2 caja">
           <p className="font-semibold">Pagos</p>
-          <ul className="divide-y divide-azul/10 text-sm">
+          <ul className="divide-y divide-tinta/10 text-sm">
             {v.pagos.map((p, indice) => (
               <li key={indice} className="flex justify-between gap-3 py-2">
                 <span>
                   {p.origen === 'PAGO' ? p.medio + ' a ' + p.cuenta + (p.referencia ? ' (ref. ' + p.referencia + ')' : '') + (p.numero ? ' · ' + p.numero : '') : ORIGEN[p.origen]}
-                  <span className="ml-2 text-xs text-negro/55">{fecha(p.fecha)}</span>
+                  <span className="ml-2 text-xs text-tinta/55">{fecha(p.fecha)}</span>
                 </span>
                 <span>{pesos(p.valor)}</span>
               </li>
@@ -95,13 +95,13 @@ export default function DetalleVenta() {
       {v.notas.length > 0 && (
         <section className="flex flex-col gap-2 caja">
           <p className="font-semibold">Notas</p>
-          <ul className="divide-y divide-azul/10 text-sm">
+          <ul className="divide-y divide-tinta/10 text-sm">
             {v.notas.map((n) => (
               <li key={n.codigo} className="flex justify-between gap-3 py-2">
                 <span>
                   {n.tipo === 'CREDITO' ? 'Nota crédito ' : 'Nota débito '}
                   {n.numero}: {n.motivo}
-                  <span className="ml-2 text-xs text-negro/55">{fecha(n.fecha)}</span>
+                  <span className="ml-2 text-xs text-tinta/55">{fecha(n.fecha)}</span>
                 </span>
                 <span>{(n.tipo === 'CREDITO' ? '−' : '+') + pesos(n.total)}</span>
               </li>

@@ -55,11 +55,11 @@ function Formulario({ inicial, puedeEditar }) {
               type="button"
               disabled={!puedeEditar}
               onClick={() => setDatos({ ...datos, diseno: d.id })}
-              className={'flex flex-col gap-2 border p-3 text-left ' + (datos.diseno === d.id ? 'border-morado' : 'border-azul/10 hover:bg-azul/5')}
+              className={'flex flex-col gap-2 border p-3 text-left ' + (datos.diseno === d.id ? 'border-acento' : 'border-tinta/10 hover:bg-tinta/5')}
             >
               <Muestra diseno={d.id} />
               <span className="text-sm font-medium">{d.texto}</span>
-              <span className="text-xs text-negro/55">{d.ayuda}</span>
+              <span className="text-xs text-tinta/55">{d.ayuda}</span>
             </button>
           ))}
         </div>
@@ -68,7 +68,7 @@ function Formulario({ inicial, puedeEditar }) {
       <section className="flex flex-col gap-3 caja">
         <div>
           <p className="font-semibold">Mensaje al pie</p>
-          <p className="text-xs text-negro/55">Una frase o los canales de pago (Nequi, cuenta bancaria). Los datos de la empresa ya salen arriba, no hace falta repetirlos.</p>
+          <p className="text-xs text-tinta/55">Una frase o los canales de pago (Nequi, cuenta bancaria). Los datos de la empresa ya salen arriba, no hace falta repetirlos.</p>
         </div>
         <textarea value={datos.mensaje} onChange={(e) => setDatos({ ...datos, mensaje: e.target.value })} disabled={!puedeEditar} maxLength={500} rows={3} placeholder="Ej. Pague por Nequi al 300 123 4567 o a la cuenta de ahorros Bancolombia 123-456789-00" className={CAMPO} />
       </section>
@@ -97,7 +97,7 @@ function Formulario({ inicial, puedeEditar }) {
             </select>
           </label>
         </div>
-        <p className="text-xs text-negro/55">Las cotizaciones salen en carta. Desde cada documento puede elegir otro tamaño o guardarlo en PDF.</p>
+        <p className="text-xs text-tinta/55">Las cotizaciones salen en carta. Desde cada documento puede elegir otro tamaño o guardarlo en PDF.</p>
       </section>
 
       {guardar.isError && <Alerta>{guardar.error.message}</Alerta>}
@@ -118,13 +118,13 @@ function Formulario({ inicial, puedeEditar }) {
 // Miniatura del diseno, con los mismos dos azules
 function Muestra({ diseno }) {
   return (
-    <div className="flex h-20 flex-col gap-1 border border-azul/10 bg-blanco p-2">
-      {diseno === 'FRANJA' && <div className="h-3 bg-azul" />}
-      {diseno !== 'FRANJA' && <div className="h-2 w-1/3 bg-azul/20" />}
-      <div className={'h-2 ' + (diseno === 'CLASICO' ? 'bg-azul' : diseno === 'FRANJA' ? 'bg-azul/10' : 'border-b-2 border-azul')} />
-      <div className="h-1 bg-azul/10" />
-      <div className="h-1 bg-azul/10" />
-      <div className="ml-auto h-2 w-1/3 border-t-2 border-azul" />
+    <div className="flex h-20 flex-col gap-1 border border-tinta/10 bg-lienzo p-2">
+      {diseno === 'FRANJA' && <div className="h-3 bg-marca" />}
+      {diseno !== 'FRANJA' && <div className="h-2 w-1/3 bg-tinta/20" />}
+      <div className={'h-2 ' + (diseno === 'CLASICO' ? 'bg-marca' : diseno === 'FRANJA' ? 'bg-tinta/10' : 'border-b-2 border-titulo')} />
+      <div className="h-1 bg-tinta/10" />
+      <div className="h-1 bg-tinta/10" />
+      <div className="ml-auto h-2 w-1/3 border-t-2 border-titulo" />
     </div>
   )
 }

@@ -39,8 +39,8 @@ export default function CajasBancos({ editable }) {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-negro/55">
-          Dinero en cajas y bancos: <strong className="text-negro">{pesos(total)}</strong>
+        <p className="text-sm text-tinta/55">
+          Dinero en cajas y bancos: <strong className="text-tinta">{pesos(total)}</strong>
         </p>
         {editable && !editando && (
           <Boton icono="bi-plus-lg" onClick={() => setEditando('nueva')}>
@@ -49,7 +49,7 @@ export default function CajasBancos({ editable }) {
         )}
       </div>
       {editando && <FormularioCaja key={editando === 'nueva' ? 'nueva' : editando.codigo} caja={editando === 'nueva' ? null : editando} onListo={() => setEditando(null)} />}
-      <div className="overflow-x-auto border border-azul/10 bg-blanco">
+      <div className="overflow-x-auto border border-tinta/10 bg-lienzo">
         <table className="w-full text-sm">
           <thead>
             <tr>
@@ -58,12 +58,12 @@ export default function CajasBancos({ editable }) {
               <th className="text-right">Saldo</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-azul/10">
+          <tbody className="divide-y divide-tinta/10">
             {cajas.data.map((c) => (
-              <tr key={c.codigo} onClick={() => editable && setEditando(c)} className={(editable ? 'cursor-pointer ' : '') + (c.activa ? '' : 'text-negro/55')}>
+              <tr key={c.codigo} onClick={() => editable && setEditando(c)} className={(editable ? 'cursor-pointer ' : '') + (c.activa ? '' : 'text-tinta/55')}>
                 <td>
                   <p className="font-medium">{c.nombre}</p>
-                  <p className="text-xs text-negro/55">
+                  <p className="text-xs text-tinta/55">
                     {TIPOS_CAJA[c.tipo]}
                     {c.turnoAbierto && ' · turno abierto'}
                     {!c.activa && ' · inactiva'}

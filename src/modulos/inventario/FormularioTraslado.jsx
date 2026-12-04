@@ -44,10 +44,10 @@ function Formulario({ origenInicial }) {
 
   return (
     <div className="flex max-w-4xl flex-col gap-4">
-      <Link to="/inventario?ver=traslados" className="text-sm text-morado hover:underline">
+      <Link to="/inventario?ver=traslados" className="text-sm text-acento hover:underline">
         <i className="bi bi-arrow-left" /> Volver
       </Link>
-      <p className="text-sm text-negro/55">Los productos salen de la primera bodega ahora y entran a la segunda cuando alguien confirme que llegaron.</p>
+      <p className="text-sm text-tinta/55">Los productos salen de la primera bodega ahora y entran a la segunda cuando alguien confirme que llegaron.</p>
       {guardar.isError && <Alerta>{guardar.error.message}</Alerta>}
 
       <section className="grid grid-cols-1 gap-4 caja md:grid-cols-2">

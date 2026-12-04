@@ -27,17 +27,17 @@ export default function CuentaProveedor() {
 
   return (
     <div className="flex max-w-5xl flex-col gap-4">
-      <Link to="/compras?ver=por-pagar" className="text-sm text-morado hover:underline">
+      <Link to="/compras?ver=por-pagar" className="text-sm text-acento hover:underline">
         <i className="bi bi-arrow-left" /> Volver
       </Link>
       <p className="text-lg font-semibold">
         {c.nombre}
-        <span className="ml-2 text-sm font-normal text-negro/55">
+        <span className="ml-2 text-sm font-normal text-tinta/55">
           Debe {pesos(total)}
           {Number(c.saldoFavor) > 0 && ' · a favor ' + pesos(c.saldoFavor)}
         </span>
       </p>
-      <div className="overflow-x-auto border border-azul/10 bg-blanco">
+      <div className="overflow-x-auto border border-tinta/10 bg-lienzo">
         <table className="w-full text-sm">
           <thead>
             <tr>
@@ -47,10 +47,10 @@ export default function CuentaProveedor() {
               <th className="text-right">Debe</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-azul/10">
+          <tbody className="divide-y divide-tinta/10">
             {c.pendientes.length === 0 && (
               <tr>
-                <td colSpan={4} className="px-3 py-6 text-center text-negro/55">
+                <td colSpan={4} className="px-3 py-6 text-center text-tinta/55">
                   No hay compras pendientes con este proveedor
                 </td>
               </tr>
@@ -58,10 +58,10 @@ export default function CuentaProveedor() {
             {c.pendientes.map((p) => (
               <tr key={p.codigo}>
                 <td>
-                  <Link to={'/compras/' + p.codigo} className="font-medium text-morado hover:underline">
+                  <Link to={'/compras/' + p.codigo} className="font-medium text-acento hover:underline">
                     {p.numero}
                   </Link>
-                  <span className="ml-2 text-xs text-negro/55">{p.facturaProveedor}</span>
+                  <span className="ml-2 text-xs text-tinta/55">{p.facturaProveedor}</span>
                 </td>
                 <td>{fecha(p.vencimiento || p.fecha)}</td>
                 <td className="text-right">{pesos(p.total)}</td>

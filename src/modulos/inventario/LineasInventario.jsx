@@ -59,12 +59,12 @@ export default function LineasInventario({ lineas, onCambiar, bodega, conSentido
                 <th />
               </tr>
             </thead>
-            <tbody className="divide-y divide-azul/10">
+            <tbody className="divide-y divide-tinta/10">
               {lineas.map((l, indice) => (
                 <tr key={l.item}>
                   <td>
                     <p>{l.nombre}</p>
-                    <p className="text-xs text-negro/55">
+                    <p className="text-xs text-tinta/55">
                       Tiene {cantidad(l.disponible)} {l.unidad}
                     </p>
                   </td>
@@ -94,12 +94,12 @@ export default function LineasInventario({ lineas, onCambiar, bodega, conSentido
                       {l.sentido === 'ENTRADA' ? (
                         <CampoDinero value={l.costo} onChange={(e) => cambiar(indice, 'costo', e.target.value)} placeholder="Costo actual" className={clase + ' w-32'} />
                       ) : (
-                        <span className="text-xs text-negro/55">Al costo actual</span>
+                        <span className="text-xs text-tinta/55">Al costo actual</span>
                       )}
                     </td>
                   )}
                   <td className="text-right">
-                    <button type="button" onClick={() => quitar(indice)} className="text-negro/55 hover:text-morado" aria-label="Quitar">
+                    <button type="button" onClick={() => quitar(indice)} className="text-tinta/55 hover:text-acento" aria-label="Quitar">
                       <i className="bi bi-trash" />
                     </button>
                   </td>

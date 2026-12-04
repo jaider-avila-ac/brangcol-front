@@ -30,13 +30,13 @@ export default function Producciones() {
     <div className="flex flex-col gap-3">
       {produce && (
         <div className="flex justify-end">
-          <Link to="/inventario/produccion/nueva" className="flex items-center gap-2 bg-azul px-3 py-2 text-sm text-blanco hover:bg-morado">
+          <Link to="/inventario/produccion/nueva" className="flex items-center gap-2 bg-marca px-3 py-2 text-sm text-blanco hover:bg-morado">
             <i className="bi bi-plus-lg" />
             Producir
           </Link>
         </div>
       )}
-      <div className="overflow-x-auto border border-azul/10 bg-blanco">
+      <div className="overflow-x-auto border border-tinta/10 bg-lienzo">
         <table className="w-full text-sm">
           <thead>
             <tr>
@@ -46,16 +46,16 @@ export default function Producciones() {
               <th className="hidden sm:table-cell">Fecha</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-azul/10">
+          <tbody className="divide-y divide-tinta/10">
             {producciones.data.content.length === 0 && (
               <tr>
-                <td colSpan="4" className="px-3 py-8 text-center text-negro/55">
+                <td colSpan="4" className="px-3 py-8 text-center text-tinta/55">
                   Todavía no se ha producido nada
                 </td>
               </tr>
             )}
             {producciones.data.content.map((p) => (
-              <tr key={p.codigo} onClick={() => navegar('/inventario/produccion/' + p.codigo)} className={'cursor-pointer ' + (p.estado === 'ANULADA' ? 'text-negro/55 line-through' : '')}>
+              <tr key={p.codigo} onClick={() => navegar('/inventario/produccion/' + p.codigo)} className={'cursor-pointer ' + (p.estado === 'ANULADA' ? 'text-tinta/55 line-through' : '')}>
                 <td className="font-medium whitespace-nowrap">{p.numero}</td>
                 <td>
                   {p.nombre}

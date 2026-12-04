@@ -31,7 +31,7 @@ export default function GastoProduccion({ item, cantidad }) {
       <p className="font-semibold">Se va a gastar</p>
       <ul className="text-sm">
         {receta.data.componentes.map((c) => (
-          <li key={c.item} className="flex justify-between border-b border-azul/10 py-1.5 last:border-0">
+          <li key={c.item} className="flex justify-between border-b border-tinta/10 py-1.5 last:border-0">
             <span>{c.nombre}</span>
             <span>
               {formatoCantidad(Number(c.cantidad) * (1 + Number(c.merma) / 100) * cantidad)} {c.unidad}
@@ -39,8 +39,8 @@ export default function GastoProduccion({ item, cantidad }) {
           </li>
         ))}
       </ul>
-      <p className="text-sm text-negro/55">
-        Costo de esta producción: <strong className="text-negro">{pesos(costo)}</strong>
+      <p className="text-sm text-tinta/55">
+        Costo de esta producción: <strong className="text-tinta">{pesos(costo)}</strong>
       </p>
     </section>
   )

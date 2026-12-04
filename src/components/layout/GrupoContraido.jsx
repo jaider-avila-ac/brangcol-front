@@ -25,7 +25,7 @@ export default function GrupoContraido({ grupo }) {
         <NavLink to={item.ruta} end={item.ruta === '/'} className={claseIcono(activo)}>
           <i className={'bi ' + grupo.icono} />
         </NavLink>
-        <span className="absolute top-2 left-full z-50 ml-1 hidden bg-azul px-3 py-1.5 text-sm whitespace-nowrap text-blanco shadow-lg group-hover:block">{grupo.grupo}</span>
+        <span className="absolute top-2 left-full z-50 ml-1 hidden bg-marca px-3 py-1.5 text-sm whitespace-nowrap text-blanco shadow-lg group-hover:block">{grupo.grupo}</span>
       </div>
     )
   }
@@ -35,7 +35,7 @@ export default function GrupoContraido({ grupo }) {
       <div className={claseIcono(activo) + ' cursor-pointer'}>
         <i className={'bi ' + grupo.icono} />
       </div>
-      <div className="absolute top-0 left-full z-50 hidden min-w-52 border-l border-blanco/10 bg-azul py-1 shadow-xl group-hover:block">
+      <div className="absolute top-0 left-full z-50 hidden min-w-52 border-l border-blanco/10 bg-marca py-1 shadow-xl group-hover:block">
         <p className="px-4 py-2 text-sm font-semibold text-blanco/60">{grupo.grupo}</p>
         {grupo.items.map((item) => (
           <NavLink key={item.ruta} to={item.ruta} className={() => claseItem(rutaActiva(pathname) === item.ruta)}>

@@ -23,7 +23,7 @@ export default function FormularioInvitacion({ onCreada }) {
 
   return (
     <section className="caja">
-      <h2 className="mb-3 font-semibold text-morado">Invitar a una persona</h2>
+      <h2 className="mb-3 font-semibold text-acento">Invitar a una persona</h2>
       <form onSubmit={handleSubmit((valores) => invitar.mutate(valores))} noValidate className="flex flex-col gap-3">
         {invitar.isError && <Alerta>{invitar.error.message}</Alerta>}
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2">

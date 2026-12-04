@@ -17,10 +17,10 @@ export default function Numeraciones({ puedeEditar }) {
   }
   return (
     <div className="flex max-w-5xl flex-col gap-3">
-      <p className="text-sm text-negro/55">
+      <p className="text-sm text-tinta/55">
         Cada documento toma su número de aquí. El número siguiente solo avanza; para volver a empezar cambie también el prefijo. Los dígitos rellenan con ceros a la izquierda: mínimo 4 (FV0001), con 6 queda FV000006.
       </p>
-      <div className="overflow-x-auto border border-azul/10 bg-blanco">
+      <div className="overflow-x-auto border border-tinta/10 bg-lienzo">
         <table className="w-full text-sm">
           <thead>
             <tr>
@@ -58,11 +58,11 @@ function FilaNumeracion({ numeracion: n, puedeEditar }) {
   const cambiado = datos.prefijo !== (n.prefijo || '') || datos.siguiente !== String(n.siguiente) || datos.digitos !== (n.digitos ? String(n.digitos) : '')
 
   return (
-    <tr className="border-t border-azul/10 align-top">
+    <tr className="border-t border-tinta/10 align-top">
       <td>
         <p>{n.tipoNombre}</p>
-        {n.conResolucion && <p className="text-xs text-negro/55">Sale de la resolución DIAN</p>}
-        {guardar.isError && <p className="text-xs text-morado">{guardar.error.message}</p>}
+        {n.conResolucion && <p className="text-xs text-tinta/55">Sale de la resolución DIAN</p>}
+        {guardar.isError && <p className="text-xs text-acento">{guardar.error.message}</p>}
       </td>
       <td>
         <input value={datos.prefijo} onChange={(e) => setDatos({ ...datos, prefijo: e.target.value.toUpperCase() })} disabled={!puedeEditar} maxLength={10} className={CAMPO_MINI + ' w-24'} />

@@ -34,12 +34,12 @@ export default function ConteoCierre({ turno, onCerrado, onCancelar }) {
     <section className="flex flex-col gap-4 caja">
       <div>
         <p className="font-semibold">Cuente el efectivo de la caja</p>
-        <p className="text-sm text-negro/55">Anote cuántos billetes y monedas hay de cada valor, incluida la base con la que abrió.</p>
+        <p className="text-sm text-tinta/55">Anote cuántos billetes y monedas hay de cada valor, incluida la base con la que abrió.</p>
       </div>
       {cerrar.isError && <Alerta>{cerrar.error.message}</Alerta>}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
         {DENOMINACIONES.map((d) => (
-          <label key={d} className="flex items-center justify-between gap-2 border border-azul/10 px-3 py-2 text-sm">
+          <label key={d} className="flex items-center justify-between gap-2 border border-tinta/10 px-3 py-2 text-sm">
             <span className="font-medium">{pesos(d)}</span>
             <input
               type="number"
@@ -48,7 +48,7 @@ export default function ConteoCierre({ turno, onCerrado, onCancelar }) {
               value={cantidades[d] || ''}
               onChange={(e) => setCantidades({ ...cantidades, [d]: e.target.value })}
               placeholder="0"
-              className="w-20 border border-azul/10 bg-blanco px-2 py-1 text-right outline-none focus:border-morado"
+              className="w-20 border border-tinta/10 bg-lienzo px-2 py-1 text-right outline-none focus:border-acento"
             />
           </label>
         ))}

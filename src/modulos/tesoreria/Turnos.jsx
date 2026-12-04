@@ -32,7 +32,7 @@ export default function Turnos() {
   }
   return (
     <div className="flex flex-col gap-3">
-      <div className="overflow-x-auto border border-azul/10 bg-blanco">
+      <div className="overflow-x-auto border border-tinta/10 bg-lienzo">
         <table className="w-full text-sm">
           <thead>
             <tr>
@@ -43,10 +43,10 @@ export default function Turnos() {
               <th className="text-right">Resultado</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-azul/10">
+          <tbody className="divide-y divide-tinta/10">
             {turnos.data.content.length === 0 && (
               <tr>
-                <td colSpan="5" className="px-3 py-8 text-center text-negro/55">
+                <td colSpan="5" className="px-3 py-8 text-center text-tinta/55">
                   Todavía no se ha abierto ningún turno
                 </td>
               </tr>
@@ -57,7 +57,7 @@ export default function Turnos() {
                 <td className="hidden sm:table-cell">{t.cajero}</td>
                 <td className="whitespace-nowrap">{fechaHora(t.abiertoEn)}</td>
                 <td className="hidden text-right md:table-cell">{pesos(t.baseInicial)}</td>
-                <td className={'px-3 py-2 text-right whitespace-nowrap ' + (t.estado === 'CERRADO' && Number(t.diferencia) !== 0 ? 'font-semibold text-morado' : '')}>{textoDiferencia(t)}</td>
+                <td className={'px-3 py-2 text-right whitespace-nowrap ' + (t.estado === 'CERRADO' && Number(t.diferencia) !== 0 ? 'font-semibold text-acento' : '')}>{textoDiferencia(t)}</td>
               </tr>
             ))}
           </tbody>

@@ -34,7 +34,7 @@ export default function DetalleTraslado() {
   const enCamino = t.estado === 'ENVIADO'
   return (
     <div className="flex max-w-4xl flex-col gap-4">
-      <Link to="/inventario?ver=traslados" className="text-sm text-morado hover:underline">
+      <Link to="/inventario?ver=traslados" className="text-sm text-acento hover:underline">
         <i className="bi bi-arrow-left" /> Volver
       </Link>
 
@@ -55,7 +55,7 @@ export default function DetalleTraslado() {
       {enCamino && gestiona ? (
         <RecibirTraslado lineas={t.lineas} cargando={recibir.isPending} error={recibir.error} onRecibir={(lineas) => recibir.mutate(lineas)} />
       ) : (
-        <div className="overflow-x-auto border border-azul/10 bg-blanco">
+        <div className="overflow-x-auto border border-tinta/10 bg-lienzo">
           <table className="w-full text-sm">
             <thead>
               <tr>
@@ -64,14 +64,14 @@ export default function DetalleTraslado() {
                 <th className="text-right">Recibido</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-azul/10">
+            <tbody className="divide-y divide-tinta/10">
               {t.lineas.map((l) => (
                 <tr key={l.item}>
                   <td>{l.nombre}</td>
                   <td className="text-right whitespace-nowrap">
                     {cantidad(l.cantidad)} {l.unidad}
                   </td>
-                  <td className={'px-3 py-2 text-right whitespace-nowrap ' + (l.recibida !== null && Number(l.recibida) < Number(l.cantidad) ? 'font-semibold text-morado' : '')}>
+                  <td className={'px-3 py-2 text-right whitespace-nowrap ' + (l.recibida !== null && Number(l.recibida) < Number(l.cantidad) ? 'font-semibold text-acento' : '')}>
                     {l.recibida === null ? '—' : cantidad(l.recibida) + ' ' + l.unidad}
                   </td>
                 </tr>

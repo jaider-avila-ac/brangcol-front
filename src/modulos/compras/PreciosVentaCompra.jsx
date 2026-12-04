@@ -30,14 +30,14 @@ export default function PreciosVentaCompra({ lineas, editable, onCambiar }) {
             {editable && <th className="text-right">Ganaría</th>}
           </tr>
         </thead>
-        <tbody className="divide-y divide-azul/10">
+        <tbody className="divide-y divide-tinta/10">
           {lineas.map((l, indice) => {
             const costo = costoBase(l)
             return (
               <tr key={l.clave}>
                 <td>{l.nombre}</td>
                 <td className="text-right">
-                  {pesos(costo)} <span className="text-xs text-negro/55">/ {l.unidad}</span>
+                  {pesos(costo)} <span className="text-xs text-tinta/55">/ {l.unidad}</span>
                 </td>
                 <td className="text-right">{pesos(l.precioVenta)}</td>
                 <td className="text-right">{textoMargen(margen(l.precioVenta, costo))}</td>

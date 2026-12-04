@@ -57,7 +57,7 @@ export default function EstadoCuentaCliente() {
 
   return (
     <div className="flex max-w-6xl flex-col gap-4">
-      <Link to="/cartera" className="text-sm text-morado hover:underline">
+      <Link to="/cartera" className="text-sm text-acento hover:underline">
         <i className="bi bi-arrow-left" /> Volver
       </Link>
 
@@ -65,7 +65,7 @@ export default function EstadoCuentaCliente() {
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <p className="text-xl font-semibold">{e.cliente.nombre}</p>
-            <p className="text-sm text-negro/55">{[e.cliente.documento, e.cliente.telefono, e.cliente.correo].filter(Boolean).join(' · ')}</p>
+            <p className="text-sm text-tinta/55">{[e.cliente.documento, e.cliente.telefono, e.cliente.correo].filter(Boolean).join(' · ')}</p>
           </div>
           <div className="flex flex-wrap gap-2">
             {cobra && (
@@ -104,7 +104,7 @@ export default function EstadoCuentaCliente() {
         )}
       </section>
 
-      <section className="overflow-x-auto border border-azul/10 bg-blanco">
+      <section className="overflow-x-auto border border-tinta/10 bg-lienzo">
         <p className="px-4 pt-3 font-semibold">Facturas</p>
         <table className="mt-2 w-full text-sm">
           <thead>
@@ -118,10 +118,10 @@ export default function EstadoCuentaCliente() {
               <th className="hidden sm:table-cell">Estado</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-azul/10">
+          <tbody className="divide-y divide-tinta/10">
             {e.facturas.length === 0 && (
               <tr>
-                <td colSpan={7} className="px-3 py-6 text-center text-negro/55">
+                <td colSpan={7} className="px-3 py-6 text-center text-tinta/55">
                   No tiene facturas
                 </td>
               </tr>
@@ -134,14 +134,14 @@ export default function EstadoCuentaCliente() {
                 <td className="text-right">{pesos(f.total)}</td>
                 <td className="hidden text-right sm:table-cell">{pesos(f.pagado)}</td>
                 <td className="text-right font-medium">{Number(f.saldo) > 0 ? pesos(f.saldo) : '—'}</td>
-                <td className={'hidden px-3 py-2 sm:table-cell ' + (f.estado === 'VENCIDA' ? 'font-semibold text-morado' : '')}>{estadoFactura(f)}</td>
+                <td className={'hidden px-3 py-2 sm:table-cell ' + (f.estado === 'VENCIDA' ? 'font-semibold text-acento' : '')}>{estadoFactura(f)}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </section>
 
-      <section className="overflow-x-auto border border-azul/10 bg-blanco">
+      <section className="overflow-x-auto border border-tinta/10 bg-lienzo">
         <p className="px-4 pt-3 font-semibold">Pagos y anticipos</p>
         <table className="mt-2 w-full text-sm">
           <thead>
@@ -153,19 +153,19 @@ export default function EstadoCuentaCliente() {
               <th>Estado</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-azul/10">
+          <tbody className="divide-y divide-tinta/10">
             {e.recibos.length === 0 && (
               <tr>
-                <td colSpan={5} className="px-3 py-6 text-center text-negro/55">
+                <td colSpan={5} className="px-3 py-6 text-center text-tinta/55">
                   No hay pagos registrados en cartera
                 </td>
               </tr>
             )}
             {e.recibos.map((p) => (
-              <tr key={p.codigo} onClick={() => navegar('/cartera/recibos/' + p.codigo)} className={'cursor-pointer ' + (p.estado === 'ANULADO' ? 'text-negro/55 line-through' : '')}>
+              <tr key={p.codigo} onClick={() => navegar('/cartera/recibos/' + p.codigo)} className={'cursor-pointer ' + (p.estado === 'ANULADO' ? 'text-tinta/55 line-through' : '')}>
                 <td>
                   <p className="font-medium">{p.numero}</p>
-                  <p className="text-xs text-negro/55">{TIPO_RECIBO[p.tipo]}</p>
+                  <p className="text-xs text-tinta/55">{TIPO_RECIBO[p.tipo]}</p>
                 </td>
                 <td className="hidden sm:table-cell">{fecha(p.fecha)}</td>
                 <td className="text-right">{pesos(p.valor)}</td>

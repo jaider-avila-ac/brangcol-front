@@ -95,7 +95,7 @@ function TarjetaCaja({ caja, onAbierto, onCerrar }) {
         </div>
       )}
       {caja.turno && !caja.esMio && (
-        <p className="text-sm text-negro/55">
+        <p className="text-sm text-tinta/55">
           Abierta por {caja.cajero} desde {fechaHora(caja.abiertoEn)}
         </p>
       )}

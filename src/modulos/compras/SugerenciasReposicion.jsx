@@ -25,7 +25,7 @@ export default function SugerenciasReposicion({ proveedor, yaEstan, onAgregar })
   const lista = sugerencias.data.filter((s) => !yaEstan.includes(s.item))
   if (lista.length === 0) {
     return (
-      <p className="text-sm text-negro/55">
+      <p className="text-sm text-tinta/55">
         {sugerencias.data.length === 0 ? 'No hay productos en el mínimo. Los mínimos se fijan en Inventario.' : 'Todo lo que se está agotando ya está en la orden.'}
       </p>
     )
@@ -66,15 +66,15 @@ export default function SugerenciasReposicion({ proveedor, yaEstan, onAgregar })
               <th className="px-2 pb-1 text-right">Pedir</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-azul/10">
+          <tbody className="divide-y divide-tinta/10">
             {lista.map((s) => (
               <tr key={s.item}>
                 <td className="px-2 py-1.5">{s.nombre}</td>
-                <td className={'px-2 py-1.5 text-right ' + (Number(s.existencia) <= 0 ? 'font-semibold text-morado' : '')}>
+                <td className={'px-2 py-1.5 text-right ' + (Number(s.existencia) <= 0 ? 'font-semibold text-acento' : '')}>
                   {cantidad(s.existencia)} {s.unidad}
                 </td>
                 <td className="px-2 py-1.5 text-right">{cantidad(s.minimo)}</td>
-                <td className="hidden px-2 py-1.5 text-negro/55 sm:table-cell">
+                <td className="hidden px-2 py-1.5 text-tinta/55 sm:table-cell">
                   {s.proveedorNombre || '—'}
                   {Number(s.ultimoCosto) > 0 && (
                     <span className="block text-xs">
@@ -90,7 +90,7 @@ export default function SugerenciasReposicion({ proveedor, yaEstan, onAgregar })
           </tbody>
         </table>
       </div>
-      <p className="text-xs text-negro/55">Se sugiere lo que falta para llegar al máximo (o al doble del mínimo). Con 0 no se agrega.</p>
+      <p className="text-xs text-tinta/55">Se sugiere lo que falta para llegar al máximo (o al doble del mínimo). Con 0 no se agrega.</p>
       <div>
         <Boton variante="secundario" icono="bi-plus-lg" onClick={agregar} cargando={agregando}>
           Agregar a la orden

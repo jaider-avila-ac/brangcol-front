@@ -19,7 +19,7 @@ export default function Inicio() {
 
   return (
     <div className="flex flex-col gap-5">
-      <section className="relative flex flex-wrap items-center justify-between gap-5 overflow-hidden bg-azul px-6 py-6">
+      <section className="relative flex flex-wrap items-center justify-between gap-5 overflow-hidden bg-marca px-6 py-6">
         <div className="relative z-10">
           <h2 className="text-2xl font-light text-blanco">
             Hola, <span className="font-semibold">{sesion.persona.nombres}</span>
@@ -31,9 +31,9 @@ export default function Inicio() {
             <Link
               key={acceso.ruta}
               to={acceso.ruta}
-              className="group flex items-center gap-2 border border-blanco/15 px-3.5 py-2 text-sm text-blanco hover:border-turquesa hover:bg-blanco hover:text-azul"
+              className="group flex items-center gap-2 border border-blanco/15 px-3.5 py-2 text-sm text-blanco hover:border-turquesa hover:bg-lienzo hover:text-titulo"
             >
-              <i className={'bi text-turquesa group-hover:text-morado ' + acceso.icono} />
+              <i className={'bi text-turquesa group-hover:text-acento ' + acceso.icono} />
               {acceso.texto}
             </Link>
           ))}

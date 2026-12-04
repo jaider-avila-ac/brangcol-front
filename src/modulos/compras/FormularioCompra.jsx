@@ -112,7 +112,7 @@ function Formulario({ bodegaInicial, impuestos, orden }) {
 
   return (
     <div className="flex max-w-5xl flex-col gap-4">
-      <Link to="/compras" className="text-sm text-morado hover:underline">
+      <Link to="/compras" className="text-sm text-acento hover:underline">
         <i className="bi bi-arrow-left" /> Volver
       </Link>
       {errorInicial && <Alerta>{errorInicial.message}</Alerta>}
@@ -121,7 +121,7 @@ function Formulario({ bodegaInicial, impuestos, orden }) {
       <Seccion titulo="Proveedor">
         <ProveedorCompra proveedor={datos.proveedor} credito={credito} onCambiar={(p) => setDatos({ ...datos, proveedor: p })} />
         {orden && (
-          <p className="text-xs text-negro/55">{orden.proveedor ? 'La orden dice ' + orden.proveedor + '; si compró a otro, cámbielo.' : 'La orden no tiene proveedor: elija a quién le compró.'}</p>
+          <p className="text-xs text-tinta/55">{orden.proveedor ? 'La orden dice ' + orden.proveedor + '; si compró a otro, cámbielo.' : 'La orden no tiene proveedor: elija a quién le compró.'}</p>
         )}
       </Seccion>
 

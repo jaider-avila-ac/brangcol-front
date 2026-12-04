@@ -3,8 +3,8 @@ import Logo, { Isotipo } from '../marca/Logo'
 // Pantallas sin sesion (entrar, recuperar clave): la marca a la izquierda y el formulario limpio a la derecha
 export default function PantallaPublica({ titulo, subtitulo, children }) {
   return (
-    <div className="flex min-h-full bg-blanco">
-      <aside className="relative hidden w-[44%] flex-col justify-between overflow-hidden bg-azul p-12 lg:flex">
+    <div className="flex min-h-full bg-lienzo">
+      <aside className="relative hidden w-[44%] flex-col justify-between overflow-hidden bg-marca p-12 lg:flex">
         <div className="flex flex-col gap-2">
           <Logo fondo="oscuro" className="h-14 w-auto self-start" />
           <p className="pl-1 text-sm text-blanco/50">Software control financiero</p>
@@ -24,8 +24,8 @@ export default function PantallaPublica({ titulo, subtitulo, children }) {
         <div className="flex w-full max-w-sm flex-col gap-8">
           <Logo className="h-11 w-auto self-start lg:hidden" />
           <div className="flex flex-col gap-1.5">
-            <h1 className="text-3xl font-semibold text-azul">{titulo}</h1>
-            {subtitulo && <p className="text-sm text-negro/55">{subtitulo}</p>}
+            <h1 className="text-3xl font-semibold text-titulo">{titulo}</h1>
+            {subtitulo && <p className="text-sm text-tinta/55">{subtitulo}</p>}
           </div>
           <div className="flex flex-col gap-4">{children}</div>
         </div>

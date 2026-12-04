@@ -9,12 +9,12 @@ export default function ResumenInventario({ onPorAcabarse }) {
     return null
   }
   return (
-    <p className="mb-4 text-sm text-negro/55">
-      Valor del inventario: <strong className="text-negro">{pesos(resumen.data.valorTotal)}</strong>
+    <p className="mb-4 text-sm text-tinta/55">
+      Valor del inventario: <strong className="text-tinta">{pesos(resumen.data.valorTotal)}</strong>
       {resumen.data.bajoMinimo > 0 && (
         <>
           {' · '}
-          <button type="button" onClick={onPorAcabarse} className="text-morado hover:underline">
+          <button type="button" onClick={onPorAcabarse} className="text-acento hover:underline">
             {resumen.data.bajoMinimo} por acabarse
           </button>
         </>

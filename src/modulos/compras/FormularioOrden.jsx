@@ -96,7 +96,7 @@ function Formulario({ impuestos, anterior }) {
 
   return (
     <div className="flex max-w-5xl flex-col gap-4">
-      <Link to={anterior ? '/compras/ordenes/' + anterior.codigo : '/compras?ver=ordenes'} className="text-sm text-morado hover:underline">
+      <Link to={anterior ? '/compras/ordenes/' + anterior.codigo : '/compras?ver=ordenes'} className="text-sm text-acento hover:underline">
         <i className="bi bi-arrow-left" /> Volver
       </Link>
       {anterior && <Alerta tipo="info">Corrige la orden {anterior.numero}. Conserva su número.</Alerta>}
@@ -105,19 +105,19 @@ function Formulario({ impuestos, anterior }) {
 
       <Seccion titulo="Proveedor">
         {proveedor ? (
-          <div className="flex items-center justify-between gap-3 border border-azul/10 px-3 py-2">
+          <div className="flex items-center justify-between gap-3 border border-tinta/10 px-3 py-2">
             <div>
               <p className="text-sm font-medium">{proveedor.nombre}</p>
-              {proveedor.documento && <p className="text-xs text-negro/55">{proveedor.documento}</p>}
+              {proveedor.documento && <p className="text-xs text-tinta/55">{proveedor.documento}</p>}
             </div>
-            <button type="button" onClick={() => setProveedor(null)} className="text-xs text-morado hover:underline">
+            <button type="button" onClick={() => setProveedor(null)} className="text-xs text-acento hover:underline">
               Quitar
             </button>
           </div>
         ) : (
           <div className="flex flex-col gap-1">
             <BuscadorProveedor excluir={[]} onElegir={setProveedor} />
-            <p className="text-xs text-negro/55">Opcional: se puede elegir al comprar</p>
+            <p className="text-xs text-tinta/55">Opcional: se puede elegir al comprar</p>
           </div>
         )}
       </Seccion>

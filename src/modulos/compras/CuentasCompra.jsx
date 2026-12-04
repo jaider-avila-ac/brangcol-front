@@ -24,20 +24,20 @@ export default function CuentasCompra({ cuentas }) {
               <th className="text-right">Haber</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-azul/10">
+          <tbody className="divide-y divide-tinta/10">
             {cuentas.map((c, indice) => (
               <tr key={indice}>
                 <td>
-                  {c.cuenta} <span className="text-negro/55">{c.nombre}</span>
+                  {c.cuenta} <span className="text-tinta/55">{c.nombre}</span>
                 </td>
-                <td className="text-negro/55">{c.detalle}</td>
+                <td className="text-tinta/55">{c.detalle}</td>
                 <td className="text-right">{Number(c.debito) > 0 ? pesos(c.debito) : ''}</td>
                 <td className="text-right">{Number(c.credito) > 0 ? pesos(c.credito) : ''}</td>
               </tr>
             ))}
           </tbody>
           <tfoot>
-            <tr className="border-t border-azul/10 font-semibold">
+            <tr className="border-t border-tinta/10 font-semibold">
               <td colSpan={2}>
                 Sumas
               </td>

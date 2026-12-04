@@ -27,20 +27,20 @@ export default function Invitaciones({ puedeGestionar }) {
       {creada && <EnlaceInvitacion invitacion={creada} onCerrar={() => setCreada(null)} />}
 
       <section className="caja">
-        <h2 className="mb-3 font-semibold text-morado">Invitaciones pendientes</h2>
+        <h2 className="mb-3 font-semibold text-acento">Invitaciones pendientes</h2>
         {(pendientes.error || revocar.error) && <Alerta>{(pendientes.error || revocar.error).message}</Alerta>}
         {pendientes.isPending ? (
           <Cargando />
         ) : pendientes.data.length === 0 ? (
-          <p className="text-sm text-negro/55">No hay invitaciones pendientes.</p>
+          <p className="text-sm text-tinta/55">No hay invitaciones pendientes.</p>
         ) : (
-          <ul className="divide-y divide-azul/10 border border-azul/10">
+          <ul className="divide-y divide-tinta/10 border border-tinta/10">
             {pendientes.data.map((invitacion) => (
               <li key={invitacion.codigo} className="flex flex-wrap items-center gap-3 px-3 py-2.5 text-sm">
-                <i className="bi bi-envelope text-lg text-negro/55" />
+                <i className="bi bi-envelope text-lg text-tinta/55" />
                 <div className="min-w-0 flex-1">
                   <p className="font-medium break-all">{invitacion.correo}</p>
-                  <p className="text-xs text-negro/55">
+                  <p className="text-xs text-tinta/55">
                     {invitacion.rol} · vence el {fecha(invitacion.venceEn)}
                   </p>
                 </div>
@@ -49,7 +49,7 @@ export default function Invitaciones({ puedeGestionar }) {
                     type="button"
                     disabled={revocar.isPending}
                     onClick={() => revocar.mutate(invitacion.codigo)}
-                    className="border border-azul/10 px-2 py-1 text-xs hover:bg-azul/5"
+                    className="border border-tinta/10 px-2 py-1 text-xs hover:bg-tinta/5"
                   >
                     Anular
                   </button>

@@ -3,7 +3,7 @@ import { esNumero, valorCelda } from './valor'
 // Tabla de un informe con su fila de totales
 export default function TablaReporte({ tabla }) {
   return (
-    <div className="overflow-x-auto border border-azul/10 bg-blanco">
+    <div className="overflow-x-auto border border-tinta/10 bg-lienzo">
       <table className="w-full text-sm">
         <thead>
           <tr>
@@ -14,10 +14,10 @@ export default function TablaReporte({ tabla }) {
             ))}
           </tr>
         </thead>
-        <tbody className="divide-y divide-azul/10">
+        <tbody className="divide-y divide-tinta/10">
           {tabla.filas.length === 0 && (
             <tr>
-              <td colSpan={tabla.columnas.length} className="px-3 py-6 text-center text-negro/55">
+              <td colSpan={tabla.columnas.length} className="px-3 py-6 text-center text-tinta/55">
                 No hay datos en este periodo
               </td>
             </tr>
@@ -33,7 +33,7 @@ export default function TablaReporte({ tabla }) {
           ))}
         </tbody>
         {tabla.totales && tabla.filas.length > 0 && (
-          <tfoot className="bg-azul/5 font-semibold">
+          <tfoot className="bg-tinta/5 font-semibold">
             <tr>
               {tabla.columnas.map((c, indice) => (
                 <td key={c.clave} className={'px-3 py-2 ' + (esNumero(c.tipo) ? 'text-right whitespace-nowrap' : '')}>

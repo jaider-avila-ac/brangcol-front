@@ -37,7 +37,7 @@ export default function FormularioConcepto({ concepto, tipo, categorias, onListo
       {guardar.isError && <Alerta>{guardar.error.message}</Alerta>}
       {!concepto && (
         <label className="flex items-center gap-2 text-sm">
-          <input type="checkbox" checked={datos.esAgrupador} onChange={(e) => cambiar('esAgrupador', e.target.checked)} className="accent-morado" />
+          <input type="checkbox" checked={datos.esAgrupador} onChange={(e) => cambiar('esAgrupador', e.target.checked)} className="accent-acento" />
           Es una categoría para agrupar otros conceptos (ej. Servicios públicos)
         </label>
       )}
@@ -75,7 +75,7 @@ export default function FormularioConcepto({ concepto, tipo, categorias, onListo
       </div>
       {concepto && (
         <label className="flex items-center gap-2 text-sm">
-          <input type="checkbox" checked={datos.activo} onChange={(e) => cambiar('activo', e.target.checked)} className="accent-morado" />
+          <input type="checkbox" checked={datos.activo} onChange={(e) => cambiar('activo', e.target.checked)} className="accent-acento" />
           Activo
         </label>
       )}

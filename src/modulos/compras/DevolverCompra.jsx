@@ -46,15 +46,15 @@ export default function DevolverCompra({ compra, onListo }) {
   return (
     <section className="flex flex-col gap-3 caja">
       <p className="font-semibold">Devolver al proveedor</p>
-      <p className="text-sm text-negro/55">La mercancía sale del inventario al costo de esta compra y su valor baja lo que se le debe; si ya estaba pagada, queda como saldo a favor con el proveedor.</p>
+      <p className="text-sm text-tinta/55">La mercancía sale del inventario al costo de esta compra y su valor baja lo que se le debe; si ya estaba pagada, queda como saldo a favor con el proveedor.</p>
       {devolver.isError && <Alerta>{devolver.error.message}</Alerta>}
       <table className="w-full text-sm">
-        <tbody className="divide-y divide-azul/10">
+        <tbody className="divide-y divide-tinta/10">
           {productos.map((l) => (
             <tr key={l.orden}>
               <td>
                 <p>{l.descripcion}</p>
-                <p className="text-xs text-negro/55">
+                <p className="text-xs text-tinta/55">
                   Puede devolver hasta {cantidad(Number(l.recibida) - Number(l.devuelta))} {l.unidad.toLowerCase()} (lo recibido)
                 </p>
               </td>

@@ -15,15 +15,15 @@ export default function AvisoPrecio({ linea }) {
   return (
     <div className="mt-1 flex flex-col text-xs">
       {reglas.data.veCosto && r.costo !== null && r.costo > 0 && (
-        <span className="text-negro/55">
+        <span className="text-tinta/55">
           Costo {pesos(r.costo)}
           {linea.en && ' por ' + linea.unidad}
           {r.ganancia !== null && ' · gana ' + pesos(r.ganancia) + (r.porcentaje !== null ? ' (' + r.porcentaje + ' %)' : '')}
         </span>
       )}
-      {r.bajoCosto && <span className="font-semibold text-morado">Por debajo del costo{bloqueo}</span>}
+      {r.bajoCosto && <span className="font-semibold text-acento">Por debajo del costo{bloqueo}</span>}
       {r.bajoMinimo && (
-        <span className="font-semibold text-morado">
+        <span className="font-semibold text-acento">
           Por debajo del mínimo ({pesos(r.minimo)}){bloqueo}
         </span>
       )}

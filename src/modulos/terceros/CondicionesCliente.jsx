@@ -10,7 +10,7 @@ const CONTROLES = [
 
 export default function CondicionesCliente({ register, control, editable }) {
   return (
-    <div className="border-t border-azul/10 pt-4">
+    <div className="border-t border-tinta/10 pt-4">
       <p className="mb-3 text-sm font-semibold">Crédito como cliente</p>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         <Campo id="cliente-plazo" etiqueta="Plazo para pagar (días)" type="number" min="0" max="365" disabled={!editable} registro={register('cliente.plazoDias')} />

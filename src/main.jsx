@@ -5,10 +5,12 @@ import { RouterProvider } from 'react-router'
 import { ponerFavicon } from './components/marca/favicon'
 import { iniciarSentry, LimiteErrores } from './config/sentry'
 import { sinCerosALaIzquierda } from './config/camposNumero'
+import { aplicarTema, temaGuardado } from './config/tema'
 import ErrorPantalla from './modulos/inicio/ErrorPantalla'
 import { rutas } from './rutas'
 import './index.css'
 
+aplicarTema(temaGuardado())
 ponerFavicon()
 iniciarSentry()
 sinCerosALaIzquierda()

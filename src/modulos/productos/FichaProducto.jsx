@@ -41,13 +41,13 @@ export default function FichaProducto({ producto, impuestos }) {
   return (
     <div className="flex max-w-5xl flex-col gap-6">
       <div className="flex flex-col gap-3">
-        <Link to="/productos" className="flex items-center gap-1 self-start text-sm text-negro/55 hover:text-morado">
+        <Link to="/productos" className="flex items-center gap-1 self-start text-sm text-tinta/55 hover:text-acento">
           <i className="ph-light ph-arrow-left" /> Productos
         </Link>
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h1 className="text-2xl font-semibold">{producto.nombre}</h1>
-            <p className="mt-1 text-sm text-negro/55">
+            <p className="mt-1 text-sm text-tinta/55">
               {nombreTipo(producto.tipo)} · {producto.sku} · se mide en {producto.unidadSimbolo}
               {!producto.activo && ' · inactivo'}
             </p>
@@ -55,12 +55,12 @@ export default function FichaProducto({ producto, impuestos }) {
           {(gestiona || anota || tienePermiso(sesion, 'compras:compra:consultar')) && (
             <div className="flex flex-wrap items-center gap-4">
               {anota && (
-                <button type="button" onClick={() => setAnotando(true)} className="flex items-center gap-1 text-sm text-negro/55 hover:text-morado">
+                <button type="button" onClick={() => setAnotando(true)} className="flex items-center gap-1 text-sm text-tinta/55 hover:text-acento">
                   <i className="ph-light ph-scissors" /> Anotar uso
                 </button>
               )}
               {tienePermiso(sesion, 'compras:compra:consultar') && (
-                <button type="button" onClick={() => abrir('compras')} className="flex items-center gap-1 text-sm text-negro/55 hover:text-morado">
+                <button type="button" onClick={() => abrir('compras')} className="flex items-center gap-1 text-sm text-tinta/55 hover:text-acento">
                   <i className="ph-light ph-clock-counter-clockwise" /> Compras
                 </button>
               )}
@@ -77,7 +77,7 @@ export default function FichaProducto({ producto, impuestos }) {
         <Ventana
           titulo={
             <span className="flex items-center gap-2">
-              <i className={'ph-light text-xl text-morado ' + seccion.icono} /> {seccion.texto}
+              <i className={'ph-light text-xl text-acento ' + seccion.icono} /> {seccion.texto}
             </span>
           }
           ancho={ANCHAS.includes(activa) ? 'max-w-5xl' : 'max-w-3xl'}

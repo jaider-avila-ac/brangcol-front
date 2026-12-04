@@ -34,13 +34,13 @@ export default function Traslados() {
       {traslada && !variasBodegas && <Alerta tipo="info">Para hacer traslados primero cree otra bodega en la pestaña Bodegas.</Alerta>}
       {traslada && variasBodegas && (
         <div className="flex justify-end">
-          <Link to="/inventario/traslados/nuevo" className="flex items-center gap-2 bg-azul px-3 py-2 text-sm text-blanco hover:bg-morado">
+          <Link to="/inventario/traslados/nuevo" className="flex items-center gap-2 bg-marca px-3 py-2 text-sm text-blanco hover:bg-morado">
             <i className="bi bi-plus-lg" />
             Nuevo traslado
           </Link>
         </div>
       )}
-      <div className="overflow-x-auto border border-azul/10 bg-blanco">
+      <div className="overflow-x-auto border border-tinta/10 bg-lienzo">
         <table className="w-full text-sm">
           <thead>
             <tr>
@@ -50,21 +50,21 @@ export default function Traslados() {
               <th className="hidden sm:table-cell">Enviado</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-azul/10">
+          <tbody className="divide-y divide-tinta/10">
             {traslados.data.content.length === 0 && (
               <tr>
-                <td colSpan="4" className="px-3 py-8 text-center text-negro/55">
+                <td colSpan="4" className="px-3 py-8 text-center text-tinta/55">
                   Todavía no hay traslados
                 </td>
               </tr>
             )}
             {traslados.data.content.map((t) => (
-              <tr key={t.codigo} onClick={() => navegar('/inventario/traslados/' + t.codigo)} className={'cursor-pointer ' + (t.estado === 'ANULADO' ? 'text-negro/55' : '')}>
+              <tr key={t.codigo} onClick={() => navegar('/inventario/traslados/' + t.codigo)} className={'cursor-pointer ' + (t.estado === 'ANULADO' ? 'text-tinta/55' : '')}>
                 <td className="font-medium whitespace-nowrap">{t.numero}</td>
                 <td>
-                  {t.origen} <i className="bi bi-arrow-right text-negro/55" /> {t.destino}
+                  {t.origen} <i className="bi bi-arrow-right text-tinta/55" /> {t.destino}
                 </td>
-                <td className={'px-3 py-2 ' + (t.estado === 'ENVIADO' ? 'font-semibold text-morado' : '')}>{ESTADOS[t.estado]}</td>
+                <td className={'px-3 py-2 ' + (t.estado === 'ENVIADO' ? 'font-semibold text-acento' : '')}>{ESTADOS[t.estado]}</td>
                 <td className="hidden whitespace-nowrap sm:table-cell">{fecha(t.enviadoEn)}</td>
               </tr>
             ))}

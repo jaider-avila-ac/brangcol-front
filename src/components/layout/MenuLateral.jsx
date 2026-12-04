@@ -30,7 +30,7 @@ export default function MenuLateral({ contraido, abiertoMovil, onCerrarMovil }) 
       {abiertoMovil && <button type="button" aria-label="Cerrar menú" className="fixed inset-0 z-30 md:hidden" onClick={onCerrarMovil} />}
       <aside
         className={
-          'fixed inset-y-0 left-0 z-40 flex w-64 shrink-0 flex-col bg-azul text-blanco shadow-xl transition-all duration-200 ' + 'md:static md:translate-x-0 md:shadow-none ' + ancho + ' ' + posicion
+          'fixed inset-y-0 left-0 z-40 flex w-64 shrink-0 flex-col bg-marca text-blanco shadow-xl transition-all duration-200 ' + 'md:static md:translate-x-0 md:shadow-none ' + ancho + ' ' + posicion
         }
       >
         <div className={'flex h-16 shrink-0 items-center gap-3 border-b border-blanco/10 ' + (contraido ? 'px-4 md:justify-center md:px-0' : 'px-5')}>
@@ -42,7 +42,7 @@ export default function MenuLateral({ contraido, abiertoMovil, onCerrarMovil }) 
         </div>
         <div className={'flex shrink-0 items-center gap-3 border-b border-blanco/10 px-5 py-3 ' + (contraido ? 'md:hidden' : '')}>
           {logo ? (
-            <img src={RUTA_API + '/archivos/' + logo} alt="Logo" className="h-8 w-8 shrink-0 bg-blanco object-contain" />
+            <img src={RUTA_API + '/archivos/' + logo} alt="Logo" className="h-8 w-8 shrink-0 bg-lienzo object-contain" />
           ) : (
             <span className="flex h-8 w-8 shrink-0 items-center justify-center bg-blanco/10 text-sm font-semibold text-turquesa">{nombre[0]}</span>
           )}

@@ -37,7 +37,7 @@ export default function PagosProveedores() {
       {anulando && (
         <Anular texto="Anular pago" ayuda="Las compras vuelven a deber ese valor y el dinero regresa a la caja o banco." cargando={anular.isPending} error={anular.error} onAnular={(motivo) => anular.mutate(motivo)} />
       )}
-      <div className="overflow-x-auto border border-azul/10 bg-blanco">
+      <div className="overflow-x-auto border border-tinta/10 bg-lienzo">
         <table className="w-full text-sm">
           <thead>
             <tr>
@@ -48,21 +48,21 @@ export default function PagosProveedores() {
               {puedeAnular && <th />}
             </tr>
           </thead>
-          <tbody className="divide-y divide-azul/10">
+          <tbody className="divide-y divide-tinta/10">
             {pagos.data.content.length === 0 && (
               <tr>
-                <td colSpan={5} className="px-3 py-6 text-center text-negro/55">
+                <td colSpan={5} className="px-3 py-6 text-center text-tinta/55">
                   No hay pagos a proveedores
                 </td>
               </tr>
             )}
             {pagos.data.content.map((p) => (
-              <tr key={p.codigo} className={p.estado === 'ANULADO' ? 'text-negro/55' : ''}>
+              <tr key={p.codigo} className={p.estado === 'ANULADO' ? 'text-tinta/55' : ''}>
                 <td>
                   <p className="font-medium">
                     {TIPO_PAGO[p.tipo]} {p.numero}
                   </p>
-                  <p className="text-xs text-negro/55">
+                  <p className="text-xs text-tinta/55">
                     {fecha(p.fecha)}
                     {p.estado === 'ANULADO' && ' · anulado'}
                   </p>
@@ -75,7 +75,7 @@ export default function PagosProveedores() {
                 {puedeAnular && (
                   <td className="text-right">
                     {p.estado !== 'ANULADO' && (
-                      <button type="button" onClick={() => setAnulando(p.codigo)} className="text-xs text-morado hover:underline">
+                      <button type="button" onClick={() => setAnulando(p.codigo)} className="text-xs text-acento hover:underline">
                         Anular
                       </button>
                     )}

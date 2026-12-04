@@ -40,10 +40,10 @@ export default function ProveedoresProducto({ producto, editable }) {
 
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-sm text-negro/55">Se llena solo con cada compra. Así puede comparar cuánto le cobra cada proveedor por el mismo producto.</p>
+      <p className="text-sm text-tinta/55">Se llena solo con cada compra. Así puede comparar cuánto le cobra cada proveedor por el mismo producto.</p>
       {(guardar.isError || quitar.isError) && <Alerta>{(guardar.error || quitar.error).message}</Alerta>}
 
-      <div className="overflow-x-auto border border-azul/10 bg-blanco">
+      <div className="overflow-x-auto border border-tinta/10 bg-lienzo">
         <table className="w-full text-sm">
           <thead>
             <tr>
@@ -54,10 +54,10 @@ export default function ProveedoresProducto({ producto, editable }) {
               <th />
             </tr>
           </thead>
-          <tbody className="divide-y divide-azul/10">
+          <tbody className="divide-y divide-tinta/10">
             {lista.length === 0 && (
               <tr>
-                <td colSpan="5" className="px-3 py-6 text-center text-negro/55">
+                <td colSpan="5" className="px-3 py-6 text-center text-tinta/55">
                   Todavía no se le ha comprado a ningún proveedor
                 </td>
               </tr>
@@ -67,16 +67,16 @@ export default function ProveedoresProducto({ producto, editable }) {
                 <td>
                   <p>
                     {p.nombre}
-                    {indice === 0 && lista.length > 1 && p.ultimoCosto !== null && <span className="ml-2 text-xs font-semibold text-morado">el más barato</span>}
+                    {indice === 0 && lista.length > 1 && p.ultimoCosto !== null && <span className="ml-2 text-xs font-semibold text-acento">el más barato</span>}
                   </p>
-                  <p className="text-xs text-negro/55">{p.documento}</p>
+                  <p className="text-xs text-tinta/55">{p.documento}</p>
                 </td>
                 <td className="hidden sm:table-cell">{p.codigoProveedor || '—'}</td>
                 <td className="text-right whitespace-nowrap">{p.ultimoCosto === null ? '—' : pesos(p.ultimoCosto)}</td>
                 <td className="hidden whitespace-nowrap md:table-cell">{fecha(p.fechaUltimoCosto)}</td>
                 <td className="text-right">
                   {editable && (
-                    <button type="button" onClick={() => quitar.mutate(p.tercero)} className="text-negro/55 hover:text-morado" aria-label="Quitar" title="Quitar">
+                    <button type="button" onClick={() => quitar.mutate(p.tercero)} className="text-tinta/55 hover:text-acento" aria-label="Quitar" title="Quitar">
                       <i className="bi bi-trash" />
                     </button>
                   )}
@@ -94,7 +94,7 @@ export default function ProveedoresProducto({ producto, editable }) {
             <div className="grid grid-cols-1 gap-3 md:grid-cols-4 md:items-end">
               <div className="md:col-span-2">
                 <p className="text-sm font-medium">{nuevo.nombre}</p>
-                <button type="button" onClick={() => setNuevo(null)} className="text-xs text-morado hover:underline">
+                <button type="button" onClick={() => setNuevo(null)} className="text-xs text-acento hover:underline">
                   Elegir otro
                 </button>
               </div>

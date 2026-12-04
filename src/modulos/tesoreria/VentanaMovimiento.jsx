@@ -71,7 +71,7 @@ export default function VentanaMovimiento({ tipo, onListo, onCerrar }) {
 
   return (
     <Ventana titulo={TITULOS[tipo]} onCerrar={onCerrar}>
-      <p className="text-sm text-negro/55">{AYUDAS[tipo]}</p>
+      <p className="text-sm text-tinta/55">{AYUDAS[tipo]}</p>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {tipo !== 'TRASLADO' && (
           <label className="flex flex-col gap-1 text-sm font-medium sm:col-span-2">
@@ -92,7 +92,7 @@ export default function VentanaMovimiento({ tipo, onListo, onCerrar }) {
         <label className="flex flex-col gap-1 text-sm font-medium">
           Valor
           <CampoDinero value={datos.valor} onChange={cambiar('valor')} autoFocus className={CAMPO} />
-          {Number(datos.valor) > 0 && <span className="text-xs font-normal text-negro/55">{pesos(datos.valor)}</span>}
+          {Number(datos.valor) > 0 && <span className="text-xs font-normal text-tinta/55">{pesos(datos.valor)}</span>}
         </label>
         <label className="flex flex-col gap-1 text-sm font-medium">
           Fecha
@@ -142,9 +142,9 @@ export default function VentanaMovimiento({ tipo, onListo, onCerrar }) {
           <div className="flex flex-col gap-1 text-sm font-medium sm:col-span-2">
             Proveedor (opcional)
             {proveedor ? (
-              <div className="flex items-center justify-between border border-azul/10 px-3 py-2 font-normal">
+              <div className="flex items-center justify-between border border-tinta/10 px-3 py-2 font-normal">
                 <span>{proveedor.nombre}</span>
-                <button type="button" onClick={() => setProveedor(null)} className="text-xs text-morado hover:underline">
+                <button type="button" onClick={() => setProveedor(null)} className="text-xs text-acento hover:underline">
                   Quitar
                 </button>
               </div>

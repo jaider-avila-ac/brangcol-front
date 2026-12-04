@@ -17,11 +17,11 @@ export default function SelectorTipo({ valor, onCambiar, disabled }) {
           }}
           className={
             'flex flex-col gap-1 border px-3 py-2.5 text-left ' +
-            (marcado === tipo.valor ? 'border-morado bg-azul text-blanco' : 'border-azul/10 bg-blanco hover:border-morado')
+            (marcado === tipo.valor ? 'border-acento bg-marca text-blanco' : 'border-tinta/10 bg-lienzo hover:border-acento')
           }
         >
           <span className="text-sm font-semibold">{tipo.texto}</span>
-          <span className={'text-xs ' + (marcado === tipo.valor ? '' : 'text-negro/55')}>{tipo.ayuda}</span>
+          <span className={'text-xs ' + (marcado === tipo.valor ? '' : 'text-tinta/55')}>{tipo.ayuda}</span>
         </button>
       ))}
     </div>

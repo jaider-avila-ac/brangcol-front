@@ -19,7 +19,7 @@ export default function Minimo({ bodega, item }) {
       {guardar.isSuccess && <Alerta tipo="exito">Mínimo guardado.</Alerta>}
       <div className="flex flex-wrap items-center gap-2 text-sm">
         <span>Avisar cuando en esta bodega queden</span>
-        <input type="number" min="0" step="any" value={minimo} onChange={(e) => setMinimo(e.target.value)} placeholder="Sin aviso" className="w-28 border border-azul/10 bg-blanco px-2 py-1.5 outline-none focus:border-morado" />
+        <input type="number" min="0" step="any" value={minimo} onChange={(e) => setMinimo(e.target.value)} placeholder="Sin aviso" className="w-28 border border-tinta/10 bg-lienzo px-2 py-1.5 outline-none focus:border-acento" />
         <span>o menos</span>
         <Boton variante="secundario" cargando={guardar.isPending} onClick={() => guardar.mutate()}>
           Guardar

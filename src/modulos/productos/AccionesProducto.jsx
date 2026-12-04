@@ -28,7 +28,7 @@ export default function AccionesProducto({ producto }) {
     },
   })
   const yaUsado = eliminar.isError && eliminar.error.estado === 409
-  const boton = 'flex items-center gap-1 text-sm text-negro/55 hover:text-morado disabled:opacity-50'
+  const boton = 'flex items-center gap-1 text-sm text-tinta/55 hover:text-acento disabled:opacity-50'
 
   return (
     <div className="flex flex-wrap items-center gap-4">
@@ -38,7 +38,7 @@ export default function AccionesProducto({ producto }) {
       <button type="button" onClick={() => setConfirmando(true)} className={boton}>
         <i className="ph-light ph-trash" /> Eliminar
       </button>
-      {estado.isError && <span className="text-xs text-morado">{estado.error.message}</span>}
+      {estado.isError && <span className="text-xs text-acento">{estado.error.message}</span>}
 
       {confirmando && (
         <Ventana titulo={'Eliminar ' + producto.nombre} ancho="max-w-md" onCerrar={() => setConfirmando(false)}>
@@ -55,7 +55,7 @@ export default function AccionesProducto({ producto }) {
                   </Boton>
                 </div>
               ) : (
-                <p className="text-sm text-negro/55">Ya está desactivado: no aparece al vender ni al comprar.</p>
+                <p className="text-sm text-tinta/55">Ya está desactivado: no aparece al vender ni al comprar.</p>
               )}
             </>
           ) : (

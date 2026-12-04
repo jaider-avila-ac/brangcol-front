@@ -42,7 +42,7 @@ export default function DetalleCompra() {
 
   return (
     <div className="flex max-w-5xl flex-col gap-4">
-      <Link to="/compras" className="text-sm text-morado hover:underline">
+      <Link to="/compras" className="text-sm text-acento hover:underline">
         <i className="bi bi-arrow-left" /> Volver
       </Link>
       <section className="grid grid-cols-2 gap-4 caja md:grid-cols-4">
@@ -57,8 +57,8 @@ export default function DetalleCompra() {
         {c.estado === 'CONFIRMADA' && c.estadoRecepcion !== 'NO_APLICA' && <Dato etiqueta="Mercancía" valor={ESTADO_RECEPCION[c.estadoRecepcion]} />}
         {c.ordenCodigo && (
           <div>
-            <p className="text-xs text-negro/55">Orden de compra</p>
-            <Link to={'/compras/ordenes/' + c.ordenCodigo} className="text-sm font-medium text-morado hover:underline">
+            <p className="text-xs text-tinta/55">Orden de compra</p>
+            <Link to={'/compras/ordenes/' + c.ordenCodigo} className="text-sm font-medium text-acento hover:underline">
               {c.ordenNumero}
             </Link>
           </div>
@@ -76,7 +76,7 @@ export default function DetalleCompra() {
         <div className="flex flex-col gap-3">
           <div className="flex flex-wrap gap-2">
             {c.saldo > 0 && !c.proveedorGeneral && tienePermiso(sesion, 'compras:pago:gestionar') && (
-              <Link to={'/compras/proveedores/' + c.proveedorCodigo} className="inline-flex items-center gap-2 bg-azul px-4 py-2 text-sm font-medium text-blanco hover:bg-morado">
+              <Link to={'/compras/proveedores/' + c.proveedorCodigo} className="inline-flex items-center gap-2 bg-marca px-4 py-2 text-sm font-medium text-blanco hover:bg-morado">
                 <i className="bi bi-cash" /> Pagar
               </Link>
             )}

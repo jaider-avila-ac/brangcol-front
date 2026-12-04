@@ -17,11 +17,11 @@ export default function BuscadorCuentaContable({ valor, nombre, onElegir }) {
 
   if (valor && !abierto) {
     return (
-      <div className="flex items-center gap-2 border border-azul/10 px-3 py-2 text-sm">
+      <div className="flex items-center gap-2 border border-tinta/10 px-3 py-2 text-sm">
         <span className="flex-1">
           {valor} · {nombre}
         </span>
-        <button type="button" onClick={() => setAbierto(true)} className="text-xs text-morado hover:underline">
+        <button type="button" onClick={() => setAbierto(true)} className="text-xs text-acento hover:underline">
           Cambiar
         </button>
       </div>
@@ -39,8 +39,8 @@ export default function BuscadorCuentaContable({ valor, nombre, onElegir }) {
         className={'w-full ' + CAMPO}
       />
       {abierto && busqueda.length >= 2 && cuentas.data && (
-        <ul className="absolute top-full right-0 left-0 z-20 max-h-60 overflow-y-auto border border-azul/10 bg-blanco shadow-md">
-          {cuentas.data.length === 0 && <li className="px-3 py-2 text-sm text-negro/55">No hay cuentas con ese nombre</li>}
+        <ul className="absolute top-full right-0 left-0 z-20 max-h-60 overflow-y-auto border border-tinta/10 bg-lienzo shadow-md">
+          {cuentas.data.length === 0 && <li className="px-3 py-2 text-sm text-tinta/55">No hay cuentas con ese nombre</li>}
           {cuentas.data.map((c) => (
             <li key={c.codigo}>
               <button
@@ -50,9 +50,9 @@ export default function BuscadorCuentaContable({ valor, nombre, onElegir }) {
                   setTexto('')
                   setAbierto(false)
                 }}
-                className="flex w-full gap-3 px-3 py-2 text-left text-sm hover:bg-azul/5"
+                className="flex w-full gap-3 px-3 py-2 text-left text-sm hover:bg-tinta/5"
               >
-                <span className="w-16 text-negro/55">{c.codigo}</span>
+                <span className="w-16 text-tinta/55">{c.codigo}</span>
                 <span>{c.nombre}</span>
               </button>
             </li>

@@ -12,18 +12,18 @@ export default function MiCuenta() {
       <Titulo descripcion="Sus datos, su contraseña y los dispositivos donde tiene sesión abierta">Mi cuenta</Titulo>
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
         <section className="caja">
-          <h2 className="mb-3 font-semibold text-morado">Datos</h2>
+          <h2 className="mb-3 font-semibold text-acento">Datos</h2>
           <div className="mb-4">
             <MiFoto />
           </div>
           <dl className="grid grid-cols-[8rem_1fr] gap-y-2 text-sm">
-            <dt className="text-negro/55">Nombre</dt>
+            <dt className="text-tinta/55">Nombre</dt>
             <dd>{[sesion.persona.nombres, sesion.persona.apellidos].filter(Boolean).join(' ')}</dd>
-            <dt className="text-negro/55">Correo</dt>
+            <dt className="text-tinta/55">Correo</dt>
             <dd className="break-all">{sesion.persona.correo}</dd>
-            <dt className="text-negro/55">Empresa</dt>
+            <dt className="text-tinta/55">Empresa</dt>
             <dd>{sesion.empresa.razonSocial}</dd>
-            <dt className="text-negro/55">Rol</dt>
+            <dt className="text-tinta/55">Rol</dt>
             <dd>{sesion.rol.nombre}</dd>
           </dl>
         </section>

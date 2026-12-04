@@ -21,20 +21,20 @@ export default function MaterialLineaVenta({ venta, linea, material }) {
   return (
     <div className="mt-1 text-xs">
       {material.estado === 'DESCONTADO' && (
-        <p className="flex flex-wrap items-center gap-x-2 text-negro/55">
+        <p className="flex flex-wrap items-center gap-x-2 text-tinta/55">
           <span>
-            <i className="ph-light ph-check-circle text-morado" /> Material descontado: {material.materiales.map((m) => cantidad(m.cantidad) + ' ' + m.unidad + ' de ' + m.material).join(', ')}
+            <i className="ph-light ph-check-circle text-acento" /> Material descontado: {material.materiales.map((m) => cantidad(m.cantidad) + ' ' + m.unidad + ' de ' + m.material).join(', ')}
           </span>
           {puede && (
-            <button type="button" onClick={() => setVentana('anotar')} className="text-morado hover:underline">
+            <button type="button" onClick={() => setVentana('anotar')} className="text-acento hover:underline">
               Anotar más
             </button>
           )}
         </p>
       )}
-      {material.estado === 'SIN_MATERIAL' && <p className="text-negro/55">No usó material</p>}
+      {material.estado === 'SIN_MATERIAL' && <p className="text-tinta/55">No usó material</p>}
       {material.estado === 'PENDIENTE' && (
-        <p className="flex flex-wrap items-center gap-x-3 text-morado">
+        <p className="flex flex-wrap items-center gap-x-3 text-acento">
           <span>
             <i className="ph-light ph-warning-circle" /> Falta anotar el material
           </span>
@@ -43,7 +43,7 @@ export default function MaterialLineaVenta({ venta, linea, material }) {
               <button type="button" onClick={() => setVentana('anotar')} className="font-medium hover:underline">
                 Anotar
               </button>
-              <button type="button" onClick={() => setVentana('ignorar')} className="text-negro/55 hover:underline">
+              <button type="button" onClick={() => setVentana('ignorar')} className="text-tinta/55 hover:underline">
                 No usó
               </button>
             </>
@@ -73,7 +73,7 @@ function VentanaSinMaterial({ venta, linea, onCerrar }) {
       {marcar.error && <Alerta>{marcar.error.message}</Alerta>}
       {linea.item && (
         <label className="flex items-center gap-2 text-sm">
-          <input type="checkbox" checked={siempre} onChange={(e) => setSiempre(e.target.checked)} className="accent-morado" />
+          <input type="checkbox" checked={siempre} onChange={(e) => setSiempre(e.target.checked)} className="accent-acento" />
           No volver a preguntar en este producto
         </label>
       )}

@@ -28,7 +28,7 @@ export default function CruzarSaldoFavor({ compra, onListo }) {
   return (
     <section className="flex flex-col gap-3 caja">
       <p className="font-semibold">Usar saldo a favor</p>
-      <p className="text-sm text-negro/55">Tiene {pesos(disponible)} a favor con este proveedor.</p>
+      <p className="text-sm text-tinta/55">Tiene {pesos(disponible)} a favor con este proveedor.</p>
       {cruzar.isError && <Alerta>{cruzar.error.message}</Alerta>}
       <div className="flex flex-wrap items-center gap-2">
         <CampoDinero

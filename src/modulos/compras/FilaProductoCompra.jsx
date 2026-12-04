@@ -19,14 +19,14 @@ export default function FilaProductoCompra({ linea, onCambiar, onQuitar }) {
     <tr>
       <td>
         <p>{linea.nombre}</p>
-        <p className="text-xs text-negro/55">{linea.ayudaCosto}</p>
-        {linea.maximo !== undefined && <p className="text-xs text-negro/55">Faltan por comprar {linea.maximo}</p>}
+        <p className="text-xs text-tinta/55">{linea.ayudaCosto}</p>
+        {linea.maximo !== undefined && <p className="text-xs text-tinta/55">Faltan por comprar {linea.maximo}</p>}
       </td>
       <td>
         <div className="flex items-center gap-1">
           <input type="number" min="0" step="any" value={linea.cantidad} onChange={(e) => onCambiar({ ...linea, cantidad: e.target.value })} className={CAMPO_COMPACTO + ' w-24'} />
           {compra.length > 0 ? (
-            <select value={linea.presentacion} onChange={(e) => cambiarPresentacion(e.target.value)} className="border border-azul/10 bg-blanco px-1 py-1.5 text-xs">
+            <select value={linea.presentacion} onChange={(e) => cambiarPresentacion(e.target.value)} className="border border-tinta/10 bg-lienzo px-1 py-1.5 text-xs">
               <option value="">{linea.unidad}</option>
               {compra.map((p) => (
                 <option key={p.unidad} value={p.unidad}>
@@ -35,11 +35,11 @@ export default function FilaProductoCompra({ linea, onCambiar, onQuitar }) {
               ))}
             </select>
           ) : (
-            <span className="text-xs text-negro/55">{linea.unidadOrden || linea.unidad}</span>
+            <span className="text-xs text-tinta/55">{linea.unidadOrden || linea.unidad}</span>
           )}
         </div>
         {linea.variable && (
-          <div className="mt-1 flex items-center gap-1 text-xs text-negro/55">
+          <div className="mt-1 flex items-center gap-1 text-xs text-tinta/55">
             Trae
             <input type="number" min="0" step="any" value={linea.contenido} onChange={(e) => onCambiar({ ...linea, contenido: e.target.value })} className={CAMPO_COMPACTO + ' w-20'} />
             {linea.unidad}
@@ -54,10 +54,10 @@ export default function FilaProductoCompra({ linea, onCambiar, onQuitar }) {
       <td>
         <CampoDinero value={linea.costo} onChange={(e) => onCambiar({ ...linea, costo: e.target.value })} className={CAMPO_COMPACTO + ' w-32'} />
       </td>
-      <td className="text-negro/55">{Number(linea.tarifa) > 0 ? Number(linea.tarifa) + ' %' : 'Sin IVA'}</td>
+      <td className="text-tinta/55">{Number(linea.tarifa) > 0 ? Number(linea.tarifa) + ' %' : 'Sin IVA'}</td>
       <td className="text-right">{pesos(subtotalProducto(linea))}</td>
       <td className="text-right">
-        <button type="button" onClick={onQuitar} className="text-negro/55 hover:text-morado" aria-label="Quitar">
+        <button type="button" onClick={onQuitar} className="text-tinta/55 hover:text-acento" aria-label="Quitar">
           <i className="bi bi-trash" />
         </button>
       </td>

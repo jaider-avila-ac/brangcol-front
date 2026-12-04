@@ -24,13 +24,13 @@ export default function UnidadesAlternas({ control, register, unidadBase, editab
           <p className="flex items-center text-sm font-semibold">
             Otras presentaciones <Ayuda tema="presentaciones" />
           </p>
-          <p className="text-xs text-negro/55">Qué trae cada una. Cuántas se compran se escribe al comprar.</p>
+          <p className="text-xs text-tinta/55">Qué trae cada una. Cuántas se compran se escribe al comprar.</p>
         </div>
         {editable && (
           <button
             type="button"
             onClick={() => append({ unidad: '', factor: '', precioVenta: '', paraCompra: true, paraVenta: true, contenidoVariable: false })}
-            className="flex items-center gap-1 border border-azul/10 px-2 py-1 text-sm hover:bg-azul/5"
+            className="flex items-center gap-1 border border-tinta/10 px-2 py-1 text-sm hover:bg-tinta/5"
           >
             <i className="bi bi-plus" /> Agregar
           </button>
@@ -54,17 +54,17 @@ export default function UnidadesAlternas({ control, register, unidadBase, editab
           <span>{base ? base.nombre.toLowerCase() : ''}</span>
           <CampoDineroFormulario name={'unidades.' + indice + '.precioVenta'} control={control} placeholder="Precio de venta (opcional)" disabled={!editable} className={clase + ' w-40'} />
           <label className="flex items-center gap-1">
-            <input type="checkbox" disabled={!editable} {...register('unidades.' + indice + '.paraCompra')} className="accent-morado" /> Se compra por {nombreDe(indice)}
+            <input type="checkbox" disabled={!editable} {...register('unidades.' + indice + '.paraCompra')} className="accent-acento" /> Se compra por {nombreDe(indice)}
           </label>
           <label className="flex items-center gap-1">
-            <input type="checkbox" disabled={!editable} {...register('unidades.' + indice + '.paraVenta')} className="accent-morado" /> Se vende por {nombreDe(indice)}
+            <input type="checkbox" disabled={!editable} {...register('unidades.' + indice + '.paraVenta')} className="accent-acento" /> Se vende por {nombreDe(indice)}
           </label>
           <label className="flex items-center gap-1">
-            <input type="checkbox" disabled={!editable} {...register('unidades.' + indice + '.contenidoVariable')} className="accent-morado" /> Cada {nombreDe(indice)} trae distinto{' '}
+            <input type="checkbox" disabled={!editable} {...register('unidades.' + indice + '.contenidoVariable')} className="accent-acento" /> Cada {nombreDe(indice)} trae distinto{' '}
             <Ayuda tema="cantidadVariable" />
           </label>
           {editable && (
-            <button type="button" onClick={() => remove(indice)} className="px-2 text-negro/55 hover:text-negro" aria-label="Quitar">
+            <button type="button" onClick={() => remove(indice)} className="px-2 text-tinta/55 hover:text-tinta" aria-label="Quitar">
               <i className="bi bi-trash" />
             </button>
           )}

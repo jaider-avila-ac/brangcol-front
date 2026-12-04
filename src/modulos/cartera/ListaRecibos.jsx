@@ -19,14 +19,14 @@ export default function ListaRecibos() {
   return (
     <div className="flex flex-col gap-4">
       <div className="relative max-w-xl">
-        <i className="bi bi-search absolute top-1/2 left-3 -translate-y-1/2 text-negro/55" />
-        <input value={texto} onChange={(e) => { setTexto(e.target.value); setPagina(0) }} placeholder="Buscar por número o cliente" className="w-full border border-azul/10 bg-blanco py-2 pr-3 pl-9 text-sm outline-none focus:border-morado" />
+        <i className="bi bi-search absolute top-1/2 left-3 -translate-y-1/2 text-tinta/55" />
+        <input value={texto} onChange={(e) => { setTexto(e.target.value); setPagina(0) }} placeholder="Buscar por número o cliente" className="w-full border border-tinta/10 bg-lienzo py-2 pr-3 pl-9 text-sm outline-none focus:border-acento" />
       </div>
       {recibos.isPending && <Cargando />}
       {recibos.isError && <Alerta>{recibos.error.message}</Alerta>}
       {recibos.data && (
         <>
-          <div className="overflow-x-auto border border-azul/10 bg-blanco">
+          <div className="overflow-x-auto border border-tinta/10 bg-lienzo">
             <table className="w-full text-sm">
               <thead>
                 <tr>
@@ -37,19 +37,19 @@ export default function ListaRecibos() {
                   <th className="hidden sm:table-cell">Estado</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-azul/10">
+              <tbody className="divide-y divide-tinta/10">
                 {recibos.data.content.length === 0 && (
                   <tr>
-                    <td colSpan={5} className="px-3 py-6 text-center text-negro/55">
+                    <td colSpan={5} className="px-3 py-6 text-center text-tinta/55">
                       No hay recibos
                     </td>
                   </tr>
                 )}
                 {recibos.data.content.map((r) => (
-                  <tr key={r.codigo} onClick={() => navegar('/cartera/recibos/' + r.codigo)} className={'cursor-pointer ' + (r.estado === 'ANULADO' ? 'text-negro/55' : '')}>
+                  <tr key={r.codigo} onClick={() => navegar('/cartera/recibos/' + r.codigo)} className={'cursor-pointer ' + (r.estado === 'ANULADO' ? 'text-tinta/55' : '')}>
                     <td>
                       <p className="font-medium">{r.numero}</p>
-                      <p className="text-xs text-negro/55">{TIPO_RECIBO[r.tipo]}</p>
+                      <p className="text-xs text-tinta/55">{TIPO_RECIBO[r.tipo]}</p>
                     </td>
                     <td>{r.cliente}</td>
                     <td className="hidden md:table-cell">{fecha(r.fecha)}</td>

@@ -32,7 +32,7 @@ export default function DetalleAjuste() {
   const a = ajuste.data
   return (
     <div className="flex max-w-4xl flex-col gap-4">
-      <Link to="/inventario?ver=movimientos" className="text-sm text-morado hover:underline">
+      <Link to="/inventario?ver=movimientos" className="text-sm text-acento hover:underline">
         <i className="bi bi-arrow-left" /> Volver
       </Link>
 
@@ -47,7 +47,7 @@ export default function DetalleAjuste() {
         <Dato etiqueta="Estado" valor={ESTADOS[a.estado]} />
       </section>
 
-      <div className="overflow-x-auto border border-azul/10 bg-blanco">
+      <div className="overflow-x-auto border border-tinta/10 bg-lienzo">
         <table className="w-full text-sm">
           <thead>
             <tr>
@@ -57,7 +57,7 @@ export default function DetalleAjuste() {
               <th className="text-right">Costo por unidad</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-azul/10">
+          <tbody className="divide-y divide-tinta/10">
             {a.lineas.map((l) => (
               <tr key={l.item}>
                 <td>{l.nombre}</td>

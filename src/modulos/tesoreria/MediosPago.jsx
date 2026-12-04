@@ -27,7 +27,7 @@ export default function MediosPago({ editable }) {
         </div>
       )}
       {editando && <FormularioMedio key={editando === 'nuevo' ? 'nuevo' : editando.codigo} medio={editando === 'nuevo' ? null : editando} onListo={() => setEditando(null)} />}
-      <div className="overflow-x-auto border border-azul/10 bg-blanco">
+      <div className="overflow-x-auto border border-tinta/10 bg-lienzo">
         <table className="w-full text-sm">
           <thead>
             <tr>
@@ -36,12 +36,12 @@ export default function MediosPago({ editable }) {
               <th>El dinero llega a</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-azul/10">
+          <tbody className="divide-y divide-tinta/10">
             {medios.data.map((m) => (
-              <tr key={m.codigo} onClick={() => editable && setEditando(m)} className={(editable ? 'cursor-pointer ' : '') + (m.activo ? '' : 'text-negro/55')}>
+              <tr key={m.codigo} onClick={() => editable && setEditando(m)} className={(editable ? 'cursor-pointer ' : '') + (m.activo ? '' : 'text-tinta/55')}>
                 <td>
                   <p className="font-medium">{m.nombre}</p>
-                  <p className="text-xs text-negro/55">
+                  <p className="text-xs text-tinta/55">
                     {m.requiereReferencia ? 'Pide número de referencia' : 'Sin referencia'}
                     {!m.activo && ' · inactivo'}
                   </p>

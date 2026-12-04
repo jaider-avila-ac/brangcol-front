@@ -50,7 +50,7 @@ function Conteo({ bodegaInicial }) {
 
   return (
     <div className="flex max-w-4xl flex-col gap-4">
-      <p className="text-sm text-negro/55">Cuente lo que hay en la bodega y anótelo. Al aplicar, el sistema corrige las diferencias; los productos que deje en blanco no cambian.</p>
+      <p className="text-sm text-tinta/55">Cuente lo que hay en la bodega y anótelo. Al aplicar, el sistema corrige las diferencias; los productos que deje en blanco no cambian.</p>
       {aplicar.isError && <Alerta>{aplicar.error.message}</Alerta>}
       {aplicar.isSuccess && (
         <Alerta tipo="exito">
@@ -78,7 +78,7 @@ function Conteo({ bodegaInicial }) {
         <Cargando />
       ) : (
         existencias.data && (
-          <div className="overflow-x-auto border border-azul/10 bg-blanco">
+          <div className="overflow-x-auto border border-tinta/10 bg-lienzo">
             <table className="w-full text-sm">
               <thead>
                 <tr>
@@ -87,12 +87,12 @@ function Conteo({ bodegaInicial }) {
                   <th>Contó</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-azul/10">
+              <tbody className="divide-y divide-tinta/10">
                 {existencias.data.content.map((e) => (
                   <tr key={e.item}>
                     <td>
                       <p>{e.nombre}</p>
-                      <p className="text-xs text-negro/55">{e.sku}</p>
+                      <p className="text-xs text-tinta/55">{e.sku}</p>
                     </td>
                     <td className="text-right whitespace-nowrap">
                       {cantidad(e.cantidad)} {e.unidad}
@@ -110,7 +110,7 @@ function Conteo({ bodegaInicial }) {
                         {contados[e.item] ? (
                           <UnidadLinea item={e.item} unidadBase={e.unidad} valor={unidadesContadas[e.item]} onCambiar={(codigo) => setUnidadesContadas({ ...unidadesContadas, [e.item]: codigo })} />
                         ) : (
-                          <span className="text-xs text-negro/55">{e.unidad}</span>
+                          <span className="text-xs text-tinta/55">{e.unidad}</span>
                         )}
                       </div>
                     </td>
@@ -126,7 +126,7 @@ function Conteo({ bodegaInicial }) {
         <Boton icono="bi-clipboard-check" cargando={aplicar.isPending} disabled={anotados.length === 0} onClick={() => aplicar.mutate()}>
           Aplicar conteo
         </Boton>
-        <span className="text-sm text-negro/55">{anotados.length} productos anotados</span>
+        <span className="text-sm text-tinta/55">{anotados.length} productos anotados</span>
       </div>
     </div>
   )

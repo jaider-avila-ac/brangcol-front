@@ -115,13 +115,13 @@ function Formulario({ producto, impuestos, inicial, editable, onGuardado, unidad
             </select>
           </label>
           {porUnidad && (
-            <label className={'flex items-end gap-2 pb-2 text-sm ' + (precio.impuesto === '' ? 'text-negro/55' : '')}>
+            <label className={'flex items-end gap-2 pb-2 text-sm ' + (precio.impuesto === '' ? 'text-tinta/55' : '')}>
               <input
                 type="checkbox"
                 checked={precio.incluyeImpuesto}
                 onChange={(e) => cambiarPrecio({ incluyeImpuesto: e.target.checked })}
                 disabled={!editable || precio.impuesto === ''}
-                className="accent-morado"
+                className="accent-acento"
               />
               El precio ya incluye el impuesto
             </label>
@@ -130,15 +130,15 @@ function Formulario({ producto, impuestos, inicial, editable, onGuardado, unidad
             <label className="flex flex-col gap-1 text-sm font-medium">
               Precio mínimo (opcional)
               <CampoDinero value={precio.precioMinimo} onChange={(e) => cambiarPrecio({ precioMinimo: e.target.value })} disabled={!editable} placeholder="Sin mínimo" className={CAMPO_COMPACTO} />
-              <span className="text-xs font-normal text-negro/55">
+              <span className="text-xs font-normal text-tinta/55">
                 {precio.precioMinimo !== '' && Number(precio.precioMinimo) > Number(precio.precio || 0) ? 'Es mayor que el precio de referencia' : 'Por debajo solo vende quien tiene permiso'}
               </span>
             </label>
           )}
           {porUnidad && tarifa > 0 && (
-            <p className="text-sm text-negro/55 md:col-span-3">
+            <p className="text-sm text-tinta/55 md:col-span-3">
               {precio.incluyeImpuesto ? 'Sin impuesto: ' : 'Al cliente: '}
-              <strong className="text-negro">{pesos(precio.incluyeImpuesto ? sinImpuesto : alCliente)}</strong>
+              <strong className="text-tinta">{pesos(precio.incluyeImpuesto ? sinImpuesto : alCliente)}</strong>
             </p>
           )}
         </section>

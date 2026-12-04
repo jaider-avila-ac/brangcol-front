@@ -32,7 +32,7 @@ export default function DetalleProduccion() {
   const p = produccion.data
   return (
     <div className="flex max-w-3xl flex-col gap-4">
-      <Link to="/inventario?ver=produccion" className="text-sm text-morado hover:underline">
+      <Link to="/inventario?ver=produccion" className="text-sm text-acento hover:underline">
         <i className="bi bi-arrow-left" /> Volver
       </Link>
       <section className="grid grid-cols-2 gap-4 caja md:grid-cols-3">
@@ -50,7 +50,7 @@ export default function DetalleProduccion() {
         )}
       </section>
       <p className="text-sm">
-        <Link to={'/productos/' + p.item + '?ver=movimientos'} className="text-morado hover:underline">
+        <Link to={'/productos/' + p.item + '?ver=movimientos'} className="text-acento hover:underline">
           Ver los movimientos de {p.nombre}
         </Link>
       </p>

@@ -37,10 +37,10 @@ export default function ListaNombres({ titulo, items, editable, error, guardando
           </Boton>
         </form>
       )}
-      <ul className="divide-y divide-azul/10 border border-azul/10">
-        {items.length === 0 && <li className="px-3 py-3 text-sm text-negro/55">Todavía no hay registros</li>}
+      <ul className="divide-y divide-tinta/10 border border-tinta/10">
+        {items.length === 0 && <li className="px-3 py-3 text-sm text-tinta/55">Todavía no hay registros</li>}
         {items.map((item) => (
-          <li key={item.codigo} className={'flex items-center gap-2 px-3 py-2 text-sm ' + (item.activa ? '' : 'text-negro/55')}>
+          <li key={item.codigo} className={'flex items-center gap-2 px-3 py-2 text-sm ' + (item.activa ? '' : 'text-tinta/55')}>
             {editando === item.codigo ? (
               <>
                 <input
@@ -49,7 +49,7 @@ export default function ListaNombres({ titulo, items, editable, error, guardando
                   onBlur={(e) => setTexto(catalogo(e.target.value))}
                   maxLength={80}
                   autoFocus
-                  className="flex-1 border border-azul/10 bg-blanco px-2 py-1"
+                  className="flex-1 border border-tinta/10 bg-lienzo px-2 py-1"
                 />
                 <button
                   type="button"
@@ -57,11 +57,11 @@ export default function ListaNombres({ titulo, items, editable, error, guardando
                     onActualizar(item.codigo, { nombre: texto, activa: item.activa })
                     setEditando(null)
                   }}
-                  className="text-morado"
+                  className="text-acento"
                 >
                   Guardar
                 </button>
-                <button type="button" onClick={() => setEditando(null)} className="text-negro/55">
+                <button type="button" onClick={() => setEditando(null)} className="text-tinta/55">
                   Cancelar
                 </button>
               </>
@@ -69,7 +69,7 @@ export default function ListaNombres({ titulo, items, editable, error, guardando
               <>
                 <span className="flex-1">
                   {item.nombre}
-                  {detalle && <span className="ml-2 text-xs text-negro/55">{detalle(item)}</span>}
+                  {detalle && <span className="ml-2 text-xs text-tinta/55">{detalle(item)}</span>}
                   {!item.activa && <span className="ml-2 text-xs">(inactiva)</span>}
                 </span>
                 {editable && (
@@ -80,11 +80,11 @@ export default function ListaNombres({ titulo, items, editable, error, guardando
                         setEditando(item.codigo)
                         setTexto(item.nombre)
                       }}
-                      className="text-morado hover:underline"
+                      className="text-acento hover:underline"
                     >
                       Renombrar
                     </button>
-                    <button type="button" onClick={() => onActualizar(item.codigo, { nombre: item.nombre, activa: !item.activa })} className="text-negro/55 hover:text-negro">
+                    <button type="button" onClick={() => onActualizar(item.codigo, { nombre: item.nombre, activa: !item.activa })} className="text-tinta/55 hover:text-tinta">
                       {item.activa ? 'Desactivar' : 'Activar'}
                     </button>
                   </>

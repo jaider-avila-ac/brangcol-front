@@ -6,7 +6,7 @@ import SinExistencias from './SinExistencias'
 // Cuanto hay y como entran unidades: por compra o por ajuste si ya las tenia
 export default function UnidadesBodega({ producto, impuestos, onListo }) {
   const { data: sesion } = useSesion()
-  const boton = 'border border-azul/10 bg-blanco px-4 py-2 text-sm hover:bg-azul/5'
+  const boton = 'border border-tinta/10 bg-lienzo px-4 py-2 text-sm hover:bg-tinta/5'
 
   return (
     <div className="flex flex-col gap-3">

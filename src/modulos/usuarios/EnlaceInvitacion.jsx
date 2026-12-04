@@ -18,12 +18,12 @@ export default function EnlaceInvitacion({ invitacion, onCerrar }) {
           : 'La invitación quedó creada, pero el correo no se envió. Comparta este enlace con ' + invitacion.correo + '.'}
       </Alerta>
       <div className="flex flex-col gap-2 sm:flex-row">
-        <input readOnly value={invitacion.enlace} className="min-w-0 flex-1 border border-azul/10 bg-azul/3 px-3 py-2 text-xs" />
+        <input readOnly value={invitacion.enlace} className="min-w-0 flex-1 border border-tinta/10 bg-tinta/3 px-3 py-2 text-xs" />
         <Boton variante="secundario" icono={copiado ? 'bi-check-lg' : 'bi-clipboard'} onClick={copiar}>
           {copiado ? 'Copiado' : 'Copiar enlace'}
         </Boton>
       </div>
-      <p className="text-xs text-negro/55">El enlace sirve una sola vez y vence en 7 días.</p>
+      <p className="text-xs text-tinta/55">El enlace sirve una sola vez y vence en 7 días.</p>
       <Boton variante="secundario" className="self-start" onClick={onCerrar}>
         Cerrar
       </Boton>

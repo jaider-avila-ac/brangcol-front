@@ -95,7 +95,7 @@ function Formulario({ impuestos, anterior }) {
 
   return (
     <div className="flex max-w-5xl flex-col gap-4">
-      <Link to={anterior ? '/cotizaciones/' + anterior.codigo : '/cotizaciones'} className="text-sm text-morado hover:underline">
+      <Link to={anterior ? '/cotizaciones/' + anterior.codigo : '/cotizaciones'} className="text-sm text-acento hover:underline">
         <i className="bi bi-arrow-left" /> Volver
       </Link>
       {anterior && <Alerta tipo="info">Corrige la cotización {anterior.numero}. Conserva su número y la versión anterior queda guardada.</Alerta>}

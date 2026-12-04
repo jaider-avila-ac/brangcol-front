@@ -27,7 +27,7 @@ export default function CambiarContrasena() {
 
   return (
     <section className="caja">
-      <h2 className="mb-3 font-semibold text-morado">Cambiar contraseña</h2>
+      <h2 className="mb-3 font-semibold text-acento">Cambiar contraseña</h2>
       <form className="flex flex-col gap-3" onSubmit={handleSubmit(enviar)} noValidate>
         {cambio.isSuccess && (
           <Alerta tipo="exito">Contraseña cambiada. Se cerraron sus sesiones en otros dispositivos.</Alerta>

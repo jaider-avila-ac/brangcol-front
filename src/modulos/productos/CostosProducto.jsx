@@ -53,7 +53,7 @@ function Presentaciones({ producto, promedio, precio }) {
             <th className="pb-1 text-right">Gana</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-azul/10">
+        <tbody className="divide-y divide-tinta/10">
           {filas.map((f) => {
             const costo = promedio * f.factor
             return (
@@ -61,8 +61,8 @@ function Presentaciones({ producto, promedio, precio }) {
                 <td className="py-1.5">{f.nombre}</td>
                 <td className="py-1.5 text-right">{f.factor === 1 ? '—' : f.factor.toLocaleString('es-CO') + ' ' + producto.unidadSimbolo}</td>
                 <td className="py-1.5 text-right">{pesos(costo)}</td>
-                <td className="py-1.5 text-right">{f.precio === null ? <span className="text-negro/55">Solo compra</span> : pesos(f.precio)}</td>
-                <td className={'py-1.5 text-right ' + (f.precio !== null && f.precio < costo ? 'font-semibold text-morado' : '')}>
+                <td className="py-1.5 text-right">{f.precio === null ? <span className="text-tinta/55">Solo compra</span> : pesos(f.precio)}</td>
+                <td className={'py-1.5 text-right ' + (f.precio !== null && f.precio < costo ? 'font-semibold text-acento' : '')}>
                   {f.precio === null || f.precio <= 0 ? '—' : pesos(f.precio - costo) + ' (' + Math.round(((f.precio - costo) / f.precio) * 100) + ' %)'}
                 </td>
               </tr>

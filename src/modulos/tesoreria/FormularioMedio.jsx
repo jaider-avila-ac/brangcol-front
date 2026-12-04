@@ -69,12 +69,12 @@ export default function FormularioMedio({ medio, onListo }) {
       </div>
       <div className="flex flex-wrap gap-4 text-sm">
         <label className="flex items-center gap-2">
-          <input type="checkbox" checked={datos.requiereReferencia} onChange={(e) => cambiar('requiereReferencia', e.target.checked)} className="accent-morado" />
+          <input type="checkbox" checked={datos.requiereReferencia} onChange={(e) => cambiar('requiereReferencia', e.target.checked)} className="accent-acento" />
           Pedir número de referencia al cobrar
         </label>
         {medio && (
           <label className="flex items-center gap-2">
-            <input type="checkbox" checked={datos.activo} onChange={(e) => cambiar('activo', e.target.checked)} className="accent-morado" />
+            <input type="checkbox" checked={datos.activo} onChange={(e) => cambiar('activo', e.target.checked)} className="accent-acento" />
             Activo
           </label>
         )}

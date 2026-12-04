@@ -51,7 +51,7 @@ export default function SalidaDinero({ valor, onCambiar }) {
             </option>
           ))}
         </select>
-        {cuenta && cuenta.tipo === 'CAJA_POS' && !cuenta.turnoAbierto && <span className="text-xs font-semibold text-morado">Esta caja no tiene un turno abierto</span>}
+        {cuenta && cuenta.tipo === 'CAJA_POS' && !cuenta.turnoAbierto && <span className="text-xs font-semibold text-acento">Esta caja no tiene un turno abierto</span>}
       </label>
       <label className="flex flex-col gap-1 text-sm font-medium">
         Medio de pago

@@ -44,14 +44,14 @@ const LineasVenta = forwardRef(function LineasVenta({ lineas, impuestos, onCambi
           <div className="flex-1">
             <BuscadorProductoVenta ref={referencia} onElegir={agregar} />
           </div>
-          <button type="button" onClick={() => onCambiar([...lineas, lineaLibre()])} className="flex items-center justify-center gap-2 border border-azul/10 bg-blanco px-3 py-2 text-sm hover:bg-azul/5">
+          <button type="button" onClick={() => onCambiar([...lineas, lineaLibre()])} className="flex items-center justify-center gap-2 border border-tinta/10 bg-lienzo px-3 py-2 text-sm hover:bg-tinta/5">
             <i className="bi bi-plus-lg" /> Otro servicio
           </button>
         </div>
       )}
       {error && <Alerta>{error.message}</Alerta>}
       {lineas.length === 0 ? (
-        <p className="py-6 text-center text-sm text-negro/55">Todavía no hay productos</p>
+        <p className="py-6 text-center text-sm text-tinta/55">Todavía no hay productos</p>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
@@ -65,7 +65,7 @@ const LineasVenta = forwardRef(function LineasVenta({ lineas, impuestos, onCambi
                 <th />
               </tr>
             </thead>
-            <tbody className="divide-y divide-azul/10">
+            <tbody className="divide-y divide-tinta/10">
               {lineas.map((l) => (
                 <FilaVenta key={l.clave} linea={l} impuestos={impuestos} onCambiar={cambiar} onQuitar={() => quitar(l.clave)} />
               ))}

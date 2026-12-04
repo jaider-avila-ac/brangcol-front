@@ -14,7 +14,7 @@ export default function ExistenciasPorBodega({ item, unidad }) {
     total += Number(e.cantidad)
   }
   return (
-    <div className="overflow-x-auto border border-azul/10 bg-blanco">
+    <div className="overflow-x-auto border border-tinta/10 bg-lienzo">
       <table className="w-full text-sm">
         <thead>
           <tr>
@@ -23,17 +23,17 @@ export default function ExistenciasPorBodega({ item, unidad }) {
             <th className="text-right">Avisar desde</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-azul/10">
+        <tbody className="divide-y divide-tinta/10">
           {existencias.data.map((e) => {
             const porAcabarse = e.minimo !== null && Number(e.cantidad) <= Number(e.minimo)
             return (
               <tr key={e.bodega}>
                 <td>{e.nombre}</td>
-                <td className={'px-3 py-2 text-right whitespace-nowrap ' + (porAcabarse ? 'font-semibold text-morado' : '')}>
+                <td className={'px-3 py-2 text-right whitespace-nowrap ' + (porAcabarse ? 'font-semibold text-acento' : '')}>
                   {porAcabarse && <i className="bi bi-exclamation-circle mr-1" />}
                   {cantidad(e.cantidad)} {unidad}
                 </td>
-                <td className="text-right text-negro/55">{e.minimo === null ? '—' : cantidad(e.minimo)}</td>
+                <td className="text-right text-tinta/55">{e.minimo === null ? '—' : cantidad(e.minimo)}</td>
               </tr>
             )
           })}

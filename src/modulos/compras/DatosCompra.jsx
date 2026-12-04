@@ -10,7 +10,7 @@ export default function DatosCompra({ datos, onCambiar, conProductos }) {
     <div className="flex flex-col gap-3">
       <div className="flex">
         {Object.keys(FORMA_PAGO).map((forma) => (
-          <button key={forma} type="button" onClick={() => cambiar('formaPago', forma)} className={'border px-4 py-2 text-sm ' + (datos.formaPago === forma ? 'border-morado bg-azul text-blanco' : 'border-azul/10 bg-blanco hover:bg-azul/5')}>
+          <button key={forma} type="button" onClick={() => cambiar('formaPago', forma)} className={'border px-4 py-2 text-sm ' + (datos.formaPago === forma ? 'border-acento bg-marca text-blanco' : 'border-tinta/10 bg-lienzo hover:bg-tinta/5')}>
             {FORMA_PAGO[forma]}
           </button>
         ))}
@@ -28,7 +28,7 @@ export default function DatosCompra({ datos, onCambiar, conProductos }) {
           <label className="flex flex-col gap-1 text-sm font-medium">
             Vence
             <input type="date" value={datos.vencimiento} min={datos.fecha} onChange={(e) => cambiar('vencimiento', e.target.value)} className={CAMPO} />
-            <span className="text-xs font-normal text-negro/55">Vacío: según el plazo del proveedor</span>
+            <span className="text-xs font-normal text-tinta/55">Vacío: según el plazo del proveedor</span>
           </label>
         )}
         {conProductos && <SelectorBodega id="bodega-compra" etiqueta="Bodega donde llega" valor={datos.bodega} onCambiar={(b) => cambiar('bodega', b)} />}

@@ -15,27 +15,27 @@ export default function Roles() {
   }
 
   return (
-    <ul className="divide-y divide-azul/10 border border-azul/10 bg-blanco">
+    <ul className="divide-y divide-tinta/10 border border-tinta/10 bg-lienzo">
       {roles.data.map((rol) => (
         <li key={rol.codigo}>
           <button
             type="button"
             onClick={() => setAbierto(abierto === rol.codigo ? null : rol.codigo)}
-            className="flex w-full items-center gap-3 px-4 py-3 text-left hover:bg-azul/5"
+            className="flex w-full items-center gap-3 px-4 py-3 text-left hover:bg-tinta/5"
           >
-            <i className="bi bi-shield-check text-lg text-morado" />
+            <i className="bi bi-shield-check text-lg text-acento" />
             <span className="min-w-0 flex-1">
               <span className="block text-sm font-medium">{rol.nombre}</span>
-              <span className="block text-xs text-negro/55">{rol.descripcion}</span>
+              <span className="block text-xs text-tinta/55">{rol.descripcion}</span>
             </span>
-            <span className="text-xs text-negro/55">{rol.permisos.length} permisos</span>
-            <i className={'bi text-negro/55 ' + (abierto === rol.codigo ? 'bi-chevron-up' : 'bi-chevron-down')} />
+            <span className="text-xs text-tinta/55">{rol.permisos.length} permisos</span>
+            <i className={'bi text-tinta/55 ' + (abierto === rol.codigo ? 'bi-chevron-up' : 'bi-chevron-down')} />
           </button>
           {abierto === rol.codigo && (
-            <ul className="grid grid-cols-1 gap-x-6 gap-y-1 border-t border-azul/10 bg-azul/3 px-4 py-3 text-sm md:grid-cols-2">
+            <ul className="grid grid-cols-1 gap-x-6 gap-y-1 border-t border-tinta/10 bg-tinta/3 px-4 py-3 text-sm md:grid-cols-2">
               {rol.permisos.map((permiso) => (
                 <li key={permiso.codigo} className="flex items-start gap-2">
-                  <i className="bi bi-check2 text-morado" />
+                  <i className="bi bi-check2 text-acento" />
                   {permiso.descripcion}
                 </li>
               ))}

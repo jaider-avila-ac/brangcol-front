@@ -51,7 +51,7 @@ export default function MovimientosProducto({ item, unidad }) {
         </label>
       </div>
 
-      {!bodega && tienePermiso(sesion, 'inventario:ajuste:gestionar') && <p className="text-xs text-negro/55">Elija una bodega para definir desde qué cantidad avisar que se está acabando.</p>}
+      {!bodega && tienePermiso(sesion, 'inventario:ajuste:gestionar') && <p className="text-xs text-tinta/55">Elija una bodega para definir desde qué cantidad avisar que se está acabando.</p>}
       {bodega && tienePermiso(sesion, 'inventario:ajuste:gestionar') && <Minimo key={bodega} bodega={bodega} item={item} />}
 
       {movimientos.isError && <Alerta>{movimientos.error.message}</Alerta>}
@@ -59,7 +59,7 @@ export default function MovimientosProducto({ item, unidad }) {
         <Cargando />
       ) : (
         <div className="flex flex-col gap-3">
-          <div className="overflow-x-auto border border-azul/10 bg-blanco">
+          <div className="overflow-x-auto border border-tinta/10 bg-lienzo">
             <table className="w-full text-sm">
               <thead>
                 <tr>
@@ -72,10 +72,10 @@ export default function MovimientosProducto({ item, unidad }) {
                   <th className="hidden text-right md:table-cell">Costo</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-azul/10">
+              <tbody className="divide-y divide-tinta/10">
                 {movimientos.data.content.length === 0 && (
                   <tr>
-                    <td colSpan="7" className="px-3 py-8 text-center text-negro/55">
+                    <td colSpan="7" className="px-3 py-8 text-center text-tinta/55">
                       Este producto todavía no tiene movimientos
                     </td>
                   </tr>
@@ -85,7 +85,7 @@ export default function MovimientosProducto({ item, unidad }) {
                     <td className="whitespace-nowrap">{fechaHora(m.fecha)}</td>
                     <td>
                       <p>{m.tipoNombre}</p>
-                      <p className="text-xs text-negro/55">{m.documento}</p>
+                      <p className="text-xs text-tinta/55">{m.documento}</p>
                     </td>
                     <td className="hidden lg:table-cell">{m.bodega}</td>
                     <td className="text-right">{m.entrada === null ? '' : cantidad(m.entrada)}</td>

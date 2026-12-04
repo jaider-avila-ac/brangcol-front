@@ -16,7 +16,7 @@ export default function MembreteEmpresa({ plantilla, puedeEditar }) {
     <section className="flex flex-col gap-4 caja">
       <div>
         <p className="font-semibold">Membrete</p>
-        <p className="text-xs text-negro/55">PNG, JPG o WEBP de máximo 3 MB. Recomendado: 2000 x 300 píxeles para el encabezado.</p>
+        <p className="text-xs text-tinta/55">PNG, JPG o WEBP de máximo 3 MB. Recomendado: 2000 x 300 píxeles para el encabezado.</p>
       </div>
       {PARTES.map((parte) => (
         <Parte key={parte.id} parte={parte} codigo={plantilla[parte.campo]} puedeEditar={puedeEditar} />
@@ -36,11 +36,11 @@ function Parte({ parte, codigo, puedeEditar }) {
   return (
     <div className="flex flex-col gap-2">
       <p className="text-sm font-medium">{parte.titulo}</p>
-      <p className="text-xs text-negro/55">{parte.ayuda}</p>
+      <p className="text-xs text-tinta/55">{parte.ayuda}</p>
       {codigo ? (
-        <img src={RUTA_API + '/archivos/' + codigo} alt={'Membrete ' + parte.titulo} className="max-h-24 w-full border border-azul/10 bg-blanco object-contain" />
+        <img src={RUTA_API + '/archivos/' + codigo} alt={'Membrete ' + parte.titulo} className="max-h-24 w-full border border-tinta/10 bg-lienzo object-contain" />
       ) : (
-        <div className="flex h-16 items-center justify-center border border-dashed border-azul/10 text-xs text-negro/55">Sin imagen</div>
+        <div className="flex h-16 items-center justify-center border border-dashed border-tinta/10 text-xs text-tinta/55">Sin imagen</div>
       )}
       {error && <Alerta>{error.message}</Alerta>}
       {puedeEditar && (

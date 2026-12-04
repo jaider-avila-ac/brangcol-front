@@ -64,7 +64,7 @@ export default function FormularioProductoCampos({ producto, impuestos, tipoInic
   return (
     <div className="flex max-w-5xl flex-col gap-4">
       {nuevo && (
-        <Link to="/productos" className="text-sm text-morado hover:underline">
+        <Link to="/productos" className="text-sm text-acento hover:underline">
           <i className="bi bi-arrow-left" /> Volver
         </Link>
       )}
@@ -73,7 +73,7 @@ export default function FormularioProductoCampos({ producto, impuestos, tipoInic
         {nuevo && (
           <div>
             <p className="text-lg font-semibold">Nuevo producto</p>
-            <p className="text-sm text-negro/55">Solo lo básico. Precio, presentaciones y lo demás se completan después en su ficha.</p>
+            <p className="text-sm text-tinta/55">Solo lo básico. Precio, presentaciones y lo demás se completan después en su ficha.</p>
           </div>
         )}
         {guardar.isError && <Alerta>{guardar.error.message}</Alerta>}
@@ -89,13 +89,13 @@ export default function FormularioProductoCampos({ producto, impuestos, tipoInic
             <Controller name="tipo" control={control} render={({ field }) => <SelectorTipo valor={field.value} onCambiar={field.onChange} disabled={!editable} />} />
             {FISICOS.includes(tipo) && (
               <label className="flex items-center gap-2 text-sm">
-                <input type="checkbox" checked={tipo === 'SIMPLE'} disabled={!editable} onChange={(e) => setValue('tipo', e.target.checked ? 'SIMPLE' : 'INSUMO')} className="accent-morado" />
+                <input type="checkbox" checked={tipo === 'SIMPLE'} disabled={!editable} onChange={(e) => setValue('tipo', e.target.checked ? 'SIMPLE' : 'INSUMO')} className="accent-acento" />
                 Se vende <Ayuda tema="seVende" />
               </label>
             )}
             {tipo === 'SIMPLE' && (
               <label className="flex items-center gap-2 text-sm">
-                <input type="checkbox" disabled={!editable} {...register('manejaInventario')} className="accent-morado" />
+                <input type="checkbox" disabled={!editable} {...register('manejaInventario')} className="accent-acento" />
                 Lleva existencias <Ayuda tema="existencias" />
               </label>
             )}
@@ -154,7 +154,7 @@ export default function FormularioProductoCampos({ producto, impuestos, tipoInic
               </div>
             ) : (
               editable && (
-                <button type="button" onClick={() => setConDescripcion(true)} className="justify-self-start text-xs text-morado hover:underline md:col-span-2">
+                <button type="button" onClick={() => setConDescripcion(true)} className="justify-self-start text-xs text-acento hover:underline md:col-span-2">
                   <i className="bi bi-plus-lg" /> Descripción
                 </button>
               )

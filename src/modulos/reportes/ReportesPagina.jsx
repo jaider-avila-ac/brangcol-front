@@ -46,14 +46,14 @@ export default function ReportesPagina() {
   return (
     <div className="flex flex-col gap-4">
       <Titulo descripcion="Elija un informe y el periodo. Puede verlo aquí, imprimirlo o guardarlo en PDF y descargarlo en Excel." />
-      <nav className="border border-azul/10 bg-blanco">
-        <div className="flex overflow-x-auto border-b border-azul/10">
+      <nav className="border border-tinta/10 bg-lienzo">
+        <div className="flex overflow-x-auto border-b border-tinta/10">
           {grupos.map((g) => (
             <button
               key={g.nombre}
               type="button"
               onClick={() => cambiar({ ver: g.reportes[0].nombre })}
-              className={'shrink-0 border-b-2 px-4 py-2.5 text-sm ' + (g.nombre === grupo.nombre ? 'border-morado font-semibold text-morado' : 'border-transparent text-negro/55 hover:text-negro')}
+              className={'shrink-0 border-b-2 px-4 py-2.5 text-sm ' + (g.nombre === grupo.nombre ? 'border-acento font-semibold text-acento' : 'border-transparent text-tinta/55 hover:text-tinta')}
             >
               {g.nombre}
             </button>
@@ -65,7 +65,7 @@ export default function ReportesPagina() {
               key={r.nombre}
               type="button"
               onClick={() => cambiar({ ver: r.nombre })}
-              className={'px-3 py-1.5 text-sm ' + (r.nombre === definicion.nombre ? 'bg-azul text-blanco' : 'text-negro hover:bg-azul/5')}
+              className={'px-3 py-1.5 text-sm ' + (r.nombre === definicion.nombre ? 'bg-marca text-blanco' : 'text-tinta hover:bg-tinta/5')}
             >
               {r.titulo}
             </button>
@@ -109,16 +109,16 @@ function Informe({ definicion, desde, hasta, pagina, onCambiar }) {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="text-lg font-semibold">{definicion.titulo}</p>
-          <p className="text-sm text-negro/55">{definicion.descripcion}</p>
+          <p className="text-sm text-tinta/55">{definicion.descripcion}</p>
         </div>
         <div className="flex flex-wrap items-end gap-2">
           {definicion.conFechas && (
             <>
-              <label className="flex flex-col gap-1 text-xs text-negro/55">
+              <label className="flex flex-col gap-1 text-xs text-tinta/55">
                 Desde
                 <input type="date" value={desde} max={hasta} onChange={(e) => onCambiar({ desde: e.target.value })} className={CAMPO} />
               </label>
-              <label className="flex flex-col gap-1 text-xs text-negro/55">
+              <label className="flex flex-col gap-1 text-xs text-tinta/55">
                 Hasta
                 <input type="date" value={hasta} max={hoy()} onChange={(e) => onCambiar({ hasta: e.target.value })} className={CAMPO} />
               </label>
@@ -137,7 +137,7 @@ function Informe({ definicion, desde, hasta, pagina, onCambiar }) {
       {tabla.isError && <Alerta>{tabla.error.message}</Alerta>}
       {tabla.data && (
         <>
-          <p className="text-xs text-negro/55">{tabla.data.subtitulo}</p>
+          <p className="text-xs text-tinta/55">{tabla.data.subtitulo}</p>
           <TablaReporte tabla={tabla.data} />
           <Paginacion pagina={tabla.data.pagina} totalPaginas={tabla.data.totalPaginas} total={tabla.data.totalFilas} onCambiar={(p) => onCambiar({ pagina: p + 1 })} />
         </>

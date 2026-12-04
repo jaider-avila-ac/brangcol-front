@@ -18,9 +18,9 @@ export default function CodigosBarras({ valor, onCambiar, disabled }) {
       <span className="flex items-center text-sm font-medium">
         Códigos de barras <Ayuda tema="codigosBarras" />
       </span>
-      <div className="flex flex-wrap items-center gap-2 border border-azul/10 bg-blanco px-2 py-1.5">
+      <div className="flex flex-wrap items-center gap-2 border border-tinta/10 bg-lienzo px-2 py-1.5">
         {valor.map((codigo) => (
-          <span key={codigo} className="flex items-center gap-1 bg-azul/5 px-2 py-1 text-xs">
+          <span key={codigo} className="flex items-center gap-1 bg-tinta/5 px-2 py-1 text-xs">
             {codigo}
             {!disabled && (
               <button type="button" onClick={() => onCambiar(valor.filter((c) => c !== codigo))} aria-label="Quitar">

@@ -64,9 +64,9 @@ export default function MedidaLinea({ linea, onCambiar }) {
   }
 
   return (
-    <div className="flex flex-col gap-2 bg-azul/5 p-3">
+    <div className="flex flex-col gap-2 bg-tinta/5 p-3">
       <div className="flex flex-wrap items-end gap-3">
-        <label className="flex flex-col gap-1 text-xs text-negro/55">
+        <label className="flex flex-col gap-1 text-xs text-tinta/55">
           {m.anchoFijo ? 'Ancho (opcional)' : 'Ancho cm'}
           <input
             type="number"
@@ -78,24 +78,24 @@ export default function MedidaLinea({ linea, onCambiar }) {
             className={CAMPO_MINI + ' w-28'}
           />
         </label>
-        <label className="flex flex-col gap-1 text-xs text-negro/55">
+        <label className="flex flex-col gap-1 text-xs text-tinta/55">
           {m.anchoFijo ? 'Largo cm' : 'Alto cm'}
           <input type="number" min="0" step="any" value={m.alto} onChange={(e) => cambiar({ alto: e.target.value })} className={CAMPO_MINI + ' w-28'} />
         </label>
         {m.forma === 'AREA' && (
-          <label className="flex flex-col gap-1 text-xs text-negro/55">
+          <label className="flex flex-col gap-1 text-xs text-tinta/55">
             Valor cm²
             <CampoDinero value={m.valorCm2} onChange={(e) => cambiar({ valorCm2: e.target.value })} placeholder={m.valorProducto === null ? '' : String(m.valorProducto)} className={CAMPO_MINI + ' w-20'} />
           </label>
         )}
       </div>
 
-      {m.anchoFijo && <p className="text-xs text-negro/55">Se cobra todo el ancho: {m.anchoFijo} cm</p>}
-      {calculo.isError && pedido !== '' && <p className="text-xs text-morado">{calculo.error.message}</p>}
+      {m.anchoFijo && <p className="text-xs text-tinta/55">Se cobra todo el ancho: {m.anchoFijo} cm</p>}
+      {calculo.isError && pedido !== '' && <p className="text-xs text-acento">{calculo.error.message}</p>}
       {datos && (
         <div className="flex flex-col gap-2 text-sm">
           {datos.formaCobro === 'AREA' && (
-            <p className="text-xs text-negro/55">
+            <p className="text-xs text-tinta/55">
               Se cobra {cantidad(datos.anchoCobrado)} x {cantidad(datos.largoCobrado)} cm = {cantidad(datos.areaCm2)} cm² a {Number(datos.valorCm2)} · gasta {cantidad(datos.consumo)}{' '}
               {datos.unidad.toLowerCase()} por pieza
               {datos.costo !== null && datos.costo !== undefined && ' · costo del material ' + pesos(datos.costo)}
@@ -114,7 +114,7 @@ export default function MedidaLinea({ linea, onCambiar }) {
               />
             ))}
           </div>
-          <p className="text-xs text-negro/55">Elija un precio o escriba otro</p>
+          <p className="text-xs text-tinta/55">Elija un precio o escriba otro</p>
         </div>
       )}
     </div>
@@ -127,11 +127,11 @@ function BotonPrecio({ activo, texto, precio, costo, onClick }) {
     <button
       type="button"
       onClick={onClick}
-      className={'flex flex-col items-start border px-3 py-1.5 text-left ' + (activo ? 'border-morado bg-blanco' : 'border-azul/10 bg-blanco hover:border-morado')}
+      className={'flex flex-col items-start border px-3 py-1.5 text-left ' + (activo ? 'border-acento bg-lienzo' : 'border-tinta/10 bg-lienzo hover:border-acento')}
     >
-      <span className="text-xs text-negro/55">{texto}</span>
+      <span className="text-xs text-tinta/55">{texto}</span>
       <span className="font-medium">{pesos(precio)}</span>
-      {costo !== null && costo !== undefined && <span className="text-xs text-negro/55">gana {pesos(Number(precio) - Number(costo))}</span>}
+      {costo !== null && costo !== undefined && <span className="text-xs text-tinta/55">gana {pesos(Number(precio) - Number(costo))}</span>}
     </button>
   )
 }

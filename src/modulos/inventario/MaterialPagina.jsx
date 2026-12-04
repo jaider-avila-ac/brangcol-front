@@ -44,7 +44,7 @@ export default function MaterialPagina() {
       <Titulo descripcion="Lo que se gasta de cada material. Sale del inventario a su costo; no hay que poner precio.">Material usado</Titulo>
       <Pendientes />
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <input type="month" value={mes} onChange={(e) => e.target.value && setMes(e.target.value)} className="border border-azul/10 bg-blanco px-3 py-2 text-sm" />
+        <input type="month" value={mes} onChange={(e) => e.target.value && setMes(e.target.value)} className="border border-tinta/10 bg-lienzo px-3 py-2 text-sm" />
         <div className="flex items-center gap-1">
           <Ayuda tema="material" />
           {puede && (
@@ -66,9 +66,9 @@ export default function MaterialPagina() {
       ) : lista.isError ? (
         <Alerta>{lista.error.message}</Alerta>
       ) : lista.data.length === 0 ? (
-        <p className="py-6 text-center text-sm text-negro/55">No hay material anotado este mes</p>
+        <p className="py-6 text-center text-sm text-tinta/55">No hay material anotado este mes</p>
       ) : (
-        <div className="overflow-x-auto border border-azul/10 bg-blanco">
+        <div className="overflow-x-auto border border-tinta/10 bg-lienzo">
           <table className="w-full text-sm">
             <thead>
               <tr>
@@ -80,18 +80,18 @@ export default function MaterialPagina() {
                 {puede && <th />}
               </tr>
             </thead>
-            <tbody className="divide-y divide-azul/10">
+            <tbody className="divide-y divide-tinta/10">
               {lista.data.map((d) => (
-                <tr key={d.codigo} className={d.estado === 'ANULADO' ? 'text-negro/55 line-through' : ''}>
+                <tr key={d.codigo} className={d.estado === 'ANULADO' ? 'text-tinta/55 line-through' : ''}>
                   <td className="whitespace-nowrap">{fecha(d.fecha)}</td>
                   <td>
                     {d.material}
                     {d.venta && (
-                      <p className="text-xs text-negro/55">
+                      <p className="text-xs text-tinta/55">
                         Venta {d.venta} · {d.trabajo}
                       </p>
                     )}
-                    {d.motivo && <p className="text-xs text-negro/55">{d.motivo}</p>}
+                    {d.motivo && <p className="text-xs text-tinta/55">{d.motivo}</p>}
                   </td>
                   <td className="whitespace-nowrap">{CAUSA[d.causa]}</td>
                   <td className="text-right whitespace-nowrap">
@@ -101,7 +101,7 @@ export default function MaterialPagina() {
                   {puede && (
                     <td className="text-right">
                       {d.estado === 'REGISTRADO' && (
-                        <button type="button" onClick={() => setAnulando(d)} className="text-xs text-morado hover:underline">
+                        <button type="button" onClick={() => setAnulando(d)} className="text-xs text-acento hover:underline">
                           Anular
                         </button>
                       )}
@@ -127,17 +127,17 @@ function Pendientes() {
     return null
   }
   return (
-    <section className="flex flex-col gap-2 border border-l-4 border-azul/10 border-l-morado bg-blanco p-3">
-      <p className="text-sm font-semibold text-morado">
+    <section className="flex flex-col gap-2 border border-l-4 border-tinta/10 border-l-acento bg-lienzo p-3">
+      <p className="text-sm font-semibold text-acento">
         <i className="ph-light ph-warning-circle" /> Ventas sin material anotado ({pendientes.data.length})
       </p>
-      <ul className="divide-y divide-azul/10 text-sm">
+      <ul className="divide-y divide-tinta/10 text-sm">
         {pendientes.data.map((p) => (
           <li key={p.venta + '-' + p.orden} className="py-2">
-            <Link to={'/ventas/' + p.venta} className="font-medium text-morado hover:underline">
+            <Link to={'/ventas/' + p.venta} className="font-medium text-acento hover:underline">
               {p.numero}
             </Link>
-            <span className="text-negro/55">
+            <span className="text-tinta/55">
               {' '}
               · {fecha(p.fecha)} · {p.cliente}
             </span>

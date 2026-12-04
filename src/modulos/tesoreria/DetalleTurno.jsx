@@ -21,7 +21,7 @@ export default function DetalleTurno() {
   const { turno: t, movimientos, arqueo } = turno.data
   return (
     <div className="flex max-w-4xl flex-col gap-4">
-      <Link to="/cajas?ver=turnos" className="text-sm text-morado hover:underline">
+      <Link to="/cajas?ver=turnos" className="text-sm text-acento hover:underline">
         <i className="bi bi-arrow-left" /> Volver
       </Link>
       <section className="grid grid-cols-2 gap-4 caja md:grid-cols-4">
@@ -38,7 +38,7 @@ export default function DetalleTurno() {
       </section>
       {t.estado === 'CERRADO' && <ResultadoCierre turno={t} />}
 
-      <div className="overflow-x-auto border border-azul/10 bg-blanco">
+      <div className="overflow-x-auto border border-tinta/10 bg-lienzo">
         <table className="w-full text-sm">
           <thead>
             <tr>
@@ -49,10 +49,10 @@ export default function DetalleTurno() {
               <th className="text-right">Salió</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-azul/10">
+          <tbody className="divide-y divide-tinta/10">
             {movimientos.length === 0 && (
               <tr>
-                <td colSpan="5" className="px-3 py-6 text-center text-negro/55">
+                <td colSpan="5" className="px-3 py-6 text-center text-tinta/55">
                   No hubo movimientos de dinero en este turno
                 </td>
               </tr>
@@ -63,7 +63,7 @@ export default function DetalleTurno() {
                 <td>{m.concepto}</td>
                 <td>
                   {m.medio}
-                  {m.referencia && <span className="ml-1 text-xs text-negro/55">{m.referencia}</span>}
+                  {m.referencia && <span className="ml-1 text-xs text-tinta/55">{m.referencia}</span>}
                 </td>
                 <td className="text-right">{m.sentido === 'ENTRADA' ? pesos(m.valor) : ''}</td>
                 <td className="text-right">{m.sentido === 'SALIDA' ? pesos(m.valor) : ''}</td>
@@ -80,7 +80,7 @@ export default function DetalleTurno() {
             {arqueo.map((b) => (
               <li key={b.denominacion} className="contents">
                 <span>{pesos(b.denominacion)}</span>
-                <span className="text-negro/55">x {b.cantidad}</span>
+                <span className="text-tinta/55">x {b.cantidad}</span>
                 <span className="text-right">{pesos(b.denominacion * b.cantidad)}</span>
               </li>
             ))}

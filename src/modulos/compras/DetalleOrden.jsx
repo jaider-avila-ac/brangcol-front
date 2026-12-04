@@ -38,7 +38,7 @@ export default function DetalleOrden() {
 
   return (
     <div className="flex max-w-5xl flex-col gap-4">
-      <Link to="/compras?ver=ordenes" className="text-sm text-morado hover:underline">
+      <Link to="/compras?ver=ordenes" className="text-sm text-acento hover:underline">
         <i className="bi bi-arrow-left" /> Volver
       </Link>
       <section className="grid grid-cols-2 gap-4 caja md:grid-cols-4">
@@ -54,7 +54,7 @@ export default function DetalleOrden() {
         {o.motivoAnulacion && <Dato etiqueta="Motivo de la anulación" valor={o.motivoAnulacion} />}
       </section>
 
-      <section className="overflow-x-auto border border-azul/10 bg-blanco">
+      <section className="overflow-x-auto border border-tinta/10 bg-lienzo">
         <table className="w-full text-sm">
           <thead>
             <tr>
@@ -65,14 +65,14 @@ export default function DetalleOrden() {
               <th className="text-right">Total</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-azul/10">
+          <tbody className="divide-y divide-tinta/10">
             {o.lineas.map((l) => (
               <tr key={l.orden}>
                 <td>{l.descripcion}</td>
                 <td className="text-right whitespace-nowrap">
-                  {cantidad(l.cantidad)} <span className="text-xs text-negro/55">{l.unidad.toLowerCase()}</span>
+                  {cantidad(l.cantidad)} <span className="text-xs text-tinta/55">{l.unidad.toLowerCase()}</span>
                 </td>
-                <td className={'px-3 py-2 text-right ' + (Number(l.comprada) < Number(l.cantidad) && o.estado !== 'ANULADA' ? 'font-semibold text-morado' : '')}>{cantidad(l.comprada)}</td>
+                <td className={'px-3 py-2 text-right ' + (Number(l.comprada) < Number(l.cantidad) && o.estado !== 'ANULADA' ? 'font-semibold text-acento' : '')}>{cantidad(l.comprada)}</td>
                 <td className="hidden text-right sm:table-cell">{pesos(l.costo)}</td>
                 <td className="text-right">{pesos(l.total)}</td>
               </tr>
@@ -84,15 +84,15 @@ export default function DetalleOrden() {
       {o.compras.length > 0 && (
         <section className="flex flex-col gap-2 caja">
           <p className="font-semibold">Compras de esta orden</p>
-          <ul className="divide-y divide-azul/10 text-sm">
+          <ul className="divide-y divide-tinta/10 text-sm">
             {o.compras.map((c) => (
               <li key={c.codigo} className="flex flex-wrap justify-between gap-3 py-2">
-                <Link to={'/compras/' + c.codigo} className="text-morado hover:underline">
+                <Link to={'/compras/' + c.codigo} className="text-acento hover:underline">
                   {c.numero} · {fecha(c.fecha)}
                 </Link>
                 <span>
                   {pesos(c.total)}
-                  <span className="ml-2 text-xs text-negro/55">
+                  <span className="ml-2 text-xs text-tinta/55">
                     {estadoCompra(c)} · {c.estado === 'CONFIRMADA' ? ESTADO_RECEPCION[c.estadoRecepcion] : ''}
                   </span>
                 </span>

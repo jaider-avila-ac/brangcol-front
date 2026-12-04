@@ -79,7 +79,7 @@ function Formulario({ venta, tipo, impuestos }) {
 
   return (
     <div className="flex max-w-4xl flex-col gap-4">
-      <Link to={'/ventas/' + venta.codigo} className="text-sm text-morado hover:underline">
+      <Link to={'/ventas/' + venta.codigo} className="text-sm text-acento hover:underline">
         <i className="bi bi-arrow-left" /> Volver a {venta.numero}
       </Link>
       <Alerta tipo="info">
@@ -118,12 +118,12 @@ function Formulario({ venta, tipo, impuestos }) {
                 <th className="pb-1 text-right">Cantidad</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-azul/10">
+            <tbody className="divide-y divide-tinta/10">
               {venta.lineas.map((l) => (
                 <tr key={l.orden}>
                   <td>{l.descripcion}</td>
                   <td className="text-right">
-                    {cantidad(l.cantidad)} <span className="text-xs text-negro/55">{l.unidad.toLowerCase()}</span>
+                    {cantidad(l.cantidad)} <span className="text-xs text-tinta/55">{l.unidad.toLowerCase()}</span>
                   </td>
                   <td className="text-right">{pesos(l.total)}</td>
                   <td className="py-1.5 text-right">

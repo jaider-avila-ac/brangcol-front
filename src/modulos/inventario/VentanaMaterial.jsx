@@ -82,10 +82,10 @@ export default function VentanaMaterial({ material: inicial, venta, onListo, onC
         )
       ) : (
         <>
-          <div className="flex items-center justify-between border border-azul/10 px-3 py-2 text-sm">
+          <div className="flex items-center justify-between border border-tinta/10 px-3 py-2 text-sm">
             <span className="font-medium">{material.nombre}</span>
             {!inicial && (
-              <button type="button" onClick={() => setMaterial(null)} className="text-xs text-morado hover:underline">
+              <button type="button" onClick={() => setMaterial(null)} className="text-xs text-acento hover:underline">
                 Cambiar
               </button>
             )}
@@ -110,7 +110,7 @@ export default function VentanaMaterial({ material: inicial, venta, onListo, onC
               <div className="flex flex-wrap gap-4">
                 {CAUSAS.map(([valor, texto]) => (
                   <label key={valor} className="flex items-center gap-2">
-                    <input type="radio" name="causa" value={valor} checked={causa === valor} onChange={() => setCausa(valor)} className="accent-morado" />
+                    <input type="radio" name="causa" value={valor} checked={causa === valor} onChange={() => setCausa(valor)} className="accent-acento" />
                     {texto}
                   </label>
                 ))}
@@ -125,12 +125,12 @@ export default function VentanaMaterial({ material: inicial, venta, onListo, onC
                 <input type="date" value={dia} max={hoy()} onChange={(e) => setDia(e.target.value)} className={CAMPO} />
               </label>
             ) : (
-              <button type="button" onClick={() => setOtraFecha(true)} className="text-xs text-morado hover:underline">
+              <button type="button" onClick={() => setOtraFecha(true)} className="text-xs text-acento hover:underline">
                 <i className="bi bi-calendar" /> Otra fecha
               </button>
             )}
             {!conNota && (
-              <button type="button" onClick={() => setConNota(true)} className="text-xs text-morado hover:underline">
+              <button type="button" onClick={() => setConNota(true)} className="text-xs text-acento hover:underline">
                 <i className="bi bi-plus-lg" /> Agregar una nota
               </button>
             )}

@@ -63,19 +63,19 @@ export default function AsistenteNuevoProducto({ impuestos, tipoInicial }) {
 
   return (
     <div className="flex max-w-4xl flex-col gap-6">
-      <Link to="/productos" className="flex items-center gap-1 self-start text-sm text-negro/55 hover:text-morado">
+      <Link to="/productos" className="flex items-center gap-1 self-start text-sm text-tinta/55 hover:text-acento">
         <i className="ph-light ph-arrow-left" /> Productos
       </Link>
       <div className="flex flex-col gap-3">
         <div className="flex items-baseline justify-between gap-3">
           <h1 className="text-2xl font-semibold">{PASOS[paso]}</h1>
-          <p className="text-sm text-negro/55">
+          <p className="text-sm text-tinta/55">
             Paso {paso + 1} de {PASOS.length}
           </p>
         </div>
         <div className="flex gap-1">
           {PASOS.map((p, i) => (
-            <span key={p} className={'h-1 flex-1 ' + (i <= paso ? 'bg-azul' : 'bg-azul/10')} />
+            <span key={p} className={'h-1 flex-1 ' + (i <= paso ? 'bg-marca' : 'bg-tinta/10')} />
           ))}
         </div>
       </div>
@@ -83,7 +83,7 @@ export default function AsistenteNuevoProducto({ impuestos, tipoInicial }) {
       {paso === 0 && (
         <section className="flex flex-col gap-5">
           <div className="flex flex-col gap-2">
-            <p className="flex items-center text-sm text-negro/55">
+            <p className="flex items-center text-sm text-tinta/55">
               Elija una opción <Ayuda tema="tipoProducto" />
             </p>
             <SelectorTipo valor={tipo} onCambiar={elegirTipo} />
@@ -117,21 +117,21 @@ export default function AsistenteNuevoProducto({ impuestos, tipoInicial }) {
             onKeyDown={(e) => e.key === 'Enter' && siguiente()}
             maxLength={150}
             placeholder="Ej. Tarjetas de presentación x 1000"
-            className="border border-azul/10 bg-blanco px-3 py-2.5 text-base outline-none focus:border-morado"
+            className="border border-tinta/10 bg-lienzo px-3 py-2.5 text-base outline-none focus:border-acento"
           />
-          <p className="text-xs text-negro/55">Como lo busca y lo ve el cliente en la factura.</p>
+          <p className="text-xs text-tinta/55">Como lo busca y lo ve el cliente en la factura.</p>
         </section>
       )}
 
       {paso === 2 && (
         <section className="flex flex-col gap-5">
-          <p className="flex items-center text-sm text-negro/55">
+          <p className="flex items-center text-sm text-tinta/55">
             Cómo se cuenta y cómo baja el inventario <Ayuda tema="seMideEn" />
           </p>
           <SelectorUnidad catalogo={unidades.data} valor={unidad ? unidad.codigo : ''} onCambiar={elegirUnidad} />
           {unidad && unidad.permiteFraccion && (
             <label className="flex items-center gap-2 text-sm">
-              <input type="checkbox" checked={fraccion} onChange={(e) => setFraccion(e.target.checked)} className="accent-morado" />
+              <input type="checkbox" checked={fraccion} onChange={(e) => setFraccion(e.target.checked)} className="accent-acento" />
               Se puede vender o gastar una parte (Ej. 0,5 {unidad.simbolo})
             </label>
           )}
@@ -162,7 +162,7 @@ export default function AsistenteNuevoProducto({ impuestos, tipoInicial }) {
 
 // Una pregunta de si o no con las dos respuestas a la vista
 function Pregunta({ titulo, ayuda, valor, onCambiar, si, no }) {
-  const clase = (activo) => 'flex-1 border px-4 py-2.5 text-left text-sm ' + (activo ? 'border-morado bg-azul text-blanco' : 'border-azul/10 bg-blanco hover:border-morado')
+  const clase = (activo) => 'flex-1 border px-4 py-2.5 text-left text-sm ' + (activo ? 'border-acento bg-marca text-blanco' : 'border-tinta/10 bg-lienzo hover:border-acento')
   return (
     <div className="flex flex-col gap-2">
       <p className="flex items-center text-sm font-medium">
@@ -188,12 +188,12 @@ function Resumen({ tipo, seVende, bodega, nombre, unidad }) {
   }
   que.push(bodega ? 'se guarda en bodega' : 'no se guarda en bodega')
   return (
-    <div className="flex flex-col gap-1 border-l-2 border-morado bg-blanco px-4 py-3 text-sm">
-      <p className="text-xs tracking-wider text-negro/55 uppercase">Va a crear</p>
+    <div className="flex flex-col gap-1 border-l-2 border-acento bg-lienzo px-4 py-3 text-sm">
+      <p className="text-xs tracking-wider text-tinta/55 uppercase">Va a crear</p>
       <p className="font-medium">{nombre}</p>
-      <p className="text-negro/55">{que.join(' · ')}</p>
-      <p className="text-negro/55">Se mide en {unidad.nombre.toLowerCase()}</p>
-      <p className="text-xs text-negro/55">Precio, presentaciones y lo demás se completan después en su ficha.</p>
+      <p className="text-tinta/55">{que.join(' · ')}</p>
+      <p className="text-tinta/55">Se mide en {unidad.nombre.toLowerCase()}</p>
+      <p className="text-xs text-tinta/55">Precio, presentaciones y lo demás se completan después en su ficha.</p>
     </div>
   )
 }

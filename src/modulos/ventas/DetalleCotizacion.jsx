@@ -39,7 +39,7 @@ export default function DetalleCotizacion() {
 
   return (
     <div className="flex max-w-5xl flex-col gap-4">
-      <Link to="/cotizaciones" className="text-sm text-morado hover:underline">
+      <Link to="/cotizaciones" className="text-sm text-acento hover:underline">
         <i className="bi bi-arrow-left" /> Volver
       </Link>
       <section className="grid grid-cols-2 gap-4 caja md:grid-cols-4">
@@ -63,14 +63,14 @@ export default function DetalleCotizacion() {
       {c.facturas.length > 0 && (
         <section className="flex flex-col gap-2 caja">
           <p className="font-semibold">Facturas de esta cotización</p>
-          <ul className="divide-y divide-azul/10 text-sm">
+          <ul className="divide-y divide-tinta/10 text-sm">
             {c.facturas.map((f) => (
               <li key={f.codigo} className="flex justify-between gap-3 py-2">
-                <Link to={'/ventas/' + f.codigo} className="text-morado hover:underline">
+                <Link to={'/ventas/' + f.codigo} className="text-acento hover:underline">
                   {f.numero} · {fecha(f.fecha)}
                 </Link>
                 <span>
-                  {pesos(f.total)} <span className="ml-2 text-xs text-negro/55">{estadoVenta(f)}</span>
+                  {pesos(f.total)} <span className="ml-2 text-xs text-tinta/55">{estadoVenta(f)}</span>
                 </span>
               </li>
             ))}

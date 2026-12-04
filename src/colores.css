@@ -1,13 +1,35 @@
 /*
-  Los 5 colores de BrangCol, tomados del manual de marca.
-  Son los unicos colores del programa: para cambiar uno se edita solo este archivo.
-  Los tonos suaves (bordes, fondos) son estos mismos colores con transparencia, ej. bg-azul/5.
+  Unico archivo de colores del programa.
+  Paleta: los 5 colores de BrangCol, tomados del manual de marca. No hay otros colores.
+  Papeles: cada parte de la pantalla usa un papel, y cada papel apunta a uno de los 5 colores.
+  El modo oscuro (pagina 3 del manual: fondo azul, letras blancas) solo cambia a que color apunta cada papel.
+  Los tonos suaves (bordes, cebra) son estos mismos colores con transparencia, ej. border-tinta/10.
 */
 @theme static {
   --color-*: initial;
+
+  /* Paleta */
   --color-azul: #000051;
   --color-morado: #7f00ff;
   --color-turquesa: #00f5d4;
   --color-blanco: #ffffff;
   --color-negro: #000000;
+
+  /* Papeles (modo claro) */
+  --color-tinta: var(--color-negro);
+  --color-titulo: var(--color-azul);
+  --color-lienzo: var(--color-blanco);
+  --color-fondo: color-mix(in srgb, var(--color-azul) 3%, var(--color-blanco));
+  --color-marca: var(--color-azul);
+  --color-acento: var(--color-morado);
+}
+
+:root[data-tema="oscuro"] {
+  --color-tinta: var(--color-blanco);
+  --color-titulo: var(--color-blanco);
+  --color-lienzo: var(--color-azul);
+  --color-fondo: color-mix(in srgb, var(--color-negro) 35%, var(--color-azul));
+  --color-marca: var(--color-negro);
+  --color-acento: var(--color-turquesa);
+  color-scheme: dark;
 }

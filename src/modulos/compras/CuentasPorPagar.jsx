@@ -25,16 +25,16 @@ export default function CuentasPorPagar() {
 
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-sm text-negro/55">
-        Debe en total <span className="font-semibold text-negro">{pesos(total)}</span>
+      <p className="text-sm text-tinta/55">
+        Debe en total <span className="font-semibold text-tinta">{pesos(total)}</span>
         {vencido > 0 && (
           <>
-            , de los cuales <span className="font-semibold text-negro">{pesos(vencido)}</span> ya vencieron
+            , de los cuales <span className="font-semibold text-tinta">{pesos(vencido)}</span> ya vencieron
           </>
         )}
         .
       </p>
-      <div className="overflow-x-auto border border-azul/10 bg-blanco">
+      <div className="overflow-x-auto border border-tinta/10 bg-lienzo">
         <table className="w-full text-sm">
           <thead>
             <tr>
@@ -45,10 +45,10 @@ export default function CuentasPorPagar() {
               <th className="hidden text-right md:table-cell">A favor</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-azul/10">
+          <tbody className="divide-y divide-tinta/10">
             {deudas.data.length === 0 && (
               <tr>
-                <td colSpan={5} className="px-3 py-6 text-center text-negro/55">
+                <td colSpan={5} className="px-3 py-6 text-center text-tinta/55">
                   No le debe nada a ningún proveedor
                 </td>
               </tr>

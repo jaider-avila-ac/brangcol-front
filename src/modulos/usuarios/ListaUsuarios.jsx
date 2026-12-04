@@ -25,7 +25,7 @@ export default function ListaUsuarios({ puedeGestionar }) {
   return (
     <div className="flex flex-col gap-3">
       {error && <Alerta>{error.message}</Alerta>}
-      <div className="overflow-x-auto border border-azul/10 bg-blanco">
+      <div className="overflow-x-auto border border-tinta/10 bg-lienzo">
         <table className="w-full text-sm">
           <thead>
             <tr>
@@ -35,17 +35,17 @@ export default function ListaUsuarios({ puedeGestionar }) {
               <th>Estado</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-azul/10">
+          <tbody className="divide-y divide-tinta/10">
             {(usuarios.data || []).map((usuario) => {
               const editable = puedeGestionar && !usuario.esYo && !usuario.esPropietario
               return (
-                <tr key={usuario.codigo} className={usuario.activo ? '' : 'text-negro/55'}>
+                <tr key={usuario.codigo} className={usuario.activo ? '' : 'text-tinta/55'}>
                   <td>
                     <p className="font-medium">
                       {[usuario.nombres, usuario.apellidos].filter(Boolean).join(' ')}
-                      {usuario.esYo && <span className="ml-2 text-xs text-negro/55">(usted)</span>}
+                      {usuario.esYo && <span className="ml-2 text-xs text-tinta/55">(usted)</span>}
                     </p>
-                    <p className="text-xs text-negro/55">{usuario.correo}</p>
+                    <p className="text-xs text-tinta/55">{usuario.correo}</p>
                   </td>
                   <td>
                     {editable && usuario.activo ? (
@@ -59,7 +59,7 @@ export default function ListaUsuarios({ puedeGestionar }) {
                     ) : (
                       <span>
                         {usuario.rol.nombre}
-                        {usuario.esPropietario && <span className="ml-2 bg-azul px-1.5 py-0.5 text-xs text-blanco">Principal</span>}
+                        {usuario.esPropietario && <span className="ml-2 bg-marca px-1.5 py-0.5 text-xs text-blanco">Principal</span>}
                       </span>
                     )}
                   </td>
@@ -70,7 +70,7 @@ export default function ListaUsuarios({ puedeGestionar }) {
                         type="button"
                         disabled={cambiarEstado.isPending}
                         onClick={() => cambiarEstado.mutate({ codigo: usuario.codigo, activo: !usuario.activo })}
-                        className={'border px-2 py-1 text-xs ' + (usuario.activo ? 'border-azul/10 hover:bg-azul/5' : 'border-morado text-morado hover:bg-azul/5')}
+                        className={'border px-2 py-1 text-xs ' + (usuario.activo ? 'border-tinta/10 hover:bg-tinta/5' : 'border-acento text-acento hover:bg-tinta/5')}
                       >
                         {usuario.activo ? 'Desactivar' : 'Activar'}
                       </button>

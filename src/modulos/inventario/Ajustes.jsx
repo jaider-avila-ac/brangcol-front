@@ -30,17 +30,17 @@ export default function Ajustes() {
     <div className="flex flex-col gap-3">
       {ajusta && (
         <div className="flex flex-wrap justify-end gap-2">
-          <Link to="/inventario/ajustes/nuevo?clase=INICIAL" className="flex items-center gap-2 border border-azul/10 bg-blanco px-3 py-2 text-sm hover:bg-azul/5">
+          <Link to="/inventario/ajustes/nuevo?clase=INICIAL" className="flex items-center gap-2 border border-tinta/10 bg-lienzo px-3 py-2 text-sm hover:bg-tinta/5">
             <i className="bi bi-box-arrow-in-down" />
             Inventario inicial
           </Link>
-          <Link to="/inventario/ajustes/nuevo" className="flex items-center gap-2 bg-azul px-3 py-2 text-sm text-blanco hover:bg-morado">
+          <Link to="/inventario/ajustes/nuevo" className="flex items-center gap-2 bg-marca px-3 py-2 text-sm text-blanco hover:bg-morado">
             <i className="bi bi-plus-lg" />
             Entrada o salida
           </Link>
         </div>
       )}
-      <div className="overflow-x-auto border border-azul/10 bg-blanco">
+      <div className="overflow-x-auto border border-tinta/10 bg-lienzo">
         <table className="w-full text-sm">
           <thead>
             <tr>
@@ -51,16 +51,16 @@ export default function Ajustes() {
               <th>Fecha</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-azul/10">
+          <tbody className="divide-y divide-tinta/10">
             {ajustes.data.content.length === 0 && (
               <tr>
-                <td colSpan="5" className="px-3 py-8 text-center text-negro/55">
+                <td colSpan="5" className="px-3 py-8 text-center text-tinta/55">
                   Todavía no hay entradas ni salidas
                 </td>
               </tr>
             )}
             {ajustes.data.content.map((a) => (
-              <tr key={a.codigo} onClick={() => navegar('/inventario/ajustes/' + a.codigo)} className={'cursor-pointer ' + (a.estado === 'ANULADO' ? 'text-negro/55 line-through' : '')}>
+              <tr key={a.codigo} onClick={() => navegar('/inventario/ajustes/' + a.codigo)} className={'cursor-pointer ' + (a.estado === 'ANULADO' ? 'text-tinta/55 line-through' : '')}>
                 <td className="font-medium whitespace-nowrap">{a.numero}</td>
                 <td>
                   {CLASES[a.clase]}

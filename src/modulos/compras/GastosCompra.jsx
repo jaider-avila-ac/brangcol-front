@@ -37,7 +37,7 @@ export default function GastosCompra({ gastos, impuestos, onCambiar }) {
                 <th />
               </tr>
             </thead>
-            <tbody className="divide-y divide-azul/10">
+            <tbody className="divide-y divide-tinta/10">
               {gastos.map((g, indice) => (
                 <tr key={g.clave}>
                   <td>
@@ -67,7 +67,7 @@ export default function GastosCompra({ gastos, impuestos, onCambiar }) {
                     </select>
                   </td>
                   <td className="text-right">
-                    <button type="button" onClick={() => onCambiar(gastos.filter((_, i) => i !== indice))} className="text-negro/55 hover:text-morado" aria-label="Quitar">
+                    <button type="button" onClick={() => onCambiar(gastos.filter((_, i) => i !== indice))} className="text-tinta/55 hover:text-acento" aria-label="Quitar">
                       <i className="bi bi-trash" />
                     </button>
                   </td>

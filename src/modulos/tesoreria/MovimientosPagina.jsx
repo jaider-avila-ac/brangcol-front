@@ -72,7 +72,7 @@ export default function MovimientosPagina() {
 
       <div className="flex flex-wrap items-end gap-3">
         <div className="relative min-w-64 flex-1">
-          <i className="bi bi-search absolute top-1/2 left-3 -translate-y-1/2 text-negro/55" />
+          <i className="bi bi-search absolute top-1/2 left-3 -translate-y-1/2 text-tinta/55" />
           <input value={filtro.texto} onChange={(e) => cambiar('texto', e.target.value)} placeholder="Buscar por número, concepto, descripción o tercero" className={CAMPO + ' w-full pl-9'} />
         </div>
         <select value={filtro.tipo} onChange={(e) => cambiar('tipo', e.target.value)} className={CAMPO}>
@@ -81,11 +81,11 @@ export default function MovimientosPagina() {
           <option value="INGRESO">Otros ingresos</option>
           <option value="TRASLADO">Traslados</option>
         </select>
-        <label className="flex flex-col gap-1 text-xs text-negro/55">
+        <label className="flex flex-col gap-1 text-xs text-tinta/55">
           Desde
           <input type="date" value={filtro.desde} onChange={(e) => cambiar('desde', e.target.value)} className={CAMPO} />
         </label>
-        <label className="flex flex-col gap-1 text-xs text-negro/55">
+        <label className="flex flex-col gap-1 text-xs text-tinta/55">
           Hasta
           <input type="date" value={filtro.hasta} onChange={(e) => cambiar('hasta', e.target.value)} className={CAMPO} />
         </label>
@@ -95,7 +95,7 @@ export default function MovimientosPagina() {
       {movimientos.isError && <Alerta>{movimientos.error.message}</Alerta>}
       {movimientos.data && (
         <>
-          <div className="overflow-x-auto border border-azul/10 bg-blanco">
+          <div className="overflow-x-auto border border-tinta/10 bg-lienzo">
             <table className="w-full text-sm">
               <thead>
                 <tr>
@@ -107,23 +107,23 @@ export default function MovimientosPagina() {
                   <th />
                 </tr>
               </thead>
-              <tbody className="divide-y divide-azul/10">
+              <tbody className="divide-y divide-tinta/10">
                 {movimientos.data.content.length === 0 && (
                   <tr>
-                    <td colSpan={6} className="px-3 py-6 text-center text-negro/55">
+                    <td colSpan={6} className="px-3 py-6 text-center text-tinta/55">
                       No hay movimientos
                     </td>
                   </tr>
                 )}
                 {movimientos.data.content.map((m) => (
-                  <tr key={m.tipo + m.codigo} className={m.estado === 'ANULADO' ? 'text-negro/55' : ''}>
+                  <tr key={m.tipo + m.codigo} className={m.estado === 'ANULADO' ? 'text-tinta/55' : ''}>
                     <td>
                       <p className="font-medium">{m.numero}</p>
-                      <p className="text-xs text-negro/55">{TIPO[m.tipo]}</p>
+                      <p className="text-xs text-tinta/55">{TIPO[m.tipo]}</p>
                     </td>
                     <td>
                       <p>{m.tipo === 'TRASLADO' ? m.cuenta : m.concepto}</p>
-                      <p className="text-xs text-negro/55">
+                      <p className="text-xs text-tinta/55">
                         {[m.descripcion, m.tercero].filter(Boolean).join(' · ')}
                         {m.estado === 'ANULADO' && ' · Anulado: ' + (m.motivoAnulacion || '')}
                       </p>
@@ -136,7 +136,7 @@ export default function MovimientosPagina() {
                     </td>
                     <td className="text-right">
                       {m.estado === 'ACTIVO' && tienePermiso(sesion, m.tipo === 'GASTO' ? 'tesoreria:egreso:gestionar' : m.tipo === 'INGRESO' ? 'tesoreria:ingreso:gestionar' : 'tesoreria:traslado:gestionar') && (
-                        <button type="button" onClick={() => setAnulando(m)} className="text-xs text-morado hover:underline">
+                        <button type="button" onClick={() => setAnulando(m)} className="text-xs text-acento hover:underline">
                           Anular
                         </button>
                       )}

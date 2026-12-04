@@ -36,15 +36,15 @@ export default function SelectorMunicipio({ id, etiqueta, valor, nombre, onCambi
             onCambiar('')
           }}
           onBlur={() => setTimeout(() => setAbierto(false), 150)}
-          className={campoConError(error) + ' disabled:bg-azul/5'}
+          className={campoConError(error) + ' disabled:bg-tinta/5'}
         />
         {abierto && resultados.data && (
-          <ul className="absolute top-full right-0 left-0 z-20 max-h-56 overflow-y-auto border border-azul/10 bg-blanco shadow-md">
-            {resultados.data.length === 0 && <li className="px-3 py-2 text-sm text-negro/55">Sin resultados</li>}
+          <ul className="absolute top-full right-0 left-0 z-20 max-h-56 overflow-y-auto border border-tinta/10 bg-lienzo shadow-md">
+            {resultados.data.length === 0 && <li className="px-3 py-2 text-sm text-tinta/55">Sin resultados</li>}
             {resultados.data.map((municipio) => (
               <li key={municipio.codigo}>
-                <button type="button" onMouseDown={() => elegir(municipio)} className="w-full px-3 py-2 text-left text-sm hover:bg-azul/5">
-                  {municipio.nombre} <span className="text-negro/55">({municipio.departamento})</span>
+                <button type="button" onMouseDown={() => elegir(municipio)} className="w-full px-3 py-2 text-left text-sm hover:bg-tinta/5">
+                  {municipio.nombre} <span className="text-tinta/55">({municipio.departamento})</span>
                 </button>
               </li>
             ))}

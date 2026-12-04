@@ -45,7 +45,7 @@ function Formulario({ bodegaInicial, fabricados }) {
   if (fabricados.length === 0) {
     return (
       <div className="flex max-w-3xl flex-col gap-4">
-        <Link to="/inventario?ver=produccion" className="text-sm text-morado hover:underline">
+        <Link to="/inventario?ver=produccion" className="text-sm text-acento hover:underline">
           <i className="bi bi-arrow-left" /> Volver
         </Link>
         <Alerta tipo="info">
@@ -58,7 +58,7 @@ function Formulario({ bodegaInicial, fabricados }) {
   const clase = CAMPO
   return (
     <div className="flex max-w-3xl flex-col gap-4">
-      <Link to="/inventario?ver=produccion" className="text-sm text-morado hover:underline">
+      <Link to="/inventario?ver=produccion" className="text-sm text-acento hover:underline">
         <i className="bi bi-arrow-left" /> Volver
       </Link>
       {guardar.isError && <Alerta>{guardar.error.message}</Alerta>}

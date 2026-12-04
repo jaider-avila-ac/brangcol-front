@@ -61,7 +61,7 @@ function Formulario({ bodegaInicial }) {
 
   return (
     <div className="flex max-w-4xl flex-col gap-4">
-      <Link to="/inventario?ver=movimientos" className="text-sm text-morado hover:underline">
+      <Link to="/inventario?ver=movimientos" className="text-sm text-acento hover:underline">
         <i className="bi bi-arrow-left" /> Volver
       </Link>
       {guardar.isError && <Alerta>{guardar.error.message}</Alerta>}
@@ -74,13 +74,13 @@ function Formulario({ bodegaInicial }) {
               key={c}
               type="button"
               onClick={() => cambiarClase(c)}
-              className={'border px-3 py-2 text-left text-sm ' + (clase === c ? 'border-morado bg-azul text-blanco' : 'border-azul/10 hover:bg-azul/5')}
+              className={'border px-3 py-2 text-left text-sm ' + (clase === c ? 'border-acento bg-marca text-blanco' : 'border-tinta/10 hover:bg-tinta/5')}
             >
               {CLASES[c]}
             </button>
           ))}
         </div>
-        <p className="text-sm text-negro/55">{AYUDAS[clase]}</p>
+        <p className="text-sm text-tinta/55">{AYUDAS[clase]}</p>
       </section>
 
       <section className="grid grid-cols-1 gap-4 caja md:grid-cols-2">

@@ -6,18 +6,18 @@ export default function SubirImagen({ codigo, etiqueta, ayuda, cargando, onElegi
 
   return (
     <div className="flex items-center gap-4">
-      <Imagen codigo={codigo} alt={etiqueta} className="h-20 w-20 border border-azul/10" icono={icono} />
+      <Imagen codigo={codigo} alt={etiqueta} className="h-20 w-20 border border-tinta/10" icono={icono} />
       <div className="flex flex-col gap-1">
         <button
           type="button"
           disabled={disabled || cargando}
           onClick={() => entrada.current.click()}
-          className="flex items-center gap-2 self-start border border-azul/10 bg-blanco px-3 py-2 text-sm hover:bg-azul/5 disabled:text-negro/55"
+          className="flex items-center gap-2 self-start border border-tinta/10 bg-lienzo px-3 py-2 text-sm hover:bg-tinta/5 disabled:text-tinta/55"
         >
           <i className={'bi ' + (cargando ? 'bi-arrow-repeat animate-spin' : 'bi-upload')} />
           {etiqueta}
         </button>
-        {ayuda && <span className="text-xs text-negro/55">{ayuda}</span>}
+        {ayuda && <span className="text-xs text-tinta/55">{ayuda}</span>}
       </div>
       <input
         ref={entrada}

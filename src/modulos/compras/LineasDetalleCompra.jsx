@@ -15,21 +15,21 @@ export default function LineasDetalleCompra({ compra }) {
               <th className="text-right">Total</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-azul/10">
+          <tbody className="divide-y divide-tinta/10">
             {compra.lineas.map((l) => (
               <tr key={l.orden}>
                 <td>
                   <p>{l.descripcion}</p>
                   {l.item && compra.estadoRecepcion !== 'RECIBIDA' && (
-                    <p className={'text-xs ' + (Number(l.recibida) < Number(l.cantidad) ? 'font-semibold text-morado' : 'text-negro/55')}>
+                    <p className={'text-xs ' + (Number(l.recibida) < Number(l.cantidad) ? 'font-semibold text-acento' : 'text-tinta/55')}>
                       Recibido {cantidad(l.recibida)} de {cantidad(l.cantidad)}
                     </p>
                   )}
-                  {Number(l.devuelta) > 0 && <p className="text-xs text-negro/55">Devueltas: {cantidad(l.devuelta)}</p>}
+                  {Number(l.devuelta) > 0 && <p className="text-xs text-tinta/55">Devueltas: {cantidad(l.devuelta)}</p>}
                 </td>
                 <td className="text-right">
-                  {cantidad(l.cantidad)} <span className="text-xs text-negro/55">{l.unidad.toLowerCase()}</span>
-                  {l.contenido && <span className="block text-xs text-negro/55">{cantidad(l.contenido)} {l.unidadBase} c/u</span>}
+                  {cantidad(l.cantidad)} <span className="text-xs text-tinta/55">{l.unidad.toLowerCase()}</span>
+                  {l.contenido && <span className="block text-xs text-tinta/55">{cantidad(l.contenido)} {l.unidadBase} c/u</span>}
                 </td>
                 <td className="text-right">{pesos(l.costo)}</td>
                 <td className="text-right">{pesos(l.impuesto)}</td>
@@ -40,19 +40,19 @@ export default function LineasDetalleCompra({ compra }) {
         </table>
       </div>
       <dl className="ml-auto grid w-full max-w-xs grid-cols-2 gap-y-1 text-sm">
-        <dt className="text-negro/55">Subtotal</dt>
+        <dt className="text-tinta/55">Subtotal</dt>
         <dd className="text-right">{pesos(compra.subtotal)}</dd>
-        <dt className="text-negro/55">IVA</dt>
+        <dt className="text-tinta/55">IVA</dt>
         <dd className="text-right">{pesos(compra.impuesto)}</dd>
         {Number(compra.retencion) > 0 && (
           <>
-            <dt className="text-negro/55">Retenciones</dt>
+            <dt className="text-tinta/55">Retenciones</dt>
             <dd className="text-right">-{pesos(compra.retencion)}</dd>
           </>
         )}
         <dt className="font-semibold">Total</dt>
         <dd className="text-right font-semibold">{pesos(compra.total)}</dd>
-        <dt className="text-negro/55">Pagado</dt>
+        <dt className="text-tinta/55">Pagado</dt>
         <dd className="text-right">{pesos(compra.pagado)}</dd>
         <dt className="font-semibold">Debe</dt>
         <dd className="text-right font-semibold">{pesos(compra.saldo)}</dd>

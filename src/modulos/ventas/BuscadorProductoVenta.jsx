@@ -50,28 +50,28 @@ const BuscadorProductoVenta = forwardRef(function BuscadorProductoVenta({ onEleg
 
   return (
     <div className="relative">
-      <i className={'bi absolute top-1/2 left-3 -translate-y-1/2 text-negro/55 ' + (buscando ? 'bi-arrow-repeat animate-spin' : 'bi-upc-scan')} />
+      <i className={'bi absolute top-1/2 left-3 -translate-y-1/2 text-tinta/55 ' + (buscando ? 'bi-arrow-repeat animate-spin' : 'bi-upc-scan')} />
       <input
         ref={referencia}
         value={texto}
         onChange={(e) => setTexto(e.target.value)}
         onKeyDown={alPresionar}
         placeholder="Escriba el nombre o el código, o lea el código de barras (F2)"
-        className="w-full border border-azul/10 bg-blanco py-2.5 pr-3 pl-9 text-sm outline-none focus:border-morado"
+        className="w-full border border-tinta/10 bg-lienzo py-2.5 pr-3 pl-9 text-sm outline-none focus:border-acento"
       />
       {busqueda.length >= 2 && resultados.data && texto.trim().length >= 2 && (
-        <ul className="absolute top-full right-0 left-0 z-20 max-h-72 overflow-y-auto border border-azul/10 bg-blanco shadow-md">
-          {lista.length === 0 && <li className="px-3 py-2 text-sm text-negro/55">No hay productos con ese nombre</li>}
+        <ul className="absolute top-full right-0 left-0 z-20 max-h-72 overflow-y-auto border border-tinta/10 bg-lienzo shadow-md">
+          {lista.length === 0 && <li className="px-3 py-2 text-sm text-tinta/55">No hay productos con ese nombre</li>}
           {lista.map((p) => (
             <li key={p.codigo}>
-              <button type="button" onClick={() => elegir(p.codigo)} className="flex w-full items-center justify-between gap-3 px-3 py-2 text-left text-sm hover:bg-azul/5">
+              <button type="button" onClick={() => elegir(p.codigo)} className="flex w-full items-center justify-between gap-3 px-3 py-2 text-left text-sm hover:bg-tinta/5">
                 <span>
                   {p.nombre}
-                  <span className="ml-2 text-xs text-negro/55">{p.sku}</span>
+                  <span className="ml-2 text-xs text-tinta/55">{p.sku}</span>
                 </span>
                 <span className="text-right">
                   {pesos(p.precioConImpuesto)}
-                  {p.existencia !== null && <span className="block text-xs text-negro/55">Hay {Number(p.existencia)}</span>}
+                  {p.existencia !== null && <span className="block text-xs text-tinta/55">Hay {Number(p.existencia)}</span>}
                 </span>
               </button>
             </li>

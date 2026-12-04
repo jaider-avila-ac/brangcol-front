@@ -126,8 +126,8 @@ function Formulario({ empresa, puedeEditar }) {
 function Dato({ etiqueta, valor }) {
   return (
     <div className="flex flex-col gap-1">
-      <span className="text-sm font-medium text-negro">{etiqueta}</span>
-      <span className="border border-azul/10 bg-azul/3 px-3 py-2 text-sm">{valor}</span>
+      <span className="text-sm font-medium text-tinta">{etiqueta}</span>
+      <span className="border border-tinta/10 bg-tinta/3 px-3 py-2 text-sm">{valor}</span>
     </div>
   )
 }

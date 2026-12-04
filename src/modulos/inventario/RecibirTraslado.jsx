@@ -25,7 +25,7 @@ export default function RecibirTraslado({ lineas, cargando, error, onRecibir }) 
   return (
     <section className="flex flex-col gap-3 caja">
       <p className="font-semibold">¿Llegó todo?</p>
-      <p className="text-sm text-negro/55">Si llegó menos de lo enviado, corrija la cantidad antes de confirmar.</p>
+      <p className="text-sm text-tinta/55">Si llegó menos de lo enviado, corrija la cantidad antes de confirmar.</p>
       {error && <Alerta>{error.message}</Alerta>}
       <table className="w-full text-sm">
         <thead>
@@ -35,7 +35,7 @@ export default function RecibirTraslado({ lineas, cargando, error, onRecibir }) 
             <th>Llegó</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-azul/10">
+        <tbody className="divide-y divide-tinta/10">
           {lineas.map((l) => (
             <tr key={l.item}>
               <td>{l.nombre}</td>

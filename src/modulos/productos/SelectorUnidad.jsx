@@ -22,12 +22,12 @@ export default function SelectorUnidad({ catalogo, valor, onCambiar }) {
             key={g.magnitud}
             type="button"
             onClick={() => elegirGrupo(g.magnitud)}
-            className={'flex items-start gap-3 border p-3 text-left ' + (grupo === g.magnitud ? 'border-morado bg-blanco' : 'border-azul/10 bg-blanco hover:border-morado')}
+            className={'flex items-start gap-3 border p-3 text-left ' + (grupo === g.magnitud ? 'border-acento bg-lienzo' : 'border-tinta/10 bg-lienzo hover:border-acento')}
           >
-            <i className={'ph-light text-2xl ' + g.icono + (grupo === g.magnitud ? ' text-morado' : ' text-negro/55')} />
+            <i className={'ph-light text-2xl ' + g.icono + (grupo === g.magnitud ? ' text-acento' : ' text-tinta/55')} />
             <span className="flex flex-col">
               <span className="text-sm font-medium">{g.texto}</span>
-              <span className="text-xs text-negro/55">{g.ejemplo}</span>
+              <span className="text-xs text-tinta/55">{g.ejemplo}</span>
             </span>
           </button>
         ))}
@@ -41,7 +41,7 @@ export default function SelectorUnidad({ catalogo, valor, onCambiar }) {
                 key={u.codigo}
                 type="button"
                 onClick={() => onCambiar(u)}
-                className={'border px-3 py-1.5 text-sm ' + (valor === u.codigo ? 'border-morado bg-azul text-blanco' : 'border-azul/10 bg-blanco hover:border-morado')}
+                className={'border px-3 py-1.5 text-sm ' + (valor === u.codigo ? 'border-acento bg-marca text-blanco' : 'border-tinta/10 bg-lienzo hover:border-acento')}
               >
                 {u.nombre}
               </button>

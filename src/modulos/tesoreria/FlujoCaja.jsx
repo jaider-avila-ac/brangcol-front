@@ -43,11 +43,11 @@ export default function FlujoCaja() {
     <div className="flex max-w-6xl flex-col gap-4">
       <Titulo descripcion="El dinero que entró y salió en el periodo. Los traslados entre cajas y bancos no cuentan." />
       <div className="flex flex-wrap items-end gap-3">
-        <label className="flex flex-col gap-1 text-xs text-negro/55">
+        <label className="flex flex-col gap-1 text-xs text-tinta/55">
           Desde
           <input type="date" value={rango.desde} max={rango.hasta} onChange={(e) => setRango({ ...rango, desde: e.target.value })} className={CAMPO} />
         </label>
-        <label className="flex flex-col gap-1 text-xs text-negro/55">
+        <label className="flex flex-col gap-1 text-xs text-tinta/55">
           Hasta
           <input type="date" value={rango.hasta} max={hoy()} onChange={(e) => setRango({ ...rango, hasta: e.target.value })} className={CAMPO} />
         </label>
@@ -97,13 +97,13 @@ function Resultado({ flujo: f, cajas }) {
       {cajas.length > 0 && (
         <section className="flex flex-col gap-2 caja">
           <p className="font-semibold">Dinero hoy en cada caja y banco</p>
-          <ul className="divide-y divide-azul/10 text-sm">
+          <ul className="divide-y divide-tinta/10 text-sm">
             {cajas
               .filter((c) => c.activa)
               .map((c) => (
                 <li key={c.codigo} className="flex justify-between gap-3 py-2">
                   <span>{c.nombre}</span>
-                  <span className={Number(c.saldo) < 0 ? 'font-semibold text-morado' : ''}>{pesos(c.saldo)}</span>
+                  <span className={Number(c.saldo) < 0 ? 'font-semibold text-acento' : ''}>{pesos(c.saldo)}</span>
                 </li>
               ))}
           </ul>
@@ -120,17 +120,17 @@ function Bloque({ titulo, grupos, maximo, total, oscuro }) {
         <p className="font-semibold">{titulo}</p>
         <p className="font-semibold">{pesos(total)}</p>
       </div>
-      {grupos.length === 0 && <p className="text-sm text-negro/55">Nada en este periodo</p>}
+      {grupos.length === 0 && <p className="text-sm text-tinta/55">Nada en este periodo</p>}
       {grupos.map((g) => (
         <div key={g.categoria} className="flex flex-col gap-1">
           <div className="flex justify-between text-sm">
             <span className="font-medium">{g.categoria}</span>
             <span>{pesos(g.total)}</span>
           </div>
-          <div className="h-2 bg-azul/5">
-            <div className={'h-2 ' + (oscuro ? 'bg-azul' : 'bg-morado')} style={{ width: Math.max((g.total / maximo) * 100, 1) + '%' }} />
+          <div className="h-2 bg-tinta/5">
+            <div className={'h-2 ' + (oscuro ? 'bg-marca' : 'bg-morado')} style={{ width: Math.max((g.total / maximo) * 100, 1) + '%' }} />
           </div>
-          <ul className="flex flex-col gap-0.5 pl-3 text-xs text-negro/55">
+          <ul className="flex flex-col gap-0.5 pl-3 text-xs text-tinta/55">
             {g.conceptos.map((c) => (
               <li key={c.concepto} className="flex justify-between">
                 <span>{c.concepto}</span>

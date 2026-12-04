@@ -42,7 +42,7 @@ export default function MaterialesLinea({ linea, onCambiar }) {
     <div className="flex flex-col gap-2">
       {materiales.map((m) => (
         <div key={m.clave} className="flex flex-wrap items-center gap-2 text-sm">
-          <span className="text-negro/55">Gastó</span>
+          <span className="text-tinta/55">Gastó</span>
           <input type="number" min="0" step="any" value={m.cantidad} onChange={(e) => cambiar(m.clave, { cantidad: e.target.value })} className={CAMPO_MINI + ' w-24'} />
           <select value={m.en} onChange={(e) => cambiar(m.clave, { en: e.target.value })} className={CAMPO_MINI}>
             {opciones(m).map(([valor, texto]) => (
@@ -52,23 +52,23 @@ export default function MaterialesLinea({ linea, onCambiar }) {
             ))}
           </select>
           <span>de {m.nombre}</span>
-          <button type="button" onClick={() => onCambiar({ ...linea, materiales: materiales.filter((x) => x.clave !== m.clave) })} className="px-1 text-negro/55 hover:text-morado" aria-label="Quitar material">
+          <button type="button" onClick={() => onCambiar({ ...linea, materiales: materiales.filter((x) => x.clave !== m.clave) })} className="px-1 text-tinta/55 hover:text-acento" aria-label="Quitar material">
             <i className="bi bi-x-lg" />
           </button>
         </div>
       ))}
-      {error && <p className="text-xs text-morado">{error}</p>}
+      {error && <p className="text-xs text-acento">{error}</p>}
       {buscando ? (
         <div className="flex items-start gap-2">
           <div className="max-w-md flex-1">
             <BuscadorProductoVenta onElegir={agregar} />
           </div>
-          <button type="button" onClick={() => setBuscando(false)} className="px-2 py-2 text-sm text-negro/55 hover:text-morado">
+          <button type="button" onClick={() => setBuscando(false)} className="px-2 py-2 text-sm text-tinta/55 hover:text-acento">
             Cancelar
           </button>
         </div>
       ) : (
-        <button type="button" onClick={() => setBuscando(true)} className="self-start text-xs text-morado hover:underline">
+        <button type="button" onClick={() => setBuscando(true)} className="self-start text-xs text-acento hover:underline">
           <i className="bi bi-plus-lg" /> Material usado
         </button>
       )}

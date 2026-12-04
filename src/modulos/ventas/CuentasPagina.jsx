@@ -50,9 +50,9 @@ export default function CuentasPagina() {
       ) : cuentas.isError ? (
         <Alerta>{cuentas.error.message}</Alerta>
       ) : cuentas.data.length === 0 ? (
-        <p className="py-6 text-center text-sm text-negro/55">No hay cuentas {ESTADOS.find((e) => e.id === estado).texto.toLowerCase()}</p>
+        <p className="py-6 text-center text-sm text-tinta/55">No hay cuentas {ESTADOS.find((e) => e.id === estado).texto.toLowerCase()}</p>
       ) : (
-        <div className="overflow-x-auto border border-azul/10 bg-blanco">
+        <div className="overflow-x-auto border border-tinta/10 bg-lienzo">
           <table className="w-full text-sm">
             <thead>
               <tr>
@@ -64,14 +64,14 @@ export default function CuentasPagina() {
                 <th className="text-right">Falta</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-azul/10">
+            <tbody className="divide-y divide-tinta/10">
               {cuentas.data.map((c) => (
                 <tr key={c.codigo}>
                   <td>
-                    <Link to={'/cuentas/' + c.codigo} className="text-morado hover:underline">
+                    <Link to={'/cuentas/' + c.codigo} className="text-acento hover:underline">
                       {c.numero}
                     </Link>
-                    <p className="text-xs text-negro/55">{fecha(c.fecha)}</p>
+                    <p className="text-xs text-tinta/55">{fecha(c.fecha)}</p>
                   </td>
                   <td>{c.cliente}</td>
                   <td className="hidden text-right sm:table-cell">{c.trabajos}</td>
@@ -98,7 +98,7 @@ function VentanaAbrir({ onCerrar }) {
   })
   return (
     <Ventana titulo="Abrir cuenta" ancho="max-w-lg" onCerrar={onCerrar}>
-      <p className="text-sm text-negro/55">Si el cliente ya tiene una cuenta abierta, se abre esa.</p>
+      <p className="text-sm text-tinta/55">Si el cliente ya tiene una cuenta abierta, se abre esa.</p>
       {abrir.isError && <Alerta>{abrir.error.message}</Alerta>}
       <ClienteVenta cliente={cliente} ayuda="Busque el cliente por nombre o documento." onCambiar={setCliente} />
       <div className="flex gap-2">

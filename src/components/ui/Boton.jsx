@@ -1,6 +1,6 @@
 const VARIANTES = {
-  primario: 'bg-azul text-blanco hover:bg-morado active:translate-y-px disabled:bg-azul/30',
-  secundario: 'border border-azul/15 bg-blanco text-azul hover:border-morado hover:text-morado active:translate-y-px disabled:text-negro/40',
+  primario: 'bg-marca text-blanco hover:bg-morado active:translate-y-px disabled:bg-marca/40',
+  secundario: 'border border-tinta/15 bg-lienzo text-titulo hover:border-acento hover:text-acento active:translate-y-px disabled:text-tinta/40',
 }
 
 export default function Boton({ variante = 'primario', cargando = false, icono, children, className = '', ...props }) {

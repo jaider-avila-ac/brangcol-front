@@ -59,10 +59,10 @@ export default function Tablero() {
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
         <Seccion titulo="Ventas por semana" className="xl:col-span-2">
           <div className="-mt-2 flex flex-wrap items-baseline gap-2">
-            <p className="text-sm text-negro/55">
-              Esta semana <span className="text-base font-semibold text-azul">{pesos(estaSemana)}</span>
+            <p className="text-sm text-tinta/55">
+              Esta semana <span className="text-base font-semibold text-titulo">{pesos(estaSemana)}</span>
               {cambio !== null && (
-                <span className={'ml-2 px-1.5 py-0.5 text-xs font-medium ' + (cambio >= 0 ? 'bg-turquesa/25 text-azul' : 'bg-morado/10 text-morado')}>
+                <span className={'ml-2 px-1.5 py-0.5 text-xs font-medium ' + (cambio >= 0 ? 'bg-turquesa/25 text-titulo' : 'bg-morado/10 text-acento')}>
                   <i className={'bi ' + (cambio >= 0 ? 'bi-arrow-up-right' : 'bi-arrow-down-right')} /> {cambio >= 0 ? '+' : ''}
                   {cambio} %
                 </span>
@@ -78,7 +78,7 @@ export default function Tablero() {
             <Fila texto="Cobrado este mes" valor={pesos(t.cobradoMes)} />
             <Fila texto="Gastos este mes" valor={pesos(t.gastadoMes)} />
             {Number(t.desperdicioMes) > 0 && <Fila texto="Pérdida por merma y desperdicio este mes" valor={pesos(t.desperdicioMes)} />}
-            <div className="my-1 border-t border-azul/10" />
+            <div className="my-1 border-t border-tinta/10" />
             <Fila texto="Nos deben" valor={pesos(e.nosDeben)} />
             <Fila texto="Debemos a proveedores" valor={pesos(e.debemos)} />
             <Fila texto="Inventario a costo" valor={pesos(e.inventario)} />

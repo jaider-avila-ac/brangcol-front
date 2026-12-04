@@ -31,8 +31,8 @@ export default function CarteraEdades() {
     <div className="flex flex-col gap-4">
       <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
         <div className="relative">
-          <i className="bi bi-search absolute top-1/2 left-3 -translate-y-1/2 text-negro/55" />
-          <input value={texto} onChange={(e) => setTexto(e.target.value)} placeholder="Filtrar los que deben por nombre o documento" className="w-full border border-azul/10 bg-blanco py-2 pr-3 pl-9 text-sm outline-none focus:border-morado" />
+          <i className="bi bi-search absolute top-1/2 left-3 -translate-y-1/2 text-tinta/55" />
+          <input value={texto} onChange={(e) => setTexto(e.target.value)} placeholder="Filtrar los que deben por nombre o documento" className="w-full border border-tinta/10 bg-lienzo py-2 pr-3 pl-9 text-sm outline-none focus:border-acento" />
         </div>
         <div>
           <ClienteVenta cliente={null} credito={false} ayuda="Busque cualquier cliente para ver su estado de cuenta o recibirle un anticipo." onCambiar={(c) => c && navegar('/cartera/clientes/' + c.codigo)} />
@@ -41,7 +41,7 @@ export default function CarteraEdades() {
       {edades.isPending && <Cargando />}
       {edades.isError && <Alerta>{edades.error.message}</Alerta>}
       {edades.data && (
-        <div className="overflow-x-auto border border-azul/10 bg-blanco">
+        <div className="overflow-x-auto border border-tinta/10 bg-lienzo">
           <table className="w-full text-sm">
             <thead>
               <tr>
@@ -55,10 +55,10 @@ export default function CarteraEdades() {
                 <th className="hidden text-right lg:table-cell">A favor</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-azul/10">
+            <tbody className="divide-y divide-tinta/10">
               {edades.data.clientes.length === 0 && (
                 <tr>
-                  <td colSpan={8} className="px-3 py-6 text-center text-negro/55">
+                  <td colSpan={8} className="px-3 py-6 text-center text-tinta/55">
                     Ningún cliente debe
                   </td>
                 </tr>
@@ -67,10 +67,10 @@ export default function CarteraEdades() {
                 <tr key={c.codigo} onClick={() => navegar('/cartera/clientes/' + c.codigo)} className="cursor-pointer">
                   <td>
                     <p className="font-medium">{c.nombre}</p>
-                    {c.documento && <p className="text-xs text-negro/55">{c.documento}</p>}
+                    {c.documento && <p className="text-xs text-tinta/55">{c.documento}</p>}
                   </td>
                   {COLUMNAS.map((col) => (
-                    <td key={col.campo} className={'hidden px-3 py-2 text-right md:table-cell ' + (col.campo !== 'vigente' && Number(c[col.campo]) > 0 ? 'text-morado' : '')}>
+                    <td key={col.campo} className={'hidden px-3 py-2 text-right md:table-cell ' + (col.campo !== 'vigente' && Number(c[col.campo]) > 0 ? 'text-acento' : '')}>
                       {valor(c[col.campo])}
                     </td>
                   ))}
@@ -80,7 +80,7 @@ export default function CarteraEdades() {
               ))}
             </tbody>
             {edades.data.clientes.length > 0 && (
-              <tfoot className="bg-azul/5 font-semibold">
+              <tfoot className="bg-tinta/5 font-semibold">
                 <tr>
                   <td>Total</td>
                   {COLUMNAS.map((c) => (

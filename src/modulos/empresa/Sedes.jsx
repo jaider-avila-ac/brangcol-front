@@ -26,7 +26,7 @@ export default function Sedes({ puedeEditar }) {
       )}
       {editando && <FormularioSede sede={editando.nueva ? null : editando} onCerrar={() => setEditando(null)} />}
 
-      <div className="overflow-x-auto border border-azul/10 bg-blanco">
+      <div className="overflow-x-auto border border-tinta/10 bg-lienzo">
         <table className="w-full text-sm">
           <thead>
             <tr>
@@ -37,19 +37,19 @@ export default function Sedes({ puedeEditar }) {
               {puedeEditar && <th />}
             </tr>
           </thead>
-          <tbody className="divide-y divide-azul/10">
+          <tbody className="divide-y divide-tinta/10">
             {sedes.data.map((sede) => (
               <tr key={sede.codigo}>
                 <td>
                   {sede.nombre}
-                  {sede.esPrincipal && <span className="ml-2 bg-azul px-1.5 py-0.5 text-xs text-blanco">Principal</span>}
+                  {sede.esPrincipal && <span className="ml-2 bg-marca px-1.5 py-0.5 text-xs text-blanco">Principal</span>}
                 </td>
                 <td>{sede.direccion}</td>
                 <td>{sede.municipio.nombre}</td>
                 <td>{sede.activa ? 'Activa' : 'Inactiva'}</td>
                 {puedeEditar && (
                   <td className="text-right">
-                    <button type="button" onClick={() => setEditando(sede)} className="text-morado hover:underline">
+                    <button type="button" onClick={() => setEditando(sede)} className="text-acento hover:underline">
                       Editar
                     </button>
                   </td>
