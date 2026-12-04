@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import Alerta from '../../components/ui/Alerta'
 import Boton from '../../components/ui/Boton'
@@ -8,18 +8,24 @@ import { unidadesDe } from '../productos/unidadesMaterial'
 import BuscadorProductoVenta from '../ventas/BuscadorProductoVenta'
 import { inventarioApi } from './api'
 
-const CAMPO = 'border border-borde bg-superficie px-3 py-2 text-sm outline-none focus:border-marca'
+const CAMPO = 'border border-azul/10 bg-blanco px-3 py-2 text-sm outline-none focus:border-morado'
+
+const CAUSAS = [
+  ['USO', 'Se usó'],
+  ['MERMA', 'Merma (pérdida normal)'],
+  ['DESPERDICIO', 'Desperdicio (por un error)'],
+]
 
 function hoy() {
   const d = new Date()
   return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0')
 }
 
-// Perdida opcional: merma normal o desperdicio por un error. Se anota cuando ocurre,
-// con el material y la cantidad en su unidad; la fecha y la nota solo si hacen falta.
-export default function VentanaDesperdicio({ onListo, onCerrar }) {
+// Anota material que salio sin venta de por medio: usado, merma o desperdicio. Con venta, es el material
+// usado en esa linea. No pide precio: sale del inventario a su costo promedio.
+export default function VentanaMaterial({ material: inicial, venta, onListo, onCerrar }) {
   const consultas = useQueryClient()
-  const [causa, setCausa] = useState('MERMA')
+  const [causa, setCausa] = useState('USO')
   const [material, setMaterial] = useState(null)
   const [cantidad, setCantidad] = useState('')
   const [en, setEn] = useState('')
@@ -37,10 +43,15 @@ export default function VentanaDesperdicio({ onListo, onCerrar }) {
         en: en || null,
         fecha: otraFecha ? dia : null,
         motivo: motivo.trim() || null,
-        causa,
+        causa: venta ? 'USO' : causa,
+        venta: venta ? venta.codigo : null,
+        linea: venta ? venta.linea : null,
       }),
     onSuccess: (respuesta) => {
       consultas.invalidateQueries({ queryKey: ['desperdicios'] })
+      consultas.invalidateQueries({ queryKey: ['material-venta'] })
+      consultas.invalidateQueries({ queryKey: ['material-pendiente'] })
+      consultas.invalidateQueries({ queryKey: ['existencias'] })
       onListo(respuesta)
     },
   })
@@ -49,29 +60,40 @@ export default function VentanaDesperdicio({ onListo, onCerrar }) {
     setError(null)
     const p = await consultas.fetchQuery({ queryKey: ['producto', codigo], queryFn: () => productosApi.obtener(codigo), staleTime: 60 * 1000 })
     if (!p.manejaInventario) {
-      setError(p.nombre + ' no maneja inventario')
+      setError(p.nombre + ' no lleva existencias')
       return
     }
     setMaterial(p)
     setEn(unidadesDe(p.unidad, p.unidadSimbolo)[0][0])
   }
 
+  useEffect(() => {
+    if (inicial) {
+      elegir(inicial)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [inicial])
+
   return (
-    <Ventana titulo="Registrar pérdida" ancho="max-w-xl" onCerrar={onCerrar}>
+    <Ventana titulo={venta ? 'Material usado en ' + venta.descripcion : 'Anotar material'} ancho="max-w-xl" onCerrar={onCerrar}>
       {(error || guardar.error) && <Alerta>{error || guardar.error.message}</Alerta>}
 
       {!material ? (
-        <div className="flex flex-col gap-1 text-sm">
-          <span className="font-medium">¿Qué se perdió?</span>
-          <BuscadorProductoVenta onElegir={elegir} />
-        </div>
+        !inicial && (
+          <div className="flex flex-col gap-1 text-sm">
+            <span className="font-medium">¿Qué material?</span>
+            <BuscadorProductoVenta onElegir={elegir} />
+          </div>
+        )
       ) : (
         <>
-          <div className="flex items-center justify-between border border-borde px-3 py-2 text-sm">
+          <div className="flex items-center justify-between border border-azul/10 px-3 py-2 text-sm">
             <span className="font-medium">{material.nombre}</span>
-            <button type="button" onClick={() => setMaterial(null)} className="text-xs text-marca hover:underline">
-              Cambiar
-            </button>
+            {!inicial && (
+              <button type="button" onClick={() => setMaterial(null)} className="text-xs text-morado hover:underline">
+                Cambiar
+              </button>
+            )}
           </div>
           <div className="flex flex-col gap-1 text-sm">
             <span className="font-medium">¿Cuánto?</span>
@@ -87,19 +109,19 @@ export default function VentanaDesperdicio({ onListo, onCerrar }) {
             </div>
           </div>
 
-          <div className="flex flex-col gap-1 text-sm">
-            <span className="font-medium">¿Por qué?</span>
-            <div className="flex flex-wrap gap-4">
-              <label className="flex items-center gap-2">
-                <input type="radio" name="causa" value="MERMA" checked={causa === 'MERMA'} onChange={() => setCausa('MERMA')} className="accent-marca" />
-                Merma (pérdida normal)
-              </label>
-              <label className="flex items-center gap-2">
-                <input type="radio" name="causa" value="DESPERDICIO" checked={causa === 'DESPERDICIO'} onChange={() => setCausa('DESPERDICIO')} className="accent-marca" />
-                Desperdicio (por un error)
-              </label>
+          {!venta && (
+            <div className="flex flex-col gap-1 text-sm">
+              <span className="font-medium">¿Qué pasó?</span>
+              <div className="flex flex-wrap gap-4">
+                {CAUSAS.map(([valor, texto]) => (
+                  <label key={valor} className="flex items-center gap-2">
+                    <input type="radio" name="causa" value={valor} checked={causa === valor} onChange={() => setCausa(valor)} className="accent-morado" />
+                    {texto}
+                  </label>
+                ))}
+              </div>
             </div>
-          </div>
+          )}
 
           <div className="flex flex-wrap gap-4">
             {otraFecha ? (
@@ -108,21 +130,21 @@ export default function VentanaDesperdicio({ onListo, onCerrar }) {
                 <input type="date" value={dia} max={hoy()} onChange={(e) => setDia(e.target.value)} className={CAMPO} />
               </label>
             ) : (
-              <button type="button" onClick={() => setOtraFecha(true)} className="text-xs text-marca hover:underline">
+              <button type="button" onClick={() => setOtraFecha(true)} className="text-xs text-morado hover:underline">
                 <i className="bi bi-calendar" /> Otra fecha
               </button>
             )}
             {!conNota && (
-              <button type="button" onClick={() => setConNota(true)} className="text-xs text-marca hover:underline">
+              <button type="button" onClick={() => setConNota(true)} className="text-xs text-morado hover:underline">
                 <i className="bi bi-plus-lg" /> Agregar una nota
               </button>
             )}
           </div>
-          {conNota && <input value={motivo} onChange={(e) => setMotivo(e.target.value)} maxLength={300} placeholder="Ej. Sobrante al cortar" className={CAMPO} />}
+          {conNota && <input value={motivo} onChange={(e) => setMotivo(e.target.value)} maxLength={300} placeholder="Ej. Tijera para el cliente" className={CAMPO} />}
 
           <div className="flex gap-2">
             <Boton onClick={() => guardar.mutate()} cargando={guardar.isPending} disabled={!(Number(cantidad) > 0)}>
-              Registrar
+              Anotar
             </Boton>
             <Boton variante="secundario" onClick={onCerrar}>
               Cancelar

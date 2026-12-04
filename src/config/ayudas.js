@@ -99,6 +99,17 @@ export const AYUDAS = {
       { subtitulo: 'De cada producto', texto: 'Cada producto tiene los suyos. Se escriben separados por coma, Ej. 2, 3, 4. Si no se marca, al cotizar solo sale la base.' },
     ],
   },
+  material: {
+    titulo: 'Material usado',
+    partes: [
+      { subtitulo: 'Para qué', texto: 'Llevar la cuenta de cada material: tengo 50 m, gasté 1,6 m, quedan 48,4 m. Se anota cuando se quiera, sin precio: sale a su costo promedio.' },
+      { subtitulo: 'Se usó', texto: 'Material gastado en un trabajo. Se puede anotar suelto o a una venta; si es de una venta, su costo cuenta en la ganancia de esa venta.' },
+      { subtitulo: 'Merma y desperdicio', texto: 'Son pérdidas y se anotan sueltas, nunca a una venta. Merma: lo normal al cortar o usar. Desperdicio: por un error o daño.' },
+      { subtitulo: 'Productos que ya lo descuentan', texto: 'Si el producto tiene su material en "Lo que lleva", al venderlo se descuenta solo. No se anota otra vez.' },
+      { subtitulo: 'Falta anotar', texto: 'Si se vende un servicio o algo sin material amarrado, la venta avisa en rojo. Se puede anotar o marcar que no usó material.' },
+      { subtitulo: 'Quedan aprox.', texto: 'Lo que queda es un promedio: puede variar por cortes y sobrantes que no se anotaron.' },
+    ],
+  },
   desperdicio: {
     titulo: 'Desperdicio',
     partes: [

@@ -56,7 +56,7 @@ function filasInventario(producto, avance) {
   const presentaciones = producto.unidades.map((u) => '1 ' + u.unidadNombre.toLowerCase() + ' = ' + cantidad(u.factor) + ' ' + producto.unidadSimbolo)
   const proveedores = (avance.proveedores || []).map((p) => p.nombre)
   return [
-    ['Unidades en bodega', bodega],
+    [producto.permiteFraccion ? 'Quedan aprox.' : 'Unidades en bodega', bodega],
     ['Presentaciones', fisico ? (presentaciones.length > 0 ? valor(presentaciones.join(' · ')) : { ...VACIO, seccion: 'presentaciones' }) : NO_APLICA],
     ['Proveedores', fisico ? (proveedores.length > 0 ? valor(proveedores.join(', ')) : { ...VACIO, seccion: 'proveedores' }) : NO_APLICA],
   ]
@@ -129,21 +129,21 @@ export default function ResumenProducto({ producto, impuestos, avance, onComplet
 
   return (
     <section className="flex flex-col gap-3">
-      <p className="text-xs tracking-wider text-suave uppercase">Ficha del producto</p>
-      <div className="grid grid-cols-1 gap-px border border-borde bg-borde md:grid-cols-2">
+      <p className="text-xs tracking-wider text-negro/55 uppercase">Ficha del producto</p>
+      <div className="grid grid-cols-1 gap-px border border-azul/10 bg-azul/10 md:grid-cols-2">
         {grupos.map((g) => (
-          <div key={g.titulo} className="flex flex-col gap-3 bg-superficie p-5">
+          <div key={g.titulo} className="flex flex-col gap-3 bg-blanco p-5">
             <p className="flex items-center gap-2 text-sm font-semibold">
-              <i className={'ph-light text-lg text-marca ' + g.icono} /> {g.titulo}
+              <i className={'ph-light text-lg text-morado ' + g.icono} /> {g.titulo}
             </p>
             <dl className="flex flex-col text-sm">
               {g.filas.map(([etiqueta, v]) => (
-                <div key={etiqueta} className="flex items-baseline justify-between gap-4 border-b border-dashed border-borde py-1.5 last:border-b-0">
-                  <dt className="shrink-0 text-suave">{etiqueta}</dt>
+                <div key={etiqueta} className="flex items-baseline justify-between gap-4 border-b border-dashed border-azul/10 py-1.5 last:border-b-0">
+                  <dt className="shrink-0 text-negro/55">{etiqueta}</dt>
                   <dd className="min-w-0 text-right">
-                    <span className={v.falta ? 'font-medium text-marca' : v.suave ? 'text-suave' : ''}>{v.texto}</span>
+                    <span className={v.falta ? 'font-medium text-morado' : v.suave ? 'text-negro/55' : ''}>{v.texto}</span>
                     {v.seccion && (
-                      <button type="button" onClick={() => onCompletar(v.seccion)} className="ml-2 text-xs text-marca hover:underline">
+                      <button type="button" onClick={() => onCompletar(v.seccion)} className="ml-2 text-xs text-morado hover:underline">
                         {v.falta ? 'Completar' : 'Agregar'}
                       </button>
                     )}
@@ -153,7 +153,7 @@ export default function ResumenProducto({ producto, impuestos, avance, onComplet
             </dl>
           </div>
         ))}
-        {grupos.length % 2 === 1 && <div className="hidden bg-superficie md:block" />}
+        {grupos.length % 2 === 1 && <div className="hidden bg-blanco md:block" />}
       </div>
     </section>
   )

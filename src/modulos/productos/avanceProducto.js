@@ -79,7 +79,7 @@ export function useAvanceProducto(producto, sesion) {
       texto: 'Unidades en bodega',
       icono: 'ph-warehouse',
       completo: total > 0,
-      detalle: total.toLocaleString('es-CO') + ' ' + producto.unidadSimbolo,
+      detalle: (producto.permiteFraccion && total > 0 ? 'Quedan aprox. ' : '') + total.toLocaleString('es-CO') + ' ' + producto.unidadSimbolo,
       efecto: producto.seVende ? 'No se deja vender hasta que entren unidades' : 'No se puede gastar hasta que entren unidades',
       bloquea: true,
     })

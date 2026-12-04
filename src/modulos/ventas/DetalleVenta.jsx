@@ -10,6 +10,7 @@ import Anular from '../inventario/Anular'
 import Dato from '../inventario/Dato'
 import { ventasApi } from './api'
 import { abrirImpresion } from './imprimir'
+import MaterialLineaVenta from './MaterialLineaVenta'
 import TablaLineas from './TablaLineas'
 import TotalesVenta from './TotalesVenta'
 import { CLASE, FORMA_PAGO, estadoVenta } from './textos'
@@ -22,6 +23,7 @@ export default function DetalleVenta() {
   const navegar = useNavigate()
   const consultas = useQueryClient()
   const venta = useQuery({ queryKey: ['venta', codigo], queryFn: () => ventasApi.obtener(codigo) })
+  const material = useQuery({ queryKey: ['material-venta', codigo], queryFn: () => ventasApi.material(codigo) })
   const documentos = useQuery({ queryKey: ['documentos'], queryFn: empresaApi.documentos, staleTime: 5 * 60 * 1000 })
   const anular = useMutation({
     mutationFn: (motivo) => ventasApi.anular(codigo, motivo),
@@ -44,10 +46,10 @@ export default function DetalleVenta() {
 
   return (
     <div className="flex max-w-5xl flex-col gap-4">
-      <Link to="/ventas" className="text-sm text-marca hover:underline">
+      <Link to="/ventas" className="text-sm text-morado hover:underline">
         <i className="bi bi-arrow-left" /> Volver
       </Link>
-      <section className="grid grid-cols-2 gap-4 border border-borde bg-superficie p-4 md:grid-cols-4">
+      <section className="grid grid-cols-2 gap-4 border border-azul/10 bg-blanco p-4 md:grid-cols-4">
         <Dato etiqueta={CLASE[v.clase]} valor={v.numero} />
         <Dato etiqueta="Cliente" valor={v.cliente + (v.clienteDocumento ? ' · ' + v.clienteDocumento : '')} />
         <Dato etiqueta="Fecha" valor={fecha(v.fecha)} />
@@ -58,8 +60,8 @@ export default function DetalleVenta() {
         <Dato etiqueta="Debe" valor={pesos(v.saldo)} />
         {v.cotizacion && (
           <div>
-            <p className="text-xs text-suave">Cotización</p>
-            <Link to={'/cotizaciones/' + v.cotizacion} className="text-sm font-medium text-marca hover:underline">
+            <p className="text-xs text-negro/55">Cotización</p>
+            <Link to={'/cotizaciones/' + v.cotizacion} className="text-sm font-medium text-morado hover:underline">
               {v.cotizacionNumero}
             </Link>
           </div>
@@ -68,20 +70,20 @@ export default function DetalleVenta() {
         {v.motivoAnulacion && <Dato etiqueta="Motivo de la anulación" valor={v.motivoAnulacion} />}
       </section>
 
-      <TablaLineas lineas={v.lineas} />
+      <TablaLineas lineas={v.lineas} extra={(l) => <MaterialLineaVenta venta={v.codigo} linea={l} material={material.data && material.data.find((m) => m.orden === l.orden)} />} />
       <div className="ml-auto w-full max-w-xs">
         <TotalesVenta suma={{ subtotal: Number(v.subtotal), descuento: Number(v.descuento), impuesto: Number(v.impuesto), total: Number(v.total) }} />
       </div>
 
       {v.pagos.length > 0 && (
-        <section className="flex flex-col gap-2 border border-borde bg-superficie p-4">
+        <section className="flex flex-col gap-2 border border-azul/10 bg-blanco p-4">
           <p className="font-semibold">Pagos</p>
-          <ul className="divide-y divide-borde text-sm">
+          <ul className="divide-y divide-azul/10 text-sm">
             {v.pagos.map((p, indice) => (
               <li key={indice} className="flex justify-between gap-3 py-2">
                 <span>
                   {p.origen === 'PAGO' ? p.medio + ' a ' + p.cuenta + (p.referencia ? ' (ref. ' + p.referencia + ')' : '') + (p.numero ? ' · ' + p.numero : '') : ORIGEN[p.origen]}
-                  <span className="ml-2 text-xs text-suave">{fecha(p.fecha)}</span>
+                  <span className="ml-2 text-xs text-negro/55">{fecha(p.fecha)}</span>
                 </span>
                 <span>{pesos(p.valor)}</span>
               </li>
@@ -91,15 +93,15 @@ export default function DetalleVenta() {
       )}
 
       {v.notas.length > 0 && (
-        <section className="flex flex-col gap-2 border border-borde bg-superficie p-4">
+        <section className="flex flex-col gap-2 border border-azul/10 bg-blanco p-4">
           <p className="font-semibold">Notas</p>
-          <ul className="divide-y divide-borde text-sm">
+          <ul className="divide-y divide-azul/10 text-sm">
             {v.notas.map((n) => (
               <li key={n.codigo} className="flex justify-between gap-3 py-2">
                 <span>
                   {n.tipo === 'CREDITO' ? 'Nota crédito ' : 'Nota débito '}
                   {n.numero}: {n.motivo}
-                  <span className="ml-2 text-xs text-suave">{fecha(n.fecha)}</span>
+                  <span className="ml-2 text-xs text-negro/55">{fecha(n.fecha)}</span>
                 </span>
                 <span>{(n.tipo === 'CREDITO' ? '−' : '+') + pesos(n.total)}</span>
               </li>
@@ -145,7 +147,13 @@ export default function DetalleVenta() {
 
       {v.estado === 'EMITIDA' && tienePermiso(sesion, 'ventas:factura:anular') && (
         <div>
-          <Anular texto="Anular venta" ayuda="Los pagos de esta venta se anulan (el dinero sale de la caja o banco) y los productos vuelven al inventario." cargando={anular.isPending} error={anular.error} onAnular={(motivo) => anular.mutate(motivo)} />
+          <Anular
+            texto="Anular venta"
+            ayuda="Los pagos de esta venta se anulan (el dinero sale de la caja o banco) y los productos vuelven al inventario."
+            cargando={anular.isPending}
+            error={anular.error}
+            onAnular={(motivo) => anular.mutate(motivo)}
+          />
         </div>
       )}
     </div>

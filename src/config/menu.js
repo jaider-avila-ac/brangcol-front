@@ -34,7 +34,7 @@ export const menu = [
     icono: 'bi-boxes',
     items: [
       { ruta: '/inventario', texto: 'Movimientos', icono: 'bi-arrow-left-right', permiso: 'inventario:existencia:consultar' },
-      { ruta: '/inventario/desperdicio', texto: 'Merma y desperdicio', icono: 'bi-scissors', permiso: 'inventario:existencia:consultar' },
+      { ruta: '/inventario/material', texto: 'Material usado', icono: 'bi-scissors', permiso: 'inventario:existencia:consultar' },
       { ruta: '/compras', texto: 'Compras', icono: 'bi-cart3', permiso: 'compras:compra:consultar' },
     ],
   },

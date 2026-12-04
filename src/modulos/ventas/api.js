@@ -17,6 +17,9 @@ export const ventasApi = {
   anular: (codigo, motivo) => api.post('/ventas/' + codigo + '/anular', { motivo }),
   vendedores: () => api.get('/ventas/vendedores'),
   reglasPrecio: () => api.get('/ventas/reglas-precio'),
+  material: (codigo) => api.get('/ventas/' + codigo + '/material'),
+  materialPendiente: () => api.get('/ventas/material-pendiente'),
+  sinMaterial: (codigo, orden, siempre) => api.post('/ventas/' + codigo + '/lineas/' + orden + '/sin-material', { siempre }),
 }
 
 export const cuentasApi = {

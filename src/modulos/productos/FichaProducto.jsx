@@ -1,8 +1,10 @@
+import { useState } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router'
 import Alerta from '../../components/ui/Alerta'
 import Ventana from '../../components/ui/Ventana'
 import { tienePermiso, useSesion } from '../auth/useSesion'
 import ComprasProducto from '../compras/ComprasProducto'
+import VentanaMaterial from '../inventario/VentanaMaterial'
 import { useAvanceProducto } from './avanceProducto'
 import AccionesProducto from './AccionesProducto'
 import CobroProducto from './CobroProducto'
@@ -33,25 +35,32 @@ export default function FichaProducto({ producto, impuestos }) {
   const seccion = secciones.find((s) => s.id === activa)
   const abrir = (id) => setParametros(id ? { ver: id } : {}, { replace: true })
   const cerrar = () => setParametros({}, { replace: true })
+  const [anotando, setAnotando] = useState(false)
+  const anota = producto.manejaInventario && tienePermiso(sesion, 'inventario:desperdicio:gestionar')
 
   return (
     <div className="flex max-w-5xl flex-col gap-6">
       <div className="flex flex-col gap-3">
-        <Link to="/productos" className="flex items-center gap-1 self-start text-sm text-suave hover:text-marca">
+        <Link to="/productos" className="flex items-center gap-1 self-start text-sm text-negro/55 hover:text-morado">
           <i className="ph-light ph-arrow-left" /> Productos
         </Link>
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h1 className="text-2xl font-semibold">{producto.nombre}</h1>
-            <p className="mt-1 text-sm text-suave">
+            <p className="mt-1 text-sm text-negro/55">
               {nombreTipo(producto.tipo)} · {producto.sku} · se mide en {producto.unidadSimbolo}
               {!producto.activo && ' · inactivo'}
             </p>
           </div>
-          {(gestiona || tienePermiso(sesion, 'compras:compra:consultar')) && (
+          {(gestiona || anota || tienePermiso(sesion, 'compras:compra:consultar')) && (
             <div className="flex flex-wrap items-center gap-4">
+              {anota && (
+                <button type="button" onClick={() => setAnotando(true)} className="flex items-center gap-1 text-sm text-negro/55 hover:text-morado">
+                  <i className="ph-light ph-scissors" /> Anotar uso
+                </button>
+              )}
               {tienePermiso(sesion, 'compras:compra:consultar') && (
-                <button type="button" onClick={() => abrir('compras')} className="flex items-center gap-1 text-sm text-suave hover:text-marca">
+                <button type="button" onClick={() => abrir('compras')} className="flex items-center gap-1 text-sm text-negro/55 hover:text-morado">
                   <i className="ph-light ph-clock-counter-clockwise" /> Compras
                 </button>
               )}
@@ -61,13 +70,14 @@ export default function FichaProducto({ producto, impuestos }) {
         </div>
       </div>
       {creado && <Alerta tipo="exito">Producto creado</Alerta>}
+      {anotando && <VentanaMaterial material={producto.codigo} onListo={() => setAnotando(false)} onCerrar={() => setAnotando(false)} />}
       <TableroProducto producto={producto} secciones={secciones} activa={activa} onElegir={abrir} />
       <ResumenProducto producto={producto} impuestos={impuestos} avance={avance} onCompletar={abrir} />
       {seccion && (
         <Ventana
           titulo={
             <span className="flex items-center gap-2">
-              <i className={'ph-light text-xl text-marca ' + seccion.icono} /> {seccion.texto}
+              <i className={'ph-light text-xl text-morado ' + seccion.icono} /> {seccion.texto}
             </span>
           }
           ancho={ANCHAS.includes(activa) ? 'max-w-5xl' : 'max-w-3xl'}
