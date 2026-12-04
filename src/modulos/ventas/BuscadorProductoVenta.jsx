@@ -3,6 +3,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useDemora } from '../../components/ui/useDemora'
 import { pesos } from '../../config/formato'
 import { productosApi } from '../productos/api'
+import IconoCarga from '../../components/ui/IconoCarga'
 
 function filtro(texto) {
   return { texto, tamano: 8 }
@@ -50,7 +51,9 @@ const BuscadorProductoVenta = forwardRef(function BuscadorProductoVenta({ onEleg
 
   return (
     <div className="relative">
-      <i className={'bi absolute top-1/2 left-3 -translate-y-1/2 text-tinta/55 ' + (buscando ? 'bi-arrow-repeat animate-spin' : 'bi-upc-scan')} />
+      <span className="absolute top-1/2 left-3 flex -translate-y-1/2 text-tinta/55">
+        <IconoCarga cargando={buscando} icono="bi-upc-scan" />
+      </span>
       <input
         ref={referencia}
         value={texto}

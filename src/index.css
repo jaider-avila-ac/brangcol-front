@@ -5,6 +5,21 @@
 @theme {
   --radius-*: initial;
   --font-sans: "Outfit", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --animate-asterisco: girar-asterisco 1.1s ease-in-out infinite;
+
+  /* El cargador: el asterisco del isotipo da una vuelta y descansa un momento */
+  @keyframes girar-asterisco {
+    0% {
+      transform: rotate(0deg) scale(1);
+    }
+    50% {
+      transform: rotate(200deg) scale(0.85);
+    }
+    75%,
+    100% {
+      transform: rotate(360deg) scale(1);
+    }
+  }
 }
 
 @layer base {
