@@ -27,6 +27,9 @@ export function lineasAPeticion(lineas) {
         linea.alto = l.medida.alto === '' ? null : numero(l.medida.alto)
       }
     }
+    if (linea.descripcion && l.detalle && l.detalle.trim()) {
+      linea.descripcion += '\n' + l.detalle.trim()
+    }
     if (!l.cotizacionLinea && l.materiales && l.materiales.length > 0) {
       linea.materiales = l.materiales.map((m) => ({ item: m.item, cantidad: numero(m.cantidad), en: m.en || null }))
     }

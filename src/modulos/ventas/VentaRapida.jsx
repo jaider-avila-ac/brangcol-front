@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link } from 'react-router'
 import Alerta from '../../components/ui/Alerta'
 import Boton from '../../components/ui/Boton'
+import Casilla from '../../components/ui/Casilla'
 import { pesos } from '../../config/formato'
 import { empresaApi } from '../empresa/api'
 import { productosApi } from '../productos/api'
@@ -50,6 +51,8 @@ function Mostrador({ caja }) {
   const buscador = useRef(null)
   const [lineas, setLineas] = useState([])
   const [cliente, setCliente] = useState(null)
+  // Pago parcial: solo con un cliente elegido; lo que falta queda debiendo (la base no le fia al consumidor final)
+  const [parcial, setParcial] = useState(false)
   const [pagos, setPagos] = useState(() => [pagoInicial()])
   const [recibido, setRecibido] = useState('')
   const [ultima, setUltima] = useState(null)
@@ -62,6 +65,7 @@ function Mostrador({ caja }) {
     mutationFn: () =>
       ventasApi.registrar({
         clase: 'COMPROBANTE_POS',
+        formaPago: parcial ? 'CREDITO' : 'CONTADO',
         cliente: cliente ? cliente.codigo : null,
         lineas: lineasAPeticion(lineas),
         pagos: pagosAPeticion(resueltos),
@@ -74,12 +78,14 @@ function Mostrador({ caja }) {
       limpiar()
     },
   })
-  const puedeCobrar = lineas.length > 0 && cuadra && !sinCantidad && !vender.isPending
+  const pagosValidos = parcial ? sumaPagos(resueltos) <= suma.total : cuadra
+  const puedeCobrar = lineas.length > 0 && pagosValidos && !sinCantidad && !vender.isPending
 
   // Despues de cobrar el mostrador queda vacio y listo para la siguiente venta
   function limpiar() {
     setLineas([])
     setCliente(null)
+    setParcial(false)
     setPagos([pagoInicial(consultas.getQueryData(['medios']))])
     setRecibido('')
     setTimeout(() => buscador.current && buscador.current.focus(), 0)
@@ -122,12 +128,23 @@ function Mostrador({ caja }) {
         <section className="flex flex-col gap-4 self-start caja">
           <div className="flex flex-col gap-2">
             <p className="font-semibold">Cliente</p>
-            <ClienteVenta cliente={cliente} credito={false} onCambiar={setCliente} />
+            <ClienteVenta
+              cliente={cliente}
+              credito={false}
+              onCambiar={(c) => {
+                setCliente(c)
+                if (!c) {
+                  setParcial(false)
+                }
+              }}
+            />
           </div>
           <TotalesVenta suma={suma} grande />
           <div className="flex flex-col gap-2">
             <p className="font-semibold">Pago</p>
-            <PagosVenta pagos={pagos} total={suma.total} exacto conCambio recibido={recibido} onRecibido={setRecibido} onCambiar={setPagos} />
+            <PagosVenta pagos={pagos} total={suma.total} exacto={!parcial} conCambio recibido={recibido} onRecibido={setRecibido} onCambiar={setPagos} />
+            {cliente && <Casilla etiqueta="Paga solo una parte" ayuda={'Lo que falta queda debiendo a nombre de ' + cliente.nombre} checked={parcial} onChange={(e) => setParcial(e.target.checked)} />}
+            {parcial && sumaPagos(resueltos) < suma.total && <p className="text-sm font-semibold text-acento">Queda debiendo {pesos(suma.total - sumaPagos(resueltos))}</p>}
           </div>
           {vender.isError && <Alerta>{vender.error.message}</Alerta>}
           <Boton icono="bi-check-lg" className="py-3 text-base" cargando={vender.isPending} disabled={!puedeCobrar} onClick={() => vender.mutate()}>

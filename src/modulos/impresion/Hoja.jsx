@@ -62,7 +62,7 @@ export default function Hoja({ documento: d, plantilla, media }) {
         <tbody>
           {d.lineas.map((l) => (
             <tr key={l.orden}>
-              <td>{l.descripcion}</td>
+              <td className="whitespace-pre-line">{l.descripcion}</td>
               <td className="der">
                 {cantidad(l.cantidad)} {l.unidad.toLowerCase()}
               </td>

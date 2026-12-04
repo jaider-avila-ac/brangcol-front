@@ -112,7 +112,7 @@ export default function DetalleCuenta() {
               <tr key={l.orden}>
                 <td className="whitespace-nowrap">{fecha(dia)}</td>
                 <td>
-                  {l.descripcion}
+                  <span className="whitespace-pre-line">{l.descripcion}</span>
                   {l.medida && l.medida.materiales.length > 0 && (
                     <p className="text-xs text-tinta/55">Gasta {l.medida.materiales.map((m) => cantidad(m.cantidad) + ' ' + m.unidad.toLowerCase() + ' de ' + m.nombre).join(', ')}</p>
                   )}

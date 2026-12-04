@@ -120,7 +120,7 @@ function Formulario({ venta, tipo, impuestos }) {
             <tbody className="divide-y divide-tinta/10">
               {venta.lineas.map((l) => (
                 <tr key={l.orden}>
-                  <td>{l.descripcion}</td>
+                  <td className="whitespace-pre-line">{l.descripcion}</td>
                   <td className="text-right">
                     {cantidad(l.cantidad)} <span className="text-xs text-tinta/55">{l.unidad.toLowerCase()}</span>
                   </td>

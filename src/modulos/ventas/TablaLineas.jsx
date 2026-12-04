@@ -21,7 +21,7 @@ export default function TablaLineas({ lineas, conFacturada, extra }) {
           {lineas.map((l) => (
             <tr key={l.orden}>
               <td>
-                {l.descripcion}
+                <span className="whitespace-pre-line">{l.descripcion}</span>
                 {!extra && l.medida && l.medida.materiales.length > 0 && (
                   <p className="text-xs text-tinta/55">Gasta {l.medida.materiales.map((m) => cantidad(m.cantidad) + ' ' + m.unidad.toLowerCase() + ' de ' + m.nombre).join(', ')}</p>
                 )}

@@ -33,7 +33,7 @@ export default function Tirilla({ documento: d, plantilla }) {
           {d.lineas.map((l) => (
             <tr key={l.orden}>
               <td>
-                {l.descripcion}
+                <span className="whitespace-pre-line">{l.descripcion}</span>
                 <br />
                 {cantidad(l.cantidad)} {l.unidad.toLowerCase()} x {pesos(l.precio)}
                 {Number(l.descuentoPorcentaje) > 0 && ' -' + Number(l.descuentoPorcentaje) + '%'}

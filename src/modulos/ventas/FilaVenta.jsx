@@ -1,5 +1,6 @@
 import CampoDinero from '../../components/ui/CampoDinero'
 import AvisoPrecio from './AvisoPrecio'
+import DetalleLinea from './DetalleLinea'
 import { pesos } from '../../config/formato'
 import { valoresLinea } from './calculos'
 import { cambiarPresentacion } from './lineaVenta'
@@ -19,7 +20,13 @@ export default function FilaVenta({ linea, impuestos, onCambiar, onQuitar }) {
         <td className="min-w-36">
           {linea.libre ? (
             <div className="flex flex-col gap-1">
-              <input value={linea.nombre} onChange={(e) => onCambiar({ ...linea, nombre: e.target.value })} maxLength={500} placeholder="¿Qué se vende?" className={CAMPO_COMPACTO + ' w-full min-w-48'} />
+              <input
+                value={linea.nombre}
+                onChange={(e) => onCambiar({ ...linea, nombre: e.target.value })}
+                maxLength={500}
+                placeholder="¿Qué se vende?"
+                className={CAMPO_COMPACTO + ' w-full min-w-48'}
+              />
               <select
                 value={linea.impuesto}
                 onChange={(e) => {
@@ -42,14 +49,27 @@ export default function FilaVenta({ linea, impuestos, onCambiar, onQuitar }) {
             </div>
           ) : (
             <>
-              <p>{linea.nombre}</p>
+              <p className="whitespace-pre-line">{linea.nombre}</p>
               <p className="text-xs text-tinta/55">{linea.tarifa > 0 ? 'IVA ' + linea.tarifa + ' %' : 'Sin IVA'}</p>
             </>
+          )}
+          {!linea.cotizacionLinea && (
+            <div className="mt-1 flex flex-col">
+              <DetalleLinea valor={linea.detalle} onCambiar={(detalle) => onCambiar({ ...linea, detalle })} />
+            </div>
           )}
         </td>
         <td>
           <div className="flex items-center gap-1">
-            <input type="number" min="0" max={linea.maximo} step="any" value={linea.cantidad} onChange={(e) => onCambiar({ ...linea, cantidad: e.target.value })} className={CAMPO_COMPACTO + ' w-20'} />
+            <input
+              type="number"
+              min="0"
+              max={linea.maximo}
+              step="any"
+              value={linea.cantidad}
+              onChange={(e) => onCambiar({ ...linea, cantidad: e.target.value })}
+              className={CAMPO_COMPACTO + ' w-20'}
+            />
             {(linea.presentaciones && linea.presentaciones.length > 0) || menores.length > 0 ? (
               <select
                 value={linea.en ? 'en:' + linea.en : linea.presentacion}
@@ -90,7 +110,16 @@ export default function FilaVenta({ linea, impuestos, onCambiar, onQuitar }) {
           <AvisoPrecio linea={linea} />
         </td>
         <td>
-          <input type="number" min="0" max="100" step="any" value={linea.descuento} onChange={(e) => onCambiar({ ...linea, descuento: e.target.value })} placeholder="0" className={CAMPO_COMPACTO + ' w-16'} />
+          <input
+            type="number"
+            min="0"
+            max="100"
+            step="any"
+            value={linea.descuento}
+            onChange={(e) => onCambiar({ ...linea, descuento: e.target.value })}
+            placeholder="0"
+            className={CAMPO_COMPACTO + ' w-16'}
+          />
         </td>
         <td className="text-right whitespace-nowrap">{pesos(valores.total)}</td>
         <td className="text-right">

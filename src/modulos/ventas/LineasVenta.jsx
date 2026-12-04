@@ -45,7 +45,7 @@ const LineasVenta = forwardRef(function LineasVenta({ lineas, impuestos, onCambi
             <BuscadorProductoVenta ref={referencia} onElegir={agregar} />
           </div>
           <button type="button" onClick={() => onCambiar([...lineas, lineaLibre()])} className="flex items-center justify-center gap-2 border border-tinta/10 bg-lienzo px-3 py-2 text-sm hover:bg-tinta/5">
-            <i className="bi bi-plus-lg" /> Otro servicio
+            <i className="bi bi-pencil" /> Escribir a mano
           </button>
         </div>
       )}
