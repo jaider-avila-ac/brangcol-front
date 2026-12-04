@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import Alerta from '../../components/ui/Alerta'
 import Boton from '../../components/ui/Boton'
-import Cargando from '../../components/ui/Cargando'
 import { tesoreriaApi } from './api'
 import FormularioConcepto from './FormularioConcepto'
 
@@ -13,7 +12,7 @@ export default function Conceptos({ editable }) {
   const [editando, setEditando] = useState(null)
 
   if (conceptos.isPending) {
-    return <Cargando />
+    return null
   }
   if (conceptos.isError) {
     return <Alerta>{conceptos.error.message}</Alerta>

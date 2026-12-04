@@ -1,7 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { useNavigate } from 'react-router'
 import Alerta from '../../components/ui/Alerta'
-import Cargando from '../../components/ui/Cargando'
 import { pesos } from '../../config/formato'
 import { comprasApi } from './api'
 
@@ -11,7 +10,7 @@ export default function CuentasPorPagar() {
   const deudas = useQuery({ queryKey: ['compras', 'por-pagar'], queryFn: comprasApi.deudas })
 
   if (deudas.isPending) {
-    return <Cargando />
+    return null
   }
   if (deudas.isError) {
     return <Alerta>{deudas.error.message}</Alerta>

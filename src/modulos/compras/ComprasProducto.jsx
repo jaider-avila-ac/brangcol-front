@@ -1,7 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router'
 import Alerta from '../../components/ui/Alerta'
-import Cargando from '../../components/ui/Cargando'
 import { cantidad, fecha, pesos } from '../../config/formato'
 import { comprasApi } from './api'
 
@@ -10,7 +9,7 @@ export default function ComprasProducto({ producto }) {
   const compras = useQuery({ queryKey: ['compras', 'producto', producto.codigo], queryFn: () => comprasApi.deProducto(producto.codigo) })
 
   if (compras.isPending) {
-    return <Cargando />
+    return null
   }
   if (compras.isError) {
     return <Alerta>{compras.error.message}</Alerta>

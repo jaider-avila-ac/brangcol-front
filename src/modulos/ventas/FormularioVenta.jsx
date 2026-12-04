@@ -3,7 +3,6 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link, useNavigate, useSearchParams } from 'react-router'
 import Alerta from '../../components/ui/Alerta'
 import Boton from '../../components/ui/Boton'
-import Cargando from '../../components/ui/Cargando'
 import SelectorBodega from '../inventario/SelectorBodega'
 import { useBodegas } from '../inventario/useBodegas'
 import { productosApi } from '../productos/api'
@@ -32,7 +31,7 @@ export default function FormularioVenta() {
     enabled: Boolean(codigoCotizacion),
   })
   if (bodegas.isPending || impuestos.isPending || (codigoCotizacion && cotizacion.isPending)) {
-    return <Cargando />
+    return null
   }
   if (cotizacion.isError) {
     return <Alerta>{cotizacion.error.message}</Alerta>

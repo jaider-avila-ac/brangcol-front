@@ -4,7 +4,6 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
 import Alerta from '../../components/ui/Alerta'
 import Boton from '../../components/ui/Boton'
-import Cargando from '../../components/ui/Cargando'
 import Casilla from '../../components/ui/Casilla'
 import { cantidad, pesos } from '../../config/formato'
 import { productosApi } from '../productos/api'
@@ -23,7 +22,7 @@ export default function FormularioNota() {
   const venta = useQuery({ queryKey: ['venta', codigo], queryFn: () => ventasApi.obtener(codigo) })
   const impuestos = useQuery({ queryKey: ['impuestos'], queryFn: productosApi.impuestos, staleTime: 5 * 60 * 1000 })
   if (venta.isPending || impuestos.isPending) {
-    return <Cargando />
+    return null
   }
   if (venta.isError) {
     return <Alerta>{venta.error.message}</Alerta>

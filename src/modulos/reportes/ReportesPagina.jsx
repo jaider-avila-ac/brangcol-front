@@ -3,7 +3,6 @@ import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { useSearchParams } from 'react-router'
 import Alerta from '../../components/ui/Alerta'
 import Boton from '../../components/ui/Boton'
-import Cargando from '../../components/ui/Cargando'
 import Paginacion from '../../components/ui/Paginacion'
 import Titulo from '../../components/ui/Titulo'
 import { reportesApi } from './api'
@@ -22,7 +21,7 @@ export default function ReportesPagina() {
   const pagina = Math.max(Number(parametros.get('pagina')) || 1, 1) - 1
 
   if (disponibles.isPending) {
-    return <Cargando />
+    return null
   }
   if (disponibles.isError) {
     return <Alerta>{disponibles.error.message}</Alerta>
@@ -133,7 +132,6 @@ function Informe({ definicion, desde, hasta, pagina, onCambiar }) {
         </div>
       </div>
       {error && <Alerta>{error.message}</Alerta>}
-      {tabla.isPending && <Cargando />}
       {tabla.isError && <Alerta>{tabla.error.message}</Alerta>}
       {tabla.data && (
         <>

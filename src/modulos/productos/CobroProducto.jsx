@@ -3,7 +3,6 @@ import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import Alerta from '../../components/ui/Alerta'
 import Boton from '../../components/ui/Boton'
-import Cargando from '../../components/ui/Cargando'
 import { pesos } from '../../config/formato'
 import { productosApi } from './api'
 import { useUnidades } from './useCatalogosProducto'
@@ -17,7 +16,7 @@ export default function CobroProducto({ producto, impuestos, editable, onGuardad
   const medida = useQuery({ queryKey: ['medida', producto.codigo], queryFn: () => productosApi.medida(producto.codigo) })
   const unidades = useUnidades()
   if (medida.isPending || unidades.isPending) {
-    return <Cargando />
+    return null
   }
   if (medida.isError) {
     return <Alerta>{medida.error.message}</Alerta>

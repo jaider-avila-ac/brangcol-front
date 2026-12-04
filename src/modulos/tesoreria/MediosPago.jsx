@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import Alerta from '../../components/ui/Alerta'
 import Boton from '../../components/ui/Boton'
-import Cargando from '../../components/ui/Cargando'
 import { tesoreriaApi } from './api'
 import FormularioMedio from './FormularioMedio'
 
@@ -12,7 +11,7 @@ export default function MediosPago({ editable }) {
   const [editando, setEditando] = useState(null)
 
   if (medios.isPending) {
-    return <Cargando />
+    return null
   }
   if (medios.isError) {
     return <Alerta>{medios.error.message}</Alerta>

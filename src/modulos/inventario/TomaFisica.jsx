@@ -3,7 +3,6 @@ import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tansta
 import { Link } from 'react-router'
 import Alerta from '../../components/ui/Alerta'
 import Boton from '../../components/ui/Boton'
-import Cargando from '../../components/ui/Cargando'
 import { useDemora } from '../../components/ui/useDemora'
 import { cantidad } from '../../config/formato'
 import { inventarioApi } from './api'
@@ -15,7 +14,7 @@ import { CAMPO, CAMPO_COMPACTO } from '../../components/ui/estilosCampo'
 export default function TomaFisica() {
   const bodegas = useBodegas()
   if (bodegas.isPending) {
-    return <Cargando />
+    return null
   }
   const principal = (bodegas.data || []).find((b) => b.predeterminada)
   return <Conteo bodegaInicial={principal ? principal.codigo : ''} />
@@ -74,9 +73,7 @@ function Conteo({ bodegaInicial }) {
         </div>
       </section>
 
-      {existencias.isPending ? (
-        <Cargando />
-      ) : (
+      {existencias.isPending ? null : (
         existencias.data && (
           <div className="overflow-x-auto border border-tinta/10 bg-lienzo">
             <table className="w-full text-sm">

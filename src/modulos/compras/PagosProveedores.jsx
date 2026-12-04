@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import Alerta from '../../components/ui/Alerta'
-import Cargando from '../../components/ui/Cargando'
 import Paginacion from '../../components/ui/Paginacion'
 import { fecha, pesos } from '../../config/formato'
 import { tienePermiso, useSesion } from '../auth/useSesion'
@@ -27,7 +26,7 @@ export default function PagosProveedores() {
   const puedeAnular = tienePermiso(sesion, 'compras:pago:gestionar')
 
   if (pagos.isPending) {
-    return <Cargando />
+    return null
   }
   if (pagos.isError) {
     return <Alerta>{pagos.error.message}</Alerta>

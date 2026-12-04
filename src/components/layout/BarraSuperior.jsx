@@ -1,7 +1,6 @@
 import { useLocation } from 'react-router'
 import { ubicacion } from '../../config/menu'
 import BotonTema from './BotonTema'
-import EsperandoServidor from './EsperandoServidor'
 import Notificaciones from './Notificaciones'
 import UsuarioBarra from './UsuarioBarra'
 
@@ -23,7 +22,6 @@ export default function BarraSuperior({ contraido, onMenu }) {
 
       <p className="min-w-0 flex-1 truncate text-lg font-semibold text-titulo">{actual ? actual.texto : ''}</p>
 
-      <EsperandoServidor />
       <BotonTema />
       <Notificaciones />
       <div className="mx-1 h-8 w-px bg-tinta/10" />

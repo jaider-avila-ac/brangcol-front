@@ -3,7 +3,6 @@ import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import Alerta from '../../components/ui/Alerta'
 import Boton from '../../components/ui/Boton'
-import Cargando from '../../components/ui/Cargando'
 import { fecha, pesos } from '../../config/formato'
 import { productosApi } from './api'
 import BuscadorProveedor from './BuscadorProveedor'
@@ -30,7 +29,7 @@ export default function ProveedoresProducto({ producto, editable }) {
   const quitar = useMutation({ mutationFn: (tercero) => productosApi.quitarProveedor(producto.codigo, tercero), onSuccess: (datos) => consultas.setQueryData(clave, datos) })
 
   if (proveedores.isPending) {
-    return <Cargando />
+    return null
   }
   if (proveedores.isError) {
     return <Alerta>{proveedores.error.message}</Alerta>

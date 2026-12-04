@@ -1,5 +1,4 @@
 import { useRef } from 'react'
-import IconoCarga from './IconoCarga'
 import Imagen from './Imagen'
 
 export default function SubirImagen({ codigo, etiqueta, ayuda, cargando, onElegir, disabled, icono }) {
@@ -15,7 +14,7 @@ export default function SubirImagen({ codigo, etiqueta, ayuda, cargando, onElegi
           onClick={() => entrada.current.click()}
           className="flex items-center gap-2 self-start border border-tinta/10 bg-lienzo px-3 py-2 text-sm hover:bg-tinta/5 disabled:text-tinta/55"
         >
-          <IconoCarga cargando={cargando} icono="bi-upload" />
+          <i className="bi bi-upload" />
           {etiqueta}
         </button>
         {ayuda && <span className="text-xs text-tinta/55">{ayuda}</span>}

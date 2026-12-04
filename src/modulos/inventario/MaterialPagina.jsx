@@ -4,7 +4,6 @@ import { Link } from 'react-router'
 import Alerta from '../../components/ui/Alerta'
 import Ayuda from '../../components/ui/Ayuda'
 import Boton from '../../components/ui/Boton'
-import Cargando from '../../components/ui/Cargando'
 import Titulo from '../../components/ui/Titulo'
 import Ventana from '../../components/ui/Ventana'
 import { cantidad, fecha, pesos } from '../../config/formato'
@@ -61,9 +60,7 @@ export default function MaterialPagina() {
         <Cifra marco etiqueta="Desperdicio del mes" valor={pesos(totales.DESPERDICIO)} ayuda="Pérdida por un error" />
       </div>
 
-      {lista.isPending ? (
-        <Cargando />
-      ) : lista.isError ? (
+      {lista.isPending ? null : lista.isError ? (
         <Alerta>{lista.error.message}</Alerta>
       ) : lista.data.length === 0 ? (
         <p className="py-6 text-center text-sm text-tinta/55">No hay material anotado este mes</p>

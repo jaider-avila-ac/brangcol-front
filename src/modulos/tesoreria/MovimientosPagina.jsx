@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import Alerta from '../../components/ui/Alerta'
 import Boton from '../../components/ui/Boton'
-import Cargando from '../../components/ui/Cargando'
 import Paginacion from '../../components/ui/Paginacion'
 import Titulo from '../../components/ui/Titulo'
 import Ventana from '../../components/ui/Ventana'
@@ -91,7 +90,6 @@ export default function MovimientosPagina() {
         </label>
       </div>
 
-      {movimientos.isPending && <Cargando />}
       {movimientos.isError && <Alerta>{movimientos.error.message}</Alerta>}
       {movimientos.data && (
         <>

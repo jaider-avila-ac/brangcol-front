@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { Link, useNavigate } from 'react-router'
 import Alerta from '../../components/ui/Alerta'
-import Cargando from '../../components/ui/Cargando'
 import Paginacion from '../../components/ui/Paginacion'
 import Titulo from '../../components/ui/Titulo'
 import { useDemora } from '../../components/ui/useDemora'
@@ -90,9 +89,7 @@ export default function TercerosPagina() {
       </div>
 
       {terceros.isError && <Alerta>{terceros.error.message}</Alerta>}
-      {terceros.isPending ? (
-        <Cargando />
-      ) : (
+      {terceros.isPending ? null : (
         <div className="flex flex-col gap-3">
           <div className="overflow-x-auto border border-tinta/10 bg-lienzo">
             <table className="w-full text-sm">

@@ -1,7 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { Link, useParams } from 'react-router'
 import Alerta from '../../components/ui/Alerta'
-import Cargando from '../../components/ui/Cargando'
 import { fechaHora, pesos } from '../../config/formato'
 import { tesoreriaApi } from './api'
 import ResultadoCierre from './ResultadoCierre'
@@ -13,7 +12,7 @@ export default function DetalleTurno() {
   const turno = useQuery({ queryKey: ['turno', codigo], queryFn: () => tesoreriaApi.turno(codigo) })
 
   if (turno.isPending) {
-    return <Cargando />
+    return null
   }
   if (turno.isError) {
     return <Alerta>{turno.error.message}</Alerta>

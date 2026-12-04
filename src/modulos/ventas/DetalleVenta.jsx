@@ -2,7 +2,6 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link, useNavigate, useParams } from 'react-router'
 import Alerta from '../../components/ui/Alerta'
 import Boton from '../../components/ui/Boton'
-import Cargando from '../../components/ui/Cargando'
 import { fecha, pesos } from '../../config/formato'
 import { tienePermiso, useSesion } from '../auth/useSesion'
 import { empresaApi } from '../empresa/api'
@@ -36,7 +35,7 @@ export default function DetalleVenta() {
   })
 
   if (venta.isPending) {
-    return <Cargando />
+    return null
   }
   if (venta.isError) {
     return <Alerta>{venta.error.message}</Alerta>

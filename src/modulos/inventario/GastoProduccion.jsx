@@ -1,7 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router'
 import Alerta from '../../components/ui/Alerta'
-import Cargando from '../../components/ui/Cargando'
 import { cantidad as formatoCantidad, pesos } from '../../config/formato'
 import { productosApi } from '../productos/api'
 
@@ -10,7 +9,7 @@ export default function GastoProduccion({ item, cantidad }) {
   const receta = useQuery({ queryKey: ['receta', item], queryFn: () => productosApi.receta(item) })
 
   if (receta.isPending) {
-    return <Cargando />
+    return null
   }
   if (receta.isError) {
     return <Alerta>{receta.error.message}</Alerta>

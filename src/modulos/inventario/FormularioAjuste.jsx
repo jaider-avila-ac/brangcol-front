@@ -3,7 +3,6 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { Link, useNavigate, useSearchParams } from 'react-router'
 import Alerta from '../../components/ui/Alerta'
 import Boton from '../../components/ui/Boton'
-import Cargando from '../../components/ui/Cargando'
 import { inventarioApi } from './api'
 import { lineasAPeticion } from './lineas'
 import LineasInventario from './LineasInventario'
@@ -23,7 +22,7 @@ const SENTIDO_FIJO = { INICIAL: 'ENTRADA', CONSUMO_INTERNO: 'SALIDA' }
 export default function FormularioAjuste() {
   const bodegas = useBodegas()
   if (bodegas.isPending) {
-    return <Cargando />
+    return null
   }
   const principal = (bodegas.data || []).find((b) => b.predeterminada)
   return <Formulario bodegaInicial={principal ? principal.codigo : ''} />

@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { useNavigate } from 'react-router'
 import Alerta from '../../components/ui/Alerta'
-import Cargando from '../../components/ui/Cargando'
 import Paginacion from '../../components/ui/Paginacion'
 import { useDemora } from '../../components/ui/useDemora'
 import { fecha, pesos } from '../../config/formato'
@@ -46,7 +45,6 @@ export default function ListaOrdenes() {
           </>
         )}
       </div>
-      {ordenes.isPending && <Cargando />}
       {ordenes.isError && <Alerta>{ordenes.error.message}</Alerta>}
       {ordenes.data && (
         <>

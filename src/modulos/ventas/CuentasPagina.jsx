@@ -3,7 +3,6 @@ import { useMutation, useQuery } from '@tanstack/react-query'
 import { Link, useNavigate } from 'react-router'
 import Alerta from '../../components/ui/Alerta'
 import Boton from '../../components/ui/Boton'
-import Cargando from '../../components/ui/Cargando'
 import Pestanas from '../../components/ui/Pestanas'
 import Titulo from '../../components/ui/Titulo'
 import { useDemora } from '../../components/ui/useDemora'
@@ -45,9 +44,7 @@ export default function CuentasPagina() {
         </Boton>
       </div>
       <Pestanas pestanas={ESTADOS} activa={estado} onCambiar={setEstado} />
-      {cuentas.isPending ? (
-        <Cargando />
-      ) : cuentas.isError ? (
+      {cuentas.isPending ? null : cuentas.isError ? (
         <Alerta>{cuentas.error.message}</Alerta>
       ) : cuentas.data.length === 0 ? (
         <p className="py-6 text-center text-sm text-tinta/55">No hay cuentas {ESTADOS.find((e) => e.id === estado).texto.toLowerCase()}</p>

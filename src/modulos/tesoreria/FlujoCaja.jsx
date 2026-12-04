@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import Alerta from '../../components/ui/Alerta'
-import Cargando from '../../components/ui/Cargando'
 import Titulo from '../../components/ui/Titulo'
 import { pesos } from '../../config/formato'
 import { tesoreriaApi } from './api'
@@ -52,7 +51,6 @@ export default function FlujoCaja() {
           <input type="date" value={rango.hasta} max={hoy()} onChange={(e) => setRango({ ...rango, hasta: e.target.value })} className={CAMPO} />
         </label>
       </div>
-      {flujo.isPending && <Cargando />}
       {flujo.isError && <Alerta>{flujo.error.message}</Alerta>}
       {flujo.data && <Resultado flujo={flujo.data} cajas={cajas.data || []} />}
     </div>

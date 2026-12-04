@@ -3,7 +3,6 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
 import Alerta from '../../components/ui/Alerta'
 import Boton from '../../components/ui/Boton'
-import Cargando from '../../components/ui/Cargando'
 import { fecha, pesos } from '../../config/formato'
 import { tienePermiso, useSesion } from '../auth/useSesion'
 import { abrirImpresion } from '../ventas/imprimir'
@@ -25,7 +24,7 @@ export default function EstadoCuentaCliente() {
   const preferida = parametros.get('pagar')
 
   if (estado.isPending) {
-    return <Cargando />
+    return null
   }
   if (estado.isError) {
     return <Alerta>{estado.error.message}</Alerta>

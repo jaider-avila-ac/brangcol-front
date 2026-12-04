@@ -3,7 +3,6 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link } from 'react-router'
 import Alerta from '../../components/ui/Alerta'
 import Boton from '../../components/ui/Boton'
-import Cargando from '../../components/ui/Cargando'
 import { pesos } from '../../config/formato'
 import { empresaApi } from '../empresa/api'
 import { productosApi } from '../productos/api'
@@ -23,7 +22,7 @@ import { numero } from '../../config/calculo'
 export default function VentaRapida() {
   const cajas = useQuery({ queryKey: ['turno', 'cajas'], queryFn: tesoreriaApi.cajasDeVenta })
   if (cajas.isPending) {
-    return <Cargando />
+    return null
   }
   if (cajas.isError) {
     return <Alerta>{cajas.error.message}</Alerta>

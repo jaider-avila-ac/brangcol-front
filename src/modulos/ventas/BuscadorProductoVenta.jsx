@@ -3,7 +3,6 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useDemora } from '../../components/ui/useDemora'
 import { pesos } from '../../config/formato'
 import { productosApi } from '../productos/api'
-import IconoCarga from '../../components/ui/IconoCarga'
 
 function filtro(texto) {
   return { texto, tamano: 8 }
@@ -13,7 +12,6 @@ function filtro(texto) {
 const BuscadorProductoVenta = forwardRef(function BuscadorProductoVenta({ onElegir }, referencia) {
   const consultas = useQueryClient()
   const [texto, setTexto] = useState('')
-  const [buscando, setBuscando] = useState(false)
   const busqueda = useDemora(texto.trim())
   const resultados = useQuery({
     queryKey: ['productos', 'venta', busqueda],
@@ -36,23 +34,18 @@ const BuscadorProductoVenta = forwardRef(function BuscadorProductoVenta({ onEleg
     if (escrito.length === 0) {
       return
     }
-    setBuscando(true)
-    try {
-      const datos = await consultas.fetchQuery({ queryKey: ['productos', 'venta', escrito], queryFn: () => productosApi.buscar(filtro(escrito)) })
-      const activos = datos.content.filter((p) => p.activo)
-      const exacto = activos.find((p) => p.sku.toLowerCase() === escrito.toLowerCase())
-      if (exacto || activos.length > 0) {
-        elegir((exacto || activos[0]).codigo)
-      }
-    } finally {
-      setBuscando(false)
+    const datos = await consultas.fetchQuery({ queryKey: ['productos', 'venta', escrito], queryFn: () => productosApi.buscar(filtro(escrito)) })
+    const activos = datos.content.filter((p) => p.activo)
+    const exacto = activos.find((p) => p.sku.toLowerCase() === escrito.toLowerCase())
+    if (exacto || activos.length > 0) {
+      elegir((exacto || activos[0]).codigo)
     }
   }
 
   return (
     <div className="relative">
       <span className="absolute top-1/2 left-3 flex -translate-y-1/2 text-tinta/55">
-        <IconoCarga cargando={buscando} icono="bi-upc-scan" />
+        <i className="bi bi-upc-scan" />
       </span>
       <input
         ref={referencia}

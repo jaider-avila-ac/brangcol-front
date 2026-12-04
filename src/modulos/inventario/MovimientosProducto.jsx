@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import Alerta from '../../components/ui/Alerta'
-import Cargando from '../../components/ui/Cargando'
 import Paginacion from '../../components/ui/Paginacion'
 import { cantidad, fechaHora, pesos } from '../../config/formato'
 import { tienePermiso, useSesion } from '../auth/useSesion'
@@ -55,9 +54,7 @@ export default function MovimientosProducto({ item, unidad }) {
       {bodega && tienePermiso(sesion, 'inventario:ajuste:gestionar') && <Minimo key={bodega} bodega={bodega} item={item} />}
 
       {movimientos.isError && <Alerta>{movimientos.error.message}</Alerta>}
-      {movimientos.isPending ? (
-        <Cargando />
-      ) : (
+      {movimientos.isPending ? null : (
         <div className="flex flex-col gap-3">
           <div className="overflow-x-auto border border-tinta/10 bg-lienzo">
             <table className="w-full text-sm">

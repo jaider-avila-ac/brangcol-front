@@ -2,7 +2,6 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link, useNavigate, useParams } from 'react-router'
 import Alerta from '../../components/ui/Alerta'
 import Boton from '../../components/ui/Boton'
-import Cargando from '../../components/ui/Cargando'
 import { cantidad, fecha, pesos } from '../../config/formato'
 import { tienePermiso, useSesion } from '../auth/useSesion'
 import Anular from '../../components/ui/Anular'
@@ -26,7 +25,7 @@ export default function DetalleOrden() {
   })
 
   if (orden.isPending) {
-    return <Cargando />
+    return null
   }
   if (orden.isError) {
     return <Alerta>{orden.error.message}</Alerta>

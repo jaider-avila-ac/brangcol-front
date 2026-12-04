@@ -1,7 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link, useParams } from 'react-router'
 import Alerta from '../../components/ui/Alerta'
-import Cargando from '../../components/ui/Cargando'
 import { cantidad, fechaHora, pesos } from '../../config/formato'
 import { tienePermiso, useSesion } from '../auth/useSesion'
 import Anular from '../../components/ui/Anular'
@@ -24,7 +23,7 @@ export default function DetalleProduccion() {
   })
 
   if (produccion.isPending) {
-    return <Cargando />
+    return null
   }
   if (produccion.isError) {
     return <Alerta>{produccion.error.message}</Alerta>

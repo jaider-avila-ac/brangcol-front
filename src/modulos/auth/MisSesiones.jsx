@@ -1,7 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import Alerta from '../../components/ui/Alerta'
 import Boton from '../../components/ui/Boton'
-import Cargando from '../../components/ui/Cargando'
 import { authApi } from './api'
 import { fechaHora } from '../../config/formato'
 
@@ -36,9 +35,7 @@ export default function MisSesiones() {
         )}
       </div>
       {error && <Alerta>{error.message}</Alerta>}
-      {sesiones.isPending ? (
-        <Cargando />
-      ) : (
+      {sesiones.isPending ? null : (
         <ul className="divide-y divide-tinta/10 border border-tinta/10">
           {lista.map((sesion) => (
             <li key={sesion.codigo} className="flex flex-wrap items-center gap-3 px-3 py-2.5 text-sm">

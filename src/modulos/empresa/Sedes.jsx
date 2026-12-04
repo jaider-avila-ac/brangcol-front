@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import Alerta from '../../components/ui/Alerta'
 import Boton from '../../components/ui/Boton'
-import Cargando from '../../components/ui/Cargando'
 import { empresaApi } from './api'
 import FormularioSede from './FormularioSede'
 
@@ -11,7 +10,7 @@ export default function Sedes({ puedeEditar }) {
   const [editando, setEditando] = useState(null)
 
   if (sedes.isPending) {
-    return <Cargando />
+    return null
   }
   if (sedes.isError) {
     return <Alerta>{sedes.error.message}</Alerta>

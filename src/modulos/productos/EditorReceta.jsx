@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import Alerta from '../../components/ui/Alerta'
 import Boton from '../../components/ui/Boton'
-import Cargando from '../../components/ui/Cargando'
 import { productosApi } from './api'
 import { ayudaReceta, componentesAPeticion, tituloReceta } from './receta'
 import TablaReceta from './TablaReceta'
@@ -12,7 +11,7 @@ export default function EditorReceta({ producto, editable }) {
   const receta = useQuery({ queryKey: ['receta', producto.codigo], queryFn: () => productosApi.receta(producto.codigo) })
 
   if (receta.isPending) {
-    return <Cargando />
+    return null
   }
   return <Contenido key={receta.dataUpdatedAt} producto={producto} receta={receta.data} editable={editable} consultas={consultas} />
 }

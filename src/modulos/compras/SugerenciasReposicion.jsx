@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import Alerta from '../../components/ui/Alerta'
 import Boton from '../../components/ui/Boton'
-import Cargando from '../../components/ui/Cargando'
 import { cantidad, pesos } from '../../config/formato'
 import { comprasApi } from './api'
 import { nuevaLinea } from './lineaCompra'
@@ -17,7 +16,7 @@ export default function SugerenciasReposicion({ proveedor, yaEstan, onAgregar })
   const [error, setError] = useState(null)
 
   if (sugerencias.isPending) {
-    return <Cargando />
+    return null
   }
   if (sugerencias.isError) {
     return <Alerta>{sugerencias.error.message}</Alerta>

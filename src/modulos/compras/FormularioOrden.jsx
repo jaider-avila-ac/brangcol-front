@@ -3,7 +3,6 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
 import Alerta from '../../components/ui/Alerta'
 import Boton from '../../components/ui/Boton'
-import Cargando from '../../components/ui/Cargando'
 import SelectorBodega from '../inventario/SelectorBodega'
 import BuscadorProveedor from '../productos/BuscadorProveedor'
 import SugerenciasReposicion from './SugerenciasReposicion'
@@ -23,7 +22,7 @@ export default function FormularioOrden() {
   const impuestos = useQuery({ queryKey: ['impuestos'], queryFn: productosApi.impuestos, staleTime: 5 * 60 * 1000 })
   const orden = useQuery({ queryKey: ['orden', codigo], queryFn: () => comprasApi.orden(codigo), enabled: Boolean(codigo) })
   if (impuestos.isPending || (codigo && orden.isPending)) {
-    return <Cargando />
+    return null
   }
   if (orden.isError) {
     return <Alerta>{orden.error.message}</Alerta>
@@ -90,7 +89,7 @@ function Formulario({ impuestos, anterior }) {
   })
 
   if (cargando) {
-    return <Cargando />
+    return null
   }
   const incompleta = lineas.length === 0 || lineas.some((l) => !(Number(l.cantidad) > 0))
 

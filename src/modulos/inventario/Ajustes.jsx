@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { Link, useNavigate } from 'react-router'
 import Alerta from '../../components/ui/Alerta'
-import Cargando from '../../components/ui/Cargando'
 import Paginacion from '../../components/ui/Paginacion'
 import { fecha } from '../../config/formato'
 import { tienePermiso, useSesion } from '../auth/useSesion'
@@ -21,7 +20,7 @@ export default function Ajustes() {
   const ajusta = tienePermiso(sesion, 'inventario:ajuste:gestionar')
 
   if (ajustes.isPending) {
-    return <Cargando />
+    return null
   }
   if (ajustes.isError) {
     return <Alerta>{ajustes.error.message}</Alerta>

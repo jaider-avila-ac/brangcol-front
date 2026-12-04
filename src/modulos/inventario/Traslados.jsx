@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { Link, useNavigate } from 'react-router'
 import Alerta from '../../components/ui/Alerta'
-import Cargando from '../../components/ui/Cargando'
 import Paginacion from '../../components/ui/Paginacion'
 import { fecha } from '../../config/formato'
 import { tienePermiso, useSesion } from '../auth/useSesion'
@@ -24,7 +23,7 @@ export default function Traslados() {
   const variasBodegas = bodegasActivas(bodegas.data).length > 1
 
   if (traslados.isPending) {
-    return <Cargando />
+    return null
   }
   if (traslados.isError) {
     return <Alerta>{traslados.error.message}</Alerta>

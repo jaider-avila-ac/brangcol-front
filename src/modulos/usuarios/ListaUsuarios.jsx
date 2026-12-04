@@ -1,6 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import Alerta from '../../components/ui/Alerta'
-import Cargando from '../../components/ui/Cargando'
 import Selector from '../../components/ui/Selector'
 import { usuariosApi } from './api'
 import { opcionesDeRoles, useRoles } from './useRoles'
@@ -18,7 +17,7 @@ export default function ListaUsuarios({ puedeGestionar }) {
   })
 
   if (usuarios.isPending) {
-    return <Cargando />
+    return null
   }
   const error = usuarios.error || cambiarRol.error || cambiarEstado.error
 

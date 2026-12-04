@@ -1,7 +1,6 @@
 import { useEffect } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { Navigate, useLocation, useNavigate } from 'react-router'
-import Cargando from '../../components/ui/Cargando'
 import Alerta from '../../components/ui/Alerta'
 import { CLAVE_SESION, useSesion } from './useSesion'
 
@@ -24,7 +23,7 @@ export default function RutaProtegida({ children }) {
   }, [consultas, navegar])
 
   if (isPending) {
-    return <Cargando />
+    return null
   }
   if (error && error.estado === 401) {
     return <Navigate to="/login" replace state={{ desde: ubicacion.pathname }} />

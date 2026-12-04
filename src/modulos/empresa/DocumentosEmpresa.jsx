@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import Alerta from '../../components/ui/Alerta'
 import Boton from '../../components/ui/Boton'
-import Cargando from '../../components/ui/Cargando'
 import { empresaApi } from './api'
 import MembreteEmpresa from './MembreteEmpresa'
 import { CAMPO } from '../../components/ui/estilosCampo'
@@ -23,7 +22,7 @@ const FORMATOS = [
 export default function DocumentosEmpresa({ puedeEditar }) {
   const documentos = useQuery({ queryKey: ['documentos'], queryFn: empresaApi.documentos })
   if (documentos.isPending) {
-    return <Cargando />
+    return null
   }
   if (documentos.isError) {
     return <Alerta>{documentos.error.message}</Alerta>

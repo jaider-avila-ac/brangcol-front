@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Outlet } from 'react-router'
+import Precargador from '../ui/Precargador'
 import BarraSuperior from './BarraSuperior'
 import MenuLateral from './MenuLateral'
 
@@ -47,16 +48,15 @@ export default function Layout() {
 
   return (
     <div className="flex h-full overflow-hidden">
-      <MenuLateral
-        contraido={contraido}
-        abiertoMovil={abiertoMovil}
-        onCerrarMovil={() => setAbiertoMovil(false)}
-      />
+      <MenuLateral contraido={contraido} abiertoMovil={abiertoMovil} onCerrarMovil={() => setAbiertoMovil(false)} />
       <div className="flex min-w-0 flex-1 flex-col">
         <BarraSuperior contraido={contraido} onMenu={alPresionarMenu} />
-        <main className="min-h-0 flex-1 overflow-y-auto p-4 md:p-6">
-          <Outlet />
-        </main>
+        <div className="relative min-h-0 flex-1">
+          <main className="h-full overflow-y-auto p-4 md:p-6">
+            <Outlet />
+          </main>
+          <Precargador />
+        </div>
       </div>
     </div>
   )

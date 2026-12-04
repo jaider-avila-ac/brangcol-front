@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { useNavigate } from 'react-router'
 import Alerta from '../../components/ui/Alerta'
-import Cargando from '../../components/ui/Cargando'
 import Paginacion from '../../components/ui/Paginacion'
 import { fechaHora, pesos } from '../../config/formato'
 import { tesoreriaApi } from './api'
@@ -25,7 +24,7 @@ export default function Turnos() {
   const turnos = useQuery({ queryKey: ['turnos', pagina], queryFn: () => tesoreriaApi.turnos(pagina), placeholderData: keepPreviousData })
 
   if (turnos.isPending) {
-    return <Cargando />
+    return null
   }
   if (turnos.isError) {
     return <Alerta>{turnos.error.message}</Alerta>

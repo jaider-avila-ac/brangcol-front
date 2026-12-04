@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { Link, useNavigate } from 'react-router'
 import Alerta from '../../components/ui/Alerta'
-import Cargando from '../../components/ui/Cargando'
 import Paginacion from '../../components/ui/Paginacion'
 import { cantidad, fecha } from '../../config/formato'
 import { tienePermiso, useSesion } from '../auth/useSesion'
@@ -21,7 +20,7 @@ export default function Producciones() {
   const produce = tienePermiso(sesion, 'inventario:ensamble:gestionar')
 
   if (producciones.isPending) {
-    return <Cargando />
+    return null
   }
   if (producciones.isError) {
     return <Alerta>{producciones.error.message}</Alerta>

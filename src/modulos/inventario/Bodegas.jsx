@@ -1,6 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import Alerta from '../../components/ui/Alerta'
-import Cargando from '../../components/ui/Cargando'
 import ListaNombres from '../../components/ui/ListaNombres'
 import { tienePermiso, useSesion } from '../auth/useSesion'
 import { inventarioApi } from './api'
@@ -15,7 +14,7 @@ export default function Bodegas() {
   const editar = useMutation({ mutationFn: ({ codigo, datos }) => inventarioApi.actualizarBodega(codigo, datos), onSuccess: (datos) => consultas.setQueryData(['bodegas'], datos) })
 
   if (bodegas.isPending) {
-    return <Cargando />
+    return null
   }
   if (bodegas.isError) {
     return <Alerta>{bodegas.error.message}</Alerta>

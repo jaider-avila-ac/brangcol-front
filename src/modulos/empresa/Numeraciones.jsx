@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import Alerta from '../../components/ui/Alerta'
 import Boton from '../../components/ui/Boton'
-import Cargando from '../../components/ui/Cargando'
 import { empresaApi } from './api'
 import { CAMPO_MINI } from '../../components/ui/estilosCampo'
 
@@ -10,7 +9,7 @@ import { CAMPO_MINI } from '../../components/ui/estilosCampo'
 export default function Numeraciones({ puedeEditar }) {
   const numeraciones = useQuery({ queryKey: ['numeraciones'], queryFn: empresaApi.numeraciones })
   if (numeraciones.isPending) {
-    return <Cargando />
+    return null
   }
   if (numeraciones.isError) {
     return <Alerta>{numeraciones.error.message}</Alerta>

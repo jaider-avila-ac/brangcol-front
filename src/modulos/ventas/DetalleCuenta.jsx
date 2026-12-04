@@ -3,7 +3,6 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link, useParams } from 'react-router'
 import Alerta from '../../components/ui/Alerta'
 import Boton from '../../components/ui/Boton'
-import Cargando from '../../components/ui/Cargando'
 import Ventana from '../../components/ui/Ventana'
 import { cantidad, fecha, pesos } from '../../config/formato'
 import Anular from '../../components/ui/Anular'
@@ -45,7 +44,7 @@ export default function DetalleCuenta() {
   })
 
   if (cuenta.isPending) {
-    return <Cargando />
+    return null
   }
   if (cuenta.isError) {
     return <Alerta>{cuenta.error.message}</Alerta>

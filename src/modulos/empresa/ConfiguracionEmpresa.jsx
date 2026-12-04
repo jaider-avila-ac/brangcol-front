@@ -3,7 +3,6 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import Alerta from '../../components/ui/Alerta'
 import Boton from '../../components/ui/Boton'
 import Campo from '../../components/ui/Campo'
-import Cargando from '../../components/ui/Cargando'
 import Casilla from '../../components/ui/Casilla'
 import Selector from '../../components/ui/Selector'
 import { empresaApi } from './api'
@@ -18,7 +17,7 @@ export default function ConfiguracionEmpresa({ puedeEditar }) {
   const configuracion = useQuery({ queryKey: ['configuracion'], queryFn: empresaApi.configuracion })
 
   if (configuracion.isPending) {
-    return <Cargando />
+    return null
   }
   if (configuracion.isError) {
     return <Alerta>{configuracion.error.message}</Alerta>

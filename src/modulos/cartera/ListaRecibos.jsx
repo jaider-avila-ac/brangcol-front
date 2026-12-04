@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { useNavigate } from 'react-router'
 import Alerta from '../../components/ui/Alerta'
-import Cargando from '../../components/ui/Cargando'
 import Paginacion from '../../components/ui/Paginacion'
 import { useDemora } from '../../components/ui/useDemora'
 import { fecha, pesos } from '../../config/formato'
@@ -22,7 +21,6 @@ export default function ListaRecibos() {
         <i className="bi bi-search absolute top-1/2 left-3 -translate-y-1/2 text-tinta/55" />
         <input value={texto} onChange={(e) => { setTexto(e.target.value); setPagina(0) }} placeholder="Buscar por número o cliente" className="w-full border border-tinta/10 bg-lienzo py-2 pr-3 pl-9 text-sm outline-none focus:border-acento" />
       </div>
-      {recibos.isPending && <Cargando />}
       {recibos.isError && <Alerta>{recibos.error.message}</Alerta>}
       {recibos.data && (
         <>

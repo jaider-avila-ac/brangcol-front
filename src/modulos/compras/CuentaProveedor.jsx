@@ -1,7 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { Link, useParams } from 'react-router'
 import Alerta from '../../components/ui/Alerta'
-import Cargando from '../../components/ui/Cargando'
 import { fecha, pesos } from '../../config/formato'
 import { tienePermiso, useSesion } from '../auth/useSesion'
 import { comprasApi } from './api'
@@ -14,7 +13,7 @@ export default function CuentaProveedor() {
   const cuenta = useQuery({ queryKey: ['cuenta-proveedor', codigo], queryFn: () => comprasApi.cuentaProveedor(codigo) })
 
   if (cuenta.isPending) {
-    return <Cargando />
+    return null
   }
   if (cuenta.isError) {
     return <Alerta>{cuenta.error.message}</Alerta>

@@ -1,6 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { Link } from 'react-router'
-import Cargando from '../../components/ui/Cargando'
 import Titulo from '../../components/ui/Titulo'
 import { tienePermiso, useSesion } from '../auth/useSesion'
 import { productosApi } from './api'
@@ -20,7 +19,7 @@ export default function CategoriasMarcas() {
   const editarMarca = useMutation({ mutationFn: ({ codigo, datos }) => productosApi.actualizarMarca(codigo, datos), onSuccess: (datos) => consultas.setQueryData(['marcas'], datos) })
 
   if (categorias.isPending || marcas.isPending) {
-    return <Cargando />
+    return null
   }
 
   return (

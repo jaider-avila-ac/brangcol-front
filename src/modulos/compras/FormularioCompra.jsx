@@ -4,7 +4,6 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link, useNavigate, useSearchParams } from 'react-router'
 import Alerta from '../../components/ui/Alerta'
 import Boton from '../../components/ui/Boton'
-import Cargando from '../../components/ui/Cargando'
 import { tienePermiso, useSesion } from '../auth/useSesion'
 import { useBodegas } from '../inventario/useBodegas'
 import { productosApi } from '../productos/api'
@@ -31,7 +30,7 @@ export default function FormularioCompra() {
   const impuestos = useQuery({ queryKey: ['impuestos'], queryFn: productosApi.impuestos, staleTime: 5 * 60 * 1000 })
   const orden = useQuery({ queryKey: ['orden', codigoOrden], queryFn: () => comprasApi.orden(codigoOrden), enabled: Boolean(codigoOrden) })
   if (bodegas.isPending || impuestos.isPending || (codigoOrden && orden.isPending)) {
-    return <Cargando />
+    return null
   }
   if (orden.isError) {
     return <Alerta>{orden.error.message}</Alerta>

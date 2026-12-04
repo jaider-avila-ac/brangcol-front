@@ -2,7 +2,6 @@ import { useEffect, useRef } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { useParams, useSearchParams } from 'react-router'
 import Alerta from '../../components/ui/Alerta'
-import Cargando from '../../components/ui/Cargando'
 import { carteraApi } from '../cartera/api'
 import { comprasApi } from '../compras/api'
 import { empresaApi } from '../empresa/api'
@@ -74,7 +73,7 @@ export default function ImprimirDocumento() {
   }, [listo, parametros])
 
   if (plantilla.isPending || documento.isPending) {
-    return <Cargando />
+    return null
   }
   if (plantilla.isError || documento.isError) {
     return (

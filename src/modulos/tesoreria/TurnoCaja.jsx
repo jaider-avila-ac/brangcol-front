@@ -3,7 +3,6 @@ import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import Alerta from '../../components/ui/Alerta'
 import Boton from '../../components/ui/Boton'
-import Cargando from '../../components/ui/Cargando'
 import Titulo from '../../components/ui/Titulo'
 import { fechaHora } from '../../config/formato'
 import { tesoreriaApi } from './api'
@@ -19,7 +18,7 @@ export default function TurnoCaja() {
   const [resultado, setResultado] = useState(null)
 
   if (cajas.isPending) {
-    return <Cargando />
+    return null
   }
   if (cajas.isError) {
     return <Alerta>{cajas.error.message}</Alerta>

@@ -1,7 +1,6 @@
 import { useParams } from 'react-router'
 import { useQuery } from '@tanstack/react-query'
 import Alerta from '../../components/ui/Alerta'
-import Cargando from '../../components/ui/Cargando'
 import { tercerosApi } from './api'
 import FormularioTerceroCampos from './FormularioTerceroCampos'
 
@@ -17,7 +16,7 @@ export default function FormularioTercero() {
     return <FormularioTerceroCampos tercero={null} />
   }
   if (tercero.isPending) {
-    return <Cargando />
+    return null
   }
   if (tercero.isError) {
     return <Alerta>{tercero.error.message}</Alerta>

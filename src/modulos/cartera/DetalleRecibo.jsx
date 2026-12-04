@@ -2,7 +2,6 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link, useParams } from 'react-router'
 import Alerta from '../../components/ui/Alerta'
 import Boton from '../../components/ui/Boton'
-import Cargando from '../../components/ui/Cargando'
 import { fecha, pesos } from '../../config/formato'
 import { tienePermiso, useSesion } from '../auth/useSesion'
 import Anular from '../../components/ui/Anular'
@@ -27,7 +26,7 @@ export default function DetalleRecibo() {
   })
 
   if (recibo.isPending) {
-    return <Cargando />
+    return null
   }
   if (recibo.isError) {
     return <Alerta>{recibo.error.message}</Alerta>

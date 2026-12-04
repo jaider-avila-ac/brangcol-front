@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import Alerta from '../../components/ui/Alerta'
-import Cargando from '../../components/ui/Cargando'
 import { useRoles } from './useRoles'
 
 export default function Roles() {
@@ -8,7 +7,7 @@ export default function Roles() {
   const [abierto, setAbierto] = useState(null)
 
   if (roles.isPending) {
-    return <Cargando />
+    return null
   }
   if (roles.isError) {
     return <Alerta>{roles.error.message}</Alerta>

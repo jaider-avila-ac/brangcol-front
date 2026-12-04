@@ -3,7 +3,6 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link, useNavigate } from 'react-router'
 import Alerta from '../../components/ui/Alerta'
 import Boton from '../../components/ui/Boton'
-import Cargando from '../../components/ui/Cargando'
 import { productosApi } from '../productos/api'
 import { inventarioApi } from './api'
 import GastoProduccion from './GastoProduccion'
@@ -16,7 +15,7 @@ export default function FormularioProduccion() {
   const bodegas = useBodegas()
   const fabricados = useQuery({ queryKey: ['productos', 'fabricados'], queryFn: () => productosApi.buscar({ tipo: 'FABRICADO', tamano: 100 }) })
   if (bodegas.isPending || fabricados.isPending) {
-    return <Cargando />
+    return null
   }
   const principal = (bodegas.data || []).find((b) => b.predeterminada)
   return <Formulario bodegaInicial={principal ? principal.codigo : ''} fabricados={fabricados.data ? fabricados.data.content : []} />

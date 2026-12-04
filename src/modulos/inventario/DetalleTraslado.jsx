@@ -1,7 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link, useParams } from 'react-router'
 import Alerta from '../../components/ui/Alerta'
-import Cargando from '../../components/ui/Cargando'
 import { cantidad, fechaHora } from '../../config/formato'
 import { tienePermiso, useSesion } from '../auth/useSesion'
 import Anular from '../../components/ui/Anular'
@@ -25,7 +24,7 @@ export default function DetalleTraslado() {
   const gestiona = tienePermiso(sesion, 'inventario:traslado:gestionar')
 
   if (traslado.isPending) {
-    return <Cargando />
+    return null
   }
   if (traslado.isError) {
     return <Alerta>{traslado.error.message}</Alerta>

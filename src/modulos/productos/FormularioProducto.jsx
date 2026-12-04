@@ -1,7 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { useParams, useSearchParams } from 'react-router'
 import Alerta from '../../components/ui/Alerta'
-import Cargando from '../../components/ui/Cargando'
 import { productosApi } from './api'
 import AsistenteNuevoProducto from './AsistenteNuevoProducto'
 import FichaProducto from './FichaProducto'
@@ -25,7 +24,7 @@ export default function FormularioProducto() {
   })
 
   if (impuestos.isPending || unidades.isPending || categorias.isPending || marcas.isPending || (codigo && producto.isPending)) {
-    return <Cargando />
+    return null
   }
   if (producto.isError) {
     return <Alerta>{producto.error.message}</Alerta>

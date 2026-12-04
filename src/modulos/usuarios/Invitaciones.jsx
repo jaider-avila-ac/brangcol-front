@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import Alerta from '../../components/ui/Alerta'
-import Cargando from '../../components/ui/Cargando'
 import { usuariosApi } from './api'
 import EnlaceInvitacion from './EnlaceInvitacion'
 import FormularioInvitacion from './FormularioInvitacion'
@@ -29,9 +28,7 @@ export default function Invitaciones({ puedeGestionar }) {
       <section className="caja">
         <h2 className="mb-3 font-semibold text-acento">Invitaciones pendientes</h2>
         {(pendientes.error || revocar.error) && <Alerta>{(pendientes.error || revocar.error).message}</Alerta>}
-        {pendientes.isPending ? (
-          <Cargando />
-        ) : pendientes.data.length === 0 ? (
+        {pendientes.isPending ? null : pendientes.data.length === 0 ? (
           <p className="text-sm text-tinta/55">No hay invitaciones pendientes.</p>
         ) : (
           <ul className="divide-y divide-tinta/10 border border-tinta/10">

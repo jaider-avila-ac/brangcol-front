@@ -8,7 +8,6 @@ import PantallaPublica from '../../components/layout/PantallaPublica'
 import Alerta from '../../components/ui/Alerta'
 import Boton from '../../components/ui/Boton'
 import Campo from '../../components/ui/Campo'
-import Cargando from '../../components/ui/Cargando'
 import { usuariosApi } from './api'
 
 const POLITICA = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{10,72}$/
@@ -26,7 +25,7 @@ export default function AceptarInvitacion() {
   if (!token) {
     contenido = <Alerta>El enlace no es válido. Pida una nueva invitación.</Alerta>
   } else if (invitacion.isPending) {
-    contenido = <Cargando />
+    contenido = null
   } else if (invitacion.isError) {
     contenido = <Alerta>{invitacion.error.message}</Alerta>
   } else {

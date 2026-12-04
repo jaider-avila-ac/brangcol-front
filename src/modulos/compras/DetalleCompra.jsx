@@ -1,7 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link, useParams } from 'react-router'
 import Alerta from '../../components/ui/Alerta'
-import Cargando from '../../components/ui/Cargando'
 import { fecha, pesos } from '../../config/formato'
 import { tienePermiso, useSesion } from '../auth/useSesion'
 import Anular from '../../components/ui/Anular'
@@ -31,7 +30,7 @@ export default function DetalleCompra() {
   const anular = useMutation({ mutationFn: (motivo) => comprasApi.anular(codigo, motivo), onSuccess: actualizar })
 
   if (compra.isPending) {
-    return <Cargando />
+    return null
   }
   if (compra.isError) {
     return <Alerta>{compra.error.message}</Alerta>

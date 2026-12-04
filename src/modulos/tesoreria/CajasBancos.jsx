@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import Alerta from '../../components/ui/Alerta'
 import Boton from '../../components/ui/Boton'
-import Cargando from '../../components/ui/Cargando'
 import { pesos } from '../../config/formato'
 import { tesoreriaApi } from './api'
 import FormularioCaja from './FormularioCaja'
@@ -24,7 +23,7 @@ export default function CajasBancos({ editable }) {
   const [editando, setEditando] = useState(null)
 
   if (cajas.isPending) {
-    return <Cargando />
+    return null
   }
   if (cajas.isError) {
     return <Alerta>{cajas.error.message}</Alerta>

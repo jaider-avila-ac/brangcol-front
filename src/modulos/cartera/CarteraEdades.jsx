@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { useNavigate } from 'react-router'
 import Alerta from '../../components/ui/Alerta'
-import Cargando from '../../components/ui/Cargando'
 import { useDemora } from '../../components/ui/useDemora'
 import { pesos } from '../../config/formato'
 import ClienteVenta from '../ventas/ClienteVenta'
@@ -38,7 +37,6 @@ export default function CarteraEdades() {
           <ClienteVenta cliente={null} credito={false} ayuda="Busque cualquier cliente para ver su estado de cuenta o recibirle un anticipo." onCambiar={(c) => c && navegar('/cartera/clientes/' + c.codigo)} />
         </div>
       </div>
-      {edades.isPending && <Cargando />}
       {edades.isError && <Alerta>{edades.error.message}</Alerta>}
       {edades.data && (
         <div className="overflow-x-auto border border-tinta/10 bg-lienzo">

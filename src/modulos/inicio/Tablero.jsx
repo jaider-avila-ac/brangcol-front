@@ -2,7 +2,6 @@ import { useQuery } from '@tanstack/react-query'
 import BarrasHorizontales from '../../components/graficas/BarrasHorizontales'
 import BarrasVerticales from '../../components/graficas/BarrasVerticales'
 import Alerta from '../../components/ui/Alerta'
-import Cargando from '../../components/ui/Cargando'
 import Seccion from '../../components/ui/Seccion'
 import { cantidad, pesos } from '../../config/formato'
 import { reportesApi } from '../reportes/api'
@@ -37,7 +36,7 @@ function crecimiento(semanas) {
 export default function Tablero() {
   const tablero = useQuery({ queryKey: ['tablero'], queryFn: reportesApi.tablero, refetchInterval: 5 * 60 * 1000 })
   if (tablero.isPending) {
-    return <Cargando />
+    return null
   }
   if (tablero.isError) {
     return <Alerta>{tablero.error.message}</Alerta>
