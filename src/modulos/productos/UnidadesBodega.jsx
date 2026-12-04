@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
+import Ayuda from '../../components/ui/Ayuda'
 import { tienePermiso, useSesion } from '../auth/useSesion'
 import AjustarExistencia from '../inventario/AjustarExistencia'
 import MovimientosProducto from '../inventario/MovimientosProducto'
@@ -24,6 +25,7 @@ export default function UnidadesBodega({ producto, impuestos, onListo }) {
             <i className="ph-light ph-sliders-horizontal" /> Ajustar existencia
           </button>
         )}
+        <Ayuda tema="ajustarExistencia" />
       </div>
       <MovimientosProducto item={producto.codigo} unidad={producto.unidadSimbolo} />
       {ajustando && <AjustarExistencia item={producto.codigo} onCerrar={() => setAjustando(false)} />}

@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useNavigate } from 'react-router'
 import Alerta from '../../components/ui/Alerta'
+import Ayuda from '../../components/ui/Ayuda'
 import Boton from '../../components/ui/Boton'
 import CampoDinero from '../../components/ui/CampoDinero'
 import Ventana from '../../components/ui/Ventana'
@@ -19,12 +21,19 @@ const ACCIONES = [
   ['DEJAR', 'Dejar en', 'bi-clipboard-check'],
 ]
 
+const ORIGENES = [
+  ['TENIA', 'Ya las tenía, me las dieron o sobrante'],
+  ['COMPRA', 'Las compré'],
+  ['DEVOLUCION', 'Devolución de cliente'],
+]
+
 const MOTIVO = { AGREGAR: 'Entrada de unidades', RETIRAR: 'Salida de unidades' }
 
-// Controlar lo que hay de un producto en una bodega: agregar, retirar o dejar en lo que se conto.
-// En rollos y materiales por medida la cantidad se escribe en metros, cm, etc.
+// Controlar lo que hay de un producto en una bodega: agregar, retirar o dejar en lo que se contó.
+// Al agregar se aclara de donde vinieron: compra (va a Compras), ya las tenia o devolucion.
 export default function AjustarExistencia({ item, onCerrar }) {
   const consultas = useQueryClient()
+  const navegar = useNavigate()
   const producto = useQuery({ queryKey: ['producto', item], queryFn: () => productosApi.obtener(item) })
   const bodegas = useBodegas()
   const principal = (bodegas.data || []).find((b) => b.predeterminada && b.activa)
@@ -32,6 +41,7 @@ export default function AjustarExistencia({ item, onCerrar }) {
   const enBodega = bodega === null ? (principal ? principal.codigo : '') : bodega
   const porBodega = useQuery({ queryKey: ['existencias', 'bodegas', item], queryFn: () => inventarioApi.porBodega(item) })
   const [accion, setAccion] = useState('AGREGAR')
+  const [origen, setOrigen] = useState('TENIA')
   const [valor, setValor] = useState('')
   const [en, setEn] = useState(null)
   const [costo, setCosto] = useState('')
@@ -45,10 +55,15 @@ export default function AjustarExistencia({ item, onCerrar }) {
   const hay = fila ? Number(fila.cantidad) : 0
   const quedara = accion === 'AGREGAR' ? hay + cantidad : accion === 'RETIRAR' ? hay - cantidad : cantidad
 
+  // Lo que entró por compra o devolución no se registra como ajuste: se hace en su pantalla
+  const vaACompras = accion === 'AGREGAR' && origen === 'COMPRA'
+  const vaADevolucion = accion === 'AGREGAR' && origen === 'DEVOLUCION'
+  const soloAjuste = !vaACompras && !vaADevolucion
+
   const guardar = useMutation({
     mutationFn: () => {
       if (accion === 'DEJAR') {
-        return inventarioApi.registrarConteo({ bodega: enBodega, lineas: [{ item, cantidad }] })
+        return inventarioApi.registrarConteo({ bodega: enBodega, observacion: motivo.trim() || null, lineas: [{ item, cantidad }] })
       }
       const linea = { item, sentido: accion === 'AGREGAR' ? 'ENTRADA' : 'SALIDA', cantidad }
       if (accion === 'AGREGAR' && costo !== '') {
@@ -68,7 +83,7 @@ export default function AjustarExistencia({ item, onCerrar }) {
   if (!p) {
     return null
   }
-  const valido = enBodega && (accion === 'DEJAR' ? valor !== '' && cantidad >= 0 : cantidad > 0) && quedara >= 0
+  const valido = soloAjuste && enBodega && (accion === 'DEJAR' ? valor !== '' && cantidad >= 0 : cantidad > 0) && quedara >= 0
 
   return (
     <Ventana titulo={'Ajustar existencia · ' + p.nombre} ancho="max-w-lg" onCerrar={onCerrar}>
@@ -85,54 +100,91 @@ export default function AjustarExistencia({ item, onCerrar }) {
         ))}
       </div>
 
-      <div className="flex flex-col gap-1 text-sm">
-        <span className="font-medium">{accion === 'AGREGAR' ? '¿Cuánto entra?' : accion === 'RETIRAR' ? '¿Cuánto sale?' : '¿Cuánto hay contado?'}</span>
-        <div className="flex gap-2">
-          <input type="number" min="0" step="any" value={valor} onChange={(e) => setValor(e.target.value)} autoFocus className={CAMPO + ' w-36'} />
-          {opciones.length > 1 ? (
-            <select value={unidad[0]} onChange={(e) => setEn(e.target.value)} className={CAMPO}>
-              {opciones.map(([clave, texto]) => (
-                <option key={clave} value={clave}>
-                  {texto}
-                </option>
-              ))}
-            </select>
-          ) : (
-            <span className="self-center text-tinta/55">{p.unidadSimbolo}</span>
-          )}
-        </div>
-      </div>
-
       {accion === 'AGREGAR' && (
-        <label className="flex flex-col gap-1 text-sm">
-          <span className="font-medium">Costo por {unidad ? unidad[1] : p.unidadSimbolo} (opcional)</span>
-          <CampoDinero value={costo} onChange={(e) => setCosto(e.target.value)} placeholder="Si no lo sabe, se usa el costo promedio" className={CAMPO} />
-        </label>
-      )}
-      {accion !== 'DEJAR' && (
-        <input
-          value={motivo}
-          onChange={(e) => setMotivo(e.target.value)}
-          maxLength={300}
-          placeholder={'Motivo (opcional). Ej. ' + (accion === 'AGREGAR' ? 'Ya las tenía, regalo, sobrante' : 'Dañado, faltante, muestra')}
-          className={CAMPO}
-        />
+        <div className="flex flex-col gap-2 text-sm">
+          <span className="flex items-center gap-1 font-medium">
+            ¿De dónde vinieron? <Ayuda tema="ajustarExistencia" />
+          </span>
+          <div className="flex flex-col gap-1">
+            {ORIGENES.map(([clave, texto]) => (
+              <label key={clave} className="flex items-center gap-2">
+                <input type="radio" name="origen" checked={origen === clave} onChange={() => setOrigen(clave)} className="accent-marca" />
+                {texto}
+              </label>
+            ))}
+          </div>
+        </div>
       )}
 
-      {valor !== '' && (
-        <p className={'text-sm ' + (quedara < 0 ? 'font-semibold text-acento' : 'text-tinta/55')}>
-          {quedara < 0 ? 'No hay tanto para retirar' : 'Quedará ' + textoExistencia(quedara, p.unidadSimbolo, p.permiteFraccion)}
-        </p>
+      {vaACompras ? (
+        <div className="flex flex-col gap-3 text-sm">
+          <p className="text-tinta/55">Registra la compra para guardar el proveedor, el costo y de qué caja o banco salió el dinero.</p>
+          <Boton icono="bi-cart" onClick={() => { onCerrar(); navegar('/compras/nueva?producto=' + item) }}>Ir a Compras</Boton>
+        </div>
+      ) : vaADevolucion ? (
+        <div className="flex flex-col gap-3 text-sm">
+          <p className="text-tinta/55">La devolución de un cliente se registra desde la factura con una nota crédito.</p>
+          <Boton icono="bi-receipt" onClick={() => { onCerrar(); navegar('/ventas') }}>Ir a Facturas</Boton>
+        </div>
+      ) : (
+        <>
+          <div className="flex flex-col gap-1 text-sm">
+            <span className="font-medium">{accion === 'AGREGAR' ? '¿Cuánto entra?' : accion === 'RETIRAR' ? '¿Cuánto sale?' : '¿Cuánto hay contado?'}</span>
+            <div className="flex gap-2">
+              <input type="number" min="0" step="any" value={valor} onChange={(e) => setValor(e.target.value)} autoFocus className={CAMPO + ' w-36'} />
+              {opciones.length > 1 ? (
+                <select value={unidad[0]} onChange={(e) => setEn(e.target.value)} className={CAMPO}>
+                  {opciones.map(([clave, texto]) => (
+                    <option key={clave} value={clave}>
+                      {texto}
+                    </option>
+                  ))}
+                </select>
+              ) : (
+                <span className="self-center text-tinta/55">{p.unidadSimbolo}</span>
+              )}
+            </div>
+          </div>
+
+          {accion === 'AGREGAR' && (
+            <label className="flex flex-col gap-1 text-sm">
+              <span className="font-medium">Costo por {unidad ? unidad[1] : p.unidadSimbolo} (opcional)</span>
+              <CampoDinero value={costo} onChange={(e) => setCosto(e.target.value)} placeholder="Si no lo sabe, se usa el costo promedio" className={CAMPO} />
+            </label>
+          )}
+          {accion !== 'DEJAR' ? (
+            <input
+              value={motivo}
+              onChange={(e) => setMotivo(e.target.value)}
+              maxLength={300}
+              placeholder={'Motivo (opcional). Ej. ' + (accion === 'AGREGAR' ? 'Ya las tenía, regalo, sobrante' : 'Dañado, faltante, muestra')}
+              className={CAMPO}
+            />
+          ) : (
+            <input value={motivo} onChange={(e) => setMotivo(e.target.value)} maxLength={300} placeholder="Motivo (opcional). Ej. daño, robo, error de conteo" className={CAMPO} />
+          )}
+
+          {accion === 'DEJAR' && valor !== '' && quedara < hay && (
+            <p className="text-sm text-tinta/55">
+              Faltan {textoExistencia(hay - quedara, p.unidadSimbolo, p.permiteFraccion)}: quedan como ajuste por la diferencia. Si es pérdida normal anótala en Merma; si es daño o error, en Desperdicio.
+            </p>
+          )}
+          {valor !== '' && (
+            <p className={'text-sm ' + (quedara < 0 ? 'font-semibold text-acento' : 'text-tinta/55')}>
+              {quedara < 0 ? 'No hay tanto para retirar' : 'Quedará ' + textoExistencia(quedara, p.unidadSimbolo, p.permiteFraccion)}
+            </p>
+          )}
+          {guardar.isError && <Alerta>{guardar.error.message}</Alerta>}
+          <div className="flex gap-2">
+            <Boton icono="bi-check-lg" cargando={guardar.isPending} disabled={!valido} onClick={() => guardar.mutate()}>
+              Guardar
+            </Boton>
+            <Boton variante="secundario" onClick={onCerrar}>
+              Cancelar
+            </Boton>
+          </div>
+        </>
       )}
-      {guardar.isError && <Alerta>{guardar.error.message}</Alerta>}
-      <div className="flex gap-2">
-        <Boton icono="bi-check-lg" cargando={guardar.isPending} disabled={!valido} onClick={() => guardar.mutate()}>
-          Guardar
-        </Boton>
-        <Boton variante="secundario" onClick={onCerrar}>
-          Cancelar
-        </Boton>
-      </div>
     </Ventana>
   )
 }

@@ -2,6 +2,16 @@
 // Sirven para cualquier negocio: los ejemplos son generales.
 // Cada tema: titulo y partes con un subtitulo corto y su explicacion con ejemplo.
 export const AYUDAS = {
+  ajustarExistencia: {
+    titulo: 'Ajustar existencia',
+    partes: [
+      { subtitulo: 'De dónde vinieron', texto: 'Si las compraste, regístralo en Compras: ahí quedan el proveedor, el costo y de qué caja o banco salió el dinero. Si ya las tenías, te las dieron o es un sobrante, usa Agregar con su motivo.' },
+      { subtitulo: 'Proveedor y dinero', texto: 'Solo una compra guarda proveedor y dinero. Un ajuste no mueve caja ni crea deuda.' },
+      { subtitulo: 'Me las dieron', texto: 'Agrega la cantidad con costo 0 si no costaron, o déjalo vacío para usar el costo promedio, y anota el motivo.' },
+      { subtitulo: 'Devolución de cliente', texto: 'Se registra desde la factura con una nota crédito, no con un ajuste.' },
+      { subtitulo: 'Si hay menos de lo que debería', texto: 'Cuenta con "Dejar en" y escribe lo que hay: la diferencia queda como ajuste. Si es pérdida normal, anótala en Merma; si es daño o error, en Desperdicio.' },
+    ],
+  },
   tipoProducto: {
     titulo: '¿Qué es?',
     partes: [

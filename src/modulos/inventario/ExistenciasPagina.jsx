@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router'
+import Ayuda from '../../components/ui/Ayuda'
 import Boton from '../../components/ui/Boton'
 import Casilla from '../../components/ui/Casilla'
 import Cifra from '../../components/ui/Cifra'
@@ -52,7 +53,8 @@ export default function ExistenciasPagina() {
         <input value={texto} onChange={(e) => filtrar(() => setTexto(e.target.value))} placeholder="Buscar por nombre o código" className={CAMPO + ' min-w-64 flex-1'} />
         <SelectorBodega id="bodega-existencias" valor={bodega} onCambiar={(v) => filtrar(() => setBodega(v))} todas />
         <Casilla etiqueta="Solo por acabarse" checked={soloBajoMinimo} onChange={(e) => filtrar(() => setSoloBajoMinimo(e.target.checked))} />
-        <div className="ml-auto flex flex-wrap gap-4 text-sm">
+        <div className="ml-auto flex flex-wrap items-center gap-4 text-sm">
+          <Ayuda tema="ajustarExistencia" />
           <Link to="/inventario/material" className="text-acento hover:underline">
             <i className="bi bi-scissors" /> Anotar material
           </Link>
