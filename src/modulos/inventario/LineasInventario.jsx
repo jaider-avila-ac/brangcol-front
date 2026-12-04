@@ -2,6 +2,7 @@ import CampoDinero from '../../components/ui/CampoDinero'
 import { cantidad } from '../../config/formato'
 import BuscadorExistencia from './BuscadorExistencia'
 import UnidadLinea from './UnidadLinea'
+import { CAMPO_COMPACTO } from '../../components/ui/estilosCampo'
 
 // Editor de los productos de un documento. conSentido: elegir entrada o salida; conCosto: costo de las entradas
 export default function LineasInventario({ lineas, onCambiar, bodega, conSentido, conCosto, sentidoFijo }) {
@@ -41,7 +42,7 @@ export default function LineasInventario({ lineas, onCambiar, bodega, conSentido
     onCambiar(lineas.filter((_, i) => i !== indice))
   }
 
-  const clase = 'w-full border border-azul/10 bg-blanco px-2 py-1.5 text-sm outline-none focus:border-morado'
+  const clase = 'w-full ' + CAMPO_COMPACTO
 
   return (
     <div className="flex flex-col gap-3">
@@ -49,33 +50,33 @@ export default function LineasInventario({ lineas, onCambiar, bodega, conSentido
       {lineas.length > 0 && (
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="text-left text-negro/55">
+            <thead>
               <tr>
-                <th className="py-2 pr-3 font-medium">Producto</th>
-                {conSentido && <th className="py-2 pr-3 font-medium">Entra o sale</th>}
-                <th className="py-2 pr-3 font-medium">Cantidad</th>
-                {conCosto && <th className="py-2 pr-3 font-medium">Costo por la unidad elegida</th>}
+                <th>Producto</th>
+                {conSentido && <th>Entra o sale</th>}
+                <th>Cantidad</th>
+                {conCosto && <th>Costo por la unidad elegida</th>}
                 <th />
               </tr>
             </thead>
             <tbody className="divide-y divide-azul/10">
               {lineas.map((l, indice) => (
                 <tr key={l.item}>
-                  <td className="py-2 pr-3">
+                  <td>
                     <p>{l.nombre}</p>
                     <p className="text-xs text-negro/55">
                       Tiene {cantidad(l.disponible)} {l.unidad}
                     </p>
                   </td>
                   {conSentido && (
-                    <td className="py-2 pr-3">
+                    <td>
                       <select value={l.sentido} onChange={(e) => cambiar(indice, 'sentido', e.target.value)} className={clase}>
                         <option value="ENTRADA">Entra</option>
                         <option value="SALIDA">Sale</option>
                       </select>
                     </td>
                   )}
-                  <td className="py-2 pr-3">
+                  <td>
                     <div className="flex items-center gap-1">
                       <input
                         type="number"
@@ -89,7 +90,7 @@ export default function LineasInventario({ lineas, onCambiar, bodega, conSentido
                     </div>
                   </td>
                   {conCosto && (
-                    <td className="py-2 pr-3">
+                    <td>
                       {l.sentido === 'ENTRADA' ? (
                         <CampoDinero value={l.costo} onChange={(e) => cambiar(indice, 'costo', e.target.value)} placeholder="Costo actual" className={clase + ' w-32'} />
                       ) : (
@@ -97,7 +98,7 @@ export default function LineasInventario({ lineas, onCambiar, bodega, conSentido
                       )}
                     </td>
                   )}
-                  <td className="py-2 text-right">
+                  <td className="text-right">
                     <button type="button" onClick={() => quitar(indice)} className="text-negro/55 hover:text-morado" aria-label="Quitar">
                       <i className="bi bi-trash" />
                     </button>

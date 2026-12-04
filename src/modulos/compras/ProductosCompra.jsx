@@ -37,13 +37,13 @@ export default function ProductosCompra({ lineas, proveedor, onCambiar }) {
       {lineas.length > 0 && (
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="text-left text-negro/55">
+            <thead>
               <tr>
-                <th className="py-2 pr-3 font-medium">Producto</th>
-                <th className="py-2 pr-3 font-medium">Cantidad</th>
-                <th className="py-2 pr-3 font-medium">Costo sin IVA</th>
-                <th className="py-2 pr-3 font-medium">IVA</th>
-                <th className="py-2 pr-3 text-right font-medium">Subtotal</th>
+                <th>Producto</th>
+                <th>Cantidad</th>
+                <th>Costo sin IVA</th>
+                <th>IVA</th>
+                <th className="text-right">Subtotal</th>
                 <th />
               </tr>
             </thead>

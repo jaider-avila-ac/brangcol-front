@@ -10,6 +10,7 @@ import { inventarioApi } from './api'
 import SelectorBodega from './SelectorBodega'
 import UnidadLinea from './UnidadLinea'
 import { useBodegas } from './useBodegas'
+import { CAMPO, CAMPO_COMPACTO } from '../../components/ui/estilosCampo'
 
 export default function TomaFisica() {
   const bodegas = useBodegas()
@@ -63,13 +64,13 @@ function Conteo({ bodegaInicial }) {
         </Alerta>
       )}
 
-      <section className="grid grid-cols-1 gap-4 border border-azul/10 bg-blanco p-4 md:grid-cols-2">
+      <section className="grid grid-cols-1 gap-4 caja md:grid-cols-2">
         <SelectorBodega id="bodega" etiqueta="Bodega" valor={bodega} onCambiar={(b) => { setBodega(b); setContados({}) }} />
         <div className="flex flex-col gap-1">
           <label htmlFor="buscar" className="text-sm font-medium">
             Buscar
           </label>
-          <input id="buscar" value={texto} onChange={(e) => setTexto(e.target.value)} placeholder="Nombre, código o código de barras" className="border border-azul/10 bg-blanco px-3 py-2 text-sm outline-none focus:border-morado" />
+          <input id="buscar" value={texto} onChange={(e) => setTexto(e.target.value)} placeholder="Nombre, código o código de barras" className={CAMPO} />
         </div>
       </section>
 
@@ -79,24 +80,24 @@ function Conteo({ bodegaInicial }) {
         existencias.data && (
           <div className="overflow-x-auto border border-azul/10 bg-blanco">
             <table className="w-full text-sm">
-              <thead className="bg-azul/5 text-left text-negro/55">
+              <thead>
                 <tr>
-                  <th className="px-3 py-2 font-medium">Producto</th>
-                  <th className="px-3 py-2 text-right font-medium">Según el sistema</th>
-                  <th className="px-3 py-2 font-medium">Contó</th>
+                  <th>Producto</th>
+                  <th className="text-right">Según el sistema</th>
+                  <th>Contó</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-azul/10">
                 {existencias.data.content.map((e) => (
                   <tr key={e.item}>
-                    <td className="px-3 py-2">
+                    <td>
                       <p>{e.nombre}</p>
                       <p className="text-xs text-negro/55">{e.sku}</p>
                     </td>
-                    <td className="px-3 py-2 text-right whitespace-nowrap">
+                    <td className="text-right whitespace-nowrap">
                       {cantidad(e.cantidad)} {e.unidad}
                     </td>
-                    <td className="px-3 py-2">
+                    <td>
                       <div className="flex items-center gap-1">
                         <input
                           type="number"
@@ -104,7 +105,7 @@ function Conteo({ bodegaInicial }) {
                           step="any"
                           value={contados[e.item] || ''}
                           onChange={(ev) => setContados({ ...contados, [e.item]: ev.target.value })}
-                          className="w-28 border border-azul/10 bg-blanco px-2 py-1.5 text-sm outline-none focus:border-morado"
+                          className={'w-28 ' + CAMPO_COMPACTO}
                         />
                         {contados[e.item] ? (
                           <UnidadLinea item={e.item} unidadBase={e.unidad} valor={unidadesContadas[e.item]} onCambiar={(codigo) => setUnidadesContadas({ ...unidadesContadas, [e.item]: codigo })} />

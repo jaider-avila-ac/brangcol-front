@@ -4,8 +4,7 @@ import Alerta from '../../components/ui/Alerta'
 import Boton from '../../components/ui/Boton'
 import Cargando from '../../components/ui/Cargando'
 import { empresaApi } from './api'
-
-const CAMPO = 'border border-azul/10 bg-blanco px-2 py-1 text-sm outline-none focus:border-morado'
+import { CAMPO_MINI } from '../../components/ui/estilosCampo'
 
 // Prefijo, numero siguiente y digitos de cada documento (FV-000006)
 export default function Numeraciones({ puedeEditar }) {
@@ -23,19 +22,19 @@ export default function Numeraciones({ puedeEditar }) {
       </p>
       <div className="overflow-x-auto border border-azul/10 bg-blanco">
         <table className="w-full text-sm">
-          <thead className="bg-azul/5 text-left text-negro/55">
+          <thead>
             <tr>
-              <th className="px-3 py-2 font-medium">Documento</th>
-              <th className="px-3 py-2 font-medium">Prefijo</th>
-              <th className="px-3 py-2 font-medium">Número siguiente</th>
-              <th className="px-3 py-2 font-medium">Dígitos</th>
-              <th className="px-3 py-2 font-medium">Saldrá así</th>
-              {puedeEditar && <th className="px-3 py-2" />}
+              <th>Documento</th>
+              <th>Prefijo</th>
+              <th>Número siguiente</th>
+              <th>Dígitos</th>
+              <th>Saldrá así</th>
+              {puedeEditar && <th />}
             </tr>
           </thead>
           <tbody>
             {numeraciones.data.map((n) => (
-              <Fila key={n.codigo + n.siguiente + n.prefijo + n.digitos} numeracion={n} puedeEditar={puedeEditar && !n.conResolucion} />
+              <FilaNumeracion key={n.codigo + n.siguiente + n.prefijo + n.digitos} numeracion={n} puedeEditar={puedeEditar && !n.conResolucion} />
             ))}
           </tbody>
         </table>
@@ -44,7 +43,7 @@ export default function Numeraciones({ puedeEditar }) {
   )
 }
 
-function Fila({ numeracion: n, puedeEditar }) {
+function FilaNumeracion({ numeracion: n, puedeEditar }) {
   const consultas = useQueryClient()
   const [datos, setDatos] = useState({ prefijo: n.prefijo || '', siguiente: String(n.siguiente), digitos: n.digitos ? String(n.digitos) : '' })
   const guardar = useMutation({
@@ -60,23 +59,23 @@ function Fila({ numeracion: n, puedeEditar }) {
 
   return (
     <tr className="border-t border-azul/10 align-top">
-      <td className="px-3 py-2">
+      <td>
         <p>{n.tipoNombre}</p>
         {n.conResolucion && <p className="text-xs text-negro/55">Sale de la resolución DIAN</p>}
         {guardar.isError && <p className="text-xs text-morado">{guardar.error.message}</p>}
       </td>
-      <td className="px-3 py-2">
-        <input value={datos.prefijo} onChange={(e) => setDatos({ ...datos, prefijo: e.target.value.toUpperCase() })} disabled={!puedeEditar} maxLength={10} className={CAMPO + ' w-24'} />
+      <td>
+        <input value={datos.prefijo} onChange={(e) => setDatos({ ...datos, prefijo: e.target.value.toUpperCase() })} disabled={!puedeEditar} maxLength={10} className={CAMPO_MINI + ' w-24'} />
       </td>
-      <td className="px-3 py-2">
-        <input type="number" min={1} value={datos.siguiente} onChange={(e) => setDatos({ ...datos, siguiente: e.target.value })} disabled={!puedeEditar} className={CAMPO + ' w-28'} />
+      <td>
+        <input type="number" min={1} value={datos.siguiente} onChange={(e) => setDatos({ ...datos, siguiente: e.target.value })} disabled={!puedeEditar} className={CAMPO_MINI + ' w-28'} />
       </td>
-      <td className="px-3 py-2">
-        <input type="number" min={4} max={12} value={datos.digitos} onChange={(e) => setDatos({ ...datos, digitos: e.target.value })} disabled={!puedeEditar} className={CAMPO + ' w-20'} />
+      <td>
+        <input type="number" min={4} max={12} value={datos.digitos} onChange={(e) => setDatos({ ...datos, digitos: e.target.value })} disabled={!puedeEditar} className={CAMPO_MINI + ' w-20'} />
       </td>
-      <td className="px-3 py-2 font-medium">{ejemplo(datos)}</td>
+      <td className="font-medium">{ejemplo(datos)}</td>
       {puedeEditar && (
-        <td className="px-3 py-2 text-right">
+        <td className="text-right">
           <Boton variante="secundario" onClick={() => guardar.mutate()} cargando={guardar.isPending} disabled={!cambiado || datos.siguiente === '' || Number(datos.digitos) < 4}>
             Guardar
           </Boton>

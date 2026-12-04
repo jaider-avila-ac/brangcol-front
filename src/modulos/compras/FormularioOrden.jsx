@@ -7,27 +7,15 @@ import Cargando from '../../components/ui/Cargando'
 import SelectorBodega from '../inventario/SelectorBodega'
 import BuscadorProveedor from '../productos/BuscadorProveedor'
 import SugerenciasReposicion from './SugerenciasReposicion'
-import { hoy } from '../ventas/textos'
 import { productosApi } from '../productos/api'
 import { comprasApi } from './api'
 import { totales } from './calculos'
 import { nuevaLinea } from './lineaCompra'
 import ProductosCompra from './ProductosCompra'
 import TotalesCompra from './TotalesCompra'
-
-const CLASE = 'border border-azul/10 bg-blanco px-3 py-2 text-sm outline-none focus:border-morado'
-
-function Seccion({ titulo, ayuda, children }) {
-  return (
-    <section className="flex flex-col gap-3 border border-azul/10 bg-blanco p-4">
-      <div>
-        <p className="font-semibold">{titulo}</p>
-        {ayuda && <p className="text-xs text-negro/55">{ayuda}</p>}
-      </div>
-      {children}
-    </section>
-  )
-}
+import { CAMPO } from '../../components/ui/estilosCampo'
+import { hoy } from '../../config/fechas'
+import Seccion from '../../components/ui/Seccion'
 
 // Orden de compra nueva o corregida: lo que se le pide al proveedor. No mueve inventario ni dinero.
 export default function FormularioOrden() {
@@ -144,7 +132,7 @@ function Formulario({ impuestos, anterior }) {
         <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
           <label className="flex flex-col gap-1 text-sm font-medium">
             Fecha de entrega
-            <input type="date" value={datos.entrega} onChange={(e) => setDatos({ ...datos, entrega: e.target.value })} className={CLASE} />
+            <input type="date" value={datos.entrega} onChange={(e) => setDatos({ ...datos, entrega: e.target.value })} className={CAMPO} />
           </label>
           <SelectorBodega id="bodega-orden" etiqueta="Bodega donde llega" valor={datos.bodega} onCambiar={(b) => setDatos({ ...datos, bodega: b })} />
         </div>
@@ -156,8 +144,8 @@ function Formulario({ impuestos, anterior }) {
       </Seccion>
 
       <Seccion titulo="Condiciones y observaciones">
-        <textarea value={datos.condiciones} onChange={(e) => setDatos({ ...datos, condiciones: e.target.value })} maxLength={1000} rows={2} placeholder="Ej. Pago a 30 días. Entregar en horario de 8 a 12." className={CLASE} />
-        <textarea value={datos.observaciones} onChange={(e) => setDatos({ ...datos, observaciones: e.target.value })} maxLength={1000} rows={2} placeholder="Observaciones" className={CLASE} />
+        <textarea value={datos.condiciones} onChange={(e) => setDatos({ ...datos, condiciones: e.target.value })} maxLength={1000} rows={2} placeholder="Ej. Pago a 30 días. Entregar en horario de 8 a 12." className={CAMPO} />
+        <textarea value={datos.observaciones} onChange={(e) => setDatos({ ...datos, observaciones: e.target.value })} maxLength={1000} rows={2} placeholder="Observaciones" className={CAMPO} />
       </Seccion>
 
       {guardar.isError && <Alerta>{guardar.error.message}</Alerta>}

@@ -18,13 +18,13 @@ export default function ComprasProducto({ producto }) {
   return (
     <div className="overflow-x-auto border border-azul/10 bg-blanco">
       <table className="w-full text-sm">
-        <thead className="bg-azul/5 text-left text-negro/55">
+        <thead>
           <tr>
-            <th className="px-3 py-2 font-medium">Fecha</th>
-            <th className="px-3 py-2 font-medium">Proveedor</th>
-            <th className="px-3 py-2 text-right font-medium">Cantidad</th>
-            <th className="px-3 py-2 text-right font-medium">Costo</th>
-            <th className="hidden px-3 py-2 text-right font-medium sm:table-cell">Por {producto.unidadSimbolo}</th>
+            <th>Fecha</th>
+            <th>Proveedor</th>
+            <th className="text-right">Cantidad</th>
+            <th className="text-right">Costo</th>
+            <th className="hidden text-right sm:table-cell">Por {producto.unidadSimbolo}</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-azul/10">
@@ -37,17 +37,17 @@ export default function ComprasProducto({ producto }) {
           )}
           {compras.data.map((c, indice) => (
             <tr key={c.compra + indice} className={c.estado === 'ANULADA' ? 'text-negro/55 line-through' : ''}>
-              <td className="px-3 py-2">
+              <td>
                 <Link to={'/compras/' + c.compra} className="text-morado hover:underline">
                   {fecha(c.fecha)}
                 </Link>
               </td>
-              <td className="px-3 py-2">{c.proveedor}</td>
-              <td className="px-3 py-2 text-right">
+              <td>{c.proveedor}</td>
+              <td className="text-right">
                 {cantidad(c.cantidad)} <span className="text-xs text-negro/55">{c.unidad.toLowerCase()}</span>
               </td>
-              <td className="px-3 py-2 text-right">{pesos(c.costoUnidad)}</td>
-              <td className="hidden px-3 py-2 text-right sm:table-cell">{pesos(c.costoBase)}</td>
+              <td className="text-right">{pesos(c.costoUnidad)}</td>
+              <td className="hidden text-right sm:table-cell">{pesos(c.costoBase)}</td>
             </tr>
           ))}
         </tbody>

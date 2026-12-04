@@ -9,7 +9,7 @@ import { empresaApi } from '../empresa/api'
 import { productosApi } from '../productos/api'
 import { tesoreriaApi } from '../tesoreria/api'
 import { ventasApi } from './api'
-import { numero, resolverPagos, sumaPagos, totales } from './calculos'
+import { resolverPagos, sumaPagos, totales } from './calculos'
 import ClienteVenta from './ClienteVenta'
 import { abrirImpresion } from './imprimir'
 import LineasVenta from './LineasVenta'
@@ -17,6 +17,7 @@ import { pagoInicial } from './pagos'
 import PagosVenta from './PagosVenta'
 import { lineasAPeticion, pagosAPeticion } from './peticion'
 import TotalesVenta from './TotalesVenta'
+import { numero } from '../../config/calculo'
 
 // Venta de mostrador: buscar o leer el codigo, cobrar con F9 e imprimir la tirilla
 export default function VentaRapida() {
@@ -129,7 +130,7 @@ function Mostrador({ caja }) {
 
   return (
     <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
-      <section className="flex flex-col gap-3 border border-azul/10 bg-blanco p-4 xl:col-span-2">
+      <section className="flex flex-col gap-3 caja xl:col-span-2">
         <div className="flex items-center justify-between">
           <p className="font-semibold">Productos</p>
           <p className="text-xs text-negro/55">
@@ -138,7 +139,7 @@ function Mostrador({ caja }) {
         </div>
         <LineasVenta ref={buscador} lineas={lineas} impuestos={impuestos.data || []} onCambiar={setLineas} />
       </section>
-      <section className="flex flex-col gap-4 self-start border border-azul/10 bg-blanco p-4">
+      <section className="flex flex-col gap-4 self-start caja">
         <div className="flex flex-col gap-2">
           <p className="font-semibold">Cliente</p>
           <ClienteVenta cliente={cliente} credito={false} onCambiar={setCliente} />

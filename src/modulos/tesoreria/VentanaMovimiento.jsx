@@ -6,10 +6,9 @@ import Boton from '../../components/ui/Boton'
 import Ventana from '../../components/ui/Ventana'
 import { pesos } from '../../config/formato'
 import BuscadorProveedor from '../productos/BuscadorProveedor'
-import { hoy } from '../ventas/textos'
 import { tesoreriaApi } from './api'
-
-const CLASE = 'border border-azul/10 bg-blanco px-3 py-2 text-sm outline-none focus:border-morado'
+import { CAMPO } from '../../components/ui/estilosCampo'
+import { hoy } from '../../config/fechas'
 
 const TITULOS = { GASTO: 'Registrar gasto', INGRESO: 'Registrar otro ingreso', TRASLADO: 'Trasladar dinero' }
 
@@ -77,7 +76,7 @@ export default function VentanaMovimiento({ tipo, onListo, onCerrar }) {
         {tipo !== 'TRASLADO' && (
           <label className="flex flex-col gap-1 text-sm font-medium sm:col-span-2">
             Concepto
-            <select value={concepto} onChange={cambiar('concepto')} className={CLASE}>
+            <select value={concepto} onChange={cambiar('concepto')} className={CAMPO}>
               {grupos.map((g) => (
                 <optgroup key={g.nombre} label={g.nombre}>
                   {g.conceptos.map((c) => (
@@ -92,16 +91,16 @@ export default function VentanaMovimiento({ tipo, onListo, onCerrar }) {
         )}
         <label className="flex flex-col gap-1 text-sm font-medium">
           Valor
-          <CampoDinero value={datos.valor} onChange={cambiar('valor')} autoFocus className={CLASE} />
+          <CampoDinero value={datos.valor} onChange={cambiar('valor')} autoFocus className={CAMPO} />
           {Number(datos.valor) > 0 && <span className="text-xs font-normal text-negro/55">{pesos(datos.valor)}</span>}
         </label>
         <label className="flex flex-col gap-1 text-sm font-medium">
           Fecha
-          <input type="date" value={datos.fecha} max={hoy()} onChange={cambiar('fecha')} className={CLASE} />
+          <input type="date" value={datos.fecha} max={hoy()} onChange={cambiar('fecha')} className={CAMPO} />
         </label>
         <label className="flex flex-col gap-1 text-sm font-medium">
           {tipo === 'INGRESO' ? 'Entra a' : 'Sale de'}
-          <select value={cuenta} onChange={cambiar('cuenta')} className={CLASE}>
+          <select value={cuenta} onChange={cambiar('cuenta')} className={CAMPO}>
             {cuentas.map((c) => (
               <option key={c.codigo} value={c.codigo}>
                 {c.nombre} ({pesos(c.saldo)})
@@ -112,7 +111,7 @@ export default function VentanaMovimiento({ tipo, onListo, onCerrar }) {
         {tipo === 'TRASLADO' && (
           <label className="flex flex-col gap-1 text-sm font-medium">
             Llega a
-            <select value={destino} onChange={cambiar('destino')} className={CLASE}>
+            <select value={destino} onChange={cambiar('destino')} className={CAMPO}>
               {cuentas
                 .filter((c) => c.codigo !== cuenta)
                 .map((c) => (
@@ -125,7 +124,7 @@ export default function VentanaMovimiento({ tipo, onListo, onCerrar }) {
         )}
         <label className="flex flex-col gap-1 text-sm font-medium">
           Medio
-          <select value={medio} onChange={cambiar('medio')} className={CLASE}>
+          <select value={medio} onChange={cambiar('medio')} className={CAMPO}>
             {activos.map((m) => (
               <option key={m.codigo} value={m.codigo}>
                 {m.nombre}
@@ -136,7 +135,7 @@ export default function VentanaMovimiento({ tipo, onListo, onCerrar }) {
         {tipo !== 'TRASLADO' && medioElegido && medioElegido.requiereReferencia && (
           <label className="flex flex-col gap-1 text-sm font-medium">
             Referencia
-            <input value={datos.referencia} onChange={cambiar('referencia')} maxLength={60} className={CLASE} />
+            <input value={datos.referencia} onChange={cambiar('referencia')} maxLength={60} className={CAMPO} />
           </label>
         )}
         {tipo === 'GASTO' && (
@@ -161,7 +160,7 @@ export default function VentanaMovimiento({ tipo, onListo, onCerrar }) {
             onChange={cambiar('descripcion')}
             maxLength={300}
             placeholder={tipo === 'GASTO' ? 'Ej. Energía de noviembre' : tipo === 'INGRESO' ? 'Ej. Intereses del CDT' : 'Ej. Consignación del efectivo'}
-            className={CLASE}
+            className={CAMPO}
           />
         </label>
       </div>

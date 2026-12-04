@@ -11,6 +11,7 @@ import Ventana from '../../components/ui/Ventana'
 import { fecha, pesos } from '../../config/formato'
 import { cuentasApi } from './api'
 import ClienteVenta from './ClienteVenta'
+import { CAMPO } from '../../components/ui/estilosCampo'
 
 const ESTADOS = [
   { id: 'ABIERTA', texto: 'Abiertas', icono: 'bi-journal-text' },
@@ -37,7 +38,7 @@ export default function CuentasPagina() {
           value={texto}
           onChange={(e) => setTexto(e.target.value)}
           placeholder="Buscar por cliente o número"
-          className="w-full max-w-sm border border-azul/10 bg-blanco px-3 py-2 text-sm outline-none focus:border-morado"
+          className={'w-full max-w-sm ' + CAMPO}
         />
         <Boton icono="bi-plus-lg" onClick={() => setAbriendo(true)}>
           Abrir cuenta
@@ -53,30 +54,30 @@ export default function CuentasPagina() {
       ) : (
         <div className="overflow-x-auto border border-azul/10 bg-blanco">
           <table className="w-full text-sm">
-            <thead className="bg-azul/5 text-left text-negro/55">
+            <thead>
               <tr>
-                <th className="px-3 py-2 font-medium">Cuenta</th>
-                <th className="px-3 py-2 font-medium">Cliente</th>
-                <th className="hidden px-3 py-2 text-right font-medium sm:table-cell">Trabajos</th>
-                <th className="px-3 py-2 text-right font-medium">Total</th>
-                <th className="hidden px-3 py-2 text-right font-medium sm:table-cell">Pagado</th>
-                <th className="px-3 py-2 text-right font-medium">Falta</th>
+                <th>Cuenta</th>
+                <th>Cliente</th>
+                <th className="hidden text-right sm:table-cell">Trabajos</th>
+                <th className="text-right">Total</th>
+                <th className="hidden text-right sm:table-cell">Pagado</th>
+                <th className="text-right">Falta</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-azul/10">
               {cuentas.data.map((c) => (
                 <tr key={c.codigo}>
-                  <td className="px-3 py-2">
+                  <td>
                     <Link to={'/cuentas/' + c.codigo} className="text-morado hover:underline">
                       {c.numero}
                     </Link>
                     <p className="text-xs text-negro/55">{fecha(c.fecha)}</p>
                   </td>
-                  <td className="px-3 py-2">{c.cliente}</td>
-                  <td className="hidden px-3 py-2 text-right sm:table-cell">{c.trabajos}</td>
-                  <td className="px-3 py-2 text-right">{pesos(c.total)}</td>
-                  <td className="hidden px-3 py-2 text-right sm:table-cell">{pesos(c.abonado)}</td>
-                  <td className="px-3 py-2 text-right font-medium">{c.estado === 'ABIERTA' ? pesos(c.falta) : '—'}</td>
+                  <td>{c.cliente}</td>
+                  <td className="hidden text-right sm:table-cell">{c.trabajos}</td>
+                  <td className="text-right">{pesos(c.total)}</td>
+                  <td className="hidden text-right sm:table-cell">{pesos(c.abonado)}</td>
+                  <td className="text-right font-medium">{c.estado === 'ABIERTA' ? pesos(c.falta) : '—'}</td>
                 </tr>
               ))}
             </tbody>

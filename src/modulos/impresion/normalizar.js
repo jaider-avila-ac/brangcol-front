@@ -1,4 +1,5 @@
 import { fecha } from '../../config/formato'
+import { hoy } from '../../config/fechas'
 
 const FORMA = { CONTADO: 'De contado', CREDITO: 'A crédito' }
 
@@ -78,11 +79,6 @@ export function deCotizacion(c) {
     condiciones: c.condiciones,
     observaciones: c.observaciones,
   }
-}
-
-function hoy() {
-  const d = new Date()
-  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0')
 }
 
 // Cuenta de cobro: los trabajos con su fecha y los abonos; deja claro que no es una factura

@@ -4,8 +4,8 @@ import Alerta from '../../components/ui/Alerta'
 import Cargando from '../../components/ui/Cargando'
 import { fecha, pesos } from '../../config/formato'
 import { tienePermiso, useSesion } from '../auth/useSesion'
-import Anular from '../inventario/Anular'
-import Dato from '../inventario/Dato'
+import Anular from '../../components/ui/Anular'
+import Dato from '../../components/ui/Dato'
 import { comprasApi } from './api'
 import CruzarSaldoFavor from './CruzarSaldoFavor'
 import CuentasCompra from './CuentasCompra'
@@ -45,7 +45,7 @@ export default function DetalleCompra() {
       <Link to="/compras" className="text-sm text-morado hover:underline">
         <i className="bi bi-arrow-left" /> Volver
       </Link>
-      <section className="grid grid-cols-2 gap-4 border border-azul/10 bg-blanco p-4 md:grid-cols-4">
+      <section className="grid grid-cols-2 gap-4 caja md:grid-cols-4">
         <Dato etiqueta="Compra" valor={c.numero} />
         <Dato etiqueta="Proveedor" valor={c.proveedor} />
         <Dato etiqueta="Factura del proveedor" valor={c.facturaProveedor || 'Sin número'} />

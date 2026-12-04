@@ -9,14 +9,13 @@ import Ventana from '../../components/ui/Ventana'
 import { useDemora } from '../../components/ui/useDemora'
 import { fecha, pesos } from '../../config/formato'
 import { tienePermiso, useSesion } from '../auth/useSesion'
-import Anular from '../inventario/Anular'
+import Anular from '../../components/ui/Anular'
 import { tesoreriaApi } from './api'
 import VentanaMovimiento from './VentanaMovimiento'
-import { hoy } from '../ventas/textos'
+import { CAMPO } from '../../components/ui/estilosCampo'
+import { hoy } from '../../config/fechas'
 
 const TIPO = { INGRESO: 'Otro ingreso', GASTO: 'Gasto', TRASLADO: 'Traslado' }
-const CLASE = 'border border-azul/10 bg-blanco px-3 py-2 text-sm outline-none focus:border-morado'
-
 // Gastos, otros ingresos y traslados entre cajas y bancos
 export default function MovimientosPagina() {
   const { data: sesion } = useSesion()
@@ -74,9 +73,9 @@ export default function MovimientosPagina() {
       <div className="flex flex-wrap items-end gap-3">
         <div className="relative min-w-64 flex-1">
           <i className="bi bi-search absolute top-1/2 left-3 -translate-y-1/2 text-negro/55" />
-          <input value={filtro.texto} onChange={(e) => cambiar('texto', e.target.value)} placeholder="Buscar por número, concepto, descripción o tercero" className={CLASE + ' w-full pl-9'} />
+          <input value={filtro.texto} onChange={(e) => cambiar('texto', e.target.value)} placeholder="Buscar por número, concepto, descripción o tercero" className={CAMPO + ' w-full pl-9'} />
         </div>
-        <select value={filtro.tipo} onChange={(e) => cambiar('tipo', e.target.value)} className={CLASE}>
+        <select value={filtro.tipo} onChange={(e) => cambiar('tipo', e.target.value)} className={CAMPO}>
           <option value="">Todos</option>
           <option value="GASTO">Gastos</option>
           <option value="INGRESO">Otros ingresos</option>
@@ -84,11 +83,11 @@ export default function MovimientosPagina() {
         </select>
         <label className="flex flex-col gap-1 text-xs text-negro/55">
           Desde
-          <input type="date" value={filtro.desde} onChange={(e) => cambiar('desde', e.target.value)} className={CLASE} />
+          <input type="date" value={filtro.desde} onChange={(e) => cambiar('desde', e.target.value)} className={CAMPO} />
         </label>
         <label className="flex flex-col gap-1 text-xs text-negro/55">
           Hasta
-          <input type="date" value={filtro.hasta} onChange={(e) => cambiar('hasta', e.target.value)} className={CLASE} />
+          <input type="date" value={filtro.hasta} onChange={(e) => cambiar('hasta', e.target.value)} className={CAMPO} />
         </label>
       </div>
 
@@ -98,14 +97,14 @@ export default function MovimientosPagina() {
         <>
           <div className="overflow-x-auto border border-azul/10 bg-blanco">
             <table className="w-full text-sm">
-              <thead className="bg-azul/5 text-left text-negro/55">
+              <thead>
                 <tr>
-                  <th className="px-3 py-2 font-medium">Número</th>
-                  <th className="px-3 py-2 font-medium">Concepto</th>
-                  <th className="hidden px-3 py-2 font-medium md:table-cell">Fecha</th>
-                  <th className="hidden px-3 py-2 font-medium lg:table-cell">Caja o banco</th>
-                  <th className="px-3 py-2 text-right font-medium">Valor</th>
-                  <th className="px-3 py-2" />
+                  <th>Número</th>
+                  <th>Concepto</th>
+                  <th className="hidden md:table-cell">Fecha</th>
+                  <th className="hidden lg:table-cell">Caja o banco</th>
+                  <th className="text-right">Valor</th>
+                  <th />
                 </tr>
               </thead>
               <tbody className="divide-y divide-azul/10">
@@ -118,24 +117,24 @@ export default function MovimientosPagina() {
                 )}
                 {movimientos.data.content.map((m) => (
                   <tr key={m.tipo + m.codigo} className={m.estado === 'ANULADO' ? 'text-negro/55' : ''}>
-                    <td className="px-3 py-2">
+                    <td>
                       <p className="font-medium">{m.numero}</p>
                       <p className="text-xs text-negro/55">{TIPO[m.tipo]}</p>
                     </td>
-                    <td className="px-3 py-2">
+                    <td>
                       <p>{m.tipo === 'TRASLADO' ? m.cuenta : m.concepto}</p>
                       <p className="text-xs text-negro/55">
                         {[m.descripcion, m.tercero].filter(Boolean).join(' · ')}
                         {m.estado === 'ANULADO' && ' · Anulado: ' + (m.motivoAnulacion || '')}
                       </p>
                     </td>
-                    <td className="hidden px-3 py-2 md:table-cell">{fecha(m.fecha)}</td>
-                    <td className="hidden px-3 py-2 lg:table-cell">{m.tipo === 'TRASLADO' ? m.medio : m.cuenta + ' · ' + m.medio}</td>
+                    <td className="hidden md:table-cell">{fecha(m.fecha)}</td>
+                    <td className="hidden lg:table-cell">{m.tipo === 'TRASLADO' ? m.medio : m.cuenta + ' · ' + m.medio}</td>
                     <td className={'px-3 py-2 text-right font-medium ' + (m.estado === 'ANULADO' ? 'line-through' : '')}>
                       {m.tipo === 'GASTO' ? '−' : m.tipo === 'INGRESO' ? '+' : ''}
                       {pesos(m.valor)}
                     </td>
-                    <td className="px-3 py-2 text-right">
+                    <td className="text-right">
                       {m.estado === 'ACTIVO' && tienePermiso(sesion, m.tipo === 'GASTO' ? 'tesoreria:egreso:gestionar' : m.tipo === 'INGRESO' ? 'tesoreria:ingreso:gestionar' : 'tesoreria:traslado:gestionar') && (
                         <button type="button" onClick={() => setAnulando(m)} className="text-xs text-morado hover:underline">
                           Anular

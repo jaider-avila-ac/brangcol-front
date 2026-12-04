@@ -5,6 +5,7 @@ import Boton from '../../components/ui/Boton'
 import { pesos } from '../../config/formato'
 import { tesoreriaApi } from './api'
 import { DENOMINACIONES } from './textos'
+import { CAMPO } from '../../components/ui/estilosCampo'
 
 // Conteo a ciegas: el cajero cuenta lo que tiene y solo al cerrar ve si cuadra
 export default function ConteoCierre({ turno, onCerrado, onCancelar }) {
@@ -30,7 +31,7 @@ export default function ConteoCierre({ turno, onCerrado, onCancelar }) {
   }
 
   return (
-    <section className="flex flex-col gap-4 border border-azul/10 bg-blanco p-4">
+    <section className="flex flex-col gap-4 caja">
       <div>
         <p className="font-semibold">Cuente el efectivo de la caja</p>
         <p className="text-sm text-negro/55">Anote cuántos billetes y monedas hay de cada valor, incluida la base con la que abrió.</p>
@@ -55,7 +56,7 @@ export default function ConteoCierre({ turno, onCerrado, onCancelar }) {
       <p className="text-lg">
         Total contado: <strong>{pesos(total)}</strong>
       </p>
-      <input value={observacion} onChange={(e) => setObservacion(e.target.value)} maxLength={300} placeholder="Nota (opcional)" className="border border-azul/10 bg-blanco px-3 py-2 text-sm outline-none focus:border-morado" />
+      <input value={observacion} onChange={(e) => setObservacion(e.target.value)} maxLength={300} placeholder="Nota (opcional)" className={CAMPO} />
       <div className="flex flex-wrap gap-2">
         <Boton icono="bi-lock" cargando={cerrar.isPending} onClick={() => cerrar.mutate()}>
           Cerrar turno

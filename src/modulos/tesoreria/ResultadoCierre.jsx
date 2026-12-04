@@ -1,4 +1,5 @@
 import { pesos } from '../../config/formato'
+import Cifra from '../../components/ui/Cifra'
 
 // Lo que se contó frente a lo que debía haber: cuadra, sobra o falta
 export default function ResultadoCierre({ turno }) {
@@ -11,7 +12,7 @@ export default function ResultadoCierre({ turno }) {
     mensaje = 'Faltan ' + pesos(-diferencia)
   }
   return (
-    <section className="flex flex-col gap-3 border border-azul/10 bg-blanco p-4">
+    <section className="flex flex-col gap-3 caja">
       <p className="text-lg font-semibold">
         <i className={'bi mr-2 ' + (diferencia === 0 ? 'bi-check-circle' : 'bi-exclamation-circle')} />
         {mensaje}
@@ -22,14 +23,5 @@ export default function ResultadoCierre({ turno }) {
         <Cifra etiqueta="Diferencia" valor={pesos(diferencia)} />
       </div>
     </section>
-  )
-}
-
-function Cifra({ etiqueta, valor }) {
-  return (
-    <div>
-      <p className="text-xs text-negro/55">{etiqueta}</p>
-      <p className="font-semibold">{valor}</p>
-    </div>
   )
 }

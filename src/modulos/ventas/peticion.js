@@ -1,5 +1,6 @@
 import { unidadesDe } from '../productos/unidadesMaterial'
-import { cantidadLinea, numero } from './calculos'
+import { cantidadLinea } from './calculos'
+import { numero } from '../../config/calculo'
 
 // Convierte las lineas de la pantalla en lo que espera el servidor
 export function lineasAPeticion(lineas) {

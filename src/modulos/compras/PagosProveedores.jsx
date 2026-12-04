@@ -5,7 +5,7 @@ import Cargando from '../../components/ui/Cargando'
 import Paginacion from '../../components/ui/Paginacion'
 import { fecha, pesos } from '../../config/formato'
 import { tienePermiso, useSesion } from '../auth/useSesion'
-import Anular from '../inventario/Anular'
+import Anular from '../../components/ui/Anular'
 import { comprasApi } from './api'
 import { TIPO_PAGO } from './textos'
 
@@ -39,12 +39,12 @@ export default function PagosProveedores() {
       )}
       <div className="overflow-x-auto border border-azul/10 bg-blanco">
         <table className="w-full text-sm">
-          <thead className="bg-azul/5 text-left text-negro/55">
+          <thead>
             <tr>
-              <th className="px-3 py-2 font-medium">Pago</th>
-              <th className="px-3 py-2 font-medium">Proveedor</th>
-              <th className="hidden px-3 py-2 font-medium md:table-cell">Salió de</th>
-              <th className="px-3 py-2 text-right font-medium">Valor</th>
+              <th>Pago</th>
+              <th>Proveedor</th>
+              <th className="hidden md:table-cell">Salió de</th>
+              <th className="text-right">Valor</th>
               {puedeAnular && <th />}
             </tr>
           </thead>
@@ -58,7 +58,7 @@ export default function PagosProveedores() {
             )}
             {pagos.data.content.map((p) => (
               <tr key={p.codigo} className={p.estado === 'ANULADO' ? 'text-negro/55' : ''}>
-                <td className="px-3 py-2">
+                <td>
                   <p className="font-medium">
                     {TIPO_PAGO[p.tipo]} {p.numero}
                   </p>
@@ -67,13 +67,13 @@ export default function PagosProveedores() {
                     {p.estado === 'ANULADO' && ' · anulado'}
                   </p>
                 </td>
-                <td className="px-3 py-2">{p.proveedor}</td>
-                <td className="hidden px-3 py-2 md:table-cell">
+                <td>{p.proveedor}</td>
+                <td className="hidden md:table-cell">
                   {p.cuenta} · {p.medio}
                 </td>
-                <td className="px-3 py-2 text-right">{pesos(p.valor)}</td>
+                <td className="text-right">{pesos(p.valor)}</td>
                 {puedeAnular && (
-                  <td className="px-3 py-2 text-right">
+                  <td className="text-right">
                     {p.estado !== 'ANULADO' && (
                       <button type="button" onClick={() => setAnulando(p.codigo)} className="text-xs text-morado hover:underline">
                         Anular

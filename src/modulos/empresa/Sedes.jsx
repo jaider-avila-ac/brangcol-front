@@ -28,27 +28,27 @@ export default function Sedes({ puedeEditar }) {
 
       <div className="overflow-x-auto border border-azul/10 bg-blanco">
         <table className="w-full text-sm">
-          <thead className="bg-azul/5 text-left text-negro/55">
+          <thead>
             <tr>
-              <th className="px-3 py-2 font-medium">Nombre</th>
-              <th className="px-3 py-2 font-medium">Dirección</th>
-              <th className="px-3 py-2 font-medium">Municipio</th>
-              <th className="px-3 py-2 font-medium">Estado</th>
-              {puedeEditar && <th className="px-3 py-2" />}
+              <th>Nombre</th>
+              <th>Dirección</th>
+              <th>Municipio</th>
+              <th>Estado</th>
+              {puedeEditar && <th />}
             </tr>
           </thead>
           <tbody className="divide-y divide-azul/10">
             {sedes.data.map((sede) => (
               <tr key={sede.codigo}>
-                <td className="px-3 py-2">
+                <td>
                   {sede.nombre}
                   {sede.esPrincipal && <span className="ml-2 bg-azul px-1.5 py-0.5 text-xs text-blanco">Principal</span>}
                 </td>
-                <td className="px-3 py-2">{sede.direccion}</td>
-                <td className="px-3 py-2">{sede.municipio.nombre}</td>
-                <td className="px-3 py-2">{sede.activa ? 'Activa' : 'Inactiva'}</td>
+                <td>{sede.direccion}</td>
+                <td>{sede.municipio.nombre}</td>
+                <td>{sede.activa ? 'Activa' : 'Inactiva'}</td>
                 {puedeEditar && (
-                  <td className="px-3 py-2 text-right">
+                  <td className="text-right">
                     <button type="button" onClick={() => setEditando(sede)} className="text-morado hover:underline">
                       Editar
                     </button>

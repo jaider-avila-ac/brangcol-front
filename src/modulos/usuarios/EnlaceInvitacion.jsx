@@ -11,7 +11,7 @@ export default function EnlaceInvitacion({ invitacion, onCerrar }) {
   }
 
   return (
-    <section className="flex flex-col gap-3 border border-azul/10 bg-blanco p-4">
+    <section className="flex flex-col gap-3 caja">
       <Alerta tipo={invitacion.correoEnviado ? 'exito' : 'info'}>
         {invitacion.correoEnviado
           ? 'Se envió la invitación a ' + invitacion.correo + '. También puede compartir el enlace.'

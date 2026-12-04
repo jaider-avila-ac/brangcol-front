@@ -6,10 +6,9 @@ import Boton from '../../components/ui/Boton'
 import Ventana from '../../components/ui/Ventana'
 import { pesos } from '../../config/formato'
 import { tesoreriaApi } from '../tesoreria/api'
-import { numero } from '../ventas/calculos'
 import { carteraApi } from './api'
-
-const CLASE = 'border border-azul/10 bg-blanco px-3 py-2 text-sm outline-none focus:border-morado'
+import { CAMPO } from '../../components/ui/estilosCampo'
+import { numero } from '../../config/calculo'
 
 // Usar el saldo a favor en una factura o devolvérselo al cliente (sale de una caja o banco)
 export default function VentanaSaldoFavor({ cliente, saldo, facturas, devolver, onListo, onCerrar }) {
@@ -50,7 +49,7 @@ export default function VentanaSaldoFavor({ cliente, saldo, facturas, devolver, 
               const f = pendientes.find((x) => x.codigo === e.target.value)
               setValor(String(f ? Math.min(Number(saldo), Number(f.saldo)) : ''))
             }}
-            className={CLASE}
+            className={CAMPO}
           >
             {pendientes.map((f) => (
               <option key={f.codigo} value={f.codigo}>
@@ -64,7 +63,7 @@ export default function VentanaSaldoFavor({ cliente, saldo, facturas, devolver, 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <label className="flex flex-col gap-1 text-sm font-medium">
             Sale de
-            <select value={cuenta} onChange={(e) => setCuenta(e.target.value)} className={CLASE}>
+            <select value={cuenta} onChange={(e) => setCuenta(e.target.value)} className={CAMPO}>
               {cuentas.map((c) => (
                 <option key={c.codigo} value={c.codigo}>
                   {c.nombre}
@@ -74,7 +73,7 @@ export default function VentanaSaldoFavor({ cliente, saldo, facturas, devolver, 
           </label>
           <label className="flex flex-col gap-1 text-sm font-medium">
             Medio
-            <select value={medio} onChange={(e) => setMedio(e.target.value)} className={CLASE}>
+            <select value={medio} onChange={(e) => setMedio(e.target.value)} className={CAMPO}>
               {activos.map((m) => (
                 <option key={m.codigo} value={m.codigo}>
                   {m.nombre}
@@ -86,7 +85,7 @@ export default function VentanaSaldoFavor({ cliente, saldo, facturas, devolver, 
       )}
       <label className="flex flex-col gap-1 text-sm font-medium">
         Valor
-        <CampoDinero value={valor} onChange={(e) => setValor(e.target.value)} className={CLASE} />
+        <CampoDinero value={valor} onChange={(e) => setValor(e.target.value)} className={CAMPO} />
         <span className="text-xs font-normal text-negro/55">Máximo {pesos(maximo)}</span>
       </label>
       {guardar.isError && <Alerta>{guardar.error.message}</Alerta>}

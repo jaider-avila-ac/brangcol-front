@@ -50,10 +50,45 @@
     transition-timing-function: ease-out;
   }
 
+  /* Todas las tablas del programa (no los documentos impresos): encabezado, celdas, cebra y resalte al pasar el mouse */
+  main thead {
+    background-color: color-mix(in srgb, var(--color-azul) 5%, transparent);
+    color: color-mix(in srgb, var(--color-negro) 55%, transparent);
+    text-align: left;
+  }
+
+  main th {
+    padding: 0.5rem 0.75rem;
+    font-weight: 500;
+  }
+
+  main td {
+    padding: 0.5rem 0.75rem;
+  }
+
+  main tbody tr {
+    transition: background-color 150ms ease-out;
+  }
+
+  main tbody tr:nth-child(even) {
+    background-color: color-mix(in srgb, var(--color-azul) 5%, transparent);
+  }
+
+  main tbody tr:hover {
+    background-color: color-mix(in srgb, var(--color-turquesa) 18%, transparent);
+  }
+
   :focus-visible {
     outline: 2px solid var(--color-morado);
     outline-offset: 1px;
   }
+}
+
+/* Recuadro blanco con borde: tarjetas, secciones y bloques de formulario */
+@utility caja {
+  border: 1px solid color-mix(in srgb, var(--color-azul) 10%, transparent);
+  background-color: var(--color-blanco);
+  padding: 1rem;
 }
 
 @layer components {

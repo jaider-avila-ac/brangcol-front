@@ -4,12 +4,11 @@ import Alerta from '../../components/ui/Alerta'
 import Boton from '../../components/ui/Boton'
 import Ventana from '../../components/ui/Ventana'
 import { cantidad, fecha } from '../../config/formato'
-import Anular from '../inventario/Anular'
+import Anular from '../../components/ui/Anular'
 import SelectorBodega from '../inventario/SelectorBodega'
-import { hoy } from '../ventas/textos'
 import { comprasApi } from './api'
-
-const CLASE = 'border border-azul/10 bg-blanco px-2 py-1.5 text-sm outline-none focus:border-morado'
+import { CAMPO_COMPACTO } from '../../components/ui/estilosCampo'
+import { hoy } from '../../config/fechas'
 
 // La mercancia de la compra que llego a la bodega: recibir lo pendiente (todo o por partes) y ver lo recibido
 export default function RecepcionCompra({ compra, bodegaInicial, puedeRecibir, onListo }) {
@@ -29,7 +28,7 @@ export default function RecepcionCompra({ compra, bodegaInicial, puedeRecibir, o
     return null
   }
   return (
-    <section className="flex flex-col gap-3 border border-azul/10 bg-blanco p-4">
+    <section className="flex flex-col gap-3 caja">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <p className="font-semibold">Mercancía recibida</p>
@@ -104,32 +103,32 @@ function VentanaRecibir({ compra, pendientes, bodegaInicial, onListo, onCerrar }
         <SelectorBodega id="bodega-recepcion" etiqueta="Llegó a la bodega" valor={bodega} onCambiar={setBodega} />
         <label className="flex flex-col gap-1 text-sm font-medium">
           Fecha
-          <input type="date" value={fechaRecibo} max={hoy()} onChange={(e) => setFechaRecibo(e.target.value)} className={CLASE + ' px-3 py-2'} />
+          <input type="date" value={fechaRecibo} max={hoy()} onChange={(e) => setFechaRecibo(e.target.value)} className={CAMPO_COMPACTO + ' px-3 py-2'} />
         </label>
       </div>
       <table className="w-full text-sm">
-        <thead className="text-left text-xs text-negro/55">
+        <thead className="text-xs">
           <tr>
-            <th className="pb-1 font-medium">Producto</th>
-            <th className="pb-1 text-right font-medium">Falta</th>
-            <th className="pb-1 text-right font-medium">Llegó</th>
+            <th className="pb-1">Producto</th>
+            <th className="pb-1 text-right">Falta</th>
+            <th className="pb-1 text-right">Llegó</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-azul/10">
           {pendientes.map((l) => (
             <tr key={l.orden}>
-              <td className="py-2">{l.descripcion}</td>
-              <td className="py-2 text-right whitespace-nowrap">
+              <td>{l.descripcion}</td>
+              <td className="text-right whitespace-nowrap">
                 {cantidad(Number(l.cantidad) - Number(l.recibida))} <span className="text-xs text-negro/55">{l.unidad.toLowerCase()}</span>
               </td>
               <td className="py-1.5 text-right">
-                <input type="number" min="0" step="any" value={cantidades[l.orden] || ''} onChange={(e) => setCantidades({ ...cantidades, [l.orden]: e.target.value })} className={CLASE + ' w-24 text-right'} />
+                <input type="number" min="0" step="any" value={cantidades[l.orden] || ''} onChange={(e) => setCantidades({ ...cantidades, [l.orden]: e.target.value })} className={CAMPO_COMPACTO + ' w-24 text-right'} />
               </td>
             </tr>
           ))}
         </tbody>
       </table>
-      <input value={observacion} onChange={(e) => setObservacion(e.target.value)} maxLength={300} placeholder="Observación (opcional)" className={CLASE + ' px-3 py-2'} />
+      <input value={observacion} onChange={(e) => setObservacion(e.target.value)} maxLength={300} placeholder="Observación (opcional)" className={CAMPO_COMPACTO + ' px-3 py-2'} />
       {excedida && <Alerta>No puede recibir más de lo que falta.</Alerta>}
       {recibir.isError && <Alerta>{recibir.error.message}</Alerta>}
       <div className="flex gap-2">

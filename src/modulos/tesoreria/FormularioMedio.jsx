@@ -4,6 +4,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import Alerta from '../../components/ui/Alerta'
 import Boton from '../../components/ui/Boton'
 import { tesoreriaApi } from './api'
+import { CAMPO } from '../../components/ui/estilosCampo'
 
 // Crear o editar un medio de pago y decir a que cuenta llega ese dinero
 export default function FormularioMedio({ medio, onListo }) {
@@ -25,11 +26,11 @@ export default function FormularioMedio({ medio, onListo }) {
     },
   })
   const cambiar = (campo, valor) => setDatos({ ...datos, [campo]: valor })
-  const clase = 'border border-azul/10 bg-blanco px-3 py-2 text-sm outline-none focus:border-morado'
+  const clase = CAMPO
   const cuentas = (cajas.data || []).filter((c) => c.activa && c.tipo !== 'CAJA_POS')
 
   return (
-    <section className="flex flex-col gap-3 border border-azul/10 bg-blanco p-4">
+    <section className="flex flex-col gap-3 caja">
       <p className="font-semibold">{medio ? 'Editar ' + medio.nombre : 'Nuevo medio de pago'}</p>
       {guardar.isError && <Alerta>{guardar.error.message}</Alerta>}
       <div className="grid grid-cols-1 gap-3 md:grid-cols-3">

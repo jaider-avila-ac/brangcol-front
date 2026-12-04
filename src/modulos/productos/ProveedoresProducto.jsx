@@ -7,6 +7,7 @@ import Cargando from '../../components/ui/Cargando'
 import { fecha, pesos } from '../../config/formato'
 import { productosApi } from './api'
 import BuscadorProveedor from './BuscadorProveedor'
+import { CAMPO } from '../../components/ui/estilosCampo'
 
 // A quien se le compra este producto, su codigo para ese proveedor y cuanto cobro la ultima vez
 export default function ProveedoresProducto({ producto, editable }) {
@@ -35,7 +36,7 @@ export default function ProveedoresProducto({ producto, editable }) {
     return <Alerta>{proveedores.error.message}</Alerta>
   }
   const lista = proveedores.data
-  const clase = 'border border-azul/10 bg-blanco px-3 py-2 text-sm outline-none focus:border-morado'
+  const clase = CAMPO
 
   return (
     <div className="flex flex-col gap-4">
@@ -44,12 +45,12 @@ export default function ProveedoresProducto({ producto, editable }) {
 
       <div className="overflow-x-auto border border-azul/10 bg-blanco">
         <table className="w-full text-sm">
-          <thead className="bg-azul/5 text-left text-negro/55">
+          <thead>
             <tr>
-              <th className="px-3 py-2 font-medium">Proveedor</th>
-              <th className="hidden px-3 py-2 font-medium sm:table-cell">Su código</th>
-              <th className="px-3 py-2 text-right font-medium">Último costo</th>
-              <th className="hidden px-3 py-2 font-medium md:table-cell">Fecha</th>
+              <th>Proveedor</th>
+              <th className="hidden sm:table-cell">Su código</th>
+              <th className="text-right">Último costo</th>
+              <th className="hidden md:table-cell">Fecha</th>
               <th />
             </tr>
           </thead>
@@ -63,17 +64,17 @@ export default function ProveedoresProducto({ producto, editable }) {
             )}
             {lista.map((p, indice) => (
               <tr key={p.tercero}>
-                <td className="px-3 py-2">
+                <td>
                   <p>
                     {p.nombre}
                     {indice === 0 && lista.length > 1 && p.ultimoCosto !== null && <span className="ml-2 text-xs font-semibold text-morado">el más barato</span>}
                   </p>
                   <p className="text-xs text-negro/55">{p.documento}</p>
                 </td>
-                <td className="hidden px-3 py-2 sm:table-cell">{p.codigoProveedor || '—'}</td>
-                <td className="px-3 py-2 text-right whitespace-nowrap">{p.ultimoCosto === null ? '—' : pesos(p.ultimoCosto)}</td>
-                <td className="hidden px-3 py-2 whitespace-nowrap md:table-cell">{fecha(p.fechaUltimoCosto)}</td>
-                <td className="px-3 py-2 text-right">
+                <td className="hidden sm:table-cell">{p.codigoProveedor || '—'}</td>
+                <td className="text-right whitespace-nowrap">{p.ultimoCosto === null ? '—' : pesos(p.ultimoCosto)}</td>
+                <td className="hidden whitespace-nowrap md:table-cell">{fecha(p.fechaUltimoCosto)}</td>
+                <td className="text-right">
                   {editable && (
                     <button type="button" onClick={() => quitar.mutate(p.tercero)} className="text-negro/55 hover:text-morado" aria-label="Quitar" title="Quitar">
                       <i className="bi bi-trash" />
@@ -87,7 +88,7 @@ export default function ProveedoresProducto({ producto, editable }) {
       </div>
 
       {editable && (
-        <section className="flex flex-col gap-3 border border-azul/10 bg-blanco p-4">
+        <section className="flex flex-col gap-3 caja">
           <p className="font-semibold">Agregar proveedor</p>
           {nuevo ? (
             <div className="grid grid-cols-1 gap-3 md:grid-cols-4 md:items-end">

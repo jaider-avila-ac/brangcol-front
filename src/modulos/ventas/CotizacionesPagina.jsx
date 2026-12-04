@@ -46,14 +46,14 @@ export default function CotizacionesPagina() {
         <>
           <div className="overflow-x-auto border border-azul/10 bg-blanco">
             <table className="w-full text-sm">
-              <thead className="bg-azul/5 text-left text-negro/55">
+              <thead>
                 <tr>
-                  <th className="px-3 py-2 font-medium">Número</th>
-                  <th className="px-3 py-2 font-medium">Cliente</th>
-                  <th className="hidden px-3 py-2 font-medium md:table-cell">Fecha</th>
-                  <th className="hidden px-3 py-2 font-medium lg:table-cell">Vendedor</th>
-                  <th className="hidden px-3 py-2 font-medium sm:table-cell">Estado</th>
-                  <th className="px-3 py-2 text-right font-medium">Total</th>
+                  <th>Número</th>
+                  <th>Cliente</th>
+                  <th className="hidden md:table-cell">Fecha</th>
+                  <th className="hidden lg:table-cell">Vendedor</th>
+                  <th className="hidden sm:table-cell">Estado</th>
+                  <th className="text-right">Total</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-azul/10">
@@ -65,16 +65,16 @@ export default function CotizacionesPagina() {
                   </tr>
                 )}
                 {cotizaciones.data.content.map((c) => (
-                  <tr key={c.codigo} onClick={() => navegar('/cotizaciones/' + c.codigo)} className={'cursor-pointer hover:bg-azul/5 ' + (c.estado === 'ANULADA' ? 'text-negro/55' : '')}>
-                    <td className="px-3 py-2">
+                  <tr key={c.codigo} onClick={() => navegar('/cotizaciones/' + c.codigo)} className={'cursor-pointer ' + (c.estado === 'ANULADA' ? 'text-negro/55' : '')}>
+                    <td>
                       <p className="font-medium">{c.numero}</p>
                       {c.revision > 1 && <p className="text-xs text-negro/55">Corregida {c.revision - 1} {c.revision === 2 ? 'vez' : 'veces'}</p>}
                     </td>
-                    <td className="px-3 py-2">{c.cliente}</td>
-                    <td className="hidden px-3 py-2 md:table-cell">{fecha(c.fecha)}</td>
-                    <td className="hidden px-3 py-2 lg:table-cell">{c.vendedor || '—'}</td>
-                    <td className="hidden px-3 py-2 sm:table-cell">{estadoCotizacion(c)}</td>
-                    <td className="px-3 py-2 text-right">{pesos(c.total)}</td>
+                    <td>{c.cliente}</td>
+                    <td className="hidden md:table-cell">{fecha(c.fecha)}</td>
+                    <td className="hidden lg:table-cell">{c.vendedor || '—'}</td>
+                    <td className="hidden sm:table-cell">{estadoCotizacion(c)}</td>
+                    <td className="text-right">{pesos(c.total)}</td>
                   </tr>
                 ))}
               </tbody>

@@ -10,6 +10,7 @@ import LineasInventario from './LineasInventario'
 import SelectorBodega from './SelectorBodega'
 import { CLASES } from './textos'
 import { useBodegas } from './useBodegas'
+import { CAMPO } from '../../components/ui/estilosCampo'
 
 const AYUDAS = {
   AJUSTE: 'Para corregir lo que hay: productos dañados, sobrantes, faltantes o regalos.',
@@ -65,7 +66,7 @@ function Formulario({ bodegaInicial }) {
       </Link>
       {guardar.isError && <Alerta>{guardar.error.message}</Alerta>}
 
-      <section className="flex flex-col gap-3 border border-azul/10 bg-blanco p-4">
+      <section className="flex flex-col gap-3 caja">
         <p className="font-semibold">¿Qué va a registrar?</p>
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
           {Object.keys(CLASES).map((c) => (
@@ -82,17 +83,17 @@ function Formulario({ bodegaInicial }) {
         <p className="text-sm text-negro/55">{AYUDAS[clase]}</p>
       </section>
 
-      <section className="grid grid-cols-1 gap-4 border border-azul/10 bg-blanco p-4 md:grid-cols-2">
+      <section className="grid grid-cols-1 gap-4 caja md:grid-cols-2">
         <SelectorBodega id="bodega" etiqueta="Bodega" valor={bodega} onCambiar={(b) => { setBodega(b); setLineas([]) }} />
         <div className="flex flex-col gap-1">
           <label htmlFor="motivo" className="text-sm font-medium">
             Motivo
           </label>
-          <input id="motivo" value={motivo} onChange={(e) => setMotivo(e.target.value)} maxLength={300} placeholder="Ej. Hojas dañadas por humedad" className="border border-azul/10 bg-blanco px-3 py-2 text-sm outline-none focus:border-morado" />
+          <input id="motivo" value={motivo} onChange={(e) => setMotivo(e.target.value)} maxLength={300} placeholder="Ej. Hojas dañadas por humedad" className={CAMPO} />
         </div>
       </section>
 
-      <section className="border border-azul/10 bg-blanco p-4">
+      <section className="caja">
         <LineasInventario lineas={lineas} onCambiar={setLineas} bodega={bodega} conSentido={!fijo} conCosto={clase !== 'CONSUMO_INTERNO'} sentidoFijo={fijo} />
       </section>
 

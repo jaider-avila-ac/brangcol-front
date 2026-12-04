@@ -1,7 +1,5 @@
-import { useQueryClient } from '@tanstack/react-query'
-import { Link, useNavigate } from 'react-router'
+import { Link } from 'react-router'
 import { RUTA_API } from '../../api/cliente'
-import { authApi } from '../../modulos/auth/api'
 import { useSesion } from '../../modulos/auth/useSesion'
 
 function iniciales(persona) {
@@ -12,47 +10,21 @@ function iniciales(persona) {
 
 export default function UsuarioBarra() {
   const { data: sesion } = useSesion()
-  const consultas = useQueryClient()
-  const navegar = useNavigate()
-
-  async function salir() {
-    try {
-      await authApi.salir()
-    } finally {
-      consultas.clear()
-      navegar('/login', { replace: true })
-    }
-  }
-
   if (!sesion) {
     return null
   }
 
   return (
-    <div className="flex items-center gap-2">
-      <Link to="/mi-cuenta" title="Mi cuenta" className="flex items-center gap-3 px-1 py-1 hover:bg-azul/5">
-        {sesion.foto ? (
-          <img src={RUTA_API + '/archivos/' + sesion.foto} alt="Foto" className="h-9 w-9 object-cover" />
-        ) : (
-          <span className="flex h-9 w-9 items-center justify-center bg-azul text-sm font-bold text-blanco">
-            {iniciales(sesion.persona)}
-          </span>
-        )}
-        <span className="hidden leading-tight lg:block">
-          <span className="block max-w-44 truncate text-sm font-semibold text-negro">
-            {[sesion.persona.nombres, sesion.persona.apellidos].filter(Boolean).join(' ')}
-          </span>
-          <span className="block max-w-44 truncate text-xs text-negro/55">{sesion.rol.nombre}</span>
-        </span>
-      </Link>
-      <button
-        type="button"
-        onClick={salir}
-        title="Cerrar sesión"
-        className="flex h-10 w-10 items-center justify-center text-lg text-negro/55 hover:bg-azul/5 hover:text-morado"
-      >
-        <i className="bi bi-box-arrow-right" />
-      </button>
-    </div>
+    <Link to="/mi-cuenta" title="Mi cuenta" className="flex items-center gap-3 px-1 py-1 hover:bg-azul/5">
+      {sesion.foto ? (
+        <img src={RUTA_API + '/archivos/' + sesion.foto} alt="Foto" className="h-9 w-9 object-cover" />
+      ) : (
+        <span className="flex h-9 w-9 items-center justify-center bg-azul text-sm font-bold text-blanco">{iniciales(sesion.persona)}</span>
+      )}
+      <span className="hidden leading-tight lg:block">
+        <span className="block max-w-44 truncate text-sm font-semibold text-negro">{[sesion.persona.nombres, sesion.persona.apellidos].filter(Boolean).join(' ')}</span>
+        <span className="block max-w-44 truncate text-xs text-negro/55">{sesion.rol.nombre}</span>
+      </span>
+    </Link>
   )
 }

@@ -42,13 +42,13 @@ export default function Ajustes() {
       )}
       <div className="overflow-x-auto border border-azul/10 bg-blanco">
         <table className="w-full text-sm">
-          <thead className="bg-azul/5 text-left text-negro/55">
+          <thead>
             <tr>
-              <th className="px-3 py-2 font-medium">Número</th>
-              <th className="px-3 py-2 font-medium">Qué fue</th>
-              <th className="hidden px-3 py-2 font-medium md:table-cell">Motivo</th>
-              <th className="hidden px-3 py-2 font-medium sm:table-cell">Bodega</th>
-              <th className="px-3 py-2 font-medium">Fecha</th>
+              <th>Número</th>
+              <th>Qué fue</th>
+              <th className="hidden md:table-cell">Motivo</th>
+              <th className="hidden sm:table-cell">Bodega</th>
+              <th>Fecha</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-azul/10">
@@ -60,15 +60,15 @@ export default function Ajustes() {
               </tr>
             )}
             {ajustes.data.content.map((a) => (
-              <tr key={a.codigo} onClick={() => navegar('/inventario/ajustes/' + a.codigo)} className={'cursor-pointer hover:bg-azul/5 ' + (a.estado === 'ANULADO' ? 'text-negro/55 line-through' : '')}>
-                <td className="px-3 py-2 font-medium whitespace-nowrap">{a.numero}</td>
-                <td className="px-3 py-2">
+              <tr key={a.codigo} onClick={() => navegar('/inventario/ajustes/' + a.codigo)} className={'cursor-pointer ' + (a.estado === 'ANULADO' ? 'text-negro/55 line-through' : '')}>
+                <td className="font-medium whitespace-nowrap">{a.numero}</td>
+                <td>
                   {CLASES[a.clase]}
                   {a.estado === 'ANULADO' && <span className="ml-2 text-xs">({ESTADOS.ANULADO.toLowerCase()})</span>}
                 </td>
-                <td className="hidden max-w-xs truncate px-3 py-2 md:table-cell">{a.motivo}</td>
-                <td className="hidden px-3 py-2 sm:table-cell">{a.bodega}</td>
-                <td className="px-3 py-2 whitespace-nowrap">{fecha(a.fecha)}</td>
+                <td className="hidden max-w-xs truncate md:table-cell">{a.motivo}</td>
+                <td className="hidden sm:table-cell">{a.bodega}</td>
+                <td className="whitespace-nowrap">{fecha(a.fecha)}</td>
               </tr>
             ))}
           </tbody>

@@ -5,6 +5,7 @@ import Alerta from '../../components/ui/Alerta'
 import Boton from '../../components/ui/Boton'
 import { pesos } from '../../config/formato'
 import { comprasApi } from './api'
+import { CAMPO } from '../../components/ui/estilosCampo'
 
 // Si la empresa tiene saldo a favor con el proveedor (anticipos o devoluciones), se usa para bajar esta deuda
 export default function CruzarSaldoFavor({ compra, onListo }) {
@@ -25,7 +26,7 @@ export default function CruzarSaldoFavor({ compra, onListo }) {
   const maximo = Math.min(disponible, Number(compra.saldo))
 
   return (
-    <section className="flex flex-col gap-3 border border-azul/10 bg-blanco p-4">
+    <section className="flex flex-col gap-3 caja">
       <p className="font-semibold">Usar saldo a favor</p>
       <p className="text-sm text-negro/55">Tiene {pesos(disponible)} a favor con este proveedor.</p>
       {cruzar.isError && <Alerta>{cruzar.error.message}</Alerta>}
@@ -34,7 +35,7 @@ export default function CruzarSaldoFavor({ compra, onListo }) {
           value={valor}
           onChange={(e) => setValor(e.target.value)}
           placeholder={String(maximo)}
-          className="w-40 border border-azul/10 bg-blanco px-3 py-2 text-sm outline-none focus:border-morado"
+          className={'w-40 ' + CAMPO}
         />
         <Boton variante="secundario" onClick={() => setValor(String(maximo))}>
           Todo

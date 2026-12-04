@@ -1,8 +1,9 @@
 import CampoDinero from '../../components/ui/CampoDinero'
 import { pesos } from '../../config/formato'
 import { costoBase, margen } from './calculos'
+import { CAMPO_COMPACTO } from '../../components/ui/estilosCampo'
 
-const CLASE = 'w-28 border border-azul/10 bg-blanco px-2 py-1.5 text-sm outline-none focus:border-morado'
+const CLASE = 'w-28 ' + CAMPO_COMPACTO
 
 function textoMargen(valor) {
   return valor === null ? '—' : Math.round(valor) + ' %'
@@ -19,14 +20,14 @@ export default function PreciosVentaCompra({ lineas, editable, onCambiar }) {
   return (
     <div className="overflow-x-auto">
       <table className="w-full text-sm">
-        <thead className="text-left text-negro/55">
+        <thead>
           <tr>
-            <th className="py-2 pr-3 font-medium">Producto</th>
-            <th className="py-2 pr-3 text-right font-medium">Costo nuevo</th>
-            <th className="py-2 pr-3 text-right font-medium">Precio de venta</th>
-            <th className="py-2 pr-3 text-right font-medium">Gana</th>
-            {editable && <th className="py-2 pr-3 font-medium">Nuevo precio</th>}
-            {editable && <th className="py-2 text-right font-medium">Ganaría</th>}
+            <th>Producto</th>
+            <th className="text-right">Costo nuevo</th>
+            <th className="text-right">Precio de venta</th>
+            <th className="text-right">Gana</th>
+            {editable && <th>Nuevo precio</th>}
+            {editable && <th className="text-right">Ganaría</th>}
           </tr>
         </thead>
         <tbody className="divide-y divide-azul/10">
@@ -34,18 +35,18 @@ export default function PreciosVentaCompra({ lineas, editable, onCambiar }) {
             const costo = costoBase(l)
             return (
               <tr key={l.clave}>
-                <td className="py-2 pr-3">{l.nombre}</td>
-                <td className="py-2 pr-3 text-right">
+                <td>{l.nombre}</td>
+                <td className="text-right">
                   {pesos(costo)} <span className="text-xs text-negro/55">/ {l.unidad}</span>
                 </td>
-                <td className="py-2 pr-3 text-right">{pesos(l.precioVenta)}</td>
-                <td className="py-2 pr-3 text-right">{textoMargen(margen(l.precioVenta, costo))}</td>
+                <td className="text-right">{pesos(l.precioVenta)}</td>
+                <td className="text-right">{textoMargen(margen(l.precioVenta, costo))}</td>
                 {editable && (
-                  <td className="py-2 pr-3">
+                  <td>
                     <CampoDinero value={l.precioNuevo} onChange={(e) => cambiar(indice, e.target.value)} placeholder="Igual" className={CLASE} />
                   </td>
                 )}
-                {editable && <td className="py-2 text-right">{l.precioNuevo === '' ? '—' : textoMargen(margen(l.precioNuevo, costo))}</td>}
+                {editable && <td className="text-right">{l.precioNuevo === '' ? '—' : textoMargen(margen(l.precioNuevo, costo))}</td>}
               </tr>
             )
           })}

@@ -11,7 +11,7 @@ export default function MiCuenta() {
     <>
       <Titulo descripcion="Sus datos, su contraseña y los dispositivos donde tiene sesión abierta">Mi cuenta</Titulo>
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
-        <section className="border border-azul/10 bg-blanco p-4">
+        <section className="caja">
           <h2 className="mb-3 font-semibold text-morado">Datos</h2>
           <div className="mb-4">
             <MiFoto />

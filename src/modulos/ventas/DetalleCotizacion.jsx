@@ -5,8 +5,8 @@ import Boton from '../../components/ui/Boton'
 import Cargando from '../../components/ui/Cargando'
 import { fecha, pesos } from '../../config/formato'
 import { tienePermiso, useSesion } from '../auth/useSesion'
-import Anular from '../inventario/Anular'
-import Dato from '../inventario/Dato'
+import Anular from '../../components/ui/Anular'
+import Dato from '../../components/ui/Dato'
 import { cotizacionesApi } from './api'
 import { abrirImpresion } from './imprimir'
 import RevisionesCotizacion from './RevisionesCotizacion'
@@ -42,7 +42,7 @@ export default function DetalleCotizacion() {
       <Link to="/cotizaciones" className="text-sm text-morado hover:underline">
         <i className="bi bi-arrow-left" /> Volver
       </Link>
-      <section className="grid grid-cols-2 gap-4 border border-azul/10 bg-blanco p-4 md:grid-cols-4">
+      <section className="grid grid-cols-2 gap-4 caja md:grid-cols-4">
         <Dato etiqueta="Cotización" valor={c.numero + (c.revision > 1 ? ' (versión ' + c.revision + ')' : '')} />
         <Dato etiqueta="Cliente" valor={c.cliente + (c.clienteDocumento ? ' · ' + c.clienteDocumento : '')} />
         <Dato etiqueta="Fecha" valor={fecha(c.fecha)} />
@@ -61,7 +61,7 @@ export default function DetalleCotizacion() {
       </div>
 
       {c.facturas.length > 0 && (
-        <section className="flex flex-col gap-2 border border-azul/10 bg-blanco p-4">
+        <section className="flex flex-col gap-2 caja">
           <p className="font-semibold">Facturas de esta cotización</p>
           <ul className="divide-y divide-azul/10 text-sm">
             {c.facturas.map((f) => (

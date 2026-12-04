@@ -19,8 +19,8 @@ export default function FilaProducto({ producto: p, veExistencias, onAbrir }) {
   const lleva = textoLleva(p)
 
   return (
-    <tr onClick={onAbrir} className={'cursor-pointer hover:bg-azul/5 ' + (p.activo ? '' : 'text-negro/55')}>
-      <td className="px-3 py-2">
+    <tr onClick={onAbrir} className={'cursor-pointer ' + (p.activo ? '' : 'text-negro/55')}>
+      <td>
         <p className="font-medium">{p.nombre}</p>
         <p className="text-xs text-negro/55">
           {nombreTipo(p.tipo)} · {p.sku}
@@ -28,7 +28,7 @@ export default function FilaProducto({ producto: p, veExistencias, onAbrir }) {
         </p>
         {lleva && <p className="mt-0.5 text-xs lg:hidden">{lleva}</p>}
       </td>
-      <td className="hidden max-w-md px-3 py-2 lg:table-cell">{lleva || <span className="text-negro/55">—</span>}</td>
+      <td className="hidden max-w-md lg:table-cell">{lleva || <span className="text-negro/55">—</span>}</td>
       {veExistencias && (
         <td className={'px-3 py-2 text-right whitespace-nowrap ' + (porAcabarse ? 'font-semibold text-morado' : '')}>
           {p.existencia === null ? (
@@ -41,7 +41,7 @@ export default function FilaProducto({ producto: p, veExistencias, onAbrir }) {
           )}
         </td>
       )}
-      <td className="hidden px-3 py-2 text-right whitespace-nowrap sm:table-cell">{p.tipo === 'INSUMO' ? '—' : pesos(p.precioConImpuesto) + ' / ' + p.unidad}</td>
+      <td className="hidden text-right whitespace-nowrap sm:table-cell">{p.tipo === 'INSUMO' ? '—' : pesos(p.precioConImpuesto) + ' / ' + p.unidad}</td>
     </tr>
   )
 }

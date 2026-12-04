@@ -39,12 +39,12 @@ export default function CuentaProveedor() {
       </p>
       <div className="overflow-x-auto border border-azul/10 bg-blanco">
         <table className="w-full text-sm">
-          <thead className="bg-azul/5 text-left text-negro/55">
+          <thead>
             <tr>
-              <th className="px-3 py-2 font-medium">Compra</th>
-              <th className="px-3 py-2 font-medium">Vence</th>
-              <th className="px-3 py-2 text-right font-medium">Total</th>
-              <th className="px-3 py-2 text-right font-medium">Debe</th>
+              <th>Compra</th>
+              <th>Vence</th>
+              <th className="text-right">Total</th>
+              <th className="text-right">Debe</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-azul/10">
@@ -57,15 +57,15 @@ export default function CuentaProveedor() {
             )}
             {c.pendientes.map((p) => (
               <tr key={p.codigo}>
-                <td className="px-3 py-2">
+                <td>
                   <Link to={'/compras/' + p.codigo} className="font-medium text-morado hover:underline">
                     {p.numero}
                   </Link>
                   <span className="ml-2 text-xs text-negro/55">{p.facturaProveedor}</span>
                 </td>
-                <td className="px-3 py-2">{fecha(p.vencimiento || p.fecha)}</td>
-                <td className="px-3 py-2 text-right">{pesos(p.total)}</td>
-                <td className="px-3 py-2 text-right font-medium">{pesos(p.saldo)}</td>
+                <td>{fecha(p.vencimiento || p.fecha)}</td>
+                <td className="text-right">{pesos(p.total)}</td>
+                <td className="text-right font-medium">{pesos(p.saldo)}</td>
               </tr>
             ))}
           </tbody>

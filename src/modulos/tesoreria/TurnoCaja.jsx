@@ -9,6 +9,7 @@ import { fechaHora } from '../../config/formato'
 import { tesoreriaApi } from './api'
 import ConteoCierre from './ConteoCierre'
 import ResultadoCierre from './ResultadoCierre'
+import { CAMPO } from '../../components/ui/estilosCampo'
 
 // Pantalla del cajero: abrir su turno con la base y cerrarlo contando el efectivo
 export default function TurnoCaja() {
@@ -61,7 +62,7 @@ function TarjetaCaja({ caja, onAbierto, onCerrar }) {
   const abrir = useMutation({ mutationFn: () => tesoreriaApi.abrirTurno(caja.caja, Number(base || 0)), onSuccess: onAbierto })
 
   return (
-    <section className="flex flex-col gap-3 border border-azul/10 bg-blanco p-4">
+    <section className="flex flex-col gap-3 caja">
       <p className="font-semibold">{caja.nombre}</p>
       {abrir.isError && <Alerta>{abrir.error.message}</Alerta>}
       {!caja.turno && (
@@ -75,7 +76,7 @@ function TarjetaCaja({ caja, onAbierto, onCerrar }) {
               value={base}
               onChange={(e) => setBase(e.target.value)}
               placeholder="0"
-              className="w-40 border border-azul/10 bg-blanco px-3 py-2 text-sm outline-none focus:border-morado"
+              className={'w-40 ' + CAMPO}
             />
           </div>
           <Boton icono="bi-unlock" cargando={abrir.isPending} onClick={() => abrir.mutate()}>

@@ -4,9 +4,9 @@ import Alerta from '../../components/ui/Alerta'
 import Cargando from '../../components/ui/Cargando'
 import { cantidad, fecha, pesos } from '../../config/formato'
 import { tienePermiso, useSesion } from '../auth/useSesion'
-import Anular from './Anular'
+import Anular from '../../components/ui/Anular'
 import { inventarioApi } from './api'
-import Dato from './Dato'
+import Dato from '../../components/ui/Dato'
 import { CLASES, ESTADOS } from './textos'
 
 export default function DetalleAjuste() {
@@ -36,7 +36,7 @@ export default function DetalleAjuste() {
         <i className="bi bi-arrow-left" /> Volver
       </Link>
 
-      <section className="grid grid-cols-2 gap-4 border border-azul/10 bg-blanco p-4 md:grid-cols-4">
+      <section className="grid grid-cols-2 gap-4 caja md:grid-cols-4">
         <Dato etiqueta="Número" valor={a.numero} />
         <Dato etiqueta="Qué fue" valor={CLASES[a.clase]} />
         <Dato etiqueta="Bodega" valor={a.bodega} />
@@ -49,23 +49,23 @@ export default function DetalleAjuste() {
 
       <div className="overflow-x-auto border border-azul/10 bg-blanco">
         <table className="w-full text-sm">
-          <thead className="bg-azul/5 text-left text-negro/55">
+          <thead>
             <tr>
-              <th className="px-3 py-2 font-medium">Producto</th>
-              <th className="px-3 py-2 font-medium">Movimiento</th>
-              <th className="px-3 py-2 text-right font-medium">Cantidad</th>
-              <th className="px-3 py-2 text-right font-medium">Costo por unidad</th>
+              <th>Producto</th>
+              <th>Movimiento</th>
+              <th className="text-right">Cantidad</th>
+              <th className="text-right">Costo por unidad</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-azul/10">
             {a.lineas.map((l) => (
               <tr key={l.item}>
-                <td className="px-3 py-2">{l.nombre}</td>
-                <td className="px-3 py-2">{l.sentido === 'ENTRADA' ? 'Entró' : 'Salió'}</td>
-                <td className="px-3 py-2 text-right whitespace-nowrap">
+                <td>{l.nombre}</td>
+                <td>{l.sentido === 'ENTRADA' ? 'Entró' : 'Salió'}</td>
+                <td className="text-right whitespace-nowrap">
                   {cantidad(l.cantidad)} {l.unidad}
                 </td>
-                <td className="px-3 py-2 text-right">{l.costo === null ? 'Costo actual' : pesos(l.costo)}</td>
+                <td className="text-right">{l.costo === null ? 'Costo actual' : pesos(l.costo)}</td>
               </tr>
             ))}
           </tbody>

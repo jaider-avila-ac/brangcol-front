@@ -2,6 +2,7 @@ import { catalogo } from '../../config/normalizar'
 import { useState } from 'react'
 import Alerta from './Alerta'
 import Boton from './Boton'
+import { CAMPO } from './estilosCampo'
 
 // Lista simple de nombres (categorias, marcas o bodegas): agregar, renombrar y activar o desactivar
 export default function ListaNombres({ titulo, items, editable, error, guardando, onCrear, onActualizar, detalle }) {
@@ -18,7 +19,7 @@ export default function ListaNombres({ titulo, items, editable, error, guardando
   }
 
   return (
-    <section className="flex flex-col gap-3 border border-azul/10 bg-blanco p-4">
+    <section className="flex flex-col gap-3 caja">
       <h2 className="font-semibold">{titulo}</h2>
       {error && <Alerta>{error.message}</Alerta>}
       {editable && (
@@ -29,7 +30,7 @@ export default function ListaNombres({ titulo, items, editable, error, guardando
             onBlur={(e) => setNuevo(catalogo(e.target.value))}
             placeholder="Nombre"
             maxLength={80}
-            className="flex-1 border border-azul/10 bg-blanco px-3 py-2 text-sm outline-none focus:border-morado"
+            className={'flex-1 ' + CAMPO}
           />
           <Boton type="submit" icono="bi-plus-lg" cargando={guardando}>
             Agregar

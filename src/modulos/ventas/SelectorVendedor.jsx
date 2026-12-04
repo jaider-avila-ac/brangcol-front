@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { ventasApi } from './api'
+import { CAMPO } from '../../components/ui/estilosCampo'
 
 // Solo quien ve las ventas de todos puede registrar a nombre de otro vendedor
 export default function SelectorVendedor({ valor, onCambiar }) {
@@ -11,7 +12,7 @@ export default function SelectorVendedor({ valor, onCambiar }) {
   return (
     <label className="flex flex-col gap-1 text-sm font-medium">
       Vendedor
-      <select value={valor} onChange={(e) => onCambiar(e.target.value)} className="border border-azul/10 bg-blanco px-3 py-2 text-sm outline-none focus:border-morado">
+      <select value={valor} onChange={(e) => onCambiar(e.target.value)} className={CAMPO}>
         <option value="">Yo</option>
         {lista.map((v) => (
           <option key={v.codigo} value={v.codigo}>

@@ -5,6 +5,7 @@ import Alerta from '../../components/ui/Alerta'
 import Boton from '../../components/ui/Boton'
 import { tesoreriaApi } from './api'
 import BuscadorCuentaContable from './BuscadorCuentaContable'
+import { CAMPO } from '../../components/ui/estilosCampo'
 
 // Crear una categoria o un concepto (con su cuenta contable), o editar uno existente
 export default function FormularioConcepto({ concepto, tipo, categorias, onListo }) {
@@ -28,10 +29,10 @@ export default function FormularioConcepto({ concepto, tipo, categorias, onListo
     },
   })
   const cambiar = (campo, valor) => setDatos({ ...datos, [campo]: valor })
-  const clase = 'border border-azul/10 bg-blanco px-3 py-2 text-sm outline-none focus:border-morado'
+  const clase = CAMPO
 
   return (
-    <section className="flex flex-col gap-3 border border-azul/10 bg-blanco p-4">
+    <section className="flex flex-col gap-3 caja">
       <p className="font-semibold">{concepto ? 'Editar ' + concepto.nombre : tipo === 'INGRESO' ? 'Nuevo ingreso' : 'Nuevo gasto'}</p>
       {guardar.isError && <Alerta>{guardar.error.message}</Alerta>}
       {!concepto && (

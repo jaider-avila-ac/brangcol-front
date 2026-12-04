@@ -6,8 +6,7 @@ import { cambiarPresentacion } from './lineaVenta'
 import MaterialesLinea from './MaterialesLinea'
 import MedidaLinea from './MedidaLinea'
 import { unidadesMenores } from '../productos/unidadesMaterial'
-
-const CLASE = 'border border-azul/10 bg-blanco px-2 py-1.5 text-sm outline-none focus:border-morado'
+import { CAMPO_COMPACTO } from '../../components/ui/estilosCampo'
 
 // Una linea de la venta: cantidad en la presentacion elegida, precio sin IVA y descuento; quien vende los puede cambiar
 export default function FilaVenta({ linea, impuestos, onCambiar, onQuitar }) {
@@ -17,10 +16,10 @@ export default function FilaVenta({ linea, impuestos, onCambiar, onQuitar }) {
   return (
     <>
       <tr className="align-top">
-        <td className="min-w-36 py-2 pr-3">
+        <td className="min-w-36">
           {linea.libre ? (
             <div className="flex flex-col gap-1">
-              <input value={linea.nombre} onChange={(e) => onCambiar({ ...linea, nombre: e.target.value })} maxLength={500} placeholder="¿Qué se vende?" className={CLASE + ' w-full min-w-48'} />
+              <input value={linea.nombre} onChange={(e) => onCambiar({ ...linea, nombre: e.target.value })} maxLength={500} placeholder="¿Qué se vende?" className={CAMPO_COMPACTO + ' w-full min-w-48'} />
               <select
                 value={linea.impuesto}
                 onChange={(e) => {
@@ -48,9 +47,9 @@ export default function FilaVenta({ linea, impuestos, onCambiar, onQuitar }) {
             </>
           )}
         </td>
-        <td className="py-2 pr-3">
+        <td>
           <div className="flex items-center gap-1">
-            <input type="number" min="0" max={linea.maximo} step="any" value={linea.cantidad} onChange={(e) => onCambiar({ ...linea, cantidad: e.target.value })} className={CLASE + ' w-20'} />
+            <input type="number" min="0" max={linea.maximo} step="any" value={linea.cantidad} onChange={(e) => onCambiar({ ...linea, cantidad: e.target.value })} className={CAMPO_COMPACTO + ' w-20'} />
             {(linea.presentaciones && linea.presentaciones.length > 0) || menores.length > 0 ? (
               <select
                 value={linea.en ? 'en:' + linea.en : linea.presentacion}
@@ -75,7 +74,7 @@ export default function FilaVenta({ linea, impuestos, onCambiar, onQuitar }) {
           </div>
           {linea.maximo !== undefined && <p className="mt-1 text-xs text-negro/55">Faltan por facturar {linea.maximo}</p>}
         </td>
-        <td className="py-2 pr-3">
+        <td>
           <CampoDinero
             value={linea.precio}
             onChange={(e) =>
@@ -85,16 +84,16 @@ export default function FilaVenta({ linea, impuestos, onCambiar, onQuitar }) {
                 medida: linea.medida ? { ...linea.medida, precioFijo: true } : null,
               })
             }
-            className={CLASE + ' w-28'}
+            className={CAMPO_COMPACTO + ' w-28'}
           />
           {linea.en && <p className="mt-1 text-xs text-negro/55">Precio por {linea.unidad}</p>}
           <AvisoPrecio linea={linea} />
         </td>
-        <td className="py-2 pr-3">
-          <input type="number" min="0" max="100" step="any" value={linea.descuento} onChange={(e) => onCambiar({ ...linea, descuento: e.target.value })} placeholder="0" className={CLASE + ' w-16'} />
+        <td>
+          <input type="number" min="0" max="100" step="any" value={linea.descuento} onChange={(e) => onCambiar({ ...linea, descuento: e.target.value })} placeholder="0" className={CAMPO_COMPACTO + ' w-16'} />
         </td>
-        <td className="py-2 pr-3 text-right whitespace-nowrap">{pesos(valores.total)}</td>
-        <td className="py-2 text-right">
+        <td className="text-right whitespace-nowrap">{pesos(valores.total)}</td>
+        <td className="text-right">
           <button type="button" onClick={onQuitar} className="px-1 text-negro/55 hover:text-morado" aria-label="Quitar">
             <i className="bi bi-trash" />
           </button>

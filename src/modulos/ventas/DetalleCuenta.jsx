@@ -6,18 +6,20 @@ import Boton from '../../components/ui/Boton'
 import Cargando from '../../components/ui/Cargando'
 import Ventana from '../../components/ui/Ventana'
 import { cantidad, fecha, pesos } from '../../config/formato'
-import Anular from '../inventario/Anular'
-import Dato from '../inventario/Dato'
+import Anular from '../../components/ui/Anular'
+import Dato from '../../components/ui/Dato'
 import { productosApi } from '../productos/api'
 import { efectoPago } from '../cartera/textos'
 import { cuentasApi } from './api'
-import { hoy } from './textos'
-import { numero, sumaPagos, totales } from './calculos'
+import { sumaPagos, totales } from './calculos'
 import { abrirImpresion } from './imprimir'
 import LineasVenta from './LineasVenta'
 import { nuevoPago } from './pagos'
 import PagosVenta from './PagosVenta'
 import { lineasAPeticion, pagosAPeticion } from './peticion'
+import { hoy } from '../../config/fechas'
+import { numero } from '../../config/calculo'
+import Fila from '../../components/ui/Fila'
 
 // Cuenta abierta de un cliente: trabajos, abonos y lo que falta. Cada accion abre su propia ventana.
 export default function DetalleCuenta() {
@@ -57,7 +59,7 @@ export default function DetalleCuenta() {
       <Link to="/cuentas" className="text-sm text-morado hover:underline">
         <i className="bi bi-arrow-left" /> Volver
       </Link>
-      <section className="grid grid-cols-2 gap-3 border border-azul/10 bg-blanco p-4 md:grid-cols-4">
+      <section className="grid grid-cols-2 gap-3 caja md:grid-cols-4">
         <Dato etiqueta="Cuenta de cobro" valor={r.numero} />
         <Dato etiqueta="Cliente" valor={r.cliente} />
         <Dato etiqueta="Abierta el" valor={fecha(r.fecha)} />
@@ -90,13 +92,13 @@ export default function DetalleCuenta() {
 
       <section className="overflow-x-auto border border-azul/10 bg-blanco">
         <table className="w-full text-sm">
-          <thead className="bg-azul/5 text-left text-negro/55">
+          <thead>
             <tr>
-              <th className="px-3 py-2 font-medium">Fecha</th>
-              <th className="px-3 py-2 font-medium">Trabajo</th>
-              <th className="px-3 py-2 text-right font-medium">Cantidad</th>
-              <th className="px-3 py-2 text-right font-medium">Total</th>
-              {abierta && <th className="px-3 py-2" />}
+              <th>Fecha</th>
+              <th>Trabajo</th>
+              <th className="text-right">Cantidad</th>
+              <th className="text-right">Total</th>
+              {abierta && <th />}
             </tr>
           </thead>
           <tbody className="divide-y divide-azul/10">
@@ -109,19 +111,19 @@ export default function DetalleCuenta() {
             )}
             {c.trabajos.map(({ fecha: dia, linea: l }) => (
               <tr key={l.orden}>
-                <td className="px-3 py-2 whitespace-nowrap">{fecha(dia)}</td>
-                <td className="px-3 py-2">
+                <td className="whitespace-nowrap">{fecha(dia)}</td>
+                <td>
                   {l.descripcion}
                   {l.medida && l.medida.materiales.length > 0 && (
                     <p className="text-xs text-negro/55">Gasta {l.medida.materiales.map((m) => cantidad(m.cantidad) + ' ' + m.unidad.toLowerCase() + ' de ' + m.nombre).join(', ')}</p>
                   )}
                 </td>
-                <td className="px-3 py-2 text-right whitespace-nowrap">
+                <td className="text-right whitespace-nowrap">
                   {cantidad(l.cantidad)} <span className="text-xs text-negro/55">{l.medida && l.medida.alto ? 'pieza' : l.unidad.toLowerCase()}</span>
                 </td>
-                <td className="px-3 py-2 text-right">{pesos(l.total)}</td>
+                <td className="text-right">{pesos(l.total)}</td>
                 {abierta && (
-                  <td className="px-3 py-2 text-right">
+                  <td className="text-right">
                     <button
                       type="button"
                       onClick={() => quitar.mutate(l.orden)}
@@ -141,7 +143,7 @@ export default function DetalleCuenta() {
       </section>
 
       {c.abonos.length > 0 && (
-        <section className="flex flex-col gap-2 border border-azul/10 bg-blanco p-4 text-sm">
+        <section className="flex flex-col gap-2 caja text-sm">
           <p className="font-semibold">Pagos</p>
           {c.abonos.map((a) => (
             <div key={a.codigo} className={'flex justify-between gap-3 ' + (a.estado !== 'ACTIVO' ? 'text-negro/55 line-through' : '')}>
@@ -293,14 +295,5 @@ function VentanaFacturar({ cuenta, onListo, onCerrar }) {
         </Boton>
       </div>
     </Ventana>
-  )
-}
-
-function Fila({ texto, valor, fuerte }) {
-  return (
-    <div className={'flex justify-between ' + (fuerte ? 'font-semibold' : '')}>
-      <span>{texto}</span>
-      <span>{valor}</span>
-    </div>
   )
 }

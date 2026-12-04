@@ -3,10 +3,10 @@ import { useEffect } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { pesos } from '../../config/formato'
 import { tesoreriaApi } from '../tesoreria/api'
-import { numero, redondear, resolverPagos, sumaPagos } from './calculos'
+import { resolverPagos, sumaPagos } from './calculos'
 import { nuevoPago } from './pagos'
-
-const CLASE = 'border border-azul/10 bg-blanco px-2 py-1.5 text-sm outline-none focus:border-morado'
+import { CAMPO_COMPACTO } from '../../components/ui/estilosCampo'
+import { numero, redondear } from '../../config/calculo'
 
 // Como paga el cliente: uno o varios medios. El primero completa lo que falta.
 // Libre: el valor lo pone quien registra (recibos de caja), sin total que cuadrar.
@@ -59,19 +59,19 @@ export default function PagosVenta({ pagos, total, exacto, libre, conCuenta, con
         const medio = activos.find((m) => m.codigo === p.medio)
         return (
           <div key={p.clave} className="flex flex-wrap items-center gap-2">
-            <select value={p.medio} onChange={(e) => cambiar({ ...p, medio: e.target.value })} className={CLASE + ' w-36'}>
+            <select value={p.medio} onChange={(e) => cambiar({ ...p, medio: e.target.value })} className={CAMPO_COMPACTO + ' w-36'}>
               {activos.map((m) => (
                 <option key={m.codigo} value={m.codigo}>
                   {m.nombre}
                 </option>
               ))}
             </select>
-            <CampoDinero value={p.valor} onChange={(e) => cambiar({ ...p, valor: e.target.value, resto: false })} className={CLASE + ' w-32'} aria-label="Valor" />
+            <CampoDinero value={p.valor} onChange={(e) => cambiar({ ...p, valor: e.target.value, resto: false })} className={CAMPO_COMPACTO + ' w-32'} aria-label="Valor" />
             {medio && medio.requiereReferencia && (
-              <input value={p.referencia} onChange={(e) => cambiar({ ...p, referencia: e.target.value })} maxLength={60} placeholder="Referencia" className={CLASE + ' w-32'} />
+              <input value={p.referencia} onChange={(e) => cambiar({ ...p, referencia: e.target.value })} maxLength={60} placeholder="Referencia" className={CAMPO_COMPACTO + ' w-32'} />
             )}
             {conCuenta && cuentas.length > 0 && (
-              <select value={p.cuenta} onChange={(e) => cambiar({ ...p, cuenta: e.target.value })} className={CLASE + ' w-40'} aria-label="Entra a">
+              <select value={p.cuenta} onChange={(e) => cambiar({ ...p, cuenta: e.target.value })} className={CAMPO_COMPACTO + ' w-40'} aria-label="Entra a">
                 <option value="">{medio && medio.cuentaNombre ? 'A ' + medio.cuentaNombre : 'A la caja de mi turno'}</option>
                 {cuentas.map((c) => (
                   <option key={c.codigo} value={c.codigo}>
@@ -96,7 +96,7 @@ export default function PagosVenta({ pagos, total, exacto, libre, conCuenta, con
         <div className="flex flex-wrap items-center gap-3 border-t border-azul/10 pt-2">
           <label className="flex items-center gap-2 text-sm">
             Con cuánto paga
-            <CampoDinero value={recibido} onChange={(e) => onRecibido(e.target.value)} className={CLASE + ' w-32'} />
+            <CampoDinero value={recibido} onChange={(e) => onRecibido(e.target.value)} className={CAMPO_COMPACTO + ' w-32'} />
           </label>
           {numero(recibido) > 0 && <p className={'text-sm font-semibold ' + (cambio < 0 ? 'text-morado' : '')}>{cambio < 0 ? 'Faltan ' + pesos(-cambio) : 'Cambio: ' + pesos(cambio)}</p>}
         </div>

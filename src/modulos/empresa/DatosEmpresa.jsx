@@ -54,7 +54,7 @@ function Formulario({ empresa, puedeEditar }) {
 
       <LogoEmpresa puedeEditar={puedeEditar} />
 
-      <section className="grid grid-cols-1 gap-4 border border-azul/10 bg-blanco p-4 md:grid-cols-2">
+      <section className="grid grid-cols-1 gap-4 caja md:grid-cols-2">
         <Dato etiqueta={empresa.tipoDocumento} valor={documento} />
         <Dato etiqueta="Estado" valor={empresa.estado === 'ACTIVA' ? 'Activa' : empresa.estado} />
         <Campo

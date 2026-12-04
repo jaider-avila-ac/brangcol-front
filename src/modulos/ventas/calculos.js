@@ -1,15 +1,7 @@
 import { aUnidadBase } from '../productos/unidadesMaterial'
+import { numero, redondear } from '../../config/calculo'
 
 // Calculos de la venta en pantalla, redondeados igual que la base de datos
-
-export function numero(valor) {
-  const n = Number(valor)
-  return Number.isFinite(n) ? n : 0
-}
-
-export function redondear(valor) {
-  return Math.round((valor + Number.EPSILON) * 100) / 100
-}
 
 // Cantidad en la unidad del precio: si se escribio en otra unidad (25 cm), pasada a la del producto (0,25 m)
 export function cantidadLinea(linea) {

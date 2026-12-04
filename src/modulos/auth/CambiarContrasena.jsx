@@ -26,7 +26,7 @@ export default function CambiarContrasena() {
   }
 
   return (
-    <section className="border border-azul/10 bg-blanco p-4">
+    <section className="caja">
       <h2 className="mb-3 font-semibold text-morado">Cambiar contraseña</h2>
       <form className="flex flex-col gap-3" onSubmit={handleSubmit(enviar)} noValidate>
         {cambio.isSuccess && (

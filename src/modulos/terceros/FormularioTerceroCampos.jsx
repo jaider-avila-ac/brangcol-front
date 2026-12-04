@@ -17,6 +17,7 @@ import CondicionesCliente from './CondicionesCliente'
 import CondicionesProveedor from './CondicionesProveedor'
 import { useTiposDocumento } from './useCatalogos'
 import { aPeticion, valoresIniciales } from './valoresFormulario'
+import { CAMPO } from '../../components/ui/estilosCampo'
 
 export default function FormularioTerceroCampos({ tercero }) {
   const { data: sesion } = useSesion()
@@ -88,7 +89,7 @@ export default function FormularioTerceroCampos({ tercero }) {
         </div>
       )}
 
-      <section className="flex flex-col gap-4 border border-azul/10 bg-blanco p-4">
+      <section className="flex flex-col gap-4 caja">
         <div className="flex gap-6 text-sm">
           <label className="flex items-center gap-2">
             <input type="radio" value="NATURAL" disabled={!editable} {...register('tipoPersona')} className="accent-morado" />
@@ -178,7 +179,7 @@ export default function FormularioTerceroCampos({ tercero }) {
         </div>
       </section>
 
-      <section className="flex flex-col gap-4 border border-azul/10 bg-blanco p-4">
+      <section className="flex flex-col gap-4 caja">
         <div className="flex flex-wrap gap-6">
           <Casilla
             id="esCliente"
@@ -199,11 +200,11 @@ export default function FormularioTerceroCampos({ tercero }) {
         {esProveedor && <CondicionesProveedor register={register} editable={editable} />}
       </section>
 
-      <section className="border border-azul/10 bg-blanco p-4">
+      <section className="caja">
         <label htmlFor="notas" className="text-sm font-medium">
           Notas
         </label>
-        <textarea id="notas" rows="3" disabled={!editable} {...register('notas')} className="mt-1 w-full border border-azul/10 bg-blanco px-3 py-2 text-sm outline-none focus:border-morado" />
+        <textarea id="notas" rows="3" disabled={!editable} {...register('notas')} className={'mt-1 w-full ' + CAMPO} />
       </section>
 
       {editable && (

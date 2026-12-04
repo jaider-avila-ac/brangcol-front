@@ -23,7 +23,7 @@ export default function ImportarTerceros() {
         <i className="bi bi-arrow-left" /> Volver
       </Link>
 
-      <section className="flex flex-col gap-3 border border-azul/10 bg-blanco p-4">
+      <section className="flex flex-col gap-3 caja">
         <p className="font-semibold">1. Descargue la plantilla</p>
         <p className="text-sm text-negro/55">
           Llénela con una fila por cliente o proveedor. Si alguien ya está registrado, solo se le agrega el rol que le falte.
@@ -37,7 +37,7 @@ export default function ImportarTerceros() {
         </a>
       </section>
 
-      <section className="flex flex-col gap-3 border border-azul/10 bg-blanco p-4">
+      <section className="flex flex-col gap-3 caja">
         <p className="font-semibold">2. Suba el archivo</p>
         <input
           type="file"
@@ -52,24 +52,24 @@ export default function ImportarTerceros() {
       </section>
 
       {resultado && (
-        <section className="flex flex-col gap-3 border border-azul/10 bg-blanco p-4">
+        <section className="flex flex-col gap-3 caja">
           <Alerta tipo="exito">
             Se crearon {resultado.creados} y se actualizaron {resultado.actualizados}.
             {resultado.errores.length > 0 && ' ' + resultado.errores.length + ' filas no se importaron.'}
           </Alerta>
           {resultado.errores.length > 0 && (
             <table className="w-full text-sm">
-              <thead className="bg-azul/5 text-left text-negro/55">
+              <thead>
                 <tr>
-                  <th className="px-3 py-2 font-medium">Fila</th>
-                  <th className="px-3 py-2 font-medium">Motivo</th>
+                  <th>Fila</th>
+                  <th>Motivo</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-azul/10">
                 {resultado.errores.map((error) => (
                   <tr key={error.fila}>
-                    <td className="px-3 py-2">{error.fila}</td>
-                    <td className="px-3 py-2">{error.mensaje}</td>
+                    <td>{error.fila}</td>
+                    <td>{error.mensaje}</td>
                   </tr>
                 ))}
               </tbody>

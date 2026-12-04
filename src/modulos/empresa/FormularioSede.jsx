@@ -30,7 +30,7 @@ export default function FormularioSede({ sede, onCerrar }) {
   const errores = formState.errors
 
   return (
-    <form onSubmit={handleSubmit((valores) => guardar.mutate(valores))} noValidate className="flex flex-col gap-4 border border-azul/10 bg-blanco p-4">
+    <form onSubmit={handleSubmit((valores) => guardar.mutate(valores))} noValidate className="flex flex-col gap-4 caja">
       <h2 className="font-semibold text-morado">{sede ? 'Editar sede' : 'Nueva sede'}</h2>
       {guardar.isError && <Alerta>{guardar.error.message}</Alerta>}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">

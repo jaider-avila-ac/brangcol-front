@@ -4,9 +4,9 @@ import Alerta from '../../components/ui/Alerta'
 import Cargando from '../../components/ui/Cargando'
 import { cantidad, fechaHora, pesos } from '../../config/formato'
 import { tienePermiso, useSesion } from '../auth/useSesion'
-import Anular from './Anular'
+import Anular from '../../components/ui/Anular'
 import { inventarioApi } from './api'
-import Dato from './Dato'
+import Dato from '../../components/ui/Dato'
 import { ESTADOS } from './textos'
 
 export default function DetalleProduccion() {
@@ -35,7 +35,7 @@ export default function DetalleProduccion() {
       <Link to="/inventario?ver=produccion" className="text-sm text-morado hover:underline">
         <i className="bi bi-arrow-left" /> Volver
       </Link>
-      <section className="grid grid-cols-2 gap-4 border border-azul/10 bg-blanco p-4 md:grid-cols-3">
+      <section className="grid grid-cols-2 gap-4 caja md:grid-cols-3">
         <Dato etiqueta="Número" valor={p.numero} />
         <Dato etiqueta="Producto" valor={p.nombre} />
         <Dato etiqueta="Cantidad" valor={cantidad(p.cantidad) + ' ' + p.unidad} />

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import Alerta from '../../components/ui/Alerta'
 import Boton from '../../components/ui/Boton'
 import { cantidad } from '../../config/formato'
+import { CAMPO_COMPACTO } from '../../components/ui/estilosCampo'
 
 // Confirma lo que llego; por defecto todo lo enviado
 export default function RecibirTraslado({ lineas, cargando, error, onRecibir }) {
@@ -22,33 +23,33 @@ export default function RecibirTraslado({ lineas, cargando, error, onRecibir }) 
   }
 
   return (
-    <section className="flex flex-col gap-3 border border-azul/10 bg-blanco p-4">
+    <section className="flex flex-col gap-3 caja">
       <p className="font-semibold">¿Llegó todo?</p>
       <p className="text-sm text-negro/55">Si llegó menos de lo enviado, corrija la cantidad antes de confirmar.</p>
       {error && <Alerta>{error.message}</Alerta>}
       <table className="w-full text-sm">
-        <thead className="text-left text-negro/55">
+        <thead>
           <tr>
-            <th className="py-2 pr-3 font-medium">Producto</th>
-            <th className="py-2 pr-3 text-right font-medium">Enviado</th>
-            <th className="py-2 font-medium">Llegó</th>
+            <th>Producto</th>
+            <th className="text-right">Enviado</th>
+            <th>Llegó</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-azul/10">
           {lineas.map((l) => (
             <tr key={l.item}>
-              <td className="py-2 pr-3">{l.nombre}</td>
-              <td className="py-2 pr-3 text-right whitespace-nowrap">
+              <td>{l.nombre}</td>
+              <td className="text-right whitespace-nowrap">
                 {cantidad(l.cantidad)} {l.unidad}
               </td>
-              <td className="py-2">
+              <td>
                 <input
                   type="number"
                   min="0"
                   step="any"
                   value={recibidas[l.item]}
                   onChange={(e) => setRecibidas({ ...recibidas, [l.item]: e.target.value })}
-                  className="w-28 border border-azul/10 bg-blanco px-2 py-1.5 text-sm outline-none focus:border-morado"
+                  className={'w-28 ' + CAMPO_COMPACTO}
                 />
               </td>
             </tr>

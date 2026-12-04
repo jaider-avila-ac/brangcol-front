@@ -43,16 +43,16 @@ export default function CarteraEdades() {
       {edades.data && (
         <div className="overflow-x-auto border border-azul/10 bg-blanco">
           <table className="w-full text-sm">
-            <thead className="bg-azul/5 text-left text-negro/55">
+            <thead>
               <tr>
-                <th className="px-3 py-2 font-medium">Cliente</th>
+                <th>Cliente</th>
                 {COLUMNAS.map((c) => (
                   <th key={c.campo} className="hidden px-3 py-2 text-right font-medium md:table-cell">
                     {c.texto}
                   </th>
                 ))}
-                <th className="px-3 py-2 text-right font-medium">Debe</th>
-                <th className="hidden px-3 py-2 text-right font-medium lg:table-cell">A favor</th>
+                <th className="text-right">Debe</th>
+                <th className="hidden text-right lg:table-cell">A favor</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-azul/10">
@@ -64,8 +64,8 @@ export default function CarteraEdades() {
                 </tr>
               )}
               {edades.data.clientes.map((c) => (
-                <tr key={c.codigo} onClick={() => navegar('/cartera/clientes/' + c.codigo)} className="cursor-pointer hover:bg-azul/5">
-                  <td className="px-3 py-2">
+                <tr key={c.codigo} onClick={() => navegar('/cartera/clientes/' + c.codigo)} className="cursor-pointer">
+                  <td>
                     <p className="font-medium">{c.nombre}</p>
                     {c.documento && <p className="text-xs text-negro/55">{c.documento}</p>}
                   </td>
@@ -74,21 +74,21 @@ export default function CarteraEdades() {
                       {valor(c[col.campo])}
                     </td>
                   ))}
-                  <td className="px-3 py-2 text-right font-semibold">{pesos(c.total)}</td>
-                  <td className="hidden px-3 py-2 text-right lg:table-cell">{valor(c.saldoFavor)}</td>
+                  <td className="text-right font-semibold">{pesos(c.total)}</td>
+                  <td className="hidden text-right lg:table-cell">{valor(c.saldoFavor)}</td>
                 </tr>
               ))}
             </tbody>
             {edades.data.clientes.length > 0 && (
               <tfoot className="bg-azul/5 font-semibold">
                 <tr>
-                  <td className="px-3 py-2">Total</td>
+                  <td>Total</td>
                   {COLUMNAS.map((c) => (
                     <td key={c.campo} className="hidden px-3 py-2 text-right md:table-cell">
                       {valor(edades.data.totales[c.campo])}
                     </td>
                   ))}
-                  <td className="px-3 py-2 text-right">{pesos(edades.data.totales.total)}</td>
+                  <td className="text-right">{pesos(edades.data.totales.total)}</td>
                   <td className="hidden lg:table-cell" />
                 </tr>
               </tfoot>

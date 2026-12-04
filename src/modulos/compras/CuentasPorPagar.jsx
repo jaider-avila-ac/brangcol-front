@@ -36,13 +36,13 @@ export default function CuentasPorPagar() {
       </p>
       <div className="overflow-x-auto border border-azul/10 bg-blanco">
         <table className="w-full text-sm">
-          <thead className="bg-azul/5 text-left text-negro/55">
+          <thead>
             <tr>
-              <th className="px-3 py-2 font-medium">Proveedor</th>
-              <th className="hidden px-3 py-2 text-right font-medium sm:table-cell">Al día</th>
-              <th className="px-3 py-2 text-right font-medium">Vencido</th>
-              <th className="px-3 py-2 text-right font-medium">Debe</th>
-              <th className="hidden px-3 py-2 text-right font-medium md:table-cell">A favor</th>
+              <th>Proveedor</th>
+              <th className="hidden text-right sm:table-cell">Al día</th>
+              <th className="text-right">Vencido</th>
+              <th className="text-right">Debe</th>
+              <th className="hidden text-right md:table-cell">A favor</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-azul/10">
@@ -54,12 +54,12 @@ export default function CuentasPorPagar() {
               </tr>
             )}
             {deudas.data.map((d) => (
-              <tr key={d.codigo} onClick={() => navegar('/compras/proveedores/' + d.codigo)} className="cursor-pointer hover:bg-azul/5">
-                <td className="px-3 py-2 font-medium">{d.nombre}</td>
-                <td className="hidden px-3 py-2 text-right sm:table-cell">{pesos(d.vigente)}</td>
-                <td className="px-3 py-2 text-right">{Number(d.vencido) > 0 ? pesos(d.vencido) : '—'}</td>
-                <td className="px-3 py-2 text-right font-semibold">{pesos(d.total)}</td>
-                <td className="hidden px-3 py-2 text-right md:table-cell">{Number(d.saldoFavor) > 0 ? pesos(d.saldoFavor) : '—'}</td>
+              <tr key={d.codigo} onClick={() => navegar('/compras/proveedores/' + d.codigo)} className="cursor-pointer">
+                <td className="font-medium">{d.nombre}</td>
+                <td className="hidden text-right sm:table-cell">{pesos(d.vigente)}</td>
+                <td className="text-right">{Number(d.vencido) > 0 ? pesos(d.vencido) : '—'}</td>
+                <td className="text-right font-semibold">{pesos(d.total)}</td>
+                <td className="hidden text-right md:table-cell">{Number(d.saldoFavor) > 0 ? pesos(d.saldoFavor) : '—'}</td>
               </tr>
             ))}
           </tbody>

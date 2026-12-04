@@ -7,16 +7,16 @@ import Cargando from '../../components/ui/Cargando'
 import Casilla from '../../components/ui/Casilla'
 import { productosApi } from '../productos/api'
 import { cotizacionesApi } from './api'
-import { numero, totales } from './calculos'
+import { totales } from './calculos'
 import ClienteVenta from './ClienteVenta'
 import LineasVenta from './LineasVenta'
 import { lineaDeProducto, lineaParaCorregir } from './lineaVenta'
 import { lineasAPeticion } from './peticion'
-import Seccion from './Seccion'
+import Seccion from '../../components/ui/Seccion'
 import SelectorVendedor from './SelectorVendedor'
 import TotalesVenta from './TotalesVenta'
-
-const CLASE = 'border border-azul/10 bg-blanco px-3 py-2 text-sm outline-none focus:border-morado'
+import { CAMPO } from '../../components/ui/estilosCampo'
+import { numero } from '../../config/calculo'
 
 // Nueva cotizacion o correccion de una ya emitida (la version anterior queda guardada)
 export default function FormularioCotizacion() {
@@ -109,7 +109,7 @@ function Formulario({ impuestos, anterior }) {
         <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
           <label className="flex flex-col gap-1 text-sm font-medium">
             Válida por (días)
-            <input type="number" min="1" max="365" value={datos.vigencia} onChange={(e) => setDatos({ ...datos, vigencia: e.target.value })} className={CLASE} />
+            <input type="number" min="1" max="365" value={datos.vigencia} onChange={(e) => setDatos({ ...datos, vigencia: e.target.value })} className={CAMPO} />
           </label>
           <SelectorVendedor valor={datos.vendedor} onCambiar={(v) => setDatos({ ...datos, vendedor: v })} />
           <div className="flex items-end pb-2">
@@ -126,8 +126,8 @@ function Formulario({ impuestos, anterior }) {
       </Seccion>
 
       <Seccion titulo="Condiciones y observaciones">
-        <textarea value={datos.condiciones} onChange={(e) => setDatos({ ...datos, condiciones: e.target.value })} maxLength={1000} rows={2} placeholder="Ej. Tiempo de entrega 3 días hábiles. Anticipo del 50 %." className={CLASE} />
-        <textarea value={datos.observaciones} onChange={(e) => setDatos({ ...datos, observaciones: e.target.value })} maxLength={1000} rows={2} placeholder="Observaciones" className={CLASE} />
+        <textarea value={datos.condiciones} onChange={(e) => setDatos({ ...datos, condiciones: e.target.value })} maxLength={1000} rows={2} placeholder="Ej. Tiempo de entrega 3 días hábiles. Anticipo del 50 %." className={CAMPO} />
+        <textarea value={datos.observaciones} onChange={(e) => setDatos({ ...datos, observaciones: e.target.value })} maxLength={1000} rows={2} placeholder="Observaciones" className={CAMPO} />
       </Seccion>
 
       {guardar.isError && <Alerta>{guardar.error.message}</Alerta>}

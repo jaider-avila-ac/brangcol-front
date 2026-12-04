@@ -13,6 +13,7 @@ import ResumenInventario from './ResumenInventario'
 import { FILTROS_TIPO } from './tipos'
 import { useCategorias } from './useCatalogosProducto'
 import { bodegasActivas, useBodegas } from '../inventario/useBodegas'
+import { CAMPO } from '../../components/ui/estilosCampo'
 
 // Una sola lista de productos: que es, lo que lleva, cuanto hay y a cuanto se vende
 export default function ProductosPagina() {
@@ -37,7 +38,7 @@ export default function ProductosPagina() {
   const veExistencias = tienePermiso(sesion, 'inventario:existencia:consultar')
   const bodegas = useBodegas(veExistencias)
   const opcionesBodega = bodegasActivas(bodegas.data)
-  const claseFiltro = 'border border-azul/10 bg-blanco px-3 py-2 text-sm outline-none focus:border-morado'
+  const claseFiltro = CAMPO
 
   function filtrar(cambio) {
     cambio()
@@ -106,12 +107,12 @@ export default function ProductosPagina() {
         <div className="flex flex-col gap-3">
           <div className="overflow-x-auto border border-azul/10 bg-blanco">
             <table className="w-full text-sm">
-              <thead className="bg-azul/5 text-left text-negro/55">
+              <thead>
                 <tr>
-                  <th className="px-3 py-2 font-medium">Nombre</th>
-                  <th className="hidden px-3 py-2 font-medium lg:table-cell">Lleva o gasta</th>
-                  {veExistencias && <th className="px-3 py-2 text-right font-medium whitespace-nowrap">Hay</th>}
-                  <th className="hidden px-3 py-2 text-right font-medium whitespace-nowrap sm:table-cell">Precio</th>
+                  <th>Nombre</th>
+                  <th className="hidden lg:table-cell">Lleva o gasta</th>
+                  {veExistencias && <th className="text-right whitespace-nowrap">Hay</th>}
+                  <th className="hidden text-right whitespace-nowrap sm:table-cell">Precio</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-azul/10">

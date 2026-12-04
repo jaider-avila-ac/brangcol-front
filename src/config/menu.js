@@ -92,3 +92,8 @@ export function rutaActiva(ruta) {
   const item = ubicacion(ruta)
   return item ? item.ruta : null
 }
+
+// Si la ruta actual es de alguna opcion del grupo
+export function grupoActivo(grupo, ruta) {
+  return grupo.items.some((item) => (item.ruta === '/' ? ruta === '/' : ruta.startsWith(item.ruta)))
+}

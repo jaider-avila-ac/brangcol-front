@@ -7,6 +7,7 @@ import Cargando from '../../components/ui/Cargando'
 import Casilla from '../../components/ui/Casilla'
 import Selector from '../../components/ui/Selector'
 import { empresaApi } from './api'
+import Seccion from '../../components/ui/Seccion'
 
 const APLICACION_PAGOS = [
   { valor: 'MAS_ANTIGUA', texto: 'A la factura más antigua' },
@@ -39,12 +40,12 @@ function Formulario({ inicial, puedeEditar }) {
       {guardar.isSuccess && <Alerta tipo="exito">Configuración guardada.</Alerta>}
       {guardar.isError && <Alerta>{guardar.error.message}</Alerta>}
 
-      <Seccion titulo="Cantidades y precios">
+      <Grupo titulo="Cantidades y precios">
         <Campo id="decimalesCantidad" etiqueta="Decimales en cantidades (0 a 4)" type="number" min="0" max="4" disabled={!puedeEditar} registro={register('decimalesCantidad', numero)} />
         <Campo id="decimalesPrecio" etiqueta="Decimales en precios (0 a 2)" type="number" min="0" max="2" disabled={!puedeEditar} registro={register('decimalesPrecio', numero)} />
-      </Seccion>
+      </Grupo>
 
-      <Seccion titulo="Inventario">
+      <Grupo titulo="Inventario">
         <Casilla id="controlaInventario" etiqueta="Controlar inventario" ayuda="Las ventas y compras mueven las existencias" disabled={!puedeEditar} registro={register('controlaInventario')} />
         <Casilla
           id="permiteInventarioNegativo"
@@ -53,13 +54,13 @@ function Formulario({ inicial, puedeEditar }) {
           disabled={!puedeEditar}
           registro={register('permiteInventarioNegativo')}
         />
-      </Seccion>
+      </Grupo>
 
-      <Seccion titulo="Cartera">
+      <Grupo titulo="Cartera">
         <Selector id="aplicacionPagos" etiqueta="Los pagos de un cliente se aplican" opciones={APLICACION_PAGOS} disabled={!puedeEditar} registro={register('aplicacionPagos')} />
-      </Seccion>
+      </Grupo>
 
-      <Seccion titulo="Seguridad">
+      <Grupo titulo="Seguridad">
         <Campo
           id="maxSesionesPorUsuario"
           etiqueta="Sesiones abiertas por usuario (1 a 50)"
@@ -78,7 +79,7 @@ function Formulario({ inicial, puedeEditar }) {
           disabled={!puedeEditar}
           registro={register('minutosInactividad', numero)}
         />
-      </Seccion>
+      </Grupo>
 
       {puedeEditar && (
         <Boton type="submit" cargando={guardar.isPending} icono="bi-check-lg" className="self-start">
@@ -89,11 +90,11 @@ function Formulario({ inicial, puedeEditar }) {
   )
 }
 
-function Seccion({ titulo, children }) {
+// Seccion con sus campos en dos columnas
+function Grupo({ titulo, children }) {
   return (
-    <section className="border border-azul/10 bg-blanco p-4">
-      <h2 className="mb-3 font-semibold text-morado">{titulo}</h2>
+    <Seccion titulo={titulo}>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">{children}</div>
-    </section>
+    </Seccion>
   )
 }

@@ -6,8 +6,7 @@ import Cargando from '../../components/ui/Cargando'
 import { cantidad, pesos } from '../../config/formato'
 import { comprasApi } from './api'
 import { nuevaLinea } from './lineaCompra'
-
-const CAMPO = 'border border-azul/10 bg-blanco px-2 py-1 text-sm outline-none focus:border-morado'
+import { CAMPO_MINI } from '../../components/ui/estilosCampo'
 
 // Lo que esta en el minimo o por debajo: se elige cuanto pedir de cada uno (sugerido hasta el maximo)
 export default function SugerenciasReposicion({ proveedor, yaEstan, onAgregar }) {
@@ -58,13 +57,13 @@ export default function SugerenciasReposicion({ proveedor, yaEstan, onAgregar })
       {error && <Alerta>{error.message}</Alerta>}
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
-          <thead className="text-left text-xs text-negro/55">
+          <thead className="text-xs">
             <tr>
-              <th className="px-2 pb-1 font-medium">Producto</th>
-              <th className="px-2 pb-1 text-right font-medium">Hay</th>
-              <th className="px-2 pb-1 text-right font-medium">Mínimo</th>
-              <th className="hidden px-2 pb-1 font-medium sm:table-cell">Último proveedor</th>
-              <th className="px-2 pb-1 text-right font-medium">Pedir</th>
+              <th className="px-2 pb-1">Producto</th>
+              <th className="px-2 pb-1 text-right">Hay</th>
+              <th className="px-2 pb-1 text-right">Mínimo</th>
+              <th className="hidden px-2 pb-1 sm:table-cell">Último proveedor</th>
+              <th className="px-2 pb-1 text-right">Pedir</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-azul/10">
@@ -84,7 +83,7 @@ export default function SugerenciasReposicion({ proveedor, yaEstan, onAgregar })
                   )}
                 </td>
                 <td className="px-2 py-1.5 text-right">
-                  <input type="number" min="0" step="any" value={valor(s)} onChange={(e) => setElegidas({ ...elegidas, [s.item]: e.target.value })} className={CAMPO + ' w-24 text-right'} />
+                  <input type="number" min="0" step="any" value={valor(s)} onChange={(e) => setElegidas({ ...elegidas, [s.item]: e.target.value })} className={CAMPO_MINI + ' w-24 text-right'} />
                 </td>
               </tr>
             ))}

@@ -4,8 +4,7 @@ import { useQuery } from '@tanstack/react-query'
 import { useDemora } from '../../components/ui/useDemora'
 import { cantidad, pesos } from '../../config/formato'
 import { productosApi } from '../productos/api'
-
-const CAMPO = 'border border-azul/10 bg-blanco px-2 py-1 text-sm outline-none focus:border-morado'
+import { CAMPO_MINI } from '../../components/ui/estilosCampo'
 
 function completa(m) {
   if (m.anchoFijo) {
@@ -76,17 +75,17 @@ export default function MedidaLinea({ linea, onCambiar }) {
             value={m.ancho}
             onChange={(e) => cambiar({ ancho: e.target.value })}
             placeholder={m.anchoFijo ? String(m.anchoFijo) : ''}
-            className={CAMPO + ' w-28'}
+            className={CAMPO_MINI + ' w-28'}
           />
         </label>
         <label className="flex flex-col gap-1 text-xs text-negro/55">
           {m.anchoFijo ? 'Largo cm' : 'Alto cm'}
-          <input type="number" min="0" step="any" value={m.alto} onChange={(e) => cambiar({ alto: e.target.value })} className={CAMPO + ' w-28'} />
+          <input type="number" min="0" step="any" value={m.alto} onChange={(e) => cambiar({ alto: e.target.value })} className={CAMPO_MINI + ' w-28'} />
         </label>
         {m.forma === 'AREA' && (
           <label className="flex flex-col gap-1 text-xs text-negro/55">
             Valor cm²
-            <CampoDinero value={m.valorCm2} onChange={(e) => cambiar({ valorCm2: e.target.value })} placeholder={m.valorProducto === null ? '' : String(m.valorProducto)} className={CAMPO + ' w-20'} />
+            <CampoDinero value={m.valorCm2} onChange={(e) => cambiar({ valorCm2: e.target.value })} placeholder={m.valorProducto === null ? '' : String(m.valorProducto)} className={CAMPO_MINI + ' w-20'} />
           </label>
         )}
       </div>

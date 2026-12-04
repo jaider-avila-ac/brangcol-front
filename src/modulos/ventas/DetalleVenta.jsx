@@ -6,8 +6,8 @@ import Cargando from '../../components/ui/Cargando'
 import { fecha, pesos } from '../../config/formato'
 import { tienePermiso, useSesion } from '../auth/useSesion'
 import { empresaApi } from '../empresa/api'
-import Anular from '../inventario/Anular'
-import Dato from '../inventario/Dato'
+import Anular from '../../components/ui/Anular'
+import Dato from '../../components/ui/Dato'
 import { ventasApi } from './api'
 import { abrirImpresion } from './imprimir'
 import MaterialLineaVenta from './MaterialLineaVenta'
@@ -49,7 +49,7 @@ export default function DetalleVenta() {
       <Link to="/ventas" className="text-sm text-morado hover:underline">
         <i className="bi bi-arrow-left" /> Volver
       </Link>
-      <section className="grid grid-cols-2 gap-4 border border-azul/10 bg-blanco p-4 md:grid-cols-4">
+      <section className="grid grid-cols-2 gap-4 caja md:grid-cols-4">
         <Dato etiqueta={CLASE[v.clase]} valor={v.numero} />
         <Dato etiqueta="Cliente" valor={v.cliente + (v.clienteDocumento ? ' · ' + v.clienteDocumento : '')} />
         <Dato etiqueta="Fecha" valor={fecha(v.fecha)} />
@@ -76,7 +76,7 @@ export default function DetalleVenta() {
       </div>
 
       {v.pagos.length > 0 && (
-        <section className="flex flex-col gap-2 border border-azul/10 bg-blanco p-4">
+        <section className="flex flex-col gap-2 caja">
           <p className="font-semibold">Pagos</p>
           <ul className="divide-y divide-azul/10 text-sm">
             {v.pagos.map((p, indice) => (
@@ -93,7 +93,7 @@ export default function DetalleVenta() {
       )}
 
       {v.notas.length > 0 && (
-        <section className="flex flex-col gap-2 border border-azul/10 bg-blanco p-4">
+        <section className="flex flex-col gap-2 caja">
           <p className="font-semibold">Notas</p>
           <ul className="divide-y divide-azul/10 text-sm">
             {v.notas.map((n) => (

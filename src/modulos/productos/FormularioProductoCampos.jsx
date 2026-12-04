@@ -20,6 +20,7 @@ import { FISICOS } from './tipos'
 import UnidadesAlternas from './UnidadesAlternas'
 import { useCategorias, useMarcas, useUnidades } from './useCatalogosProducto'
 import { aPeticion, valoresIniciales } from './valoresProducto'
+import { CAMPO } from '../../components/ui/estilosCampo'
 
 // Crear pide solo lo minimo; en la ficha cada tarjeta abre una parte (seccion): datos, presentaciones, clasificacion o barras
 export default function FormularioProductoCampos({ producto, impuestos, tipoInicial, seccion, onGuardado }) {
@@ -81,7 +82,7 @@ export default function FormularioProductoCampos({ producto, impuestos, tipoInic
         {!nuevo && seccion === 'datos' && producto.manejaInventario && <CostosProducto producto={producto} />}
 
         {ver('datos') && (
-          <section className="flex flex-col gap-3 border border-azul/10 bg-blanco p-4">
+          <section className="flex flex-col gap-3 caja">
             <p className="flex items-center font-semibold">
               ¿Qué es? <Ayuda tema="tipoProducto" />
             </p>
@@ -102,7 +103,7 @@ export default function FormularioProductoCampos({ producto, impuestos, tipoInic
         )}
 
         {ver('datos') && (
-          <section className="grid grid-cols-1 gap-4 border border-azul/10 bg-blanco p-4 md:grid-cols-2">
+          <section className="grid grid-cols-1 gap-4 caja md:grid-cols-2">
             <Campo
               id="nombre"
               etiqueta="Nombre"
@@ -129,13 +130,13 @@ export default function FormularioProductoCampos({ producto, impuestos, tipoInic
         )}
 
         {ver('presentaciones') && (
-          <section className="border border-azul/10 bg-blanco p-4">
+          <section className="caja">
             <UnidadesAlternas control={control} register={register} unidadBase={unidad} editable={editable} />
           </section>
         )}
 
         {ver('clasificacion') && (
-          <section className="grid grid-cols-1 gap-4 border border-azul/10 bg-blanco p-4 md:grid-cols-2">
+          <section className="grid grid-cols-1 gap-4 caja md:grid-cols-2">
             <Selector id="categoria" etiqueta="Categoría" vacio="Sin categoría" opciones={opcionesCategoria} disabled={!editable} registro={register('categoria')} />
             <Selector id="marca" etiqueta="Marca" vacio="Sin marca" opciones={opcionesMarca} disabled={!editable} registro={register('marca')} />
             {conDescripcion ? (
@@ -148,7 +149,7 @@ export default function FormularioProductoCampos({ producto, impuestos, tipoInic
                   rows="2"
                   disabled={!editable}
                   {...register('descripcion')}
-                  className="mt-1 w-full border border-azul/10 bg-blanco px-3 py-2 text-sm outline-none focus:border-morado"
+                  className={'mt-1 w-full ' + CAMPO}
                 />
               </div>
             ) : (
@@ -162,7 +163,7 @@ export default function FormularioProductoCampos({ producto, impuestos, tipoInic
         )}
 
         {ver('barras') && (
-          <section className="border border-azul/10 bg-blanco p-4">
+          <section className="caja">
             <div className="flex flex-col gap-4">
               <Controller
                 name="codigosBarras"

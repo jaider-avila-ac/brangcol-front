@@ -8,18 +8,18 @@ import SelectorBodega from '../inventario/SelectorBodega'
 import { useBodegas } from '../inventario/useBodegas'
 import { productosApi } from '../productos/api'
 import { cotizacionesApi, ventasApi } from './api'
-import { numero, resolverPagos, sumaPagos, totales } from './calculos'
+import { resolverPagos, sumaPagos, totales } from './calculos'
 import ClienteVenta from './ClienteVenta'
 import LineasVenta from './LineasVenta'
 import { lineaDeCotizacion } from './lineaVenta'
 import { pagoInicial } from './pagos'
 import PagosVenta from './PagosVenta'
 import { lineasAPeticion, pagosAPeticion } from './peticion'
-import Seccion from './Seccion'
+import Seccion from '../../components/ui/Seccion'
 import SelectorVendedor from './SelectorVendedor'
 import TotalesVenta from './TotalesVenta'
-
-const CLASE = 'border border-azul/10 bg-blanco px-3 py-2 text-sm outline-none focus:border-morado'
+import { CAMPO } from '../../components/ui/estilosCampo'
+import { numero } from '../../config/calculo'
 
 export default function FormularioVenta() {
   const [parametros] = useSearchParams()
@@ -117,7 +117,7 @@ function Formulario({ bodegaInicial, impuestos, cotizacion }) {
         <div className="grid grid-cols-1 gap-3 md:grid-cols-4">
           <label className="flex flex-col gap-1 text-sm font-medium">
             Forma de pago
-            <select value={datos.formaPago} onChange={(e) => cambiarForma(e.target.value)} className={CLASE}>
+            <select value={datos.formaPago} onChange={(e) => cambiarForma(e.target.value)} className={CAMPO}>
               <option value="CONTADO">De contado</option>
               <option value="CREDITO">A crédito</option>
             </select>
@@ -125,7 +125,7 @@ function Formulario({ bodegaInicial, impuestos, cotizacion }) {
           {credito && (
             <label className="flex flex-col gap-1 text-sm font-medium">
               Vence
-              <input type="date" value={datos.vencimiento} onChange={(e) => setDatos({ ...datos, vencimiento: e.target.value })} className={CLASE} />
+              <input type="date" value={datos.vencimiento} onChange={(e) => setDatos({ ...datos, vencimiento: e.target.value })} className={CAMPO} />
               <span className="text-xs font-normal text-negro/55">Vacío: según el plazo del cliente</span>
             </label>
           )}
@@ -146,7 +146,7 @@ function Formulario({ bodegaInicial, impuestos, cotizacion }) {
       </Seccion>
 
       <Seccion titulo="Observaciones">
-        <textarea value={datos.observaciones} onChange={(e) => setDatos({ ...datos, observaciones: e.target.value })} maxLength={1000} rows={2} className={CLASE} />
+        <textarea value={datos.observaciones} onChange={(e) => setDatos({ ...datos, observaciones: e.target.value })} maxLength={1000} rows={2} className={CAMPO} />
       </Seccion>
 
       {registrar.isError && <Alerta>{registrar.error.message}</Alerta>}

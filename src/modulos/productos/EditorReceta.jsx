@@ -29,7 +29,7 @@ function Contenido({ producto, receta, editable, consultas }) {
   })
 
   return (
-    <section className="flex flex-col gap-3 border border-azul/10 bg-blanco p-4">
+    <section className="flex flex-col gap-3 caja">
       <div>
         <p className="font-semibold">{tituloReceta(producto.tipo)}</p>
         <p className="text-xs text-negro/55">{ayudaReceta(producto.tipo)}</p>

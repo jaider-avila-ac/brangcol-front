@@ -1,9 +1,6 @@
+import { redondear } from '../../config/calculo'
 // Convierte entre el producto del servidor y los campos del formulario.
 // El precio se guarda sin impuesto; en pantalla se puede escribir con el IVA incluido.
-
-function redondear(valor) {
-  return Math.round(valor * 100) / 100
-}
 
 export function tarifaDe(impuestos, codigo) {
   const impuesto = (impuestos || []).find((i) => i.codigo === codigo)

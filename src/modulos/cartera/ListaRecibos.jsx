@@ -28,13 +28,13 @@ export default function ListaRecibos() {
         <>
           <div className="overflow-x-auto border border-azul/10 bg-blanco">
             <table className="w-full text-sm">
-              <thead className="bg-azul/5 text-left text-negro/55">
+              <thead>
                 <tr>
-                  <th className="px-3 py-2 font-medium">Recibo</th>
-                  <th className="px-3 py-2 font-medium">Cliente</th>
-                  <th className="hidden px-3 py-2 font-medium md:table-cell">Fecha</th>
-                  <th className="px-3 py-2 text-right font-medium">Valor</th>
-                  <th className="hidden px-3 py-2 font-medium sm:table-cell">Estado</th>
+                  <th>Recibo</th>
+                  <th>Cliente</th>
+                  <th className="hidden md:table-cell">Fecha</th>
+                  <th className="text-right">Valor</th>
+                  <th className="hidden sm:table-cell">Estado</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-azul/10">
@@ -46,15 +46,15 @@ export default function ListaRecibos() {
                   </tr>
                 )}
                 {recibos.data.content.map((r) => (
-                  <tr key={r.codigo} onClick={() => navegar('/cartera/recibos/' + r.codigo)} className={'cursor-pointer hover:bg-azul/5 ' + (r.estado === 'ANULADO' ? 'text-negro/55' : '')}>
-                    <td className="px-3 py-2">
+                  <tr key={r.codigo} onClick={() => navegar('/cartera/recibos/' + r.codigo)} className={'cursor-pointer ' + (r.estado === 'ANULADO' ? 'text-negro/55' : '')}>
+                    <td>
                       <p className="font-medium">{r.numero}</p>
                       <p className="text-xs text-negro/55">{TIPO_RECIBO[r.tipo]}</p>
                     </td>
-                    <td className="px-3 py-2">{r.cliente}</td>
-                    <td className="hidden px-3 py-2 md:table-cell">{fecha(r.fecha)}</td>
-                    <td className="px-3 py-2 text-right">{pesos(r.valor)}</td>
-                    <td className="hidden px-3 py-2 sm:table-cell">{r.estado === 'ANULADO' ? 'Anulado' : 'Activo'}</td>
+                    <td>{r.cliente}</td>
+                    <td className="hidden md:table-cell">{fecha(r.fecha)}</td>
+                    <td className="text-right">{pesos(r.valor)}</td>
+                    <td className="hidden sm:table-cell">{r.estado === 'ANULADO' ? 'Anulado' : 'Activo'}</td>
                   </tr>
                 ))}
               </tbody>

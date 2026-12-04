@@ -5,8 +5,8 @@ import Boton from '../../components/ui/Boton'
 import Cargando from '../../components/ui/Cargando'
 import { fecha, pesos } from '../../config/formato'
 import { tienePermiso, useSesion } from '../auth/useSesion'
-import Anular from '../inventario/Anular'
-import Dato from '../inventario/Dato'
+import Anular from '../../components/ui/Anular'
+import Dato from '../../components/ui/Dato'
 import { abrirImpresion } from '../ventas/imprimir'
 import { carteraApi } from './api'
 import { TIPO_RECIBO, efectoPago } from './textos'
@@ -40,7 +40,7 @@ export default function DetalleRecibo() {
       <Link to={'/cartera/clientes/' + r.clienteCodigo} className="text-sm text-morado hover:underline">
         <i className="bi bi-arrow-left" /> {r.cliente}
       </Link>
-      <section className="grid grid-cols-2 gap-4 border border-azul/10 bg-blanco p-4 md:grid-cols-4">
+      <section className="grid grid-cols-2 gap-4 caja md:grid-cols-4">
         <Dato etiqueta={TIPO_RECIBO[r.tipo]} valor={r.numero} />
         <Dato etiqueta="Cliente" valor={r.cliente} />
         <Dato etiqueta="Fecha" valor={fecha(r.fecha)} />
@@ -53,7 +53,7 @@ export default function DetalleRecibo() {
         {r.motivoAnulacion && <Dato etiqueta="Motivo de la anulación" valor={r.motivoAnulacion} />}
       </section>
 
-      <section className="flex flex-col gap-2 border border-azul/10 bg-blanco p-4">
+      <section className="flex flex-col gap-2 caja">
         <p className="font-semibold">Cómo pagó</p>
         <ul className="divide-y divide-azul/10 text-sm">
           {r.medios.map((m, indice) => (
@@ -69,7 +69,7 @@ export default function DetalleRecibo() {
       </section>
 
       {r.facturas.length > 0 && (
-        <section className="flex flex-col gap-2 border border-azul/10 bg-blanco p-4">
+        <section className="flex flex-col gap-2 caja">
           <p className="font-semibold">Facturas que pagó</p>
           <ul className="divide-y divide-azul/10 text-sm">
             {r.facturas.map((f) => (

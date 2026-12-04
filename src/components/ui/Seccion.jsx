@@ -1,11 +1,14 @@
 import { Link } from 'react-router'
 
-// Seccion de un tablero: titulo, enlace opcional para ver mas y su contenido
-export default function Panel({ titulo, enlace, textoEnlace = 'Ver detalle', className = '', children }) {
+// Bloque con titulo: ayuda corta y enlace para ver mas son opcionales
+export default function Seccion({ titulo, ayuda, enlace, textoEnlace = 'Ver detalle', className = '', children }) {
   return (
     <section className={'flex flex-col gap-4 border border-azul/10 bg-blanco p-5 hover:border-azul/20 ' + className}>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <p className="font-semibold text-azul">{titulo}</p>
+        <div>
+          <p className="font-semibold text-azul">{titulo}</p>
+          {ayuda && <p className="text-xs text-negro/55">{ayuda}</p>}
+        </div>
         {enlace && (
           <Link to={enlace} className="group flex items-center gap-1 text-sm text-morado">
             {textoEnlace}

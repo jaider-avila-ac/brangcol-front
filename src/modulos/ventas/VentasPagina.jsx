@@ -52,15 +52,15 @@ export default function VentasPagina() {
         <>
           <div className="overflow-x-auto border border-azul/10 bg-blanco">
             <table className="w-full text-sm">
-              <thead className="bg-azul/5 text-left text-negro/55">
+              <thead>
                 <tr>
-                  <th className="px-3 py-2 font-medium">Número</th>
-                  <th className="px-3 py-2 font-medium">Cliente</th>
-                  <th className="hidden px-3 py-2 font-medium md:table-cell">Fecha</th>
-                  <th className="hidden px-3 py-2 font-medium lg:table-cell">Vendedor</th>
-                  <th className="hidden px-3 py-2 font-medium sm:table-cell">Estado</th>
-                  <th className="px-3 py-2 text-right font-medium">Total</th>
-                  <th className="px-3 py-2 text-right font-medium">Debe</th>
+                  <th>Número</th>
+                  <th>Cliente</th>
+                  <th className="hidden md:table-cell">Fecha</th>
+                  <th className="hidden lg:table-cell">Vendedor</th>
+                  <th className="hidden sm:table-cell">Estado</th>
+                  <th className="text-right">Total</th>
+                  <th className="text-right">Debe</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-azul/10">
@@ -72,17 +72,17 @@ export default function VentasPagina() {
                   </tr>
                 )}
                 {ventas.data.content.map((v) => (
-                  <tr key={v.codigo} onClick={() => navegar('/ventas/' + v.codigo)} className={'cursor-pointer hover:bg-azul/5 ' + (v.estado === 'ANULADA' ? 'text-negro/55' : '')}>
-                    <td className="px-3 py-2">
+                  <tr key={v.codigo} onClick={() => navegar('/ventas/' + v.codigo)} className={'cursor-pointer ' + (v.estado === 'ANULADA' ? 'text-negro/55' : '')}>
+                    <td>
                       <p className="font-medium">{v.numero}</p>
                       <p className="text-xs text-negro/55">{CLASE[v.clase]}</p>
                     </td>
-                    <td className="px-3 py-2">{v.cliente}</td>
-                    <td className="hidden px-3 py-2 md:table-cell">{fecha(v.fecha)}</td>
-                    <td className="hidden px-3 py-2 lg:table-cell">{v.vendedor || '—'}</td>
-                    <td className="hidden px-3 py-2 sm:table-cell">{estadoVenta(v)}</td>
-                    <td className="px-3 py-2 text-right">{pesos(v.total)}</td>
-                    <td className="px-3 py-2 text-right font-medium">{Number(v.saldo) > 0 ? pesos(v.saldo) : '—'}</td>
+                    <td>{v.cliente}</td>
+                    <td className="hidden md:table-cell">{fecha(v.fecha)}</td>
+                    <td className="hidden lg:table-cell">{v.vendedor || '—'}</td>
+                    <td className="hidden sm:table-cell">{estadoVenta(v)}</td>
+                    <td className="text-right">{pesos(v.total)}</td>
+                    <td className="text-right font-medium">{Number(v.saldo) > 0 ? pesos(v.saldo) : '—'}</td>
                   </tr>
                 ))}
               </tbody>

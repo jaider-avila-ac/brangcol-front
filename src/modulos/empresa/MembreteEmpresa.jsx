@@ -13,7 +13,7 @@ const PARTES = [
 // Membrete propio: imagenes de encabezado y pie. Se ajustan de alto para que el documento quepa en una pagina
 export default function MembreteEmpresa({ plantilla, puedeEditar }) {
   return (
-    <section className="flex flex-col gap-4 border border-azul/10 bg-blanco p-4">
+    <section className="flex flex-col gap-4 caja">
       <div>
         <p className="font-semibold">Membrete</p>
         <p className="text-xs text-negro/55">PNG, JPG o WEBP de máximo 3 MB. Recomendado: 2000 x 300 píxeles para el encabezado.</p>

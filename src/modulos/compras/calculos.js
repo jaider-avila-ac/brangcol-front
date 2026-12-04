@@ -1,9 +1,5 @@
+import { numero } from '../../config/calculo'
 // Calculos de la compra en pantalla; la base de datos vuelve a calcular todo al registrar
-
-function numero(valor) {
-  const n = Number(valor)
-  return Number.isFinite(n) ? n : 0
-}
 
 export function subtotalProducto(linea) {
   return numero(linea.cantidad) * numero(linea.costo)

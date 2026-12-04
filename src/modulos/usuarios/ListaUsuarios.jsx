@@ -4,8 +4,7 @@ import Cargando from '../../components/ui/Cargando'
 import Selector from '../../components/ui/Selector'
 import { usuariosApi } from './api'
 import { opcionesDeRoles, useRoles } from './useRoles'
-
-const FECHA = new Intl.DateTimeFormat('es-CO', { dateStyle: 'medium', timeStyle: 'short' })
+import { fechaHora } from '../../config/formato'
 
 export default function ListaUsuarios({ puedeGestionar }) {
   const consultas = useQueryClient()
@@ -28,12 +27,12 @@ export default function ListaUsuarios({ puedeGestionar }) {
       {error && <Alerta>{error.message}</Alerta>}
       <div className="overflow-x-auto border border-azul/10 bg-blanco">
         <table className="w-full text-sm">
-          <thead className="bg-azul/5 text-left text-negro/55">
+          <thead>
             <tr>
-              <th className="px-3 py-2 font-medium">Nombre</th>
-              <th className="px-3 py-2 font-medium">Rol</th>
-              <th className="px-3 py-2 font-medium">Último ingreso</th>
-              <th className="px-3 py-2 font-medium">Estado</th>
+              <th>Nombre</th>
+              <th>Rol</th>
+              <th>Último ingreso</th>
+              <th>Estado</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-azul/10">
@@ -41,14 +40,14 @@ export default function ListaUsuarios({ puedeGestionar }) {
               const editable = puedeGestionar && !usuario.esYo && !usuario.esPropietario
               return (
                 <tr key={usuario.codigo} className={usuario.activo ? '' : 'text-negro/55'}>
-                  <td className="px-3 py-2">
+                  <td>
                     <p className="font-medium">
                       {[usuario.nombres, usuario.apellidos].filter(Boolean).join(' ')}
                       {usuario.esYo && <span className="ml-2 text-xs text-negro/55">(usted)</span>}
                     </p>
                     <p className="text-xs text-negro/55">{usuario.correo}</p>
                   </td>
-                  <td className="px-3 py-2">
+                  <td>
                     {editable && usuario.activo ? (
                       <Selector
                         id={'rol-' + usuario.codigo}
@@ -64,8 +63,8 @@ export default function ListaUsuarios({ puedeGestionar }) {
                       </span>
                     )}
                   </td>
-                  <td className="px-3 py-2">{usuario.ultimoIngreso ? FECHA.format(new Date(usuario.ultimoIngreso)) : 'Nunca'}</td>
-                  <td className="px-3 py-2">
+                  <td>{usuario.ultimoIngreso ? fechaHora(usuario.ultimoIngreso) : 'Nunca'}</td>
+                  <td>
                     {editable ? (
                       <button
                         type="button"

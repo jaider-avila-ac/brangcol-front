@@ -1,14 +1,9 @@
 import { fecha, pesos } from '../../config/formato'
 import EmpresaDocumento from './EmpresaDocumento'
+import { hoy } from '../../config/fechas'
 
 const DISENOS = { CLASICO: 'clasico', FRANJA: 'franja', LINEA: 'linea' }
 const ESTADO = { PENDIENTE: 'Por pagar', PARCIAL: 'Con abono', PAGADA: 'Pagada', VENCIDA: 'Vencida' }
-
-function hoy() {
-  const d = new Date()
-  d.setMinutes(d.getMinutes() - d.getTimezoneOffset())
-  return d.toISOString().substring(0, 10)
-}
 
 // Estado de cuenta para enviar al cliente: lo que debe factura por factura y su saldo a favor
 export default function EstadoCuentaImpreso({ estado: e, plantilla, media }) {

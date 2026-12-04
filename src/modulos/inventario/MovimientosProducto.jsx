@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { hoy } from '../ventas/textos'
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import Alerta from '../../components/ui/Alerta'
 import Cargando from '../../components/ui/Cargando'
@@ -10,6 +9,8 @@ import { inventarioApi } from './api'
 import ExistenciasPorBodega from './ExistenciasPorBodega'
 import Minimo from './Minimo'
 import { useBodegas } from './useBodegas'
+import { CAMPO } from '../../components/ui/estilosCampo'
+import { hoy } from '../../config/fechas'
 
 // Historia de un producto: cada entrada y salida con el saldo que quedo
 export default function MovimientosProducto({ item, unidad }) {
@@ -25,7 +26,7 @@ export default function MovimientosProducto({ item, unidad }) {
     queryFn: () => inventarioApi.kardex(item, filtro),
     placeholderData: keepPreviousData,
   })
-  const clase = 'border border-azul/10 bg-blanco px-3 py-2 text-sm outline-none focus:border-morado'
+  const clase = CAMPO
 
   return (
     <div className="flex flex-col gap-4">
@@ -60,15 +61,15 @@ export default function MovimientosProducto({ item, unidad }) {
         <div className="flex flex-col gap-3">
           <div className="overflow-x-auto border border-azul/10 bg-blanco">
             <table className="w-full text-sm">
-              <thead className="bg-azul/5 text-left text-negro/55">
+              <thead>
                 <tr>
-                  <th className="px-3 py-2 font-medium">Fecha</th>
-                  <th className="px-3 py-2 font-medium">Movimiento</th>
-                  <th className="hidden px-3 py-2 font-medium lg:table-cell">Bodega</th>
-                  <th className="px-3 py-2 text-right font-medium">Entró</th>
-                  <th className="px-3 py-2 text-right font-medium">Salió</th>
-                  <th className="px-3 py-2 text-right font-medium">Quedó</th>
-                  <th className="hidden px-3 py-2 text-right font-medium md:table-cell">Costo</th>
+                  <th>Fecha</th>
+                  <th>Movimiento</th>
+                  <th className="hidden lg:table-cell">Bodega</th>
+                  <th className="text-right">Entró</th>
+                  <th className="text-right">Salió</th>
+                  <th className="text-right">Quedó</th>
+                  <th className="hidden text-right md:table-cell">Costo</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-azul/10">
@@ -81,16 +82,16 @@ export default function MovimientosProducto({ item, unidad }) {
                 )}
                 {movimientos.data.content.map((m, indice) => (
                   <tr key={indice}>
-                    <td className="px-3 py-2 whitespace-nowrap">{fechaHora(m.fecha)}</td>
-                    <td className="px-3 py-2">
+                    <td className="whitespace-nowrap">{fechaHora(m.fecha)}</td>
+                    <td>
                       <p>{m.tipoNombre}</p>
                       <p className="text-xs text-negro/55">{m.documento}</p>
                     </td>
-                    <td className="hidden px-3 py-2 lg:table-cell">{m.bodega}</td>
-                    <td className="px-3 py-2 text-right">{m.entrada === null ? '' : cantidad(m.entrada)}</td>
-                    <td className="px-3 py-2 text-right">{m.salida === null ? '' : cantidad(m.salida)}</td>
-                    <td className="px-3 py-2 text-right font-medium">{cantidad(m.saldo)}</td>
-                    <td className="hidden px-3 py-2 text-right md:table-cell">{pesos(m.costoUnitario)}</td>
+                    <td className="hidden lg:table-cell">{m.bodega}</td>
+                    <td className="text-right">{m.entrada === null ? '' : cantidad(m.entrada)}</td>
+                    <td className="text-right">{m.salida === null ? '' : cantidad(m.salida)}</td>
+                    <td className="text-right font-medium">{cantidad(m.saldo)}</td>
+                    <td className="hidden text-right md:table-cell">{pesos(m.costoUnitario)}</td>
                   </tr>
                 ))}
               </tbody>

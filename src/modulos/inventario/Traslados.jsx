@@ -42,12 +42,12 @@ export default function Traslados() {
       )}
       <div className="overflow-x-auto border border-azul/10 bg-blanco">
         <table className="w-full text-sm">
-          <thead className="bg-azul/5 text-left text-negro/55">
+          <thead>
             <tr>
-              <th className="px-3 py-2 font-medium">Número</th>
-              <th className="px-3 py-2 font-medium">De → a</th>
-              <th className="px-3 py-2 font-medium">Estado</th>
-              <th className="hidden px-3 py-2 font-medium sm:table-cell">Enviado</th>
+              <th>Número</th>
+              <th>De → a</th>
+              <th>Estado</th>
+              <th className="hidden sm:table-cell">Enviado</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-azul/10">
@@ -59,13 +59,13 @@ export default function Traslados() {
               </tr>
             )}
             {traslados.data.content.map((t) => (
-              <tr key={t.codigo} onClick={() => navegar('/inventario/traslados/' + t.codigo)} className={'cursor-pointer hover:bg-azul/5 ' + (t.estado === 'ANULADO' ? 'text-negro/55' : '')}>
-                <td className="px-3 py-2 font-medium whitespace-nowrap">{t.numero}</td>
-                <td className="px-3 py-2">
+              <tr key={t.codigo} onClick={() => navegar('/inventario/traslados/' + t.codigo)} className={'cursor-pointer ' + (t.estado === 'ANULADO' ? 'text-negro/55' : '')}>
+                <td className="font-medium whitespace-nowrap">{t.numero}</td>
+                <td>
                   {t.origen} <i className="bi bi-arrow-right text-negro/55" /> {t.destino}
                 </td>
                 <td className={'px-3 py-2 ' + (t.estado === 'ENVIADO' ? 'font-semibold text-morado' : '')}>{ESTADOS[t.estado]}</td>
-                <td className="hidden px-3 py-2 whitespace-nowrap sm:table-cell">{fecha(t.enviadoEn)}</td>
+                <td className="hidden whitespace-nowrap sm:table-cell">{fecha(t.enviadoEn)}</td>
               </tr>
             ))}
           </tbody>

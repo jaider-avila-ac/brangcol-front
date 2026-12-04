@@ -1,9 +1,5 @@
 import { NavLink, useLocation } from 'react-router'
-import { rutaActiva } from '../../config/menu'
-
-function grupoActivo(grupo, ruta) {
-  return grupo.items.some((item) => (item.ruta === '/' ? ruta === '/' : ruta.startsWith(item.ruta)))
-}
+import { grupoActivo, rutaActiva } from '../../config/menu'
 
 function claseItem(isActive) {
   const base = 'relative flex items-center px-4 py-2.5 text-sm '

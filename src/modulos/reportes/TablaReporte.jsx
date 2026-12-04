@@ -5,7 +5,7 @@ export default function TablaReporte({ tabla }) {
   return (
     <div className="overflow-x-auto border border-azul/10 bg-blanco">
       <table className="w-full text-sm">
-        <thead className="bg-azul/5 text-left text-negro/55">
+        <thead>
           <tr>
             {tabla.columnas.map((c) => (
               <th key={c.clave} className={'px-3 py-2 font-medium whitespace-nowrap ' + (esNumero(c.tipo) ? 'text-right' : '')}>

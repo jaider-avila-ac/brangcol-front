@@ -8,13 +8,12 @@ import Cargando from '../../components/ui/Cargando'
 import Casilla from '../../components/ui/Casilla'
 import { cantidad, pesos } from '../../config/formato'
 import { productosApi } from '../productos/api'
-import { numero, redondear } from '../ventas/calculos'
 import { ventasApi } from '../ventas/api'
-import Seccion from '../ventas/Seccion'
+import Seccion from '../../components/ui/Seccion'
 import { carteraApi } from './api'
 import { CONCEPTOS_CREDITO, CONCEPTOS_DEBITO } from './textos'
-
-const CLASE = 'border border-azul/10 bg-blanco px-2 py-1.5 text-sm outline-none focus:border-morado'
+import { CAMPO_COMPACTO } from '../../components/ui/estilosCampo'
+import { numero, redondear } from '../../config/calculo'
 
 // Nota credito (baja lo que debe el cliente o devuelve productos) o debito (sube lo que debe)
 export default function FormularioNota() {
@@ -93,7 +92,7 @@ function Formulario({ venta, tipo, impuestos }) {
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           <label className="flex flex-col gap-1 text-sm font-medium">
             ¿Por qué?
-            <select value={concepto} onChange={(e) => setConcepto(Number(e.target.value))} className={CLASE + ' px-3 py-2'}>
+            <select value={concepto} onChange={(e) => setConcepto(Number(e.target.value))} className={CAMPO_COMPACTO + ' px-3 py-2'}>
               {conceptos.map((c) => (
                 <option key={c.valor} value={c.valor}>
                   {c.texto}
@@ -103,7 +102,7 @@ function Formulario({ venta, tipo, impuestos }) {
           </label>
           <label className="flex flex-col gap-1 text-sm font-medium">
             Explicación
-            <input value={motivo} onChange={(e) => setMotivo(e.target.value)} maxLength={300} placeholder="Ej. El cliente devolvió una resma mojada" className={CLASE + ' px-3 py-2'} />
+            <input value={motivo} onChange={(e) => setMotivo(e.target.value)} maxLength={300} placeholder="Ej. El cliente devolvió una resma mojada" className={CAMPO_COMPACTO + ' px-3 py-2'} />
           </label>
         </div>
       </Seccion>
@@ -111,24 +110,24 @@ function Formulario({ venta, tipo, impuestos }) {
       {porLineas ? (
         <Seccion titulo="¿Qué se devuelve o se anula?" ayuda="Escriba la cantidad de cada producto, en la misma unidad en que se vendió.">
           <table className="w-full text-sm">
-            <thead className="text-left text-xs text-negro/55">
+            <thead className="text-xs">
               <tr>
-                <th className="pb-1 font-medium">Producto o servicio</th>
-                <th className="pb-1 text-right font-medium">Vendido</th>
-                <th className="pb-1 text-right font-medium">Valor</th>
-                <th className="pb-1 text-right font-medium">Cantidad</th>
+                <th className="pb-1">Producto o servicio</th>
+                <th className="pb-1 text-right">Vendido</th>
+                <th className="pb-1 text-right">Valor</th>
+                <th className="pb-1 text-right">Cantidad</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-azul/10">
               {venta.lineas.map((l) => (
                 <tr key={l.orden}>
-                  <td className="py-2">{l.descripcion}</td>
-                  <td className="py-2 text-right">
+                  <td>{l.descripcion}</td>
+                  <td className="text-right">
                     {cantidad(l.cantidad)} <span className="text-xs text-negro/55">{l.unidad.toLowerCase()}</span>
                   </td>
-                  <td className="py-2 text-right">{pesos(l.total)}</td>
+                  <td className="text-right">{pesos(l.total)}</td>
                   <td className="py-1.5 text-right">
-                    <input type="number" min="0" max={l.cantidad} step="any" value={elegidas[l.orden] || ''} onChange={(e) => elegir(l.orden, e.target.value)} className={CLASE + ' w-24 text-right'} />
+                    <input type="number" min="0" max={l.cantidad} step="any" value={elegidas[l.orden] || ''} onChange={(e) => elegir(l.orden, e.target.value)} className={CAMPO_COMPACTO + ' w-24 text-right'} />
                   </td>
                 </tr>
               ))}
@@ -151,16 +150,16 @@ function Formulario({ venta, tipo, impuestos }) {
                 onChange={(e) => setLibre({ ...libre, descripcion: e.target.value })}
                 maxLength={500}
                 placeholder={credito ? 'Ej. Rebaja acordada' : 'Ej. Intereses de mora'}
-                className={CLASE + ' px-3 py-2'}
+                className={CAMPO_COMPACTO + ' px-3 py-2'}
               />
             </label>
             <label className="flex flex-col gap-1 text-sm font-medium">
               Valor sin IVA
-              <CampoDinero value={libre.valor} onChange={(e) => setLibre({ ...libre, valor: e.target.value })} className={CLASE + ' px-3 py-2'} />
+              <CampoDinero value={libre.valor} onChange={(e) => setLibre({ ...libre, valor: e.target.value })} className={CAMPO_COMPACTO + ' px-3 py-2'} />
             </label>
             <label className="flex flex-col gap-1 text-sm font-medium">
               IVA
-              <select value={libre.impuesto} onChange={(e) => setLibre({ ...libre, impuesto: e.target.value })} className={CLASE + ' px-3 py-2'}>
+              <select value={libre.impuesto} onChange={(e) => setLibre({ ...libre, impuesto: e.target.value })} className={CAMPO_COMPACTO + ' px-3 py-2'}>
                 <option value="">Sin IVA</option>
                 {impuestos.map((i) => (
                   <option key={i.codigo} value={i.codigo}>

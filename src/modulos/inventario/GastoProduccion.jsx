@@ -27,7 +27,7 @@ export default function GastoProduccion({ item, cantidad }) {
     costo += Number(c.cantidad) * (1 + Number(c.merma) / 100) * Number(c.costoUnitario) * cantidad
   }
   return (
-    <section className="flex flex-col gap-2 border border-azul/10 bg-blanco p-4">
+    <section className="flex flex-col gap-2 caja">
       <p className="font-semibold">Se va a gastar</p>
       <ul className="text-sm">
         {receta.data.componentes.map((c) => (

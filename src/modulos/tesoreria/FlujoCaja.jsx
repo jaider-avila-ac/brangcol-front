@@ -4,10 +4,11 @@ import Alerta from '../../components/ui/Alerta'
 import Cargando from '../../components/ui/Cargando'
 import Titulo from '../../components/ui/Titulo'
 import { pesos } from '../../config/formato'
-import { hoy } from '../ventas/textos'
 import { tesoreriaApi } from './api'
-
-const CLASE = 'border border-azul/10 bg-blanco px-3 py-2 text-sm outline-none focus:border-morado'
+import { CAMPO } from '../../components/ui/estilosCampo'
+import { hoy } from '../../config/fechas'
+import Cifra from '../../components/ui/Cifra'
+import Fila from '../../components/ui/Fila'
 
 function inicioMes() {
   return hoy().substring(0, 8) + '01'
@@ -44,11 +45,11 @@ export default function FlujoCaja() {
       <div className="flex flex-wrap items-end gap-3">
         <label className="flex flex-col gap-1 text-xs text-negro/55">
           Desde
-          <input type="date" value={rango.desde} max={rango.hasta} onChange={(e) => setRango({ ...rango, desde: e.target.value })} className={CLASE} />
+          <input type="date" value={rango.desde} max={rango.hasta} onChange={(e) => setRango({ ...rango, desde: e.target.value })} className={CAMPO} />
         </label>
         <label className="flex flex-col gap-1 text-xs text-negro/55">
           Hasta
-          <input type="date" value={rango.hasta} max={hoy()} onChange={(e) => setRango({ ...rango, hasta: e.target.value })} className={CLASE} />
+          <input type="date" value={rango.hasta} max={hoy()} onChange={(e) => setRango({ ...rango, hasta: e.target.value })} className={CAMPO} />
         </label>
       </div>
       {flujo.isPending && <Cargando />}
@@ -67,24 +68,24 @@ function Resultado({ flujo: f, cajas }) {
   return (
     <>
       <section className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        <Cifra etiqueta="Tenía al empezar" valor={f.saldoInicial} />
-        <Cifra etiqueta="Entró" valor={f.entradas} signo="+" />
-        <Cifra etiqueta="Salió" valor={f.salidas} signo="−" />
-        <Cifra etiqueta="Tiene al terminar" valor={f.saldoFinal} fuerte />
+        <Cifra marco etiqueta="Tenía al empezar" valor={pesos(f.saldoInicial)} />
+        <Cifra marco etiqueta="Entró" valor={(Number(f.entradas) > 0 ? '+ ' : '') + pesos(f.entradas)} />
+        <Cifra marco etiqueta="Salió" valor={(Number(f.salidas) > 0 ? '− ' : '') + pesos(f.salidas)} />
+        <Cifra marco etiqueta="Tiene al terminar" valor={pesos(f.saldoFinal)} fuerte />
       </section>
 
       <section className="grid grid-cols-1 gap-3 md:grid-cols-2">
-        <div className="flex flex-col gap-2 border border-azul/10 bg-blanco p-4">
+        <div className="flex flex-col gap-2 caja">
           <p className="font-semibold">Ventas del periodo</p>
-          <Fila texto="Facturado" valor={r.facturado} />
-          <Fila texto="Cobrado (contado, abonos y anticipos)" valor={r.cobrado} />
-          <Fila texto="Por cobrar hoy (todas las facturas)" valor={r.porCobrar} fuerte />
+          <Fila texto="Facturado" valor={pesos(r.facturado)} />
+          <Fila texto="Cobrado (contado, abonos y anticipos)" valor={pesos(r.cobrado)} />
+          <Fila texto="Por cobrar hoy (todas las facturas)" valor={pesos(r.porCobrar)} fuerte />
         </div>
-        <div className="flex flex-col gap-2 border border-azul/10 bg-blanco p-4">
+        <div className="flex flex-col gap-2 caja">
           <p className="font-semibold">Compras y gastos del periodo</p>
-          <Fila texto="Comprado" valor={r.comprado} />
-          <Fila texto="Pagado (proveedores y gastos)" valor={r.pagado} />
-          <Fila texto="Por pagar hoy (todas las compras)" valor={r.porPagar} fuerte />
+          <Fila texto="Comprado" valor={pesos(r.comprado)} />
+          <Fila texto="Pagado (proveedores y gastos)" valor={pesos(r.pagado)} />
+          <Fila texto="Por pagar hoy (todas las compras)" valor={pesos(r.porPagar)} fuerte />
         </div>
       </section>
 
@@ -94,7 +95,7 @@ function Resultado({ flujo: f, cajas }) {
       </section>
 
       {cajas.length > 0 && (
-        <section className="flex flex-col gap-2 border border-azul/10 bg-blanco p-4">
+        <section className="flex flex-col gap-2 caja">
           <p className="font-semibold">Dinero hoy en cada caja y banco</p>
           <ul className="divide-y divide-azul/10 text-sm">
             {cajas
@@ -114,7 +115,7 @@ function Resultado({ flujo: f, cajas }) {
 
 function Bloque({ titulo, grupos, maximo, total, oscuro }) {
   return (
-    <div className="flex flex-col gap-3 border border-azul/10 bg-blanco p-4">
+    <div className="flex flex-col gap-3 caja">
       <div className="flex justify-between">
         <p className="font-semibold">{titulo}</p>
         <p className="font-semibold">{pesos(total)}</p>
@@ -139,27 +140,6 @@ function Bloque({ titulo, grupos, maximo, total, oscuro }) {
           </ul>
         </div>
       ))}
-    </div>
-  )
-}
-
-function Cifra({ etiqueta, valor, signo, fuerte }) {
-  return (
-    <div className="border border-azul/10 bg-blanco px-4 py-3">
-      <p className="text-xs text-negro/55">{etiqueta}</p>
-      <p className={'text-xl ' + (fuerte ? 'font-semibold text-morado' : 'font-medium')}>
-        {signo && Number(valor) > 0 ? signo + ' ' : ''}
-        {pesos(valor)}
-      </p>
-    </div>
-  )
-}
-
-function Fila({ texto, valor, fuerte }) {
-  return (
-    <div className={'flex justify-between text-sm ' + (fuerte ? 'border-t border-azul/10 pt-2 font-semibold' : '')}>
-      <span className={fuerte ? '' : 'text-negro/55'}>{texto}</span>
-      <span>{pesos(valor)}</span>
     </div>
   )
 }

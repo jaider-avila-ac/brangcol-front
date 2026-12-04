@@ -2,13 +2,14 @@ import CampoDineroFormulario from '../../components/ui/CampoDineroFormulario'
 import Ayuda from '../../components/ui/Ayuda'
 import { useFieldArray, useWatch } from 'react-hook-form'
 import { useUnidades } from './useCatalogosProducto'
+import { CAMPO_COMPACTO } from '../../components/ui/estilosCampo'
 
 export default function UnidadesAlternas({ control, register, unidadBase, editable }) {
   const { fields, append, remove } = useFieldArray({ control, name: 'unidades' })
   const unidades = useUnidades()
   const lista = unidades.data || []
   const base = lista.find((u) => u.codigo === unidadBase)
-  const clase = 'border border-azul/10 bg-blanco px-2 py-1.5 text-sm outline-none focus:border-morado'
+  const clase = CAMPO_COMPACTO
   const valores = useWatch({ control, name: 'unidades' }) || []
   // Nombre de la presentacion elegida en la fila, para que las casillas digan "Se compra por rollo"
   const nombreDe = (indice) => {

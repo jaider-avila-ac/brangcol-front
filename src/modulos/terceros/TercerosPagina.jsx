@@ -96,13 +96,13 @@ export default function TercerosPagina() {
         <div className="flex flex-col gap-3">
           <div className="overflow-x-auto border border-azul/10 bg-blanco">
             <table className="w-full text-sm">
-              <thead className="bg-azul/5 text-left text-negro/55">
+              <thead>
                 <tr>
-                  <th className="px-3 py-2 font-medium">Nombre</th>
-                  <th className="hidden px-3 py-2 font-medium md:table-cell">Teléfono</th>
-                  <th className="hidden px-3 py-2 font-medium sm:table-cell">Tipo</th>
-                  <th className="px-3 py-2 text-right font-medium whitespace-nowrap">Le debe</th>
-                  <th className="hidden px-3 py-2 text-right font-medium whitespace-nowrap md:table-cell">Saldo a favor</th>
+                  <th>Nombre</th>
+                  <th className="hidden md:table-cell">Teléfono</th>
+                  <th className="hidden sm:table-cell">Tipo</th>
+                  <th className="text-right whitespace-nowrap">Le debe</th>
+                  <th className="hidden text-right whitespace-nowrap md:table-cell">Saldo a favor</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-azul/10">
@@ -114,15 +114,15 @@ export default function TercerosPagina() {
                   </tr>
                 )}
                 {terceros.data.content.map((tercero) => (
-                  <tr key={tercero.codigo} onClick={() => navegar('/terceros/' + tercero.codigo)} className="cursor-pointer hover:bg-azul/5">
-                    <td className="px-3 py-2.5">
+                  <tr key={tercero.codigo} onClick={() => navegar('/terceros/' + tercero.codigo)} className="cursor-pointer">
+                    <td className="py-2.5">
                       <p className="font-medium">{tercero.nombre}</p>
                       <p className="text-xs text-negro/55">{tercero.documento || 'Sin documento'}</p>
                     </td>
-                    <td className="hidden px-3 py-2.5 md:table-cell">{tercero.telefono || "—"}</td>
-                    <td className="hidden px-3 py-2.5 sm:table-cell">{tipo(tercero)}</td>
-                    <td className="px-3 py-2.5 text-right whitespace-nowrap">{tercero.esCliente ? pesos(tercero.debe) : "—"}</td>
-                    <td className="hidden px-3 py-2.5 text-right md:table-cell">{tercero.esCliente ? pesos(tercero.saldoFavor) : "—"}</td>
+                    <td className="hidden py-2.5 md:table-cell">{tercero.telefono || "—"}</td>
+                    <td className="hidden py-2.5 sm:table-cell">{tipo(tercero)}</td>
+                    <td className="py-2.5 text-right whitespace-nowrap">{tercero.esCliente ? pesos(tercero.debe) : "—"}</td>
+                    <td className="hidden py-2.5 text-right md:table-cell">{tercero.esCliente ? pesos(tercero.saldoFavor) : "—"}</td>
                   </tr>
                 ))}
               </tbody>

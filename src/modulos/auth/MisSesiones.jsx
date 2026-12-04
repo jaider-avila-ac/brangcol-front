@@ -3,8 +3,7 @@ import Alerta from '../../components/ui/Alerta'
 import Boton from '../../components/ui/Boton'
 import Cargando from '../../components/ui/Cargando'
 import { authApi } from './api'
-
-const FECHA = new Intl.DateTimeFormat('es-CO', { dateStyle: 'medium', timeStyle: 'short' })
+import { fechaHora } from '../../config/formato'
 
 function dispositivo(agente) {
   if (!agente) {
@@ -27,7 +26,7 @@ export default function MisSesiones() {
   const error = sesiones.error || cerrarUna.error || cerrarOtras.error
 
   return (
-    <section className="border border-azul/10 bg-blanco p-4">
+    <section className="caja">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <h2 className="font-semibold text-morado">Sesiones abiertas</h2>
         {hayOtras && (
@@ -50,7 +49,7 @@ export default function MisSesiones() {
                   {sesion.actual && <span className="ml-2 bg-azul px-1.5 py-0.5 text-xs text-blanco">Esta sesión</span>}
                 </p>
                 <p className="text-xs text-negro/55">
-                  {sesion.empresa} · IP {sesion.ip} · última actividad {FECHA.format(new Date(sesion.ultimaActividad))}
+                  {sesion.empresa} · IP {sesion.ip} · última actividad {fechaHora(sesion.ultimaActividad)}
                 </p>
               </div>
               {!sesion.actual && (

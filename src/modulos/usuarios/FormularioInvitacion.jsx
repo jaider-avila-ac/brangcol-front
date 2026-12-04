@@ -22,7 +22,7 @@ export default function FormularioInvitacion({ onCreada }) {
   const errores = formState.errors
 
   return (
-    <section className="border border-azul/10 bg-blanco p-4">
+    <section className="caja">
       <h2 className="mb-3 font-semibold text-morado">Invitar a una persona</h2>
       <form onSubmit={handleSubmit((valores) => invitar.mutate(valores))} noValidate className="flex flex-col gap-3">
         {invitar.isError && <Alerta>{invitar.error.message}</Alerta>}

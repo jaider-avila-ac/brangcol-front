@@ -8,7 +8,7 @@ export default function RevisionesCotizacion({ revisiones }) {
     return null
   }
   return (
-    <section className="flex flex-col gap-2 border border-azul/10 bg-blanco p-4">
+    <section className="flex flex-col gap-2 caja">
       <p className="font-semibold">Versiones anteriores</p>
       <ul className="divide-y divide-azul/10 text-sm">
         {revisiones.map((r) => (

@@ -10,6 +10,7 @@ import GastoProduccion from './GastoProduccion'
 import SelectorBodega from './SelectorBodega'
 import UnidadLinea from './UnidadLinea'
 import { useBodegas } from './useBodegas'
+import { CAMPO } from '../../components/ui/estilosCampo'
 
 export default function FormularioProduccion() {
   const bodegas = useBodegas()
@@ -54,7 +55,7 @@ function Formulario({ bodegaInicial, fabricados }) {
     )
   }
 
-  const clase = 'border border-azul/10 bg-blanco px-3 py-2 text-sm outline-none focus:border-morado'
+  const clase = CAMPO
   return (
     <div className="flex max-w-3xl flex-col gap-4">
       <Link to="/inventario?ver=produccion" className="text-sm text-morado hover:underline">
@@ -62,7 +63,7 @@ function Formulario({ bodegaInicial, fabricados }) {
       </Link>
       {guardar.isError && <Alerta>{guardar.error.message}</Alerta>}
 
-      <section className="grid grid-cols-1 gap-4 border border-azul/10 bg-blanco p-4 md:grid-cols-2">
+      <section className="grid grid-cols-1 gap-4 caja md:grid-cols-2">
         <div className="flex flex-col gap-1">
           <label htmlFor="item" className="text-sm font-medium">
             ¿Qué produjo?

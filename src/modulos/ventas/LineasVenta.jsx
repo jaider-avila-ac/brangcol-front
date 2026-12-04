@@ -55,13 +55,13 @@ const LineasVenta = forwardRef(function LineasVenta({ lineas, impuestos, onCambi
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="text-left text-xs text-negro/55">
+            <thead className="text-xs">
               <tr>
-                <th className="pb-1 font-medium">Producto o servicio</th>
-                <th className="pb-1 font-medium">Cantidad</th>
-                <th className="pb-1 font-medium">Precio sin IVA</th>
-                <th className="pb-1 font-medium">Desc. %</th>
-                <th className="pb-1 text-right font-medium">Total</th>
+                <th className="pb-1">Producto o servicio</th>
+                <th className="pb-1">Cantidad</th>
+                <th className="pb-1">Precio sin IVA</th>
+                <th className="pb-1">Desc. %</th>
+                <th className="pb-1 text-right">Total</th>
                 <th />
               </tr>
             </thead>

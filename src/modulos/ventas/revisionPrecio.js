@@ -1,5 +1,5 @@
 import { aUnidadBase } from '../productos/unidadesMaterial'
-import { numero } from './calculos'
+import { numero } from '../../config/calculo'
 
 // Costo por unidad de la linea: el del producto (o la pieza por medida) mas el material usado
 function costoLinea(l) {

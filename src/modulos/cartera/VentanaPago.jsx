@@ -5,25 +5,13 @@ import Alerta from '../../components/ui/Alerta'
 import Boton from '../../components/ui/Boton'
 import Ventana from '../../components/ui/Ventana'
 import { fecha, pesos } from '../../config/formato'
-import { numero, redondear, sumaPagos } from '../ventas/calculos'
+import { sumaPagos } from '../ventas/calculos'
 import { nuevoPago } from '../ventas/pagos'
 import PagosVenta from '../ventas/PagosVenta'
 import { pagosAPeticion } from '../ventas/peticion'
 import { carteraApi } from './api'
-
-const CLASE = 'border border-azul/10 bg-blanco px-2 py-1.5 text-sm outline-none focus:border-morado'
-
-// Reparte el valor entre las facturas en orden (las mas antiguas primero)
-function repartir(valor, facturas) {
-  const reparto = {}
-  let restante = valor
-  for (const f of facturas) {
-    const aplicar = redondear(Math.min(restante, Number(f.saldo)))
-    reparto[f.codigo] = aplicar > 0 ? String(aplicar) : ''
-    restante = redondear(restante - Math.max(aplicar, 0))
-  }
-  return reparto
-}
+import { CAMPO_COMPACTO } from '../../components/ui/estilosCampo'
+import { numero, redondear, repartir } from '../../config/calculo'
 
 // Ventana para recibir un pago del cliente: cuanto pagó, con qué medios y a qué facturas se aplica.
 // Si no se reparte a mano, se aplica a las más antiguas; lo que sobre queda como saldo a favor.
@@ -98,26 +86,26 @@ export default function VentanaPago({ cliente, facturas, anticipo, preferida, on
           ) : (
             <div className="overflow-x-auto border border-azul/10">
               <table className="w-full text-sm">
-                <thead className="bg-azul/5 text-left text-xs text-negro/55">
+                <thead className="text-xs">
                   <tr>
-                    <th className="px-3 py-2 font-medium">Factura</th>
-                    <th className="hidden px-3 py-2 font-medium sm:table-cell">Vence</th>
-                    <th className="px-3 py-2 text-right font-medium">Debe</th>
-                    <th className="px-3 py-2 text-right font-medium">Se aplica</th>
+                    <th>Factura</th>
+                    <th className="hidden sm:table-cell">Vence</th>
+                    <th className="text-right">Debe</th>
+                    <th className="text-right">Se aplica</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-azul/10">
                   {pendientes.map((f) => (
                     <tr key={f.codigo}>
-                      <td className="px-3 py-2">{f.numero}</td>
-                      <td className="hidden px-3 py-2 sm:table-cell">{fecha(f.vencimiento || f.fecha)}</td>
-                      <td className="px-3 py-2 text-right">{pesos(f.saldo)}</td>
-                      <td className="px-3 py-1.5 text-right">
+                      <td>{f.numero}</td>
+                      <td className="hidden sm:table-cell">{fecha(f.vencimiento || f.fecha)}</td>
+                      <td className="text-right">{pesos(f.saldo)}</td>
+                      <td className="py-1.5 text-right">
                         {aMano ? (
                           <CampoDinero
                             value={reparto[f.codigo] || ''}
                             onChange={(e) => setReparto({ ...reparto, [f.codigo]: e.target.value })}
-                            className={CLASE + ' w-32 text-right ' + (numero(reparto[f.codigo]) > Number(f.saldo) ? 'border-morado' : '')}
+                            className={CAMPO_COMPACTO + ' w-32 text-right ' + (numero(reparto[f.codigo]) > Number(f.saldo) ? 'border-morado' : '')}
                           />
                         ) : (
                           <span className="text-negro/55">{numero(automatico[f.codigo]) > 0 ? pesos(automatico[f.codigo]) : '—'}</span>
@@ -134,7 +122,7 @@ export default function VentanaPago({ cliente, facturas, anticipo, preferida, on
 
       <label className="flex flex-col gap-1 text-sm font-medium">
         Observación
-        <input value={observacion} onChange={(e) => setObservacion(e.target.value)} maxLength={300} placeholder="Opcional" className={CLASE + ' px-3 py-2'} />
+        <input value={observacion} onChange={(e) => setObservacion(e.target.value)} maxLength={300} placeholder="Opcional" className={CAMPO_COMPACTO + ' px-3 py-2'} />
       </label>
 
       <dl className="grid grid-cols-2 gap-y-1 border-t border-azul/10 pt-3 text-sm sm:max-w-sm sm:self-end">

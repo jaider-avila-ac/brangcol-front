@@ -11,25 +11,13 @@ import { cantidad, fecha, pesos } from '../../config/formato'
 import { tienePermiso, useSesion } from '../auth/useSesion'
 import MaterialLineaVenta from '../ventas/MaterialLineaVenta'
 import { ventasApi } from '../ventas/api'
-import Anular from './Anular'
+import Anular from '../../components/ui/Anular'
 import { inventarioApi } from './api'
 import VentanaMaterial from './VentanaMaterial'
+import { mesActual, rangoDelMes } from '../../config/fechas'
+import Cifra from '../../components/ui/Cifra'
 
 const CAUSA = { USO: 'Usado', MERMA: 'Merma', DESPERDICIO: 'Desperdicio' }
-
-function mesActual() {
-  const hoy = new Date()
-  return hoy.getFullYear() + '-' + String(hoy.getMonth() + 1).padStart(2, '0')
-}
-
-function rango(mes) {
-  const [anio, numero] = mes.split('-').map(Number)
-  const ultimo = new Date(anio, numero, 0).getDate()
-  return {
-    desde: mes + '-01',
-    hasta: mes + '-' + String(ultimo).padStart(2, '0'),
-  }
-}
 
 // Material que sale sin venta de por medio: usado (libre o en una venta), merma o desperdicio.
 // Arriba, las ventas a las que les falta anotar el material.
@@ -41,7 +29,7 @@ export default function MaterialPagina() {
   const [anulando, setAnulando] = useState(null)
   const lista = useQuery({
     queryKey: ['desperdicios', mes],
-    queryFn: () => inventarioApi.desperdicios(rango(mes)),
+    queryFn: () => inventarioApi.desperdicios(rangoDelMes(mes)),
   })
 
   const totales = { USO: 0, MERMA: 0, DESPERDICIO: 0 }
@@ -68,9 +56,9 @@ export default function MaterialPagina() {
       </div>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <Cifra titulo="Usado en el mes" valor={totales.USO} ayuda="En trabajos" />
-        <Cifra titulo="Merma del mes" valor={totales.MERMA} ayuda="Pérdida normal" />
-        <Cifra titulo="Desperdicio del mes" valor={totales.DESPERDICIO} ayuda="Pérdida por un error" />
+        <Cifra marco etiqueta="Usado en el mes" valor={pesos(totales.USO)} ayuda="En trabajos" />
+        <Cifra marco etiqueta="Merma del mes" valor={pesos(totales.MERMA)} ayuda="Pérdida normal" />
+        <Cifra marco etiqueta="Desperdicio del mes" valor={pesos(totales.DESPERDICIO)} ayuda="Pérdida por un error" />
       </div>
 
       {lista.isPending ? (
@@ -82,21 +70,21 @@ export default function MaterialPagina() {
       ) : (
         <div className="overflow-x-auto border border-azul/10 bg-blanco">
           <table className="w-full text-sm">
-            <thead className="bg-azul/5 text-left text-negro/55">
+            <thead>
               <tr>
-                <th className="px-3 py-2 font-medium">Fecha</th>
-                <th className="px-3 py-2 font-medium">Material</th>
-                <th className="px-3 py-2 font-medium">Tipo</th>
-                <th className="px-3 py-2 text-right font-medium">Cantidad</th>
-                <th className="px-3 py-2 text-right font-medium">Costo</th>
-                {puede && <th className="px-3 py-2" />}
+                <th>Fecha</th>
+                <th>Material</th>
+                <th>Tipo</th>
+                <th className="text-right">Cantidad</th>
+                <th className="text-right">Costo</th>
+                {puede && <th />}
               </tr>
             </thead>
             <tbody className="divide-y divide-azul/10">
               {lista.data.map((d) => (
                 <tr key={d.codigo} className={d.estado === 'ANULADO' ? 'text-negro/55 line-through' : ''}>
-                  <td className="px-3 py-2 whitespace-nowrap">{fecha(d.fecha)}</td>
-                  <td className="px-3 py-2">
+                  <td className="whitespace-nowrap">{fecha(d.fecha)}</td>
+                  <td>
                     {d.material}
                     {d.venta && (
                       <p className="text-xs text-negro/55">
@@ -105,13 +93,13 @@ export default function MaterialPagina() {
                     )}
                     {d.motivo && <p className="text-xs text-negro/55">{d.motivo}</p>}
                   </td>
-                  <td className="px-3 py-2 whitespace-nowrap">{CAUSA[d.causa]}</td>
-                  <td className="px-3 py-2 text-right whitespace-nowrap">
+                  <td className="whitespace-nowrap">{CAUSA[d.causa]}</td>
+                  <td className="text-right whitespace-nowrap">
                     {cantidad(d.cantidad)} {d.unidad.toLowerCase()}
                   </td>
-                  <td className="px-3 py-2 text-right">{pesos(d.costo)}</td>
+                  <td className="text-right">{pesos(d.costo)}</td>
                   {puede && (
-                    <td className="px-3 py-2 text-right">
+                    <td className="text-right">
                       {d.estado === 'REGISTRADO' && (
                         <button type="button" onClick={() => setAnulando(d)} className="text-xs text-morado hover:underline">
                           Anular
@@ -159,16 +147,6 @@ function Pendientes() {
         ))}
       </ul>
     </section>
-  )
-}
-
-function Cifra({ titulo, valor, ayuda }) {
-  return (
-    <div className="border border-azul/10 bg-blanco p-3">
-      <p className="text-xs text-negro/55">{titulo}</p>
-      <p className="text-lg font-semibold">{pesos(valor)}</p>
-      {ayuda && <p className="text-xs text-negro/55">{ayuda}</p>}
-    </div>
   )
 }
 

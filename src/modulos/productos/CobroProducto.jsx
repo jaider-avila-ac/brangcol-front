@@ -10,8 +10,7 @@ import { useUnidades } from './useCatalogosProducto'
 import CamposCobro from './CamposCobro'
 import { cobroAPeticion, cobroInicial } from './cobro'
 import { aPeticion, tarifaDe, valoresIniciales } from './valoresProducto'
-
-const CAMPO = 'border border-azul/10 bg-blanco px-2 py-1.5 text-sm outline-none focus:border-morado'
+import { CAMPO_COMPACTO } from '../../components/ui/estilosCampo'
 
 // Como se cobra el producto al venderlo o cotizarlo, con su precio e impuesto
 export default function CobroProducto({ producto, impuestos, editable, onGuardado }) {
@@ -97,16 +96,16 @@ function Formulario({ producto, impuestos, inicial, editable, onGuardado, unidad
         costoUnidad={inicial.costoUnidad}
         editable={editable}
       >
-        <section className="grid grid-cols-1 gap-4 border border-azul/10 bg-blanco p-4 md:grid-cols-3">
+        <section className="grid grid-cols-1 gap-4 caja md:grid-cols-3">
           {porUnidad && (
             <label className="flex flex-col gap-1 text-sm font-medium">
               Precio por {unidadNombre}
-              <CampoDinero value={precio.precio} onChange={(e) => cambiarPrecio({ precio: e.target.value })} disabled={!editable} className={CAMPO} />
+              <CampoDinero value={precio.precio} onChange={(e) => cambiarPrecio({ precio: e.target.value })} disabled={!editable} className={CAMPO_COMPACTO} />
             </label>
           )}
           <label className="flex flex-col gap-1 text-sm font-medium">
             Impuesto
-            <select value={precio.impuesto} onChange={(e) => cambiarPrecio({ impuesto: e.target.value })} disabled={!editable} className={CAMPO}>
+            <select value={precio.impuesto} onChange={(e) => cambiarPrecio({ impuesto: e.target.value })} disabled={!editable} className={CAMPO_COMPACTO}>
               <option value="">Sin impuesto</option>
               {impuestos.map((i) => (
                 <option key={i.codigo} value={i.codigo}>
@@ -130,7 +129,7 @@ function Formulario({ producto, impuestos, inicial, editable, onGuardado, unidad
           {porUnidad && (
             <label className="flex flex-col gap-1 text-sm font-medium">
               Precio mínimo (opcional)
-              <CampoDinero value={precio.precioMinimo} onChange={(e) => cambiarPrecio({ precioMinimo: e.target.value })} disabled={!editable} placeholder="Sin mínimo" className={CAMPO} />
+              <CampoDinero value={precio.precioMinimo} onChange={(e) => cambiarPrecio({ precioMinimo: e.target.value })} disabled={!editable} placeholder="Sin mínimo" className={CAMPO_COMPACTO} />
               <span className="text-xs font-normal text-negro/55">
                 {precio.precioMinimo !== '' && Number(precio.precioMinimo) > Number(precio.precio || 0) ? 'Es mayor que el precio de referencia' : 'Por debajo solo vende quien tiene permiso'}
               </span>

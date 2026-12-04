@@ -1,4 +1,5 @@
 import { pesos } from '../../config/formato'
+import Cifra from '../../components/ui/Cifra'
 
 // Lo que cuesta frente a lo que se vende: el margen se calcula sobre el precio sin impuesto
 export default function CostosProducto({ producto }) {
@@ -8,7 +9,7 @@ export default function CostosProducto({ producto }) {
   const margen = precio > 0 && promedio > 0 ? ((precio - promedio) / precio) * 100 : null
 
   return (
-    <section className="flex flex-col gap-4 border border-azul/10 bg-blanco p-4">
+    <section className="flex flex-col gap-4 caja">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
       <Cifra etiqueta={'Costo promedio por ' + producto.unidadSimbolo} valor={promedio > 0 ? pesos(promedio) : 'Sin costo aún'} />
       <Cifra etiqueta="Último costo de compra" valor={ultimo === null || ultimo === 0 ? 'Sin compras aún' : pesos(ultimo)} />
@@ -43,13 +44,13 @@ function Presentaciones({ producto, promedio, precio }) {
   return (
     <div className="overflow-x-auto">
       <table className="w-full text-sm">
-        <thead className="text-left text-xs text-negro/55">
+        <thead className="text-xs">
           <tr>
-            <th className="pb-1 font-medium">Presentación</th>
-            <th className="pb-1 text-right font-medium">Contiene</th>
-            <th className="pb-1 text-right font-medium">Costo</th>
-            <th className="pb-1 text-right font-medium">Precio de venta</th>
-            <th className="pb-1 text-right font-medium">Gana</th>
+            <th className="pb-1">Presentación</th>
+            <th className="pb-1 text-right">Contiene</th>
+            <th className="pb-1 text-right">Costo</th>
+            <th className="pb-1 text-right">Precio de venta</th>
+            <th className="pb-1 text-right">Gana</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-azul/10">
@@ -69,16 +70,6 @@ function Presentaciones({ producto, promedio, precio }) {
           })}
         </tbody>
       </table>
-    </div>
-  )
-}
-
-function Cifra({ etiqueta, valor, ayuda }) {
-  return (
-    <div>
-      <p className="text-xs text-negro/55">{etiqueta}</p>
-      <p className="text-lg font-semibold">{valor}</p>
-      {ayuda && <p className="text-xs font-semibold text-morado">{ayuda}</p>}
     </div>
   )
 }

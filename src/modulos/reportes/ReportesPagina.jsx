@@ -6,11 +6,10 @@ import Boton from '../../components/ui/Boton'
 import Cargando from '../../components/ui/Cargando'
 import Paginacion from '../../components/ui/Paginacion'
 import Titulo from '../../components/ui/Titulo'
-import { hoy } from '../ventas/textos'
 import { reportesApi } from './api'
 import TablaReporte from './TablaReporte'
-
-const CLASE = 'border border-azul/10 bg-blanco px-3 py-2 text-sm outline-none focus:border-morado'
+import { CAMPO } from '../../components/ui/estilosCampo'
+import { hoy } from '../../config/fechas'
 
 // Informes: arriba el grupo y el informe (la tabla queda con todo el ancho); se elige el periodo y se ve,
 // se imprime o guarda en PDF o se descarga en Excel
@@ -117,11 +116,11 @@ function Informe({ definicion, desde, hasta, pagina, onCambiar }) {
             <>
               <label className="flex flex-col gap-1 text-xs text-negro/55">
                 Desde
-                <input type="date" value={desde} max={hasta} onChange={(e) => onCambiar({ desde: e.target.value })} className={CLASE} />
+                <input type="date" value={desde} max={hasta} onChange={(e) => onCambiar({ desde: e.target.value })} className={CAMPO} />
               </label>
               <label className="flex flex-col gap-1 text-xs text-negro/55">
                 Hasta
-                <input type="date" value={hasta} max={hoy()} onChange={(e) => onCambiar({ hasta: e.target.value })} className={CLASE} />
+                <input type="date" value={hasta} max={hoy()} onChange={(e) => onCambiar({ hasta: e.target.value })} className={CAMPO} />
               </label>
             </>
           )}

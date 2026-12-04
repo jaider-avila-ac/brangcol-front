@@ -20,12 +20,9 @@ import ProductosCompra from './ProductosCompra'
 import ProveedorCompra from './ProveedorCompra'
 import SalidaDinero from './SalidaDinero'
 import TotalesCompra from './TotalesCompra'
-
-function hoy() {
-  const fecha = new Date()
-  fecha.setMinutes(fecha.getMinutes() - fecha.getTimezoneOffset())
-  return fecha.toISOString().substring(0, 10)
-}
+import { CAMPO } from '../../components/ui/estilosCampo'
+import { hoy } from '../../config/fechas'
+import Seccion from '../../components/ui/Seccion'
 
 export default function FormularioCompra() {
   const [parametros] = useSearchParams()
@@ -41,18 +38,6 @@ export default function FormularioCompra() {
   }
   const principal = (bodegas.data || []).find((b) => b.predeterminada)
   return <Formulario bodegaInicial={principal ? principal.codigo : ''} impuestos={impuestos.data || []} orden={orden.data} />
-}
-
-function Seccion({ titulo, ayuda, children }) {
-  return (
-    <section className="flex flex-col gap-3 border border-azul/10 bg-blanco p-4">
-      <div>
-        <p className="font-semibold">{titulo}</p>
-        {ayuda && <p className="text-xs text-negro/55">{ayuda}</p>}
-      </div>
-      {children}
-    </section>
-  )
 }
 
 function Formulario({ bodegaInicial, impuestos, orden }) {
@@ -174,7 +159,7 @@ function Formulario({ bodegaInicial, impuestos, orden }) {
               value={pago.abono}
               onChange={(e) => setPago({ ...pago, abono: e.target.value })}
               placeholder="0"
-              className="border border-azul/10 bg-blanco px-3 py-2 text-sm outline-none focus:border-morado"
+              className={CAMPO}
             />
           </label>
         )}
@@ -188,7 +173,7 @@ function Formulario({ bodegaInicial, impuestos, orden }) {
           onChange={(e) => setDatos({ ...datos, observaciones: e.target.value })}
           maxLength={1000}
           rows={2}
-          className="border border-azul/10 bg-blanco px-3 py-2 text-sm outline-none focus:border-morado"
+          className={CAMPO}
         />
       </Seccion>
 

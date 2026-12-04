@@ -6,6 +6,8 @@ import Alerta from '../../components/ui/Alerta'
 import Boton from '../../components/ui/Boton'
 import { tesoreriaApi } from './api'
 import { TIPOS_CAJA, TIPOS_CUENTA } from './textos'
+import { CAMPO } from '../../components/ui/estilosCampo'
+import EnvolturaCampo from '../../components/ui/EnvolturaCampo'
 
 // Crear o editar una caja o cuenta bancaria. El tipo no cambia despues de creada.
 export default function FormularioCaja({ caja, onListo }) {
@@ -32,10 +34,10 @@ export default function FormularioCaja({ caja, onListo }) {
     },
   })
   const cambiar = (campo, valor) => setDatos({ ...datos, [campo]: valor })
-  const clase = 'border border-azul/10 bg-blanco px-3 py-2 text-sm outline-none focus:border-morado'
+  const clase = CAMPO
 
   return (
-    <section className="flex flex-col gap-3 border border-azul/10 bg-blanco p-4">
+    <section className="flex flex-col gap-3 caja">
       <p className="font-semibold">{caja ? 'Editar ' + caja.nombre : 'Nueva caja o cuenta'}</p>
       {guardar.isError && <Alerta>{guardar.error.message}</Alerta>}
       {!caja && (
@@ -53,7 +55,7 @@ export default function FormularioCaja({ caja, onListo }) {
         </div>
       )}
       <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-        <Campo etiqueta="Nombre">
+        <EnvolturaCampo etiqueta="Nombre">
           <input
             value={datos.nombre}
             onChange={(e) => cambiar('nombre', e.target.value)}
@@ -62,10 +64,10 @@ export default function FormularioCaja({ caja, onListo }) {
             placeholder={datos.tipo === 'BANCO' ? 'Ej. Bancolombia ahorros' : 'Ej. Caja 2'}
             className={clase}
           />
-        </Campo>
+        </EnvolturaCampo>
         {datos.tipo === 'BANCO' && (
           <>
-            <Campo etiqueta="Banco">
+            <EnvolturaCampo etiqueta="Banco">
               <select value={datos.banco} onChange={(e) => cambiar('banco', e.target.value)} className={clase}>
                 <option value="">Elija el banco</option>
                 {(bancos.data || []).map((b) => (
@@ -74,11 +76,11 @@ export default function FormularioCaja({ caja, onListo }) {
                   </option>
                 ))}
               </select>
-            </Campo>
-            <Campo etiqueta="Número de cuenta">
+            </EnvolturaCampo>
+            <EnvolturaCampo etiqueta="Número de cuenta">
               <input value={datos.numeroCuenta} onChange={(e) => cambiar('numeroCuenta', e.target.value)} maxLength={30} placeholder="Solo números y guiones" className={clase} />
-            </Campo>
-            <Campo etiqueta="Tipo de cuenta">
+            </EnvolturaCampo>
+            <EnvolturaCampo etiqueta="Tipo de cuenta">
               <select value={datos.tipoCuenta} onChange={(e) => cambiar('tipoCuenta', e.target.value)} className={clase}>
                 {Object.keys(TIPOS_CUENTA).map((t) => (
                   <option key={t} value={t}>
@@ -86,13 +88,13 @@ export default function FormularioCaja({ caja, onListo }) {
                   </option>
                 ))}
               </select>
-            </Campo>
+            </EnvolturaCampo>
           </>
         )}
         {datos.tipo === 'CAJA_MENOR' && (
-          <Campo etiqueta="Monto del fondo">
+          <EnvolturaCampo etiqueta="Monto del fondo">
             <CampoDinero value={datos.montoFondo} onChange={(e) => cambiar('montoFondo', e.target.value)} className={clase} />
-          </Campo>
+          </EnvolturaCampo>
         )}
       </div>
       {caja && (
@@ -110,14 +112,5 @@ export default function FormularioCaja({ caja, onListo }) {
         </Boton>
       </div>
     </section>
-  )
-}
-
-function Campo({ etiqueta, children }) {
-  return (
-    <label className="flex flex-col gap-1 text-sm font-medium">
-      {etiqueta}
-      {children}
-    </label>
   )
 }

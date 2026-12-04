@@ -34,13 +34,13 @@ export default function Turnos() {
     <div className="flex flex-col gap-3">
       <div className="overflow-x-auto border border-azul/10 bg-blanco">
         <table className="w-full text-sm">
-          <thead className="bg-azul/5 text-left text-negro/55">
+          <thead>
             <tr>
-              <th className="px-3 py-2 font-medium">Caja</th>
-              <th className="hidden px-3 py-2 font-medium sm:table-cell">Cajero</th>
-              <th className="px-3 py-2 font-medium">Abierto</th>
-              <th className="hidden px-3 py-2 text-right font-medium md:table-cell">Base</th>
-              <th className="px-3 py-2 text-right font-medium">Resultado</th>
+              <th>Caja</th>
+              <th className="hidden sm:table-cell">Cajero</th>
+              <th>Abierto</th>
+              <th className="hidden text-right md:table-cell">Base</th>
+              <th className="text-right">Resultado</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-azul/10">
@@ -52,11 +52,11 @@ export default function Turnos() {
               </tr>
             )}
             {turnos.data.content.map((t) => (
-              <tr key={t.codigo} onClick={() => navegar('/cajas/turnos/' + t.codigo)} className="cursor-pointer hover:bg-azul/5">
-                <td className="px-3 py-2">{t.cajaNombre}</td>
-                <td className="hidden px-3 py-2 sm:table-cell">{t.cajero}</td>
-                <td className="px-3 py-2 whitespace-nowrap">{fechaHora(t.abiertoEn)}</td>
-                <td className="hidden px-3 py-2 text-right md:table-cell">{pesos(t.baseInicial)}</td>
+              <tr key={t.codigo} onClick={() => navegar('/cajas/turnos/' + t.codigo)} className="cursor-pointer">
+                <td>{t.cajaNombre}</td>
+                <td className="hidden sm:table-cell">{t.cajero}</td>
+                <td className="whitespace-nowrap">{fechaHora(t.abiertoEn)}</td>
+                <td className="hidden text-right md:table-cell">{pesos(t.baseInicial)}</td>
                 <td className={'px-3 py-2 text-right whitespace-nowrap ' + (t.estado === 'CERRADO' && Number(t.diferencia) !== 0 ? 'font-semibold text-morado' : '')}>{textoDiferencia(t)}</td>
               </tr>
             ))}

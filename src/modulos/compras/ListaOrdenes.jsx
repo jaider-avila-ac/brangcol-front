@@ -52,14 +52,14 @@ export default function ListaOrdenes() {
         <>
           <div className="overflow-x-auto border border-azul/10 bg-blanco">
             <table className="w-full text-sm">
-              <thead className="bg-azul/5 text-left text-negro/55">
+              <thead>
                 <tr>
-                  <th className="px-3 py-2 font-medium">Orden</th>
-                  <th className="px-3 py-2 font-medium">Proveedor</th>
-                  <th className="hidden px-3 py-2 font-medium md:table-cell">Fecha</th>
-                  <th className="hidden px-3 py-2 font-medium md:table-cell">Entrega</th>
-                  <th className="hidden px-3 py-2 font-medium sm:table-cell">Estado</th>
-                  <th className="px-3 py-2 text-right font-medium">Total</th>
+                  <th>Orden</th>
+                  <th>Proveedor</th>
+                  <th className="hidden md:table-cell">Fecha</th>
+                  <th className="hidden md:table-cell">Entrega</th>
+                  <th className="hidden sm:table-cell">Estado</th>
+                  <th className="text-right">Total</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-azul/10">
@@ -71,16 +71,16 @@ export default function ListaOrdenes() {
                   </tr>
                 )}
                 {ordenes.data.content.map((o) => (
-                  <tr key={o.codigo} onClick={() => navegar('/compras/ordenes/' + o.codigo)} className={'cursor-pointer hover:bg-azul/5 ' + (o.estado === 'ANULADA' ? 'text-negro/55' : '')}>
-                    <td className="px-3 py-2 font-medium">{o.numero}</td>
-                    <td className="px-3 py-2">
+                  <tr key={o.codigo} onClick={() => navegar('/compras/ordenes/' + o.codigo)} className={'cursor-pointer ' + (o.estado === 'ANULADA' ? 'text-negro/55' : '')}>
+                    <td className="font-medium">{o.numero}</td>
+                    <td>
                       {o.proveedor || <span className="text-negro/55">Sin proveedor</span>}
                       {o.tipo === 'REPOSICION' && <span className="block text-xs text-negro/55">Reposición</span>}
                     </td>
-                    <td className="hidden px-3 py-2 md:table-cell">{fecha(o.fecha)}</td>
-                    <td className="hidden px-3 py-2 md:table-cell">{o.entrega ? fecha(o.entrega) : '—'}</td>
-                    <td className="hidden px-3 py-2 sm:table-cell">{ESTADO_ORDEN[o.estado]}</td>
-                    <td className="px-3 py-2 text-right">{pesos(o.total)}</td>
+                    <td className="hidden md:table-cell">{fecha(o.fecha)}</td>
+                    <td className="hidden md:table-cell">{o.entrega ? fecha(o.entrega) : '—'}</td>
+                    <td className="hidden sm:table-cell">{ESTADO_ORDEN[o.estado]}</td>
+                    <td className="text-right">{pesos(o.total)}</td>
                   </tr>
                 ))}
               </tbody>

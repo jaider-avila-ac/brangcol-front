@@ -29,25 +29,25 @@ export default function MediosPago({ editable }) {
       {editando && <FormularioMedio key={editando === 'nuevo' ? 'nuevo' : editando.codigo} medio={editando === 'nuevo' ? null : editando} onListo={() => setEditando(null)} />}
       <div className="overflow-x-auto border border-azul/10 bg-blanco">
         <table className="w-full text-sm">
-          <thead className="bg-azul/5 text-left text-negro/55">
+          <thead>
             <tr>
-              <th className="px-3 py-2 font-medium">Nombre</th>
-              <th className="hidden px-3 py-2 font-medium sm:table-cell">Tipo</th>
-              <th className="px-3 py-2 font-medium">El dinero llega a</th>
+              <th>Nombre</th>
+              <th className="hidden sm:table-cell">Tipo</th>
+              <th>El dinero llega a</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-azul/10">
             {medios.data.map((m) => (
-              <tr key={m.codigo} onClick={() => editable && setEditando(m)} className={(editable ? 'cursor-pointer hover:bg-azul/5 ' : '') + (m.activo ? '' : 'text-negro/55')}>
-                <td className="px-3 py-2">
+              <tr key={m.codigo} onClick={() => editable && setEditando(m)} className={(editable ? 'cursor-pointer ' : '') + (m.activo ? '' : 'text-negro/55')}>
+                <td>
                   <p className="font-medium">{m.nombre}</p>
                   <p className="text-xs text-negro/55">
                     {m.requiereReferencia ? 'Pide número de referencia' : 'Sin referencia'}
                     {!m.activo && ' · inactivo'}
                   </p>
                 </td>
-                <td className="hidden px-3 py-2 sm:table-cell">{m.medioDianNombre}</td>
-                <td className="px-3 py-2">{m.cuentaNombre || (m.esEfectivo ? 'La caja del turno' : 'Se elige al cobrar')}</td>
+                <td className="hidden sm:table-cell">{m.medioDianNombre}</td>
+                <td>{m.cuentaNombre || (m.esEfectivo ? 'La caja del turno' : 'Se elige al cobrar')}</td>
               </tr>
             ))}
           </tbody>

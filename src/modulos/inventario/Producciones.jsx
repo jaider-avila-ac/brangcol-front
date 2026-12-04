@@ -38,12 +38,12 @@ export default function Producciones() {
       )}
       <div className="overflow-x-auto border border-azul/10 bg-blanco">
         <table className="w-full text-sm">
-          <thead className="bg-azul/5 text-left text-negro/55">
+          <thead>
             <tr>
-              <th className="px-3 py-2 font-medium">Número</th>
-              <th className="px-3 py-2 font-medium">Producto</th>
-              <th className="px-3 py-2 text-right font-medium">Cantidad</th>
-              <th className="hidden px-3 py-2 font-medium sm:table-cell">Fecha</th>
+              <th>Número</th>
+              <th>Producto</th>
+              <th className="text-right">Cantidad</th>
+              <th className="hidden sm:table-cell">Fecha</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-azul/10">
@@ -55,16 +55,16 @@ export default function Producciones() {
               </tr>
             )}
             {producciones.data.content.map((p) => (
-              <tr key={p.codigo} onClick={() => navegar('/inventario/produccion/' + p.codigo)} className={'cursor-pointer hover:bg-azul/5 ' + (p.estado === 'ANULADA' ? 'text-negro/55 line-through' : '')}>
-                <td className="px-3 py-2 font-medium whitespace-nowrap">{p.numero}</td>
-                <td className="px-3 py-2">
+              <tr key={p.codigo} onClick={() => navegar('/inventario/produccion/' + p.codigo)} className={'cursor-pointer ' + (p.estado === 'ANULADA' ? 'text-negro/55 line-through' : '')}>
+                <td className="font-medium whitespace-nowrap">{p.numero}</td>
+                <td>
                   {p.nombre}
                   {p.estado === 'ANULADA' && <span className="ml-2 text-xs">({ESTADOS.ANULADA.toLowerCase()})</span>}
                 </td>
-                <td className="px-3 py-2 text-right whitespace-nowrap">
+                <td className="text-right whitespace-nowrap">
                   {cantidad(p.cantidad)} {p.unidad}
                 </td>
-                <td className="hidden px-3 py-2 whitespace-nowrap sm:table-cell">{fecha(p.fecha)}</td>
+                <td className="hidden whitespace-nowrap sm:table-cell">{fecha(p.fecha)}</td>
               </tr>
             ))}
           </tbody>

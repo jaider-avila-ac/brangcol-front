@@ -4,8 +4,7 @@ import { productosApi } from '../productos/api'
 import { unidadesDe } from '../productos/unidadesMaterial'
 import BuscadorProductoVenta from './BuscadorProductoVenta'
 import { nuevaClave } from './lineaVenta'
-
-const CAMPO = 'border border-azul/10 bg-blanco px-2 py-1 text-sm outline-none focus:border-morado'
+import { CAMPO_MINI } from '../../components/ui/estilosCampo'
 
 function opciones(m) {
   return unidadesDe(m.unidad, m.unidadNombre)
@@ -44,8 +43,8 @@ export default function MaterialesLinea({ linea, onCambiar }) {
       {materiales.map((m) => (
         <div key={m.clave} className="flex flex-wrap items-center gap-2 text-sm">
           <span className="text-negro/55">Gastó</span>
-          <input type="number" min="0" step="any" value={m.cantidad} onChange={(e) => cambiar(m.clave, { cantidad: e.target.value })} className={CAMPO + ' w-24'} />
-          <select value={m.en} onChange={(e) => cambiar(m.clave, { en: e.target.value })} className={CAMPO}>
+          <input type="number" min="0" step="any" value={m.cantidad} onChange={(e) => cambiar(m.clave, { cantidad: e.target.value })} className={CAMPO_MINI + ' w-24'} />
+          <select value={m.en} onChange={(e) => cambiar(m.clave, { en: e.target.value })} className={CAMPO_MINI}>
             {opciones(m).map(([valor, texto]) => (
               <option key={valor} value={valor}>
                 {texto}

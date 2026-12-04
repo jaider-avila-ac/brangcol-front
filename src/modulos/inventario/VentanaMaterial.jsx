@@ -7,19 +7,14 @@ import { productosApi } from '../productos/api'
 import { unidadesDe } from '../productos/unidadesMaterial'
 import BuscadorProductoVenta from '../ventas/BuscadorProductoVenta'
 import { inventarioApi } from './api'
-
-const CAMPO = 'border border-azul/10 bg-blanco px-3 py-2 text-sm outline-none focus:border-morado'
+import { CAMPO } from '../../components/ui/estilosCampo'
+import { hoy } from '../../config/fechas'
 
 const CAUSAS = [
   ['USO', 'Se usó'],
   ['MERMA', 'Merma (pérdida normal)'],
   ['DESPERDICIO', 'Desperdicio (por un error)'],
 ]
-
-function hoy() {
-  const d = new Date()
-  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0')
-}
 
 // Anota material que salio sin venta de por medio: usado, merma o desperdicio. Con venta, es el material
 // usado en esa linea. No pide precio: sale del inventario a su costo promedio.

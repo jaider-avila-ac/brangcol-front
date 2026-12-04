@@ -6,20 +6,8 @@ import Boton from '../../components/ui/Boton'
 import { pesos } from '../../config/formato'
 import { comprasApi } from './api'
 import SalidaDinero from './SalidaDinero'
-
-const CLASE = 'border border-azul/10 bg-blanco px-3 py-2 text-sm outline-none focus:border-morado'
-
-// Reparte el valor entre las compras, la que vence primero recibe primero
-function repartir(valor, pendientes) {
-  let restante = Number(valor || 0)
-  const abonos = {}
-  for (const p of pendientes) {
-    const abono = Math.min(restante, Number(p.saldo))
-    abonos[p.codigo] = abono > 0 ? String(abono) : ''
-    restante -= abono
-  }
-  return abonos
-}
+import { CAMPO } from '../../components/ui/estilosCampo'
+import { repartir } from '../../config/calculo'
 
 // Pago a una o varias compras del proveedor, o anticipo (queda como saldo a favor)
 export default function FormularioPagoProveedor({ proveedor, onListo }) {
@@ -63,7 +51,7 @@ export default function FormularioPagoProveedor({ proveedor, onListo }) {
   }
 
   return (
-    <section className="flex flex-col gap-3 border border-azul/10 bg-blanco p-4">
+    <section className="flex flex-col gap-3 caja">
       <p className="font-semibold">Registrar pago</p>
       {hecho && (
         <p className="text-sm">
@@ -89,7 +77,7 @@ export default function FormularioPagoProveedor({ proveedor, onListo }) {
       </div>
       <label className="flex max-w-xs flex-col gap-1 text-sm font-medium">
         Valor
-        <CampoDinero value={valor} onChange={(e) => cambiarValor(e.target.value)} className={CLASE} />
+        <CampoDinero value={valor} onChange={(e) => cambiarValor(e.target.value)} className={CAMPO} />
       </label>
       {!anticipo && proveedor.pendientes.length > 0 && (
         <div className="flex flex-col gap-2">
@@ -99,7 +87,7 @@ export default function FormularioPagoProveedor({ proveedor, onListo }) {
               <span>
                 {p.numero} <span className="text-xs text-negro/55">debe {pesos(p.saldo)}</span>
               </span>
-              <CampoDinero value={abonos[p.codigo] || ''} onChange={(e) => setAbonos({ ...abonos, [p.codigo]: e.target.value })} className={CLASE + ' w-36'} />
+              <CampoDinero value={abonos[p.codigo] || ''} onChange={(e) => setAbonos({ ...abonos, [p.codigo]: e.target.value })} className={CAMPO + ' w-36'} />
             </label>
           ))}
           {sobrante > 0 && <p className="text-xs text-negro/55">Sobran {pesos(sobrante)}: quedan como saldo a favor con el proveedor.</p>}

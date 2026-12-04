@@ -5,8 +5,7 @@ import Cargando from '../../components/ui/Cargando'
 import { usuariosApi } from './api'
 import EnlaceInvitacion from './EnlaceInvitacion'
 import FormularioInvitacion from './FormularioInvitacion'
-
-const FECHA = new Intl.DateTimeFormat('es-CO', { dateStyle: 'medium' })
+import { fecha } from '../../config/formato'
 
 export default function Invitaciones({ puedeGestionar }) {
   const consultas = useQueryClient()
@@ -27,7 +26,7 @@ export default function Invitaciones({ puedeGestionar }) {
       {puedeGestionar && <FormularioInvitacion onCreada={alCrear} />}
       {creada && <EnlaceInvitacion invitacion={creada} onCerrar={() => setCreada(null)} />}
 
-      <section className="border border-azul/10 bg-blanco p-4">
+      <section className="caja">
         <h2 className="mb-3 font-semibold text-morado">Invitaciones pendientes</h2>
         {(pendientes.error || revocar.error) && <Alerta>{(pendientes.error || revocar.error).message}</Alerta>}
         {pendientes.isPending ? (
@@ -42,7 +41,7 @@ export default function Invitaciones({ puedeGestionar }) {
                 <div className="min-w-0 flex-1">
                   <p className="font-medium break-all">{invitacion.correo}</p>
                   <p className="text-xs text-negro/55">
-                    {invitacion.rol} · vence el {FECHA.format(new Date(invitacion.venceEn))}
+                    {invitacion.rol} · vence el {fecha(invitacion.venceEn)}
                   </p>
                 </div>
                 {puedeGestionar && (

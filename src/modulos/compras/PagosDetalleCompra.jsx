@@ -6,7 +6,7 @@ export default function PagosDetalleCompra({ pagos, devoluciones }) {
     return null
   }
   return (
-    <section className="flex flex-col gap-2 border border-azul/10 bg-blanco p-4">
+    <section className="flex flex-col gap-2 caja">
       <p className="font-semibold">Pagos y devoluciones</p>
       <ul className="divide-y divide-azul/10 text-sm">
         {pagos.map((p, indice) => (

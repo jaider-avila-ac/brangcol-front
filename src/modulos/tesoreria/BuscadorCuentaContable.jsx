@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { useDemora } from '../../components/ui/useDemora'
 import { tesoreriaApi } from './api'
+import { CAMPO } from '../../components/ui/estilosCampo'
 
 // Busca una cuenta del plan de cuentas por codigo o nombre (ej. "519530" o "papeleria")
 export default function BuscadorCuentaContable({ valor, nombre, onElegir }) {
@@ -35,7 +36,7 @@ export default function BuscadorCuentaContable({ valor, nombre, onElegir }) {
           setAbierto(true)
         }}
         placeholder="Buscar cuenta por código o nombre"
-        className="w-full border border-azul/10 bg-blanco px-3 py-2 text-sm outline-none focus:border-morado"
+        className={'w-full ' + CAMPO}
       />
       {abierto && busqueda.length >= 2 && cuentas.data && (
         <ul className="absolute top-full right-0 left-0 z-20 max-h-60 overflow-y-auto border border-azul/10 bg-blanco shadow-md">

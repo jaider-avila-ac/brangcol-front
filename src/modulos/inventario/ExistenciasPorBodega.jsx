@@ -16,11 +16,11 @@ export default function ExistenciasPorBodega({ item, unidad }) {
   return (
     <div className="overflow-x-auto border border-azul/10 bg-blanco">
       <table className="w-full text-sm">
-        <thead className="bg-azul/5 text-left text-negro/55">
+        <thead>
           <tr>
-            <th className="px-3 py-2 font-medium">Bodega</th>
-            <th className="px-3 py-2 text-right font-medium">Hay</th>
-            <th className="px-3 py-2 text-right font-medium">Avisar desde</th>
+            <th>Bodega</th>
+            <th className="text-right">Hay</th>
+            <th className="text-right">Avisar desde</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-azul/10">
@@ -28,19 +28,19 @@ export default function ExistenciasPorBodega({ item, unidad }) {
             const porAcabarse = e.minimo !== null && Number(e.cantidad) <= Number(e.minimo)
             return (
               <tr key={e.bodega}>
-                <td className="px-3 py-2">{e.nombre}</td>
+                <td>{e.nombre}</td>
                 <td className={'px-3 py-2 text-right whitespace-nowrap ' + (porAcabarse ? 'font-semibold text-morado' : '')}>
                   {porAcabarse && <i className="bi bi-exclamation-circle mr-1" />}
                   {cantidad(e.cantidad)} {unidad}
                 </td>
-                <td className="px-3 py-2 text-right text-negro/55">{e.minimo === null ? '—' : cantidad(e.minimo)}</td>
+                <td className="text-right text-negro/55">{e.minimo === null ? '—' : cantidad(e.minimo)}</td>
               </tr>
             )
           })}
           {existencias.data.length > 1 && (
             <tr className="font-semibold">
-              <td className="px-3 py-2">Total</td>
-              <td className="px-3 py-2 text-right whitespace-nowrap">
+              <td>Total</td>
+              <td className="text-right whitespace-nowrap">
                 {cantidad(total)} {unidad}
               </td>
               <td />

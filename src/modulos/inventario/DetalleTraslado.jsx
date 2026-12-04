@@ -4,9 +4,9 @@ import Alerta from '../../components/ui/Alerta'
 import Cargando from '../../components/ui/Cargando'
 import { cantidad, fechaHora } from '../../config/formato'
 import { tienePermiso, useSesion } from '../auth/useSesion'
-import Anular from './Anular'
+import Anular from '../../components/ui/Anular'
 import { inventarioApi } from './api'
-import Dato from './Dato'
+import Dato from '../../components/ui/Dato'
 import RecibirTraslado from './RecibirTraslado'
 import { ESTADOS } from './textos'
 
@@ -38,7 +38,7 @@ export default function DetalleTraslado() {
         <i className="bi bi-arrow-left" /> Volver
       </Link>
 
-      <section className="grid grid-cols-2 gap-4 border border-azul/10 bg-blanco p-4 md:grid-cols-4">
+      <section className="grid grid-cols-2 gap-4 caja md:grid-cols-4">
         <Dato etiqueta="Número" valor={t.numero} />
         <Dato etiqueta="Estado" valor={ESTADOS[t.estado]} />
         <Dato etiqueta="Sale de" valor={t.origen} />
@@ -57,18 +57,18 @@ export default function DetalleTraslado() {
       ) : (
         <div className="overflow-x-auto border border-azul/10 bg-blanco">
           <table className="w-full text-sm">
-            <thead className="bg-azul/5 text-left text-negro/55">
+            <thead>
               <tr>
-                <th className="px-3 py-2 font-medium">Producto</th>
-                <th className="px-3 py-2 text-right font-medium">Enviado</th>
-                <th className="px-3 py-2 text-right font-medium">Recibido</th>
+                <th>Producto</th>
+                <th className="text-right">Enviado</th>
+                <th className="text-right">Recibido</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-azul/10">
               {t.lineas.map((l) => (
                 <tr key={l.item}>
-                  <td className="px-3 py-2">{l.nombre}</td>
-                  <td className="px-3 py-2 text-right whitespace-nowrap">
+                  <td>{l.nombre}</td>
+                  <td className="text-right whitespace-nowrap">
                     {cantidad(l.cantidad)} {l.unidad}
                   </td>
                   <td className={'px-3 py-2 text-right whitespace-nowrap ' + (l.recibida !== null && Number(l.recibida) < Number(l.cantidad) ? 'font-semibold text-morado' : '')}>

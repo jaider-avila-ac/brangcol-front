@@ -11,6 +11,7 @@ import { carteraApi } from './api'
 import { TIPO_RECIBO, estadoFactura } from './textos'
 import VentanaPago from './VentanaPago'
 import VentanaSaldoFavor from './VentanaSaldoFavor'
+import Cifra from '../../components/ui/Cifra'
 
 // Estado de cuenta: arriba siempre el cliente con lo facturado, lo pagado y lo que debe
 export default function EstadoCuentaCliente() {
@@ -60,7 +61,7 @@ export default function EstadoCuentaCliente() {
         <i className="bi bi-arrow-left" /> Volver
       </Link>
 
-      <section className="flex flex-col gap-4 border border-azul/10 bg-blanco p-4">
+      <section className="flex flex-col gap-4 caja">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <p className="text-xl font-semibold">{e.cliente.nombre}</p>
@@ -83,11 +84,11 @@ export default function EstadoCuentaCliente() {
           </div>
         </div>
         <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
-          <Cifra etiqueta="Facturado" valor={r.facturado} />
-          <Cifra etiqueta="Pagado" valor={Number(r.pagado) + Number(r.notasCredito)} ayuda={Number(r.notasCredito) > 0 ? 'Incluye ' + pesos(r.notasCredito) + ' en notas crédito' : null} />
-          <Cifra etiqueta="Debe" valor={r.debe} fuerte />
-          <Cifra etiqueta="Vencido" valor={r.vencido} />
-          <Cifra etiqueta="Saldo a favor" valor={r.saldoFavor} />
+          <Cifra marco etiqueta="Facturado" valor={pesos(r.facturado)} />
+          <Cifra marco etiqueta="Pagado" valor={pesos(Number(r.pagado) + Number(r.notasCredito))} ayuda={Number(r.notasCredito) > 0 ? 'Incluye ' + pesos(r.notasCredito) + ' en notas crédito' : null} />
+          <Cifra marco etiqueta="Debe" valor={pesos(r.debe)} fuerte />
+          <Cifra marco etiqueta="Vencido" valor={pesos(r.vencido)} />
+          <Cifra marco etiqueta="Saldo a favor" valor={pesos(r.saldoFavor)} />
         </div>
         {Number(r.saldoFavor) > 0 && gestionaSaldo && (
           <div className="flex flex-wrap gap-2">
@@ -106,15 +107,15 @@ export default function EstadoCuentaCliente() {
       <section className="overflow-x-auto border border-azul/10 bg-blanco">
         <p className="px-4 pt-3 font-semibold">Facturas</p>
         <table className="mt-2 w-full text-sm">
-          <thead className="bg-azul/5 text-left text-negro/55">
+          <thead>
             <tr>
-              <th className="px-3 py-2 font-medium">Factura</th>
-              <th className="hidden px-3 py-2 font-medium md:table-cell">Fecha</th>
-              <th className="hidden px-3 py-2 font-medium md:table-cell">Vence</th>
-              <th className="px-3 py-2 text-right font-medium">Total</th>
-              <th className="hidden px-3 py-2 text-right font-medium sm:table-cell">Pagado</th>
-              <th className="px-3 py-2 text-right font-medium">Debe</th>
-              <th className="hidden px-3 py-2 font-medium sm:table-cell">Estado</th>
+              <th>Factura</th>
+              <th className="hidden md:table-cell">Fecha</th>
+              <th className="hidden md:table-cell">Vence</th>
+              <th className="text-right">Total</th>
+              <th className="hidden text-right sm:table-cell">Pagado</th>
+              <th className="text-right">Debe</th>
+              <th className="hidden sm:table-cell">Estado</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-azul/10">
@@ -126,13 +127,13 @@ export default function EstadoCuentaCliente() {
               </tr>
             )}
             {e.facturas.map((f) => (
-              <tr key={f.codigo} onClick={() => navegar('/ventas/' + f.codigo)} className="cursor-pointer hover:bg-azul/5">
-                <td className="px-3 py-2 font-medium">{f.numero}</td>
-                <td className="hidden px-3 py-2 md:table-cell">{fecha(f.fecha)}</td>
-                <td className="hidden px-3 py-2 md:table-cell">{f.vencimiento ? fecha(f.vencimiento) : 'De contado'}</td>
-                <td className="px-3 py-2 text-right">{pesos(f.total)}</td>
-                <td className="hidden px-3 py-2 text-right sm:table-cell">{pesos(f.pagado)}</td>
-                <td className="px-3 py-2 text-right font-medium">{Number(f.saldo) > 0 ? pesos(f.saldo) : '—'}</td>
+              <tr key={f.codigo} onClick={() => navegar('/ventas/' + f.codigo)} className="cursor-pointer">
+                <td className="font-medium">{f.numero}</td>
+                <td className="hidden md:table-cell">{fecha(f.fecha)}</td>
+                <td className="hidden md:table-cell">{f.vencimiento ? fecha(f.vencimiento) : 'De contado'}</td>
+                <td className="text-right">{pesos(f.total)}</td>
+                <td className="hidden text-right sm:table-cell">{pesos(f.pagado)}</td>
+                <td className="text-right font-medium">{Number(f.saldo) > 0 ? pesos(f.saldo) : '—'}</td>
                 <td className={'hidden px-3 py-2 sm:table-cell ' + (f.estado === 'VENCIDA' ? 'font-semibold text-morado' : '')}>{estadoFactura(f)}</td>
               </tr>
             ))}
@@ -143,13 +144,13 @@ export default function EstadoCuentaCliente() {
       <section className="overflow-x-auto border border-azul/10 bg-blanco">
         <p className="px-4 pt-3 font-semibold">Pagos y anticipos</p>
         <table className="mt-2 w-full text-sm">
-          <thead className="bg-azul/5 text-left text-negro/55">
+          <thead>
             <tr>
-              <th className="px-3 py-2 font-medium">Recibo</th>
-              <th className="hidden px-3 py-2 font-medium sm:table-cell">Fecha</th>
-              <th className="px-3 py-2 text-right font-medium">Valor</th>
-              <th className="hidden px-3 py-2 text-right font-medium md:table-cell">Quedó a favor</th>
-              <th className="px-3 py-2 font-medium">Estado</th>
+              <th>Recibo</th>
+              <th className="hidden sm:table-cell">Fecha</th>
+              <th className="text-right">Valor</th>
+              <th className="hidden text-right md:table-cell">Quedó a favor</th>
+              <th>Estado</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-azul/10">
@@ -161,15 +162,15 @@ export default function EstadoCuentaCliente() {
               </tr>
             )}
             {e.recibos.map((p) => (
-              <tr key={p.codigo} onClick={() => navegar('/cartera/recibos/' + p.codigo)} className={'cursor-pointer hover:bg-azul/5 ' + (p.estado === 'ANULADO' ? 'text-negro/55 line-through' : '')}>
-                <td className="px-3 py-2">
+              <tr key={p.codigo} onClick={() => navegar('/cartera/recibos/' + p.codigo)} className={'cursor-pointer ' + (p.estado === 'ANULADO' ? 'text-negro/55 line-through' : '')}>
+                <td>
                   <p className="font-medium">{p.numero}</p>
                   <p className="text-xs text-negro/55">{TIPO_RECIBO[p.tipo]}</p>
                 </td>
-                <td className="hidden px-3 py-2 sm:table-cell">{fecha(p.fecha)}</td>
-                <td className="px-3 py-2 text-right">{pesos(p.valor)}</td>
-                <td className="hidden px-3 py-2 text-right md:table-cell">{Number(p.aFavor) > 0 ? pesos(p.aFavor) : '—'}</td>
-                <td className="px-3 py-2">{p.estado === 'ANULADO' ? 'Anulado' : 'Activo'}</td>
+                <td className="hidden sm:table-cell">{fecha(p.fecha)}</td>
+                <td className="text-right">{pesos(p.valor)}</td>
+                <td className="hidden text-right md:table-cell">{Number(p.aFavor) > 0 ? pesos(p.aFavor) : '—'}</td>
+                <td>{p.estado === 'ANULADO' ? 'Anulado' : 'Activo'}</td>
               </tr>
             ))}
           </tbody>
@@ -182,16 +183,6 @@ export default function EstadoCuentaCliente() {
       {(ventana === 'usar' || ventana === 'devolver') && (
         <VentanaSaldoFavor cliente={e.cliente} saldo={r.saldoFavor} facturas={e.facturas} devolver={ventana === 'devolver'} onListo={alRegistrar} onCerrar={cerrar} />
       )}
-    </div>
-  )
-}
-
-function Cifra({ etiqueta, valor, ayuda, fuerte }) {
-  return (
-    <div className="border border-azul/10 px-3 py-2">
-      <p className="text-xs text-negro/55">{etiqueta}</p>
-      <p className={'text-lg ' + (fuerte ? 'font-semibold text-morado' : 'font-medium')}>{pesos(valor)}</p>
-      {ayuda && <p className="text-xs text-negro/55">{ayuda}</p>}
     </div>
   )
 }

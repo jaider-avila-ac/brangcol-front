@@ -2,8 +2,9 @@ import CampoDinero from '../../components/ui/CampoDinero'
 import { useQuery } from '@tanstack/react-query'
 import Boton from '../../components/ui/Boton'
 import { tesoreriaApi } from '../tesoreria/api'
+import { CAMPO_COMPACTO } from '../../components/ui/estilosCampo'
 
-const CLASE = 'w-full border border-azul/10 bg-blanco px-2 py-1.5 text-sm outline-none focus:border-morado'
+const CLASE = 'w-full ' + CAMPO_COMPACTO
 
 let siguienteClave = 1
 
@@ -27,19 +28,19 @@ export default function GastosCompra({ gastos, impuestos, onCambiar }) {
       {gastos.length > 0 && (
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="text-left text-negro/55">
+            <thead>
               <tr>
-                <th className="py-2 pr-3 font-medium">Concepto</th>
-                <th className="py-2 pr-3 font-medium">Detalle</th>
-                <th className="py-2 pr-3 font-medium">Valor sin IVA</th>
-                <th className="py-2 pr-3 font-medium">IVA</th>
+                <th>Concepto</th>
+                <th>Detalle</th>
+                <th>Valor sin IVA</th>
+                <th>IVA</th>
                 <th />
               </tr>
             </thead>
             <tbody className="divide-y divide-azul/10">
               {gastos.map((g, indice) => (
                 <tr key={g.clave}>
-                  <td className="py-2 pr-3">
+                  <td>
                     <select value={g.concepto} onChange={(e) => cambiar(indice, 'concepto', e.target.value)} className={CLASE}>
                       <option value="">Elija el gasto</option>
                       {opciones.map((c) => (
@@ -49,13 +50,13 @@ export default function GastosCompra({ gastos, impuestos, onCambiar }) {
                       ))}
                     </select>
                   </td>
-                  <td className="py-2 pr-3">
+                  <td>
                     <input value={g.descripcion} onChange={(e) => cambiar(indice, 'descripcion', e.target.value)} maxLength={500} placeholder="Ej. Arriendo de noviembre" className={CLASE} />
                   </td>
-                  <td className="py-2 pr-3">
+                  <td>
                     <CampoDinero value={g.valor} onChange={(e) => cambiar(indice, 'valor', e.target.value)} className={CLASE + ' w-32'} />
                   </td>
-                  <td className="py-2 pr-3">
+                  <td>
                     <select value={g.impuesto} onChange={(e) => cambiar(indice, 'impuesto', e.target.value)} className={CLASE}>
                       <option value="">Sin IVA</option>
                       {impuestos.map((i) => (
@@ -65,7 +66,7 @@ export default function GastosCompra({ gastos, impuestos, onCambiar }) {
                       ))}
                     </select>
                   </td>
-                  <td className="py-2 text-right">
+                  <td className="text-right">
                     <button type="button" onClick={() => onCambiar(gastos.filter((_, i) => i !== indice))} className="text-negro/55 hover:text-morado" aria-label="Quitar">
                       <i className="bi bi-trash" />
                     </button>

@@ -51,17 +51,17 @@ export default function CajasBancos({ editable }) {
       {editando && <FormularioCaja key={editando === 'nueva' ? 'nueva' : editando.codigo} caja={editando === 'nueva' ? null : editando} onListo={() => setEditando(null)} />}
       <div className="overflow-x-auto border border-azul/10 bg-blanco">
         <table className="w-full text-sm">
-          <thead className="bg-azul/5 text-left text-negro/55">
+          <thead>
             <tr>
-              <th className="px-3 py-2 font-medium">Nombre</th>
-              <th className="hidden px-3 py-2 font-medium md:table-cell">Detalle</th>
-              <th className="px-3 py-2 text-right font-medium">Saldo</th>
+              <th>Nombre</th>
+              <th className="hidden md:table-cell">Detalle</th>
+              <th className="text-right">Saldo</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-azul/10">
             {cajas.data.map((c) => (
-              <tr key={c.codigo} onClick={() => editable && setEditando(c)} className={(editable ? 'cursor-pointer hover:bg-azul/5 ' : '') + (c.activa ? '' : 'text-negro/55')}>
-                <td className="px-3 py-2">
+              <tr key={c.codigo} onClick={() => editable && setEditando(c)} className={(editable ? 'cursor-pointer ' : '') + (c.activa ? '' : 'text-negro/55')}>
+                <td>
                   <p className="font-medium">{c.nombre}</p>
                   <p className="text-xs text-negro/55">
                     {TIPOS_CAJA[c.tipo]}
@@ -69,8 +69,8 @@ export default function CajasBancos({ editable }) {
                     {!c.activa && ' · inactiva'}
                   </p>
                 </td>
-                <td className="hidden px-3 py-2 md:table-cell">{detalle(c)}</td>
-                <td className="px-3 py-2 text-right whitespace-nowrap">{pesos(c.saldo)}</td>
+                <td className="hidden md:table-cell">{detalle(c)}</td>
+                <td className="text-right whitespace-nowrap">{pesos(c.saldo)}</td>
               </tr>
             ))}
           </tbody>

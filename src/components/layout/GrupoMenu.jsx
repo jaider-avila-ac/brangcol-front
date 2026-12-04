@@ -1,10 +1,6 @@
 import { useState } from 'react'
 import { NavLink, useLocation } from 'react-router'
-import { rutaActiva } from '../../config/menu'
-
-function grupoActivo(grupo, ruta) {
-  return grupo.items.some((item) => (item.ruta === '/' ? ruta === '/' : ruta.startsWith(item.ruta)))
-}
+import { grupoActivo, rutaActiva } from '../../config/menu'
 
 function claseEnlace(isActive) {
   const base = 'relative flex items-center gap-3 px-3 py-2.5 text-sm '

@@ -34,16 +34,16 @@ export default function TablaReceta({ filas, onCambiar, editable, excluir, rinde
       )}
       {filas.length > 0 && (
         <table className="w-full text-sm">
-          <thead className="text-left text-negro/55">
+          <thead>
             <tr>
-              <th className="py-1 font-medium">Lleva</th>
-              <th className="w-48 py-1 font-medium">Cantidad</th>
-              <th className="w-24 py-1 font-medium">
+              <th className="py-1">Lleva</th>
+              <th className="w-48 py-1">Cantidad</th>
+              <th className="w-24 py-1">
                 <span className="inline-flex items-center">
                   Merma % <Ayuda tema="merma" />
                 </span>
               </th>
-              <th className="hidden w-28 py-1 text-right font-medium sm:table-cell">Costo</th>
+              <th className="hidden w-28 py-1 text-right sm:table-cell">Costo</th>
               <th className="w-8" />
             </tr>
           </thead>

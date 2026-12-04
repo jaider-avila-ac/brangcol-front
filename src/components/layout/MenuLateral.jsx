@@ -2,6 +2,7 @@ import { RUTA_API } from '../../api/cliente'
 import Logo, { Isotipo } from '../marca/Logo'
 import { menu } from '../../config/menu'
 import { tienePermiso, useSesion } from '../../modulos/auth/useSesion'
+import CerrarSesion from './CerrarSesion'
 import GrupoContraido from './GrupoContraido'
 import GrupoMenu from './GrupoMenu'
 
@@ -69,6 +70,7 @@ export default function MenuLateral({ contraido, abiertoMovil, onCerrarMovil }) 
             ),
           )}
         </nav>
+        <CerrarSesion contraido={contraido} />
       </aside>
     </>
   )

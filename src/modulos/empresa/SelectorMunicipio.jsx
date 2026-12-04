@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { empresaApi } from './api'
+import EnvolturaCampo from '../../components/ui/EnvolturaCampo'
+import { campoConError } from '../../components/ui/estilosCampo'
 
 export default function SelectorMunicipio({ id, etiqueta, valor, nombre, onCambiar, error, disabled }) {
   const [texto, setTexto] = useState(nombre || '')
@@ -20,45 +22,36 @@ export default function SelectorMunicipio({ id, etiqueta, valor, nombre, onCambi
   }
 
   return (
-    <div className="relative flex flex-col gap-1">
-      <label htmlFor={id} className="text-sm font-medium text-negro">
-        {etiqueta}
-      </label>
-      <input
-        id={id}
-        value={texto}
-        disabled={disabled}
-        autoComplete="off"
-        placeholder="Escriba para buscar"
-        onChange={(evento) => {
-          setTexto(evento.target.value)
-          setAbierto(true)
-          onCambiar('')
-        }}
-        onBlur={() => setTimeout(() => setAbierto(false), 150)}
-        className={
-          'border bg-blanco px-3 py-2 text-sm outline-none focus:border-morado disabled:bg-azul/3 ' +
-          (error ? 'border-morado' : 'border-azul/10')
-        }
-      />
-      {abierto && resultados.data && (
-        <ul className="absolute top-full right-0 left-0 z-20 max-h-56 overflow-y-auto border border-azul/10 bg-blanco shadow-md">
-          {resultados.data.length === 0 && <li className="px-3 py-2 text-sm text-negro/55">Sin resultados</li>}
-          {resultados.data.map((municipio) => (
-            <li key={municipio.codigo}>
-              <button
-                type="button"
-                onMouseDown={() => elegir(municipio)}
-                className="w-full px-3 py-2 text-left text-sm hover:bg-azul/5"
-              >
-                {municipio.nombre} <span className="text-negro/55">({municipio.departamento})</span>
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
-      <input type="hidden" value={valor || ''} readOnly />
-      {error && <span className="text-xs text-morado">{error}</span>}
-    </div>
+    <EnvolturaCampo id={id} etiqueta={etiqueta} error={error}>
+      <div className="relative">
+        <input
+          id={id}
+          value={texto}
+          disabled={disabled}
+          autoComplete="off"
+          placeholder="Escriba para buscar"
+          onChange={(evento) => {
+            setTexto(evento.target.value)
+            setAbierto(true)
+            onCambiar('')
+          }}
+          onBlur={() => setTimeout(() => setAbierto(false), 150)}
+          className={campoConError(error) + ' disabled:bg-azul/5'}
+        />
+        {abierto && resultados.data && (
+          <ul className="absolute top-full right-0 left-0 z-20 max-h-56 overflow-y-auto border border-azul/10 bg-blanco shadow-md">
+            {resultados.data.length === 0 && <li className="px-3 py-2 text-sm text-negro/55">Sin resultados</li>}
+            {resultados.data.map((municipio) => (
+              <li key={municipio.codigo}>
+                <button type="button" onMouseDown={() => elegir(municipio)} className="w-full px-3 py-2 text-left text-sm hover:bg-azul/5">
+                  {municipio.nombre} <span className="text-negro/55">({municipio.departamento})</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+        <input type="hidden" value={valor || ''} readOnly />
+      </div>
+    </EnvolturaCampo>
   )
 }
