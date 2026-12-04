@@ -33,7 +33,7 @@ export default function AceptarInvitacion() {
   }
 
   return (
-    <PantallaPublica titulo="Invitación" subtitulo="Cree su acceso a BrangCol">
+    <PantallaPublica titulo="Invitación" subtitulo="Cree su acceso a BrangCol" conPrecargador>
       {contenido}
     </PantallaPublica>
   )

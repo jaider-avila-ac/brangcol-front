@@ -40,7 +40,7 @@ export default function Login() {
   }
 
   return (
-    <PantallaPublica titulo="Iniciar sesión" subtitulo="Entre con su correo y contraseña" esperando={enviando}>
+    <PantallaPublica titulo="Iniciar sesión" subtitulo="Entre con su correo y contraseña">
           {vencida && !error && <Alerta tipo="info">Su sesión terminó. Inicie sesión de nuevo.</Alerta>}
           {error && <Alerta>{error}</Alerta>}
 

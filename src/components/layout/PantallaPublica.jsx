@@ -2,7 +2,7 @@ import Logo, { Isotipo } from '../marca/Logo'
 import Precargador from '../ui/Precargador'
 
 // Pantallas sin sesion (entrar, recuperar clave): la marca a la izquierda y el formulario limpio a la derecha
-export default function PantallaPublica({ titulo, subtitulo, esperando, children }) {
+export default function PantallaPublica({ titulo, subtitulo, conPrecargador, children }) {
   return (
     <div className="flex min-h-full bg-lienzo">
       <aside className="relative hidden w-[44%] flex-col justify-between overflow-hidden bg-marca p-12 lg:flex">
@@ -30,7 +30,7 @@ export default function PantallaPublica({ titulo, subtitulo, esperando, children
           </div>
           <div className="flex flex-col gap-4">{children}</div>
         </div>
-        <Precargador esperando={esperando} />
+        {conPrecargador && <Precargador />}
       </main>
     </div>
   )
