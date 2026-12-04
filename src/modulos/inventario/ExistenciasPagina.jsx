@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
-import { Link, useNavigate } from 'react-router'
+import { Link } from 'react-router'
+import Boton from '../../components/ui/Boton'
 import Casilla from '../../components/ui/Casilla'
 import Cifra from '../../components/ui/Cifra'
 import Paginacion from '../../components/ui/Paginacion'
@@ -9,6 +10,8 @@ import { CAMPO } from '../../components/ui/estilosCampo'
 import { useDemora } from '../../components/ui/useDemora'
 import { porAcabarse, textoExistencia } from '../../config/existencias'
 import { pesos } from '../../config/formato'
+import { tienePermiso, useSesion } from '../auth/useSesion'
+import AjustarExistencia from './AjustarExistencia'
 import { inventarioApi } from './api'
 import SelectorBodega from './SelectorBodega'
 import { useExistencias } from './useExistencias'
@@ -17,7 +20,9 @@ const TAMANO = 50
 
 // Todo lo que hay disponible: cuanto queda de cada producto (unidades, metros, litros...) en una o todas las bodegas
 export default function ExistenciasPagina() {
-  const navegar = useNavigate()
+  const { data: sesion } = useSesion()
+  const ajusta = tienePermiso(sesion, 'inventario:ajuste:gestionar')
+  const [ajustando, setAjustando] = useState(null)
   const [texto, setTexto] = useState('')
   const [bodega, setBodega] = useState('')
   const [soloBajoMinimo, setSoloBajoMinimo] = useState(false)
@@ -48,9 +53,6 @@ export default function ExistenciasPagina() {
         <SelectorBodega id="bodega-existencias" valor={bodega} onCambiar={(v) => filtrar(() => setBodega(v))} todas />
         <Casilla etiqueta="Solo por acabarse" checked={soloBajoMinimo} onChange={(e) => filtrar(() => setSoloBajoMinimo(e.target.checked))} />
         <div className="ml-auto flex flex-wrap gap-4 text-sm">
-          <Link to="/inventario/ajustes/nuevo" className="text-acento hover:underline">
-            <i className="bi bi-plus-slash-minus" /> Entrada o ajuste
-          </Link>
           <Link to="/inventario/material" className="text-acento hover:underline">
             <i className="bi bi-scissors" /> Anotar material
           </Link>
@@ -71,12 +73,13 @@ export default function ExistenciasPagina() {
                   <th className="hidden text-right md:table-cell">Avisar desde</th>
                   <th className="hidden text-right sm:table-cell">Costo promedio</th>
                   <th className="hidden text-right sm:table-cell">Valor</th>
+                  {ajusta && <th />}
                 </tr>
               </thead>
               <tbody>
                 {lista.data.content.length === 0 && (
                   <tr>
-                    <td colSpan={5} className="py-6 text-center text-tinta/55">
+                    <td colSpan={6} className="py-6 text-center text-tinta/55">
                       No hay productos con existencias que coincidan
                     </td>
                   </tr>
@@ -84,9 +87,11 @@ export default function ExistenciasPagina() {
                 {lista.data.content.map((e) => {
                   const acabandose = porAcabarse(e.cantidad, e.minimo)
                   return (
-                    <tr key={e.item} onClick={() => navegar('/productos/' + e.item + '?ver=bodega')} className="cursor-pointer">
+                    <tr key={e.item}>
                       <td>
-                        <p className="font-medium">{e.nombre}</p>
+                        <Link to={'/productos/' + e.item} className="font-medium text-titulo hover:text-acento hover:underline">
+                          {e.nombre}
+                        </Link>
                         <p className="text-xs text-tinta/55">{e.sku}</p>
                       </td>
                       <td className={'text-right whitespace-nowrap ' + (acabandose ? 'font-semibold text-acento' : 'font-medium')}>
@@ -96,6 +101,13 @@ export default function ExistenciasPagina() {
                       <td className="hidden text-right whitespace-nowrap text-tinta/55 md:table-cell">{e.minimo !== null ? textoExistencia(e.minimo, e.unidad) : '—'}</td>
                       <td className="hidden text-right sm:table-cell">{pesos(e.costoPromedio)}</td>
                       <td className="hidden text-right sm:table-cell">{pesos(e.valor)}</td>
+                      {ajusta && (
+                        <td className="text-right">
+                          <Boton variante="secundario" icono="bi-sliders" onClick={() => setAjustando(e.item)}>
+                            Ajustar
+                          </Boton>
+                        </td>
+                      )}
                     </tr>
                   )
                 })}
@@ -105,6 +117,7 @@ export default function ExistenciasPagina() {
           <Paginacion pagina={pagina} totalPaginas={lista.data.totalPages} total={lista.data.totalElements} onCambiar={setPagina} />
         </>
       )}
+      {ajustando && <AjustarExistencia item={ajustando} onCerrar={() => setAjustando(null)} />}
     </div>
   )
 }

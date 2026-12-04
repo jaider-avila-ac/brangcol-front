@@ -1,12 +1,15 @@
+import { useState } from 'react'
 import { Link } from 'react-router'
 import { tienePermiso, useSesion } from '../auth/useSesion'
+import AjustarExistencia from '../inventario/AjustarExistencia'
 import MovimientosProducto from '../inventario/MovimientosProducto'
 import SinExistencias from './SinExistencias'
 
-// Cuanto hay y como entran unidades: por compra o por ajuste si ya las tenia
+// Cuanto hay y como se controla: comprar, o ajustar (agregar, retirar o dejar en lo contado)
 export default function UnidadesBodega({ producto, impuestos, onListo }) {
   const { data: sesion } = useSesion()
   const boton = 'border border-tinta/10 bg-lienzo px-4 py-2 text-sm hover:bg-tinta/5'
+  const [ajustando, setAjustando] = useState(false)
 
   return (
     <div className="flex flex-col gap-3">
@@ -17,12 +20,13 @@ export default function UnidadesBodega({ producto, impuestos, onListo }) {
           </Link>
         )}
         {tienePermiso(sesion, 'inventario:ajuste:gestionar') && (
-          <Link to="/inventario/ajustes/nuevo" className={boton}>
-            <i className="ph-light ph-tray-arrow-down" /> Ya las tenía
-          </Link>
+          <button type="button" onClick={() => setAjustando(true)} className={boton}>
+            <i className="ph-light ph-sliders-horizontal" /> Ajustar existencia
+          </button>
         )}
       </div>
       <MovimientosProducto item={producto.codigo} unidad={producto.unidadSimbolo} />
+      {ajustando && <AjustarExistencia item={producto.codigo} onCerrar={() => setAjustando(false)} />}
       {producto.tipo === 'SIMPLE' && tienePermiso(sesion, 'productos:item:gestionar') && <SinExistencias producto={producto} impuestos={impuestos} onListo={onListo} />}
     </div>
   )
