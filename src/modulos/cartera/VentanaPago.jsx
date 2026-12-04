@@ -17,9 +17,11 @@ import { numero, redondear, repartir } from '../../config/calculo'
 // Si no se reparte a mano, se aplica a las más antiguas; lo que sobre queda como saldo a favor.
 export default function VentanaPago({ cliente, facturas, anticipo, preferida, onListo, onCerrar }) {
   const pendientes = facturas.filter((f) => Number(f.saldo) > 0)
-  const [pagos, setPagos] = useState(() => [nuevoPago('', false)])
+  // Pago a una factura: llega con lo que debe esa factura, ya aplicado a ella
+  const elegida = preferida ? pendientes.find((f) => f.codigo === preferida) : null
+  const [pagos, setPagos] = useState(() => [{ ...nuevoPago('', false), valor: elegida ? String(Number(elegida.saldo)) : '' }])
   const [aMano, setAMano] = useState(Boolean(preferida))
-  const [reparto, setReparto] = useState(() => (preferida ? { [preferida]: '' } : {}))
+  const [reparto, setReparto] = useState(() => (preferida ? { [preferida]: elegida ? String(Number(elegida.saldo)) : '' } : {}))
   const [observacion, setObservacion] = useState('')
   const valor = sumaPagos(pagos)
   let aplicado = 0

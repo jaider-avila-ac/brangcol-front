@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { useQuery } from '@tanstack/react-query'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
 import Alerta from '../../components/ui/Alerta'
 import Boton from '../../components/ui/Boton'
@@ -10,6 +10,7 @@ import { carteraApi } from './api'
 import { TIPO_RECIBO, estadoFactura } from './textos'
 import VentanaPago from './VentanaPago'
 import VentanaSaldoFavor from './VentanaSaldoFavor'
+import { useDespuesDelPago } from './useDespuesDelPago'
 import Cifra from '../../components/ui/Cifra'
 
 // Estado de cuenta: arriba siempre el cliente con lo facturado, lo pagado y lo que debe
@@ -18,10 +19,10 @@ export default function EstadoCuentaCliente() {
   const [parametros, setParametros] = useSearchParams()
   const { data: sesion } = useSesion()
   const navegar = useNavigate()
-  const consultas = useQueryClient()
   const estado = useQuery({ queryKey: ['cartera', 'cliente', codigo], queryFn: () => carteraApi.estadoCuenta(codigo) })
   const [ventana, setVentana] = useState(parametros.get('pagar') ? 'pago' : null)
   const preferida = parametros.get('pagar')
+  const despuesDelPago = useDespuesDelPago(codigo)
 
   if (estado.isPending) {
     return null
@@ -42,16 +43,8 @@ export default function EstadoCuentaCliente() {
   }
 
   function alRegistrar(datos) {
-    consultas.invalidateQueries({ queryKey: ['cartera'] })
-    consultas.invalidateQueries({ queryKey: ['ventas'] })
-    consultas.invalidateQueries({ queryKey: ['venta'] })
-    consultas.invalidateQueries({ queryKey: ['cajas'] })
     cerrar()
-    if (datos && datos.codigo && datos.numero !== undefined && datos.medios) {
-      navegar('/cartera/recibos/' + datos.codigo)
-    } else if (datos && datos.resumen) {
-      consultas.setQueryData(['cartera', 'cliente', codigo], datos)
-    }
+    despuesDelPago(datos)
   }
 
   return (
@@ -84,7 +77,12 @@ export default function EstadoCuentaCliente() {
         </div>
         <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
           <Cifra marco etiqueta="Facturado" valor={pesos(r.facturado)} />
-          <Cifra marco etiqueta="Pagado" valor={pesos(Number(r.pagado) + Number(r.notasCredito))} ayuda={Number(r.notasCredito) > 0 ? 'Incluye ' + pesos(r.notasCredito) + ' en notas crédito' : null} />
+          <Cifra
+            marco
+            etiqueta="Pagado"
+            valor={pesos(Number(r.pagado) + Number(r.notasCredito))}
+            ayuda={Number(r.notasCredito) > 0 ? 'Incluye ' + pesos(r.notasCredito) + ' en notas crédito' : null}
+          />
           <Cifra marco etiqueta="Debe" valor={pesos(r.debe)} fuerte />
           <Cifra marco etiqueta="Vencido" valor={pesos(r.vencido)} />
           <Cifra marco etiqueta="Saldo a favor" valor={pesos(r.saldoFavor)} />

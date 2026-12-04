@@ -18,6 +18,8 @@ import CondicionesProveedor from './CondicionesProveedor'
 import { useTiposDocumento } from './useCatalogos'
 import { aPeticion, valoresIniciales } from './valoresFormulario'
 import { CAMPO } from '../../components/ui/estilosCampo'
+import Cifra from '../../components/ui/Cifra'
+import FacturasPorCobrar from '../cartera/FacturasPorCobrar'
 
 export default function FormularioTerceroCampos({ tercero }) {
   const { data: sesion } = useSesion()
@@ -63,11 +65,14 @@ export default function FormularioTerceroCampos({ tercero }) {
 
   return (
     <form onSubmit={handleSubmit((valores) => guardar.mutate(valores))} noValidate className="flex max-w-5xl flex-col gap-4">
-      <div className="flex items-center gap-3">
-        <Link to="/terceros" className="text-sm text-acento hover:underline">
-          <i className="bi bi-arrow-left" /> Volver
-        </Link>
-        {tercero && !tercero.activo && <span className="border border-tinta/10 px-2 py-0.5 text-xs text-tinta/55">Inactivo</span>}
+      <Link to="/terceros" className="self-start text-sm text-acento hover:underline">
+        <i className="bi bi-arrow-left" /> Volver
+      </Link>
+      <div className="flex flex-wrap items-center gap-2">
+        <h1 className="mr-1 text-2xl font-semibold text-titulo">{tercero ? tercero.nombre : 'Nuevo cliente o proveedor'}</h1>
+        {esCliente && <Etiqueta>Cliente</Etiqueta>}
+        {esProveedor && <Etiqueta>Proveedor</Etiqueta>}
+        {tercero && !tercero.activo && <Etiqueta apagada>Inactivo</Etiqueta>}
       </div>
 
       {guardar.isError && <Alerta>{guardar.error.message}</Alerta>}
@@ -83,11 +88,12 @@ export default function FormularioTerceroCampos({ tercero }) {
 
       {tercero && tercero.cliente && (
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-          <Resumen titulo="Le debe" valor={pesos(tercero.debe)} />
-          <Resumen titulo="Saldo a favor" valor={pesos(tercero.saldoFavor)} />
-          {tercero.proveedor && <Resumen titulo="Le debemos" valor={pesos(tercero.leDebemos)} />}
+          <Cifra marco etiqueta="Le debe" valor={pesos(tercero.debe)} fuerte={Number(tercero.debe) > 0} />
+          <Cifra marco etiqueta="Saldo a favor" valor={pesos(tercero.saldoFavor)} />
+          {tercero.proveedor && <Cifra marco etiqueta="Le debemos" valor={pesos(tercero.leDebemos)} />}
         </div>
       )}
+      {tercero && tercero.cliente && Number(tercero.debe) > 0 && <FacturasPorCobrar cliente={tercero.codigo} />}
 
       <section className="flex flex-col gap-4 caja">
         <div className="flex gap-6 text-sm">
@@ -223,11 +229,7 @@ export default function FormularioTerceroCampos({ tercero }) {
   )
 }
 
-function Resumen({ titulo, valor }) {
-  return (
-    <div className="border border-tinta/10 bg-lienzo px-4 py-3">
-      <p className="text-sm text-tinta/55">{titulo}</p>
-      <p className="text-lg font-semibold">{valor}</p>
-    </div>
-  )
+// Lo que es la persona (cliente, proveedor) o su estado, junto al nombre
+function Etiqueta({ apagada, children }) {
+  return <span className={'px-2 py-0.5 text-xs font-medium ' + (apagada ? 'border border-tinta/15 text-tinta/55' : 'bg-acento/10 text-acento')}>{children}</span>
 }
