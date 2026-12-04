@@ -9,7 +9,7 @@ export default function BarraSuperior({ contraido, onMenu }) {
   const actual = ubicacion(pathname)
 
   return (
-    <header className="flex h-16 shrink-0 items-center gap-3 border-b border-tinta/10 bg-lienzo/90 px-3 backdrop-blur md:px-5">
+    <header className="relative z-40 flex h-16 shrink-0 items-center gap-3 border-b border-tinta/10 bg-lienzo px-3 md:px-5">
       <button
         type="button"
         onClick={onMenu}
